@@ -10,7 +10,7 @@ from scripts.aml339_workday_schedule import inventory,make_plan,SCHEMA
 from hourly_http_guard import Guard,PausedHost,load
 STAMP=dt.datetime(2026,12,2,12,tzinfo=dt.timezone.utc)
 def host(i):return f"tenant{i}.wd1.myworkdayjobs.com"
-def state():return {"schema":SCHEMA,"last_reserved":{}}
+def state():return {"schema":SCHEMA,"last_reserved":{},"last_source_reserved":{}}
 class WorkdayBudgetTests(unittest.TestCase):
     def test_inventory_contains_incident_hosts_and_no_strict_core(self):
         rows=inventory()
@@ -33,6 +33,14 @@ class WorkdayBudgetTests(unittest.TestCase):
         self.assertEqual(len(u["last_reserved"]),10)
         z,u=make_plan(rows,u,{},STAMP+dt.timedelta(hours=24))
         self.assertEqual(set(z["allowed_hosts"]),set(p["allowed_hosts"]))
+    def test_shared_tenant_sites_rotate_instead_of_parallel_requests(self):
+        rows={"one":host(1),"two":host(1),"three":host(2)}
+        p,s=make_plan(rows,state(),{},STAMP)
+        self.assertEqual(p["allowed_sources"],{"one":host(1),"three":host(2)})
+        self.assertIn("two",p["deferred_sources"])
+        q,t=make_plan(rows,s,{},STAMP+dt.timedelta(hours=24))
+        self.assertEqual(q["allowed_sources"],{"two":host(1),"three":host(2)})
+        self.assertIn("one",q["deferred_sources"])
     def test_family_pause_honors_longest_deadline(self):
         rows={"a":host(1),"b":host(2)}
         pauses={host(1):{"status":429,"until":(STAMP+dt.timedelta(hours=2)).isoformat()},

@@ -109,9 +109,15 @@ def main():
         plan=json.loads(a.prior.with_name("workday_plan.json").read_text())
         if plan.get("schema")!="aml339_workday_plan_v1" or not isinstance(plan.get("allowed_hosts"),list):
             raise ValueError("Missing or invalid production Workday plan")
-        allowed=set(plan["allowed_hosts"])
-        if len(allowed)>4 or len(allowed)!=len(plan["allowed_hosts"]) or any(not is_workday(h) for h in allowed):
+        hosts=set(plan["allowed_hosts"])
+        selected=plan.get("allowed_sources")
+        if (len(hosts)>4 or len(hosts)!=len(plan["allowed_hosts"]) or any(not is_workday(h) for h in hosts)
+            or not isinstance(selected,dict) or set(selected.values())!=hosts or len(selected)!=len(hosts)):
             raise ValueError("Invalid Workday budget")
+        if a.args.count("--source")!=1 or a.args.index("--source")+1>=len(a.args):
+            raise ValueError("Production guard requires an exact source ID")
+        source=a.args[a.args.index("--source")+1]
+        allowed={selected[source]} if source in selected else set()
     guard=Guard(load(a.prior),a.receipt,allowed)
     save(a.receipt,{})
     original=ur.urlopen

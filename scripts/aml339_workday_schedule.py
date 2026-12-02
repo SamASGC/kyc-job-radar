@@ -37,8 +37,6 @@ def inventory():
             result[sid]=route[1].lower()
     if not result or set(result)&set(STRICT_CORE):
         raise ValueError("Workday schedule cannot defer strictly mandatory sources")
-    if len(set(result.values()))!=len(result):
-        raise ValueError("Multiple configured Workday sources on same tenant require review")
     return result
 
 def make_plan(source_hosts,history,pauses,stamp):
@@ -57,13 +55,21 @@ def make_plan(source_hosts,history,pauses,stamp):
                     key=lambda h:(times.get(h,earliest),h))
     allowed=[] if family else eligible[:available]
     updated=dict(last,**{h:stamp.isoformat() for h in allowed})
+    last_sources=history.get("last_source_reserved",{})
+    if not isinstance(last_sources,dict):raise ValueError("Invalid source reservation history")
+    source_times={sid:parse_time(t) for sid,t in last_sources.items() if sid in source_hosts}
+    if any(t>stamp for t in source_times.values()):raise ValueError("Future source reservation")
+    # Some distinct career sites share a tenant. Reserve only one site per host.
+    selected={min((sid for sid,h in source_hosts.items() if h==host),
+                  key=lambda sid:(source_times.get(sid,earliest),sid)):host for host in allowed}
+    updated_sources=dict(last_sources,**{sid:stamp.isoformat() for sid in selected})
     reasons={sid:("workday_provider_cooldown" if family else "workday_scheduled_deferred")
-             for sid,h in source_hosts.items() if h not in allowed}
+             for sid in source_hosts if sid not in selected}
     plan={"schema":"aml339_workday_plan_v1","created_at":stamp.isoformat(),
-          "source_hosts":source_hosts,"allowed_hosts":allowed,"deferred_sources":reasons,
+          "source_hosts":source_hosts,"allowed_hosts":allowed,"allowed_sources":selected,"deferred_sources":reasons,
           "provider_pause_until":family.isoformat() if family else None,
           "max_hosts_per_90_minutes":MAX_HOSTS_PER_WINDOW,"minimum_host_interval_hours":24}
-    return plan,{"schema":SCHEMA,"last_reserved":updated}
+    return plan,{"schema":SCHEMA,"last_reserved":updated,"last_source_reserved":updated_sources}
 
 def main():
     p=argparse.ArgumentParser()
