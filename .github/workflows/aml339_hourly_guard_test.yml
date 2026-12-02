@@ -5,6 +5,8 @@ on:
       - '.github/workflows/aml339_main18.yml'
       - 'experiments/aml339/hourly_http_guard.py'
       - 'tests/test_aml339_hourly_http_guard.py'
+      - 'tests/test_aml339_workday_schedule.py'
+      - 'scripts/aml339_workday_schedule.py'
       - '.github/workflows/aml339_hourly_guard_test.yml'
 permissions:
   contents: read

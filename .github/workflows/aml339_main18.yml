@@ -36,6 +36,9 @@ on:
     - cron: "23 0-6,8-23 * * *"
     - cron: "23 7 * * *"
 
+env:
+  AML339_WORKDAY_PLAN_REQUIRED: "1"
+
 permissions:
   contents: write
   actions: read
@@ -59,10 +62,11 @@ jobs:
         run: |
           mkdir -p cooldown
           python3 experiments/aml339/hourly_http_guard.py merge --prior data/aml339_http_cooldowns.json --receipts cooldown --out cooldown/prior.json
+          python3 scripts/aml339_workday_schedule.py --prior cooldown/prior.json --state data/aml339_workday_schedule.json --out cooldown
       - uses: actions/upload-artifact@v4
         with:
           name: aml339-http-cooldown-prior
-          path: cooldown/prior.json
+          path: cooldown/
           retention-days: 2
   scan:
     needs: prepare_cooldowns
@@ -634,9 +638,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 experiments/aml339/hourly_http_guard.py merge --prior data/aml339_http_cooldowns.json --receipts cooldown-evidence --out data/aml339_http_cooldowns.json
+          cp cooldown-evidence/aml339-http-cooldown-prior/workday_next.json data/aml339_workday_schedule.json
           git config user.name "kyc-radar-bot"
           git config user.email "kyc-radar-bot@users.noreply.github.com"
-          git add data/aml339_http_cooldowns.json
+          git add data/aml339_http_cooldowns.json data/aml339_workday_schedule.json
           if ! git diff --cached --quiet; then
             git commit -m "aml339: persist HTTP provider pauses [skip ci]"
             git pull --rebase origin main
@@ -710,6 +715,10 @@ jobs:
         with:
           pattern: aml339-external50-live-*
           path: extras
+      - uses: actions/download-artifact@v4
+        with:
+          name: aml339-http-cooldown-prior
+          path: source-plan
       - name: Verify core 18 and accept only fully audited optional sources
         shell: bash
         run: |
@@ -718,7 +727,7 @@ jobs:
           python3 scripts/aml339_source_manifest.py \
             --core-dir sources --expansion-dir extras \
             --paths-out source_paths.txt --ids-out source_ids.txt \
-            --manifest-out coverage_manifest.json
+            --manifest-out coverage_manifest.json --workday-plan source-plan/workday_plan.json
       - name: Reject a silent history reset when main state is unexpectedly absent
         if: ${{ hashFiles('data/aml339_main18_state.json') == '' }}
         shell: bash

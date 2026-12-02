@@ -3,7 +3,7 @@
 A paused host is never retried by this worker, and a pause is not a job closure.
 The separate original radar has its own scheduling and request controls.
 """
-import argparse,datetime as dt,json,runpy,sys
+import argparse,datetime as dt,json,os,runpy,sys,time
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -48,18 +48,41 @@ def save(path,hosts):
     tmp=path.with_suffix(".tmp")
     tmp.write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":hosts},sort_keys=True,indent=2)+"\n")
     tmp.replace(path)
+def is_workday(host):
+    host=str(host).lower()
+    return host=="myworkdayjobs.com" or host.endswith(".myworkdayjobs.com")
+
+def workday_pause_until(records,stamp):
+    ends=[parse_time(r["until"]) for host,r in records.items()
+          if is_workday(host) and r.get("status") in (429,503) and parse_time(r["until"])>stamp]
+    return max(ends,default=None)
+
 class PausedHost(RuntimeError):pass
 class Guard:
-    def __init__(self,prior,out):
+    def __init__(self,prior,out,allowed_workday=None):
         self.prior=prior;self.out=out;self.new={}
-    def request(self,original,url,*args,**kw):
+        self.allowed_workday=allowed_workday
+        self.last_workday_request=None
+    def request(self,original,url,*args,_pace=False,**kw):
         raw=url.full_url if hasattr(url,"full_url") else str(url)
         host=(urlsplit(raw).hostname or "").lower()
         stamp=now()
+        if is_workday(host):
+            end=max(filter(None,(workday_pause_until(self.prior,stamp),
+                                 workday_pause_until(self.new,stamp))),default=None)
+            if end:raise PausedHost("Workday provider cooldown active until "+end.isoformat())
+            if self.allowed_workday is not None and host not in self.allowed_workday:
+                raise PausedHost("Workday scheduled deferred: "+host)
         for h in (host,):
             entries=[x[h] for x in (self.prior,self.new) if h in x]
             if any(parse_time(r["until"])>stamp for r in entries):
                 raise PausedHost("Provider cooldown active: "+h)
+        # Pace actual opener calls, not the outer urlopen wrapper.
+        if _pace and is_workday(host) and self.allowed_workday is not None:
+            current=time.monotonic()
+            if self.last_workday_request is not None:
+                time.sleep(max(0,0.75-(current-self.last_workday_request)))
+            self.last_workday_request=time.monotonic()
         try:return original(url,*args,**kw)
         except HTTPError as e:
             if e.code==429 or (e.code==503 and e.headers and e.headers.get("Retry-After")):
@@ -81,14 +104,28 @@ def main():
     if a.mode=="merge":
         save(a.out,merge(load(a.prior),[load(x) for x in a.receipts.rglob("http_pause_*.json")],now()));return
     if not a.prior.is_file():raise ValueError("Missing cooldown snapshot")
-    guard=Guard(load(a.prior),a.receipt)
+    allowed=None
+    if os.environ.get("AML339_WORKDAY_PLAN_REQUIRED")=="1":
+        plan=json.loads(a.prior.with_name("workday_plan.json").read_text())
+        if plan.get("schema")!="aml339_workday_plan_v1" or not isinstance(plan.get("allowed_hosts"),list):
+            raise ValueError("Missing or invalid production Workday plan")
+        hosts=set(plan["allowed_hosts"])
+        selected=plan.get("allowed_sources")
+        if (len(hosts)>4 or len(hosts)!=len(plan["allowed_hosts"]) or any(not is_workday(h) for h in hosts)
+            or not isinstance(selected,dict) or set(selected.values())!=hosts or len(selected)!=len(hosts)):
+            raise ValueError("Invalid Workday budget")
+        if a.args.count("--source")!=1 or a.args.index("--source")+1>=len(a.args):
+            raise ValueError("Production guard requires an exact source ID")
+        source=a.args[a.args.index("--source")+1]
+        allowed={selected[source]} if source in selected else set()
+    guard=Guard(load(a.prior),a.receipt,allowed)
     save(a.receipt,{})
     original=ur.urlopen
     ur.urlopen=lambda url,*args,**kw:guard.request(original,url,*args,**kw)
     # Also cover explicit build_opener/open calls and redirect targets.
     original_open=ur.OpenerDirector.open
     def guarded_open(self,url,*args,**kw):
-        return guard.request(lambda u,*aa,**kk:original_open(self,u,*aa,**kk),url,*args,**kw)
+        return guard.request(lambda u,*aa,**kk:original_open(self,u,*aa,**kk),url,*args,_pace=True,**kw)
     ur.OpenerDirector.open=guarded_open
     # urllib's redirect handler invokes parent.open; redirected hosts are checked too.
     script=Path(a.script).resolve()
