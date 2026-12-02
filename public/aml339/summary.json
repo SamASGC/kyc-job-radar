@@ -1,13 +1,13 @@
 {
-  "checked_at_utc": "2026-12-02T10:47:31+00:00",
+  "checked_at_utc": "2026-12-02T12:49:14+00:00",
   "sources_complete": 257,
   "source_count": 257,
   "sources_expected": 317,
   "catalog_live_expected": 128,
-  "catalog_live_verified": 96,
+  "catalog_live_verified": 95,
   "external50_research_leads": 50,
   "external50_live_expected": 42,
-  "external50_live_verified": 19,
+  "external50_live_verified": 20,
   "growth50_expected": 50,
   "growth50_verified": 49,
   "reg100_research_leads": 100,
@@ -38,7 +38,7 @@
   "workday_schedule": {
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-02T10:39:52.328661+00:00",
+    "created_at": "2026-12-02T12:40:47.730199+00:00",
     "deferred_sources": {
       "alantra": "workday_provider_cooldown",
       "amadeus-fincrime": "workday_provider_cooldown",
@@ -167,7 +167,6 @@
     "aztec-group": "workday_provider_cooldown",
     "genome": "unverified_in_scope_details",
     "remitly": "workday_provider_cooldown",
-    "reg100-de-allunity-gmbh": "partial_or_failed_listing",
     "external-saxo-bank": "workday_provider_cooldown",
     "external-fidelity-international": "workday_provider_cooldown",
     "external-invesco": "workday_provider_cooldown",
@@ -190,6 +189,7 @@
     "external-us-bank": "workday_provider_cooldown",
     "external-betway": "workday_provider_cooldown",
     "external-ssctech": "workday_provider_cooldown",
+    "caliza": "partial_or_failed_listing",
     "flywire": "workday_provider_cooldown",
     "planet": "workday_provider_cooldown",
     "tsys-global-payments": "workday_provider_cooldown",
@@ -223,18 +223,18 @@
     "loyens-loeff": "workday_provider_cooldown",
     "fdj-united": "workday_provider_cooldown"
   },
-  "roles_evaluated": 975,
+  "roles_evaluated": 976,
   "current_qualifying": 4,
   "current_lanes": {
     "confirmed_recent": 1,
     "promising_date_unconfirmed": 3
   },
   "new_counts": {
-    "confirmed_recent": 1,
+    "confirmed_recent": 0,
     "promising_date_unconfirmed": 0
   },
   "novelty_guard_enabled": true,
-  "listing_ids_added_to_tracking_index_not_new_publications": 33,
+  "listing_ids_added_to_tracking_index_not_new_publications": 30,
   "sources_previously_baselined": 317,
   "limitations": [
     "Source discovery does not imply all 50 regulated companies have viable official job boards",
