@@ -299,6 +299,7 @@ def build(evidence_paths, state, report, output, manifest=None):
         "strict_core_sources_complete":(manifest or {}).get("strict_core_verified",len(STRICT_CORE)),
         "strict_core_sources_expected":len(STRICT_CORE),
         "missing_or_failed_core":(manifest or {}).get("missing_or_failed_core",{}),
+        "workday_schedule":(manifest or {}).get("workday_schedule"),
         "expanded_sources_complete": count - (manifest or {}).get("core_verified",18),
         "missing_or_failed_expansion": (manifest or {}).get("missing_or_failed_expansion", {}),
         "roles_evaluated": report["roles_evaluated"],
@@ -353,7 +354,8 @@ def build(evidence_paths, state, report, output, manifest=None):
         desktop = {"schema":"aml339_desktop_v1", "checked_at_utc":report["checked_at_utc"],
             "sources_expected":len(configured), "sources_complete":count,
             "roles_evaluated":report["roles_evaluated"], "novelty_guard_enabled":True,
-            "new_counts":report["new_counts"], "sources":desktop_sources,"jobs":desktop_jobs}
+            "new_counts":report["new_counts"], "sources":desktop_sources,"jobs":desktop_jobs,
+            "workday_schedule":manifest.get("workday_schedule")}
         (output / "desktop.json").write_text(json.dumps(desktop, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
     print("AML339_PUBLIC_SITE_BUILT", json.dumps({
         "current": len(roles), "new": report["new_counts"]

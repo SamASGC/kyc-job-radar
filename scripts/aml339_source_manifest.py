@@ -58,7 +58,7 @@ if len(CORE+OPTIONAL)-len(DYNAMIC_LIVE)+MAX_DYNAMIC_SOURCES!=MAX_CONFIGURED_SOUR
     raise ValueError("Fixed inventory and dynamic source ceiling disagree")
 
 
-def collect(core_dir: Path, optional_dir: Path):
+def collect(core_dir: Path, optional_dir: Path, workday_plan=None):
     # Isolate the two known intermittent core providers; other core evidence
     # remains mandatory. Malformed or mismatched artifacts still fail closed.
     raw_core_paths = sorted(core_dir.rglob("source_*.json"))
@@ -173,6 +173,16 @@ def collect(core_dir: Path, optional_dir: Path):
             continue
         accepted.append(path)
 
+    if workday_plan is not None:
+        if workday_plan.get("schema")!="aml339_workday_plan_v1":
+            raise ValueError("Invalid Workday plan schema")
+        deferred=workday_plan["deferred_sources"]
+        if not set(deferred)<=set(excluded_core)|set(skipped):
+            raise ValueError("A scheduled-deferred source unexpectedly supplied verified evidence")
+        if any(reason not in ("workday_provider_cooldown","workday_scheduled_deferred") for reason in deferred.values()):
+            raise ValueError("Invalid Workday deferral reason")
+        for sid,reason in deferred.items():
+            (excluded_core if sid in excluded_core else skipped)[sid]=reason
     paths = core_paths + accepted
     ids = tuple(core_ids) + tuple(sid for sid in OPTIONAL if sid not in skipped)
     verify_input_coverage(paths, ids, require_complete=True)
@@ -218,6 +228,7 @@ def collect(core_dir: Path, optional_dir: Path):
         "core_failures_block_publication": True,
         "quarantinable_core_source_ids":list(QUARANTINABLE_CORE),
         "quarantined_provider_role_count":0,
+        "workday_schedule":workday_plan,
     }
     return paths, ids, manifest
 
@@ -229,8 +240,10 @@ def main():
     p.add_argument("--paths-out", required=True)
     p.add_argument("--ids-out", required=True)
     p.add_argument("--manifest-out", required=True)
+    p.add_argument("--workday-plan",type=Path)
     a = p.parse_args()
-    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir))
+    plan=json.loads(a.workday_plan.read_text()) if a.workday_plan else None
+    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan)
     Path(a.paths_out).write_text("\n".join(map(str, paths)) + "\n", encoding="utf-8")
     Path(a.ids_out).write_text(",".join(ids) + "\n", encoding="utf-8")
     Path(a.manifest_out).write_text(
