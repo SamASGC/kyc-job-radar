@@ -36,6 +36,9 @@ concurrency:
 
 jobs:
   scan:
+    # Temporary isolation: AML339 owns Workday polling; do not run the legacy scanner
+    # until both engines share a verified provider cooldown policy.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
 
