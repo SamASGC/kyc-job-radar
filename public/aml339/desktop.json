@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-04T21:20:38+00:00",
+  "checked_at_utc": "2026-12-04T22:36:24+00:00",
   "sources_expected": 317,
-  "sources_complete": 259,
-  "roles_evaluated": 979,
+  "sources_complete": 258,
+  "roles_evaluated": 982,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -55,7 +55,7 @@
       "name": "luminor",
       "status": "verified",
       "reason": null,
-      "listed": 63,
+      "listed": 60,
       "relevant": 8
     },
     {
@@ -71,8 +71,8 @@
       "name": "wise",
       "status": "verified",
       "reason": null,
-      "listed": 401,
-      "relevant": 100
+      "listed": 402,
+      "relevant": 101
     },
     {
       "id": "corpay",
@@ -399,7 +399,7 @@
       "name": "lunar",
       "status": "verified",
       "reason": null,
-      "listed": 24,
+      "listed": 25,
       "relevant": 7
     },
     {
@@ -437,10 +437,10 @@
     {
       "id": "northmill",
       "name": "northmill",
-      "status": "verified",
-      "reason": null,
-      "listed": 9,
-      "relevant": 0
+      "status": "failed",
+      "reason": "no_live_source_evidence",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "paymentology",
@@ -839,8 +839,8 @@
       "name": "alter-domus",
       "status": "verified",
       "reason": null,
-      "listed": 216,
-      "relevant": 24
+      "listed": 226,
+      "relevant": 26
     },
     {
       "id": "aps-bank",
@@ -1455,7 +1455,7 @@
       "name": "external-playtech",
       "status": "verified",
       "reason": null,
-      "listed": 101,
+      "listed": 100,
       "relevant": 2
     },
     {
@@ -1807,7 +1807,7 @@
       "name": "taxbit",
       "status": "verified",
       "reason": null,
-      "listed": 7,
+      "listed": 6,
       "relevant": 0
     },
     {
@@ -1831,7 +1831,7 @@
       "name": "trm-labs",
       "status": "verified",
       "reason": null,
-      "listed": 113,
+      "listed": 112,
       "relevant": 3
     },
     {
@@ -1847,7 +1847,7 @@
       "name": "wetravel",
       "status": "verified",
       "reason": null,
-      "listed": 14,
+      "listed": 18,
       "relevant": 2
     },
     {
@@ -2031,7 +2031,7 @@
       "name": "coinbase",
       "status": "verified",
       "reason": null,
-      "listed": 261,
+      "listed": 260,
       "relevant": 30
     },
     {
@@ -2111,7 +2111,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 409,
+      "listed": 417,
       "relevant": 10
     },
     {
@@ -2319,7 +2319,7 @@
       "name": "ramp",
       "status": "verified",
       "reason": null,
-      "listed": 178,
+      "listed": 181,
       "relevant": 9
     },
     {
@@ -2455,7 +2455,7 @@
       "name": "robinhood",
       "status": "verified",
       "reason": null,
-      "listed": 179,
+      "listed": 180,
       "relevant": 13
     },
     {
@@ -2631,7 +2631,7 @@
   "workday_schedule": {
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-04T21:08:17.892326+00:00",
+    "created_at": "2026-12-04T22:28:54.925367+00:00",
     "deferred_sources": {
       "alantra": "workday_provider_cooldown",
       "amadeus-fincrime": "workday_provider_cooldown",
