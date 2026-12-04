@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-04T16:15:49+00:00",
+  "checked_at_utc": "2026-12-04T17:45:48+00:00",
   "sources_expected": 317,
-  "sources_complete": 260,
-  "roles_evaluated": 986,
+  "sources_complete": 259,
+  "roles_evaluated": 983,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -71,8 +71,8 @@
       "name": "wise",
       "status": "verified",
       "reason": null,
-      "listed": 399,
-      "relevant": 99
+      "listed": 400,
+      "relevant": 100
     },
     {
       "id": "corpay",
@@ -125,10 +125,10 @@
     {
       "id": "payabl",
       "name": "payabl",
-      "status": "verified",
-      "reason": null,
-      "listed": 21,
-      "relevant": 2
+      "status": "failed",
+      "reason": "no_live_source_evidence",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "airwallex",
@@ -239,7 +239,7 @@
       "name": "clearbank",
       "status": "verified",
       "reason": null,
-      "listed": 8,
+      "listed": 9,
       "relevant": 2
     },
     {
@@ -407,7 +407,7 @@
       "name": "mangopay",
       "status": "verified",
       "reason": null,
-      "listed": 16,
+      "listed": 15,
       "relevant": 4
     },
     {
@@ -519,7 +519,7 @@
       "name": "sumsub",
       "status": "verified",
       "reason": null,
-      "listed": 32,
+      "listed": 33,
       "relevant": 2
     },
     {
@@ -543,7 +543,7 @@
       "name": "thunes",
       "status": "verified",
       "reason": null,
-      "listed": 36,
+      "listed": 38,
       "relevant": 5
     },
     {
@@ -551,7 +551,7 @@
       "name": "trustly",
       "status": "verified",
       "reason": null,
-      "listed": 46,
+      "listed": 45,
       "relevant": 7
     },
     {
@@ -751,7 +751,7 @@
       "name": "qonto",
       "status": "verified",
       "reason": null,
-      "listed": 61,
+      "listed": 60,
       "relevant": 10
     },
     {
@@ -767,7 +767,7 @@
       "name": "xtb",
       "status": "verified",
       "reason": null,
-      "listed": 39,
+      "listed": 40,
       "relevant": 1
     },
     {
@@ -999,7 +999,7 @@
       "name": "payhawk",
       "status": "verified",
       "reason": null,
-      "listed": 73,
+      "listed": 75,
       "relevant": 1
     },
     {
@@ -1447,7 +1447,7 @@
       "name": "external-bet365",
       "status": "verified",
       "reason": null,
-      "listed": 64,
+      "listed": 63,
       "relevant": 4
     },
     {
@@ -1455,7 +1455,7 @@
       "name": "external-playtech",
       "status": "verified",
       "reason": null,
-      "listed": 100,
+      "listed": 101,
       "relevant": 2
     },
     {
@@ -1487,7 +1487,7 @@
       "name": "external-lcky",
       "status": "verified",
       "reason": null,
-      "listed": 6,
+      "listed": 7,
       "relevant": 2
     },
     {
@@ -1527,7 +1527,7 @@
       "name": "allica-bank",
       "status": "verified",
       "reason": null,
-      "listed": 31,
+      "listed": 30,
       "relevant": 2
     },
     {
@@ -1719,8 +1719,8 @@
       "name": "monzo",
       "status": "verified",
       "reason": null,
-      "listed": 65,
-      "relevant": 7
+      "listed": 66,
+      "relevant": 8
     },
     {
       "id": "notabene",
@@ -1831,7 +1831,7 @@
       "name": "trm-labs",
       "status": "verified",
       "reason": null,
-      "listed": 112,
+      "listed": 111,
       "relevant": 3
     },
     {
@@ -2055,7 +2055,7 @@
       "name": "alpaca",
       "status": "verified",
       "reason": null,
-      "listed": 74,
+      "listed": 73,
       "relevant": 2
     },
     {
@@ -2111,7 +2111,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 408,
+      "listed": 410,
       "relevant": 10
     },
     {
@@ -2319,7 +2319,7 @@
       "name": "ramp",
       "status": "verified",
       "reason": null,
-      "listed": 179,
+      "listed": 177,
       "relevant": 9
     },
     {
@@ -2335,8 +2335,8 @@
       "name": "stripe",
       "status": "verified",
       "reason": null,
-      "listed": 756,
-      "relevant": 34
+      "listed": 749,
+      "relevant": 31
     },
     {
       "id": "swissquote",
@@ -2415,7 +2415,7 @@
       "name": "trulioo",
       "status": "verified",
       "reason": null,
-      "listed": 21,
+      "listed": 22,
       "relevant": 0
     },
     {
@@ -2455,7 +2455,7 @@
       "name": "robinhood",
       "status": "verified",
       "reason": null,
-      "listed": 179,
+      "listed": 180,
       "relevant": 13
     },
     {
@@ -2511,7 +2511,7 @@
       "name": "leovegasgroup",
       "status": "verified",
       "reason": null,
-      "listed": 52,
+      "listed": 51,
       "relevant": 3
     },
     {
@@ -2631,7 +2631,7 @@
   "workday_schedule": {
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-04T16:06:42.385844+00:00",
+    "created_at": "2026-12-04T17:38:09.869152+00:00",
     "deferred_sources": {
       "alantra": "workday_provider_cooldown",
       "amadeus-fincrime": "workday_provider_cooldown",
