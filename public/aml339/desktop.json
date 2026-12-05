@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-05T08:15:46+00:00",
+  "checked_at_utc": "2026-12-05T10:14:53+00:00",
   "sources_expected": 317,
   "sources_complete": 258,
-  "roles_evaluated": 980,
+  "roles_evaluated": 963,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 517,
+      "listed": 519,
       "relevant": 51
     },
     {
@@ -1023,7 +1023,7 @@
       "name": "moss",
       "status": "verified",
       "reason": null,
-      "listed": 33,
+      "listed": 32,
       "relevant": 1
     },
     {
@@ -1493,10 +1493,10 @@
     {
       "id": "external-amusnet",
       "name": "external-amusnet",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 2,
+      "relevant": 1
     },
     {
       "id": "external-bearingpoint-lu",
@@ -1509,10 +1509,10 @@
     {
       "id": "external-danske-bank",
       "name": "external-danske-bank",
-      "status": "verified",
-      "reason": null,
-      "listed": 131,
-      "relevant": 18
+      "status": "failed",
+      "reason": "no_live_source_evidence",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-ssctech",
@@ -2631,7 +2631,7 @@
   "workday_schedule": {
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-05T08:08:09.478388+00:00",
+    "created_at": "2026-12-05T10:08:01.780703+00:00",
     "deferred_sources": {
       "alantra": "workday_provider_cooldown",
       "amadeus-fincrime": "workday_provider_cooldown",
