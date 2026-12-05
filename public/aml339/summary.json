@@ -1,7 +1,7 @@
 {
-  "checked_at_utc": "2026-12-05T19:39:24+00:00",
-  "sources_complete": 259,
-  "source_count": 259,
+  "checked_at_utc": "2026-12-05T20:51:20+00:00",
+  "sources_complete": 258,
+  "source_count": 258,
   "sources_expected": 317,
   "catalog_live_expected": 128,
   "catalog_live_verified": 96,
@@ -26,7 +26,7 @@
     "emi-finxp-mt",
     "emi-paydo-mt"
   ],
-  "external_regulated_sources_verified": 5,
+  "external_regulated_sources_verified": 4,
   "core_sources_complete": 16,
   "core_sources_expected": 18,
   "strict_core_sources_complete": 16,
@@ -38,7 +38,7 @@
   "workday_schedule": {
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-05T19:31:49.816052+00:00",
+    "created_at": "2026-12-05T20:43:34.827048+00:00",
     "deferred_sources": {
       "alantra": "workday_provider_cooldown",
       "amadeus-fincrime": "workday_provider_cooldown",
@@ -162,10 +162,11 @@
       "western-union": "westernunion.wd5.myworkdayjobs.com"
     }
   },
-  "expanded_sources_complete": 243,
+  "expanded_sources_complete": 242,
   "missing_or_failed_expansion": {
     "aztec-group": "workday_provider_cooldown",
     "remitly": "workday_provider_cooldown",
+    "emi-zen-lt": "unverified_in_scope_details",
     "external-saxo-bank": "workday_provider_cooldown",
     "external-fidelity-international": "workday_provider_cooldown",
     "external-invesco": "workday_provider_cooldown",
@@ -221,7 +222,7 @@
     "loyens-loeff": "workday_provider_cooldown",
     "fdj-united": "workday_provider_cooldown"
   },
-  "roles_evaluated": 977,
+  "roles_evaluated": 968,
   "current_qualifying": 5,
   "current_lanes": {
     "confirmed_recent": 0,
