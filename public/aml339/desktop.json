@@ -1,8 +1,8 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-05T16:15:31+00:00",
+  "checked_at_utc": "2026-12-05T16:34:37+00:00",
   "sources_expected": 317,
-  "sources_complete": 259,
+  "sources_complete": 258,
   "roles_evaluated": 977,
   "novelty_guard_enabled": true,
   "new_counts": {
@@ -125,10 +125,10 @@
     {
       "id": "payabl",
       "name": "payabl",
-      "status": "failed",
-      "reason": "no_live_source_evidence",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 21,
+      "relevant": 2
     },
     {
       "id": "airwallex",
@@ -815,7 +815,7 @@
       "name": "sumup",
       "status": "verified",
       "reason": null,
-      "listed": 355,
+      "listed": 354,
       "relevant": 5
     },
     {
@@ -829,10 +829,10 @@
     {
       "id": "mercuryo",
       "name": "mercuryo",
-      "status": "verified",
-      "reason": null,
-      "listed": 5,
-      "relevant": 2
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "alter-domus",
@@ -1133,10 +1133,10 @@
     {
       "id": "emi-andaria-mt",
       "name": "emi-andaria-mt",
-      "status": "verified",
-      "reason": null,
-      "listed": 7,
-      "relevant": 0
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "emi-finxp-mt",
@@ -2631,7 +2631,7 @@
   "workday_schedule": {
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-05T16:08:06.776971+00:00",
+    "created_at": "2026-12-05T16:27:27.181537+00:00",
     "deferred_sources": {
       "alantra": "workday_provider_cooldown",
       "amadeus-fincrime": "workday_provider_cooldown",
