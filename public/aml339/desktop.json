@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-05T12:15:40+00:00",
+  "checked_at_utc": "2026-12-05T12:25:56+00:00",
   "sources_expected": 317,
   "sources_complete": 258,
-  "roles_evaluated": 979,
+  "roles_evaluated": 981,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -957,10 +957,10 @@
     {
       "id": "raisin",
       "name": "raisin",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 32,
+      "relevant": 2
     },
     {
       "id": "checkout-com",
@@ -1005,10 +1005,10 @@
     {
       "id": "dlocal",
       "name": "dlocal",
-      "status": "verified",
-      "reason": null,
-      "listed": 0,
-      "relevant": 0
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "ofx",
@@ -2631,7 +2631,7 @@
   "workday_schedule": {
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-05T12:08:10.757636+00:00",
+    "created_at": "2026-12-05T12:18:08.636416+00:00",
     "deferred_sources": {
       "alantra": "workday_provider_cooldown",
       "amadeus-fincrime": "workday_provider_cooldown",
