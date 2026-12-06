@@ -1,7 +1,7 @@
 {
-  "checked_at_utc": "2026-12-06T16:15:51+00:00",
-  "sources_complete": 259,
-  "source_count": 259,
+  "checked_at_utc": "2026-12-06T16:36:06+00:00",
+  "sources_complete": 260,
+  "source_count": 260,
   "sources_expected": 317,
   "catalog_live_expected": 128,
   "catalog_live_verified": 96,
@@ -27,18 +27,17 @@
     "emi-paydo-mt"
   ],
   "external_regulated_sources_verified": 5,
-  "core_sources_complete": 16,
+  "core_sources_complete": 17,
   "core_sources_expected": 18,
   "strict_core_sources_complete": 16,
   "strict_core_sources_expected": 16,
   "missing_or_failed_core": {
-    "corpay": "workday_provider_cooldown",
-    "payabl": "no_live_source_evidence"
+    "corpay": "workday_provider_cooldown"
   },
   "workday_schedule": {
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-06T16:08:17.628555+00:00",
+    "created_at": "2026-12-06T16:28:23.846027+00:00",
     "deferred_sources": {
       "alantra": "workday_provider_cooldown",
       "amadeus-fincrime": "workday_provider_cooldown",
@@ -221,7 +220,7 @@
     "loyens-loeff": "workday_provider_cooldown",
     "fdj-united": "workday_provider_cooldown"
   },
-  "roles_evaluated": 977,
+  "roles_evaluated": 979,
   "current_qualifying": 4,
   "current_lanes": {
     "confirmed_recent": 0,
@@ -232,7 +231,7 @@
     "promising_date_unconfirmed": 0
   },
   "novelty_guard_enabled": true,
-  "listing_ids_added_to_tracking_index_not_new_publications": 1,
+  "listing_ids_added_to_tracking_index_not_new_publications": 0,
   "sources_previously_baselined": 317,
   "limitations": [
     "Source discovery does not imply all 50 regulated companies have viable official job boards",
