@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-06T20:52:03+00:00",
+  "checked_at_utc": "2026-12-06T22:45:51+00:00",
   "sources_expected": 317,
-  "sources_complete": 259,
-  "roles_evaluated": 977,
+  "sources_complete": 258,
+  "roles_evaluated": 976,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -55,7 +55,7 @@
       "name": "luminor",
       "status": "verified",
       "reason": null,
-      "listed": 57,
+      "listed": 54,
       "relevant": 8
     },
     {
@@ -823,7 +823,7 @@
       "name": "artea",
       "status": "verified",
       "reason": null,
-      "listed": 78,
+      "listed": 77,
       "relevant": 11
     },
     {
@@ -1493,10 +1493,10 @@
     {
       "id": "external-amusnet",
       "name": "external-amusnet",
-      "status": "verified",
-      "reason": null,
-      "listed": 2,
-      "relevant": 1
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-bearingpoint-lu",
@@ -1511,7 +1511,7 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 130,
+      "listed": 128,
       "relevant": 18
     },
     {
@@ -1671,7 +1671,7 @@
       "name": "lemfi",
       "status": "verified",
       "reason": null,
-      "listed": 29,
+      "listed": 31,
       "relevant": 4
     },
     {
@@ -2616,7 +2616,7 @@
   "workday_schedule": {
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-06T20:44:37.776426+00:00",
+    "created_at": "2026-12-06T22:38:10.952865+00:00",
     "deferred_sources": {
       "alantra": "workday_provider_cooldown",
       "amadeus-fincrime": "workday_provider_cooldown",
