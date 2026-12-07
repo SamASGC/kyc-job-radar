@@ -1,0 +1,124 @@
+{
+  "schema": "aml339_alert_channel_research_v1",
+  "reviewed_on": "2026-12-07",
+  "production_enabled": false,
+  "subscriptions_created": 0,
+  "source_coverage_added": 0,
+  "channels": [
+    {
+      "id": "external-lgt-bank",
+      "kind": "job_alert",
+      "url": "https://www.lgt.com/global-en/career/jobs",
+      "evidence": "Official vacancies page offers job alerts.",
+      "restriction": "Global website terms require prior written consent for public/commercial reuse and linking; no automated extraction approved.",
+      "terms": "https://www.lgt.com/global-en/terms-of-use-and-legal-notice-20256",
+      "activation": "not_subscribed",
+      "delivery_verified": false,
+      "complete_coverage_verified": false,
+      "automated_retrieval_authorized": false
+    },
+    {
+      "id": "julius-baer",
+      "kind": "job_alert",
+      "url": "https://www.juliusbaer.com/fr/careers/faq/",
+      "evidence": "FAQ confirms notifications of recently published jobs matching predefined criteria.",
+      "activation": "not_subscribed",
+      "delivery_verified": false,
+      "complete_coverage_verified": false,
+      "automated_retrieval_authorized": false
+    },
+    {
+      "id": "state-street",
+      "kind": "job_alert",
+      "url": "https://careers.statestreet.com/global/en/search-results/?from=10&s=1",
+      "evidence": "Create Job Alert form accepts email and frequency; filters recommended.",
+      "activation": "not_subscribed",
+      "delivery_verified": false,
+      "complete_coverage_verified": false,
+      "automated_retrieval_authorized": false
+    },
+    {
+      "id": "mastercard",
+      "kind": "job_alert",
+      "url": "https://careers.mastercard.com/us/en/search-results?from=0&s=1",
+      "evidence": "Create Job Alert form explains consent-based personalized emails.",
+      "activation": "not_subscribed",
+      "delivery_verified": false,
+      "complete_coverage_verified": false,
+      "automated_retrieval_authorized": false
+    },
+    {
+      "id": "fiserv",
+      "kind": "job_alert",
+      "url": "https://careers.fiserv.com/us/en/troubleshooting-faqs",
+      "evidence": "FAQ confirms saved search criteria can be used for job alerts.",
+      "activation": "not_subscribed",
+      "delivery_verified": false,
+      "complete_coverage_verified": false,
+      "automated_retrieval_authorized": false
+    },
+    {
+      "id": "western-union",
+      "kind": "job_alert",
+      "url": "https://careers.westernunion.com/apply/",
+      "evidence": "Official instructions support multiple candidate-selected alerts.",
+      "activation": "not_subscribed",
+      "delivery_verified": false,
+      "complete_coverage_verified": false,
+      "automated_retrieval_authorized": false
+    },
+    {
+      "id": "external-cibc",
+      "kind": "job_alert",
+      "url": "https://www.cibc.com/en/about-cibc/careers/hiring-process.html",
+      "evidence": "Official hiring instructions confirm opt-in alerts in candidate profile.",
+      "activation": "not_subscribed",
+      "delivery_verified": false,
+      "complete_coverage_verified": false,
+      "automated_retrieval_authorized": false
+    },
+    {
+      "id": "blackrock",
+      "kind": "talent_community",
+      "url": "https://careers.blackrock.com/",
+      "evidence": "Experienced professional talent community; recruitment privacy notice explains job and career updates.",
+      "terms": "https://www.blackrock.com/corporate/compliance/privacy-notice",
+      "activation": "not_subscribed",
+      "delivery_verified": false,
+      "complete_coverage_verified": false,
+      "automated_retrieval_authorized": false
+    },
+    {
+      "id": "remitly",
+      "kind": "talent_community",
+      "url": "https://careers.remitly.com/",
+      "evidence": "Official career site offers job opening and company news updates.",
+      "activation": "not_subscribed",
+      "delivery_verified": false,
+      "complete_coverage_verified": false,
+      "automated_retrieval_authorized": false
+    }
+  ],
+  "intake_requirements": [
+    "User opts in to official alerts; never create candidate accounts or subscriptions without explicit consent.",
+    "Process only selected job-alert messages privately; do not copy email bodies, credentials or applicant data to the public repository.",
+    "Require original publication evidence, not email receipt time, for confirmed recent lane; otherwise date-unconfirmed lane only if other existing checks pass.",
+    "Verify role detail, geography, language, application status and existing deduplication rules; do not fetch blocked Workday portals automatically.",
+    "Do not count alerts or talent communities as complete source coverage."
+  ],
+  "permission_review": {
+    "ing": {
+      "url": "https://careers.ing.com/en/search-jobs",
+      "finding": "Corporate listing confirmed; general professional alert signup and automated access permission not established."
+    },
+    "rothschild": {
+      "url": "https://www.rothschildandco.com/en-gb/careers/experienced-professionals/vacancies/",
+      "finding": "Corporate listing confirmed; full scope and automated access permission not established."
+    },
+    "vontobel": {
+      "url": "https://www.vontobel.com/en/about-vontobel/careers/contact/",
+      "finding": "Recruitment contact form and corporate job page verified; no approved automated feed established.",
+      "terms": "https://www.vontobel.com/en/legal-notice/terms-and-conditions-of-use/"
+    }
+  }
+}
