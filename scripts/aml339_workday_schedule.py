@@ -17,6 +17,10 @@ MAX_HOSTS_PER_WINDOW=4
 WINDOW=dt.timedelta(minutes=90)
 HOST_INTERVAL=dt.timedelta(hours=24)
 SCHEMA="aml339_workday_schedule_v1"
+# Repeated provider-wide 429 responses on consecutive days: no automatic
+# reactivation of direct Workday polling until an authorized access route
+# has been reviewed. Do not clear the provider ledger or use another origin.
+DIRECT_WORKDAY_POLLING_ENABLED=False
 
 def inventory():
     archive=ROOT/"experiments/aml339/full_original_339_sources.zip"
@@ -39,7 +43,7 @@ def inventory():
         raise ValueError("Workday schedule cannot defer strictly mandatory sources")
     return result
 
-def make_plan(source_hosts,history,pauses,stamp):
+def make_plan(source_hosts,history,pauses,stamp,*,direct_polling_enabled=True):
     if stamp.tzinfo is None or history.get("schema")!=SCHEMA or not isinstance(history.get("last_reserved"),dict):
         raise ValueError("Invalid Workday schedule history")
     hosts=set(source_hosts.values())
@@ -53,7 +57,7 @@ def make_plan(source_hosts,history,pauses,stamp):
     earliest=dt.datetime.min.replace(tzinfo=dt.timezone.utc)
     eligible=sorted((h for h in hosts if times.get(h,earliest)<=stamp-HOST_INTERVAL),
                     key=lambda h:(times.get(h,earliest),h))
-    allowed=[] if family else eligible[:available]
+    allowed=[] if family or not direct_polling_enabled else eligible[:available]
     updated=dict(last,**{h:stamp.isoformat() for h in allowed})
     last_sources=history.get("last_source_reserved",{})
     if not isinstance(last_sources,dict):raise ValueError("Invalid source reservation history")
@@ -68,6 +72,8 @@ def make_plan(source_hosts,history,pauses,stamp):
     plan={"schema":"aml339_workday_plan_v1","created_at":stamp.isoformat(),
           "source_hosts":source_hosts,"allowed_hosts":allowed,"allowed_sources":selected,"deferred_sources":reasons,
           "provider_pause_until":family.isoformat() if family else None,
+          "direct_polling_enabled":direct_polling_enabled,
+          "access_review_required":not direct_polling_enabled,
           "max_hosts_per_90_minutes":MAX_HOSTS_PER_WINDOW,"minimum_host_interval_hours":24}
     return plan,{"schema":SCHEMA,"last_reserved":updated,"last_source_reserved":updated_sources}
 
@@ -78,7 +84,8 @@ def main():
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args()
     state=json.loads(a.state.read_text())
-    plan,new=make_plan(inventory(),state,load(a.prior),dt.datetime.now(dt.timezone.utc))
+    plan,new=make_plan(inventory(),state,load(a.prior),dt.datetime.now(dt.timezone.utc),
+                       direct_polling_enabled=DIRECT_WORKDAY_POLLING_ENABLED)
     a.out.mkdir(parents=True,exist_ok=True)
     for name,value in (("workday_plan.json",plan),("workday_next.json",new)):
         (a.out/name).write_text(json.dumps(value,indent=2,sort_keys=True)+"\n")
