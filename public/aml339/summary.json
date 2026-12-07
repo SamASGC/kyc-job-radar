@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-07T15:16:48+00:00",
+  "checked_at_utc": "2026-12-07T17:16:27+00:00",
   "sources_complete": 259,
   "source_count": 259,
   "sources_expected": 317,
@@ -36,9 +36,10 @@
     "payabl": "no_live_source_evidence"
   },
   "workday_schedule": {
+    "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-07T15:08:09.272879+00:00",
+    "created_at": "2026-12-07T17:07:45.384828+00:00",
     "deferred_sources": {
       "alantra": "workday_provider_cooldown",
       "amadeus-fincrime": "workday_provider_cooldown",
@@ -98,6 +99,7 @@
       "vontobel": "workday_provider_cooldown",
       "western-union": "workday_provider_cooldown"
     },
+    "direct_polling_enabled": false,
     "max_hosts_per_90_minutes": 4,
     "minimum_host_interval_hours": 24,
     "provider_pause_until": "2026-12-08T02:46:51.963650+00:00",
@@ -221,7 +223,7 @@
     "loyens-loeff": "workday_provider_cooldown",
     "fdj-united": "workday_provider_cooldown"
   },
-  "roles_evaluated": 970,
+  "roles_evaluated": 973,
   "current_qualifying": 4,
   "current_lanes": {
     "confirmed_recent": 0,
@@ -232,7 +234,7 @@
     "promising_date_unconfirmed": 0
   },
   "novelty_guard_enabled": true,
-  "listing_ids_added_to_tracking_index_not_new_publications": 26,
+  "listing_ids_added_to_tracking_index_not_new_publications": 41,
   "sources_previously_baselined": 317,
   "limitations": [
     "Source discovery does not imply all 50 regulated companies have viable official job boards",
