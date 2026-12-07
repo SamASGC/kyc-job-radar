@@ -41,6 +41,20 @@ class WorkdayBudgetTests(unittest.TestCase):
         q,t=make_plan(rows,s,{},STAMP+dt.timedelta(hours=24))
         self.assertEqual(q["allowed_sources"],{"two":host(1),"three":host(2)})
         self.assertIn("one",q["deferred_sources"])
+    def test_production_hold_does_not_reactivate_after_expiry(self):
+        rows={"one":host(1),"two":host(2)}
+        pauses={host(1):{"status":429,"until":(STAMP-dt.timedelta(seconds=1)).isoformat()}}
+        p,s=make_plan(rows,state(),pauses,STAMP,direct_polling_enabled=False)
+        self.assertEqual(p["allowed_hosts"],[])
+        self.assertEqual(p["allowed_sources"],{})
+        self.assertEqual(set(p["deferred_sources"]),set(rows))
+        self.assertTrue(p["access_review_required"])
+        self.assertFalse(p["direct_polling_enabled"])
+        self.assertIsNone(p["provider_pause_until"])
+        self.assertEqual(s,state())
+        p,s=make_plan(rows,state(),{},STAMP,direct_polling_enabled=False)
+        self.assertEqual(p["allowed_hosts"],[])
+        self.assertEqual(s,state())
     def test_family_pause_honors_longest_deadline(self):
         rows={"a":host(1),"b":host(2)}
         pauses={host(1):{"status":429,"until":(STAMP+dt.timedelta(hours=2)).isoformat()},
