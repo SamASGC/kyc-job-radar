@@ -67,7 +67,41 @@ jobs:
           rows=sample.get("data") if isinstance(sample,dict) else None
           if not isinstance(rows,list) or len(rows)!=1 or not set(columns.split(",")).issubset(rows[0]):
               raise ValueError("Required projected fields missing")
-          report={"mode":"RESEARCH_ONLY","source":"Lithuanian Employment Service / State Data Agency","dataset":dataset,"licence":"CC BY 4.0","query_endpoint":query,"checked_date":dt.datetime.now(dt.timezone.utc).date().isoformat(),"projection_verified":True,"limitations":"One schema/projection sample only; no active vacancy counts or direct application verified, no data row stored."}
+          # Documented filters use bare case-sensitive substring values.
+          today=dt.datetime.now(dt.timezone.utc).date()
+          terms=("AML","KYC","KYB","pinigų plovimo","Pinigų plovimo","sankcijų","atitikties","Atitikties","Compliance","compliance","Due Diligence")
+          unique={}
+          counts={}
+          conflicts=set()
+          for term in terms:
+              flt="ar_aktuali_siandien='1'&profesijos_pareigybes_pav._co="+term
+              response=fetch(query,{"select":columns,"filter":flt,"limit":100})
+              rows=response.get("data")
+              total=response.get("total")
+              if type(total) is not int or not isinstance(rows,list) or total!=len(rows):
+                  raise ValueError("Incomplete or unexpected result for "+term)
+              valid=0
+              for row in rows:
+                  if str(row.get("ar_aktuali_siandien"))!="1" or term not in str(row.get("profesijos_pareigybes_pav","")):
+                      raise ValueError("Server filter mismatch")
+                  key=row.get("darbo_vietos_id")
+                  if not isinstance(key,(str,int)) or not str(key):
+                      raise ValueError("Missing job identity")
+                  key=str(key)
+                  try:
+                      start=dt.date.fromisoformat(str(row["galioja_nuo"])[:10])
+                      end=dt.date.fromisoformat(str(row["galioja_iki"])[:10])
+                  except (ValueError,TypeError,KeyError):
+                      continue
+                  if not start<=today<=end or str(row.get("statusas","")).lower()=="archyvuota":
+                      continue
+                  valid+=1
+                  fingerprint=(str(row.get("profesijos_pareigybes_pav")),str(row.get("ikelimo_data")),str(row.get("darbo_vietos_sav_pav")),str(start),str(end))
+                  if key in unique and unique[key]!=fingerprint:
+                      conflicts.add(key)
+                  unique[key]=fingerprint
+              counts[term]={"matching_rows":total,"valid_today":valid}
+          report={"mode":"RESEARCH_ONLY","source":"Lithuanian Employment Service / State Data Agency","dataset":dataset,"licence":"CC BY 4.0","query_endpoint":query,"checked_date":today.isoformat(),"dataset_modified":meta.get("modification_date"),"terms":counts,"unique_candidates":len(set(unique)-conflicts),"conflicting_ids":len(conflicts),"limitations":"Exact case-sensitive title fragments only; validity date is not original publication or application verification. Source publication/update lag and duplicate versions require review. No personal fields or individual records published."}
           Path("lt_open_data_summary.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
           print("LT_OPEN_DATA_SUMMARY",json.dumps(report,ensure_ascii=False))
           PY
