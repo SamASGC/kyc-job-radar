@@ -36,6 +36,7 @@ RETURN_TAG="CDD/EDD/KYB"
 RETURN_DIRECT=re.compile(r"\b(?:KYC|KYB|CDD|EDD|know your (?:customer|client|business)|(?:customer|client|enhanced|ongoing|simplified) due diligence|(?:ultimate )?beneficial owners?(?:hip)?|UBOs?|titular(?:es)? real(?:es)?)\b",re.I)
 RETURN_CONTEXTUAL=re.compile(r"\b(?:periodic reviews?|(?:corporate|business|merchant|client|customer) onboarding|(?:corporate|business|client|customer|identity) (?:documents?|documentation)|ownership structures?|risk (?:ratings?|classification)|revisi[oó]n(?:es)? peri[oó]dica(?:s)?|documentaci[oó]n societaria|alta de clientes)\b",re.I)
 RETURN_ACTION=re.compile(r"\b(?:review\w*|perform\w*|conduct\w*|verif\w*|assess\w*|investigat\w*|process\w*|validat\w*|identif\w*|analys\w*|analyz\w*|complet\w*|maintain\w*|onboard\w*|collect\w*|carry out|carrying out|check\w*|refresh\w*|remediat\w*|evaluat\w*|resolv\w*|manag\w*|monitor\w*|revis\w*|realiz\w*|valid\w*|analiz\w*|evalu\w*|actualiz\w*)\b",re.I)
+RETURN_NON_OPERATIONS=re.compile(r"\b(?:requirements workshops?|user stories|acceptance criteria|delivery[- ]ready backlog|sprint planning|product roadmap|(?:IT|technology) (?:projects?|initiatives)|(?:software|platform|system) (?:implementations?|development|design|releases?)|(?:KYC|KYB|CDD|EDD) (?:technology|platforms?|systems?) (?:portfolio|roadmap|development|implementation)|(?:technical|business) stakeholders)\b",re.I)
 RETURN_TITLE=re.compile(r"\b(?:KYC|KYB|CDD|EDD|know your (?:customer|client|business)|(?:customer|client|enhanced|ongoing) due diligence|(?:corporate|business|merchant|client|customer) onboarding|periodic review|client lifecycle|KYC remediation|titularidad real|diligencia debida)\b",re.I)
 WEIGHT={"SoF":20,"SoW":20,"PEP":13,"Sanctions screening":16,"Adverse media":16,
         "TM":9,"SAR/STR":7,"CDD/EDD/KYB":3,"Financial crime investigations":8}
@@ -45,7 +46,7 @@ OUTSIDE=re.compile(r"\b(?:United States|USA|Canada|Toronto|Swindon|Birmingham|UK
 UNSUPPORTED_LANGUAGE=re.compile(r"\b(?:Maltese|Lithuanian|Estonian|Latvian|German|Deutsch|Dutch|Italian|Polish|Portuguese|Russian|Swedish|Finnish|Danish)\b",re.I)
 MANDATORY_WORDS=re.compile(r"\b(?:must|required|mandatory|essential|need to|minimum|at least|fluen\w*|native|proficien\w*|excellent|C1\b|C2\b)\b",re.I)
 SENIOR_TITLE=re.compile(r"\b(?:head of|director|chief|deputy mlro|mlro|vice president|vp\b|senior manager|assistant manager|manager|team lead|principal|staff (?:officer|analyst)|global head)\b",re.I)
-TECH_TITLE=re.compile(r"\b(?:IT compliance|IT risk|engineer|engineering|developer|architect|product owner|account executive|sales|devops|data scientist|designer|cybersecurity)\b",re.I)
+TECH_TITLE=re.compile(r"\b(?:IT compliance|IT risk|engineer|engineering|developer|architect|product owner|product\s*(?:&|and)\s*delivery(?: specialist)?|product delivery (?:specialist|lead|analyst)|(?:IT|technology|technical) delivery (?:specialist|lead|analyst)|(?:IT|technology|technical) business analyst|KYC (?:platform|systems) (?:specialist|analyst)|account executive|sales|devops|data scientist|designer|cybersecurity)\b",re.I)
 PRACTICAL=re.compile(r"\b(?:hands[- ]on|proven|previous|prior|demonstrated|practical|track record|experience (?:in|with|handling|conducting|performing|investigating))\b",re.I)
 PRIORITY_SKILLS=re.compile(r"\b(?:screening|sanctions?|PEP|adverse media|source of (?:funds|wealth)|SoF|SoW|transaction monitoring|SAR|STR)\b",re.I)
 YEAR_REQUIREMENT=re.compile(r"\b(?:minimum(?: of)?|at least|over|more than|requires?|must have)?\s*(\d+)\s*\+?\s*(?:years?|yrs?)\b",re.I)
@@ -106,6 +107,7 @@ def evaluate(job, application_verified:bool):
     # Require operational duties, not just a generic mention in requirements.
     return_context=bool(RETURN_DIRECT.search(title+" "+body))
     return_lines=[line for mode,line in evidence if mode=="duties" and RETURN_ACTION.search(line)
+                  and not RETURN_NON_OPERATIONS.search(line)
                   and (RETURN_DIRECT.search(line) or (return_context and RETURN_CONTEXTUAL.search(line)))]
     if return_lines:
         skills.add(RETURN_TAG)
