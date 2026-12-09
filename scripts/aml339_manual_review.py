@@ -1,0 +1,112 @@
+"""Independent curated leads. Never produces AML339 verified roles or alert keys."""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import re
+import unicodedata
+from pathlib import Path
+from urllib.parse import urlsplit
+
+UTC=dt.timezone.utc
+TTL=dt.timedelta(hours=72)  # age of observation, NOT age of publication
+SOURCE_URLS={
+    "PAYSTRAX":"https://paystrax.com/career/",
+    "CAML":"https://www.caml.lt/career",
+}
+REQUIRED={"id","employer","title","location","source_url","review_url",
+          "observed_at","requirements_status","reason"}
+STATUSES={"reviewed_with_gaps","not_available"}
+ID=re.compile(r"[a-z0-9][a-z0-9-]{2,100}")
+LINKEDIN=re.compile(r"/jobs/view/[0-9]+/")
+COUNTRIES=("lithuania","estonia","malta","spain")
+
+def timestamp(value):
+    parsed=dt.datetime.fromisoformat(value)
+    if parsed.tzinfo is None:raise ValueError("Timezone required")
+    return parsed.astimezone(UTC)
+
+def normalize(value):
+    return "".join(c for c in unicodedata.normalize("NFKD",str(value).casefold())
+                   if c.isascii() and c.isalnum())
+
+def employer_key(value):
+    key=normalize(value)
+    if key in ("ltpaystraxofficialexternal","paystrax","externalpaystrax"):return "paystrax"
+    if key in ("caml","externalcaml","camluab"):return "caml"
+    return key
+
+def validate(entry):
+    if not isinstance(entry,dict) or set(entry)!=REQUIRED:
+        raise ValueError("Manual lead schema mismatch")
+    if any(not isinstance(v,str) or not v.strip() or len(v)>600 for v in entry.values()):
+        raise ValueError("Invalid manual lead fields")
+    if not ID.fullmatch(entry["id"]) or entry["requirements_status"] not in STATUSES:
+        raise ValueError("Invalid manual identity or review status")
+    if SOURCE_URLS.get(entry["employer"])!=entry["source_url"]:
+        raise ValueError("Unreviewed source")
+    link=urlsplit(entry["review_url"])
+    if entry["review_url"]!=entry["source_url"] and not (
+        entry["employer"]=="PAYSTRAX" and link.scheme=="https"
+        and link.netloc=="www.linkedin.com" and LINKEDIN.fullmatch(link.path)
+        and not link.query and not link.fragment):
+        raise ValueError("Unreviewed manual link")
+    location=entry["location"].casefold()
+    if "barcelona" in location or not any(location.endswith(c) for c in COUNTRIES):
+        raise ValueError("Outside approved geography")
+    return timestamp(entry["observed_at"])
+
+def select(doc,verified_roles=(),now=None):
+    now=now or dt.datetime.now(UTC)
+    if now.tzinfo is None:raise ValueError("Timezone required")
+    if not isinstance(doc,dict) or doc.get("schema")!="aml339_manual_review_input_v1":
+        raise ValueError("Invalid manual input schema")
+    entries=doc.get("entries")
+    if not isinstance(entries,list) or len(entries)>50:raise ValueError("Invalid manual inventory")
+    existing={(employer_key(r.get("employer_id")),normalize(r.get("title"))) for r in verified_roles}
+    ids=set();identities=set();current=[]
+    for entry in entries:
+        seen=validate(entry)
+        identity=(employer_key(entry["employer"]),normalize(entry["title"]))
+        if entry["id"] in ids or identity in identities:raise ValueError("Duplicate manual lead")
+        ids.add(entry["id"]);identities.add(identity)
+        if seen>now:raise ValueError("Future observation")
+        if now>=seen+TTL or identity in existing:continue
+        current.append({**entry,"status":"manual_verification_required",
+                        "application_verified":False,"original_date":None,
+                        "expires_at":(seen+TTL).isoformat()})
+    return {"schema":"aml339_manual_review_v1","generated_at_utc":now.isoformat(),
+            "refresh_mode":"manual_curation","status":"ok","entries":current}
+
+def load(path,verified_roles=(),now=None):
+    """Fail closed for optional manual section, without interrupting audited feeds."""
+    try:
+        return select(json.loads(Path(path).read_text(encoding="utf-8")),verified_roles,now)
+    except (OSError,ValueError,TypeError) as exc:
+        print("AML339_MANUAL_REVIEW_UNAVAILABLE",type(exc).__name__,flush=True)
+        return {"schema":"aml339_manual_review_v1",
+                "generated_at_utc":(now or dt.datetime.now(UTC)).isoformat(),
+                "refresh_mode":"manual_curation","status":"unavailable","entries":[]}
+
+def render(payload):
+    e=lambda v:html.escape(str(v),quote=True)
+    cards=[]
+    for item in payload["entries"]:
+        cards.append(
+            f"<article class='job'><h3>{e(item['title'])}</h3>"
+            f"<p>{e(item['employer'])} · {e(item['location'])}</p>"
+            "<p><strong>Pendiente de comprobación manual</strong> · "
+            "Candidatura y fecha original no verificadas.</p>"
+            f"<p>{e(item['reason'])}</p>"
+            f"<p><a href='{e(item['source_url'])}' rel='noopener noreferrer' target='_blank'>Portal oficial</a> · "
+            f"<a href='{e(item['review_url'])}' rel='noopener noreferrer' target='_blank'>Revisar anuncio</a></p>"
+            f"<small>Observada: {e(item['observed_at'])}. Válida para revisión hasta: "
+            f"{e(item['expires_at'])} (UTC; no es fecha de cierre de la oferta).</small></article>")
+    message=("".join(cards) or "<p>No hay observaciones vigentes para revisar.</p>")
+    if payload["status"]!="ok":message="<p>Sección no disponible; no se ha podido validar su inventario.</p>"
+    return ("<section id='manual-review'><h2>Oportunidades pendientes de verificación manual</h2>"
+            "<p>Listado complementario, actualizado mediante revisión manual. No son alertas "
+            "confirmadas ni fuentes con cobertura completa. La observación caduca a las 72 horas; "
+            "no demuestra publicación reciente. Comprueba los requisitos y la candidatura.</p>"
+            f"{message}<p><a href='manual-review.json'>Datos independientes de revisión manual</a></p></section>")
