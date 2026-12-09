@@ -173,7 +173,7 @@
       {
         "source": "b2spin",
         "original_catalog_id": "b2spin",
-        "status": "TECHNICAL_PASS_REVIEW_REQUIRED",
+        "status": "ENROLLED_AWAITING_PRODUCTION_FEED",
         "run": 48366464118,
         "artifact": 16312968943,
         "listed_api": 19,
@@ -183,11 +183,14 @@
         "skipped_outside_geography": 2,
         "attempted_details": 2,
         "unverified_in_scope": 0,
-        "production_enabled": false,
-        "notes": "Complete listing agreement and current extractor passed. Employer-specific reuse permission for a public feed and final enrollment review pending; no claim of suitable or recent job."
+        "production_enabled": true,
+        "notes": "Original catalog route; 19/19 technical listing agreement; 178 offline checks pass. Limited public link and factual metadata indexing based on public Listed state and provider documentation acknowledging external link indexing, not blanket permission to republish descriptions. First production feed including source remains unverified.",
+        "enrollment_commit": "af2178e57223603f706f3e6cfea7bc68e9acbced",
+        "offline_run": 48371116831
       }
     ],
-    "coverage_added": 0
+    "coverage_added": 0,
+    "configured_sources_added": 1
   },
   "open_data_qualification": {
     "dataset": "https://dataportal.gov.lt/en/datasets/od000392",
@@ -227,8 +230,15 @@
     "b2spin": {
       "employer": "https://www.b2spin.com/home",
       "technical_run": 48366464118,
-      "status": "REUSE_REVIEW_PENDING",
-      "notes": "Public Ashby API documentation states last publication, not first publication; do not treat publishedAt as original publication. No employer-specific permission for public redistribution established."
+      "status": "ENROLLED_AWAITING_PRODUCTION_FEED",
+      "notes": "Original catalog route; 19/19 technical listing agreement; 178 offline checks pass. Limited public link and factual metadata indexing based on public Listed state and provider documentation acknowledging external link indexing, not blanket permission to republish descriptions. First production feed including source remains unverified.",
+      "provider_visibility_reference": "https://docs.ashbyhq.com/job-postings"
     }
+  },
+  "guard_fix": {
+    "pr": 169,
+    "commit": "e0a495a127162c439bea50d1386f9b8de683bfa5",
+    "status": "MERGED",
+    "note": "Guarded CLI diagnostics without an explicit production Workday plan deny Workday requests."
   }
 }
