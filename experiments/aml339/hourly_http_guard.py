@@ -104,7 +104,9 @@ def main():
     if a.mode=="merge":
         save(a.out,merge(load(a.prior),[load(x) for x in a.receipts.rglob("http_pause_*.json")],now()));return
     if not a.prior.is_file():raise ValueError("Missing cooldown snapshot")
-    allowed=None
+    # Historical diagnostics must not bypass the production Workday hold.
+    # Without a reviewed per-source plan no Workday host is authorized.
+    allowed=set()
     if os.environ.get("AML339_WORKDAY_PLAN_REQUIRED")=="1":
         plan=json.loads(a.prior.with_name("workday_plan.json").read_text())
         if plan.get("schema")!="aml339_workday_plan_v1" or not isinstance(plan.get("allowed_hosts"),list):
