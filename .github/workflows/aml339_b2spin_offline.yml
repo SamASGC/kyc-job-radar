@@ -1,0 +1,45 @@
+name: AML339 B2Spin enrollment offline validation
+on:
+  push:
+    branches: [aml339/enroll-b2spin]
+    paths: ['.github/workflows/aml339_b2spin_offline.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify unchanged original route and registry membership
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import json,sys
+          from zipfile import ZipFile
+          from pathlib import Path
+          sys.path.insert(0,"experiments/aml339")
+          from scripts.aml339_source_manifest import CORE,OPTIONAL,CATALOG_LIVE
+          from external_live_registry import load_registry
+          assert len(CORE+OPTIONAL)==len(set(CORE+OPTIONAL))==318
+          assert "b2spin" in CATALOG_LIVE
+          r=next(x for x in load_registry() if x["id"]=="b2spin")
+          assert r["driver"]=="catalog" and r["audit_run"]==48366464118 and r["audit_artifact"]==16312968943
+          with ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              catalog=json.loads(z.read("fuentes.json"))["sources"]
+              source=next(x for x in catalog if x["id"]=="b2spin")
+              assert source["route"]==["ashby","api.ashbyhq.com","b2spin"]
+              assert sum(x["route"]==source["route"] for x in catalog)==1
+              code=z.read("amlradar/sources.py").decode()
+              assert 'x.get("isListed") is False' in code
+          print("B2SPIN_REGISTRY_PASS",len(CORE+OPTIONAL),r["audit_run"])
+          PY
+      - name: Run existing offline quality regression
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py' -v
+          python3 experiments/aml339/alert_history.py --self-test
