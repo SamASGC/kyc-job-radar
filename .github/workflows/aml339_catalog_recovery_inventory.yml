@@ -1,0 +1,31 @@
+name: AML339 original catalog recovery inventory
+on:
+  push:
+    branches: [aml339/catalog-recovery-inventory]
+    paths: ['.github/workflows/aml339_catalog_recovery_inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare original catalog to current manifest offline
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import json
+          from zipfile import ZipFile
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          with ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              rows=json.loads(z.read("fuentes.json"))["sources"]
+          active=set(CORE+OPTIONAL)
+          assert len(rows)==339 and len({r["id"] for r in rows})==339
+          for r in rows:
+              if r["id"] not in active:
+                  print("MISSING_CATALOG_SOURCE",json.dumps({k:r.get(k) for k in ("id","name","route","careers_url")},ensure_ascii=False),flush=True)
+          print("CATALOG_TOTALS",json.dumps({"configured":len(active),"original_unconfigured":sum(r["id"] not in active for r in rows)}))
+          PY
