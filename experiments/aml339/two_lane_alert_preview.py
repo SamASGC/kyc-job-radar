@@ -11,7 +11,8 @@ from pathlib import Path
 
 PRIMARY={"SoF","SoW","PEP","Sanctions screening","Adverse media"}
 SECONDARY={"TM","SAR/STR","Financial crime investigations"}
-PURPOSE=PRIMARY|SECONDARY
+RETURN_TO_MARKET={"CDD/EDD/KYB"}
+PURPOSE=PRIMARY|SECONDARY|RETURN_TO_MARKET
 KNOWN_FIRST_POSTING={"Vinted.GH.first_published","Greenhouse.first_published",
     "JSON-LD.datePosted","RSS.pubDate","Official employer detail: publication date"}
 REQUIRED_FIELDS={"original_posting_date","publication_status","application_verified",
@@ -103,7 +104,7 @@ def preview(records,limit_recent=12,limit_unknown=12):
         fingerprints.add(item["role_key"])
         lanes[item["lane"]].append(item)
     weight=lambda it:(len(set(it.get("confirmed_job_duties") or []) & PRIMARY)*4 +
-                      len(set(it.get("confirmed_job_duties") or []) & SECONDARY)*2)
+                      len(set(it.get("confirmed_job_duties") or []) & (SECONDARY|RETURN_TO_MARKET))*2)
     for lane in lanes:
         lanes[lane].sort(key=lambda it:(-weight(it),it["employer_id"],it["title"] or ""))
     included={"confirmed_recent":lanes["confirmed_recent"][:limit_recent],
@@ -114,6 +115,7 @@ def preview(records,limit_recent=12,limit_unknown=12):
           "confirmed_recent":"72-hour original publication, verified application route, target geography (including Swiss with eligibility warning), duties and no explicit barriers",
           "promising_date_unconfirmed":"Employer application route exists; original posting date missing, boundary or not trustworthy; NOT labelled new",
           "digest_recommendation":"Separate low-frequency manual-review digest; no duplicate alerts or sending enabled",
+          "career_objectives":"Both evidence-backed KYC/KYB/CDD/EDD return-to-market duties and existing incremental AML duties; neither requires the other",
           "limitations":"Review requirements and legal employing entity manually; alerts are not proof of training or eligibility"},
        "total_reviewed":len(records),
        "eligible_before_display_limits":{lane:len(items) for lane,items in lanes.items()},
