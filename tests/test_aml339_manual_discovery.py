@@ -50,3 +50,13 @@ class DiscoveryTests(unittest.TestCase):
                 discovery.refresh(source,shared,local)
                 self.assertEqual(fetch.call_count,1)
                 self.assertEqual(fetch.call_args.args[0],"CAML")
+
+    def test_production_scheduler_is_independent_and_not_forced(self):
+        workflow=Path(".github/workflows/aml339_manual_discovery.yml").read_text()
+        self.assertIn('cron: "43 8,20 * * *"',workflow)
+        self.assertIn('group: aml339-manual-discovery',workflow)
+        self.assertIn('git add data/aml339_manual_review.json data/aml339_manual_review_pauses.json',workflow)
+        self.assertNotIn('--force',workflow)
+        self.assertNotIn('aml339_main18_state.json',workflow)
+        self.assertNotIn('public/aml339/',workflow)
+        self.assertNotIn('deploy-pages',workflow)
