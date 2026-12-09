@@ -21,8 +21,8 @@
     {
       "id": "coingate",
       "name": "CoinGate",
-      "url": "https://coingate.com/career/fincrime-kyb-specialist",
-      "evidence": "Official posting describes high-risk KYB, complex structures, EDD and ongoing monitoring; review local AML requirements.",
+      "url": "https://coingate.com/career",
+      "evidence": "Official full careers landing page; example Fincrime KYB Specialist: https://coingate.com/career/fincrime-kyb-specialist. High-risk corporate KYB evidence, original dates and full listing audit pending.",
       "priority": "high",
       "production_enabled": false,
       "full_alias_review_complete": false,
@@ -83,6 +83,50 @@
       "full_alias_review_complete": false,
       "automation_permission_verified": false,
       "full_listing_audit_passed": false
+    },
+    {
+      "id": "iute-group",
+      "name": "Iute Group",
+      "url": "https://careers.iute.com/jobs",
+      "evidence": "Official Estonia-founded finance group jobs board; official careers page describes legal and compliance team. Public-page terms and full list require review.",
+      "priority": "medium",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
+    },
+    {
+      "id": "creditstar",
+      "name": "Creditstar Group",
+      "url": "https://www.creditstar.com/careers/",
+      "evidence": "Official careers page; employer-branded Workable Compliance Officer listing https://apply.workable.com/creditstar/j/2CB25F8C3C. Workable remains excluded from automated audits.",
+      "priority": "medium",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
+    },
+    {
+      "id": "paysera",
+      "name": "Paysera",
+      "url": "https://www.paysera.com/v2/en-GB/career",
+      "evidence": "Official careers listing with Lithuania and Estonia roles. Provider and completeness unverified.",
+      "priority": "medium",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
+    },
+    {
+      "id": "entain",
+      "name": "Entain",
+      "url": "https://entaincareers.com/job-search/",
+      "evidence": "Official group career site and Spain/Malta compliance presence. SmartRecruiters board redirects to employer domain; direct public endpoint could not be validated. No automated route approved.",
+      "priority": "medium",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
     }
   ],
   "next_gates": [
@@ -90,5 +134,26 @@
     "Use documented authorized public ATS endpoints only; no paid API or Workday reactivation.",
     "Require complete listing and relevant details plus verified original date and application route; preserve history and date-confidence lanes.",
     "Keep inventory ceiling until capacity and history bounds have been reviewed."
-  ]
+  ],
+  "discovery_only_channels": [
+    {
+      "name": "FinCrimeCareers",
+      "url": "https://fincrimecareers.com/aml-jobs",
+      "scope": "Manual discovery only; country and KYC/CDD, TM, sanctions categories. No API or reuse permission verified. No coverage claim, no automated polling.",
+      "priority_countries": [
+        "LT",
+        "EE",
+        "MT",
+        "ES"
+      ]
+    }
+  ],
+  "last_review": {
+    "date": "2026-12-09",
+    "production_snapshot": "2026-12-09T16:38:37+00:00",
+    "configured": 317,
+    "verified": 258,
+    "policy_precision_commit": "8c408dc114e86cd8cde9801433d96daf6778bd52",
+    "notes": "Existing autonomous growth workflow is manual-dispatch only; no trigger available through connector. Keep new candidate list research-only until identity and permitted access are established."
+  }
 }
