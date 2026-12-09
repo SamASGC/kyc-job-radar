@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "aml339"))
 from two_lane_alert_preview import triage, read_evidence
 from alert_history import check_history
+from scripts import aml339_manual_review
 from scripts.aml339_source_manifest import CORE, OPTIONAL, EXTERNAL50_LIVE, CATALOG_LIVE, STRICT_CORE, QUARANTINABLE_CORE
 
 ROOT = "https://samasgc.github.io/kyc-job-radar/aml339/"
@@ -75,7 +76,7 @@ def render_card(item, first_seen, new_keys):
     )
 
 
-def render_html(roles, history, report, manifest=None):
+def render_html(roles, history, report, manifest=None, manual_review=None):
     esc = lambda v: html.escape(str(v or ""), quote=True)
     recent = {lane: [] for lane in LANES}
     for item in roles:
@@ -155,6 +156,7 @@ def render_html(roles, history, report, manifest=None):
         + "<details><summary>Ver inventario histórico y vacantes con fecha desconocida "
           "(no son nuevos descubrimientos)</summary>"
         + "".join(sections) + "</details>"
+        + (aml339_manual_review.render(manual_review) if manual_review is not None else "")
         + "<footer><p>Solo anuncios comprobados hoy; 17 fuentes esenciales, una fuente susceptible de bloqueo temporal (Payabl), más fuentes opcionales con exclusión individual de fallos; "
         "no representa la cobertura efectiva de las 339 fuentes originales.</p></footer></body></html>"
     )
@@ -203,7 +205,7 @@ def render_rss(items, history, lane, checked, source_count=18):
     return ET.tostring(channel_root, encoding="unicode", xml_declaration=True)
 
 
-def build(evidence_paths, state, report, output, manifest=None):
+def build(evidence_paths, state, report, output, manifest=None, manual_review_file=None):
     count = report.get("source_count")
     if not isinstance(count, int) or not len(STRICT_CORE) <= count <= len(CORE+OPTIONAL):
         raise ValueError("Refuse to publish a partial core pilot scan or unexpected source count")
@@ -264,7 +266,11 @@ def build(evidence_paths, state, report, output, manifest=None):
     if any(item["role_key"] not in history["records"] for item in roles):
         raise ValueError("Missing role from persistent history")
     output.mkdir(parents=True, exist_ok=True)
-    (output / "index.html").write_text(render_html(roles, history, report, manifest), encoding="utf-8")
+    manual = (aml339_manual_review.load(manual_review_file, roles)
+              if manual_review_file is not None else None)
+    (output / "index.html").write_text(render_html(roles, history, report, manifest, manual), encoding="utf-8")
+    if manual is not None:
+        (output / "manual-review.json").write_text(json.dumps(manual,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     for lane, filename in FEED_FILES.items():
         lane_roles = [x for x in roles if x["lane"] == lane]
         (output / filename).write_text(
@@ -369,6 +375,7 @@ def main():
     p.add_argument("--report-file", required=True)
     p.add_argument("--dest", required=True)
     p.add_argument("--manifest-file")
+    p.add_argument("--manual-review-file",default=str(Path(__file__).resolve().parents[1]/"data"/"aml339_manual_review.json"))
     a = p.parse_args()
     paths = [Path(line.strip()) for line in Path(a.sources_file).read_text().splitlines() if line.strip()]
     if not len(STRICT_CORE) <= len(paths) <= len(CORE+OPTIONAL):
@@ -376,7 +383,7 @@ def main():
     state = json.loads(Path(a.state_file).read_text(encoding="utf-8"))
     report = json.loads(Path(a.report_file).read_text(encoding="utf-8"))
     manifest = json.loads(Path(a.manifest_file).read_text(encoding="utf-8")) if a.manifest_file else None
-    build(paths, state, report, Path(a.dest), manifest)
+    build(paths, state, report, Path(a.dest), manifest, a.manual_review_file)
 
 
 if __name__ == "__main__":
