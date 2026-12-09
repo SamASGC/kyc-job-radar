@@ -27,6 +27,39 @@ class HourlyHTTPGuardTests(unittest.TestCase):
             with self.assertRaises(PausedHost):g2.request(blocked,"https://example.com/next")
             self.assertEqual(len(calls),1)
             self.assertEqual(g2.request(lambda url:"ok","https://different.example/jobs"),"ok")
+    def test_cli_without_plan_does_not_contact_workday(self):
+        import json, os, subprocess, sys
+        guard=Path("experiments/aml339/hourly_http_guard.py").resolve()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            prior=root/"prior.json"
+            prior.write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":{}}))
+            script=root/"probe.py"
+            script.write_text(
+                "import urllib.request\n"
+                "for host in ('myworkdayjobs.com','example.wd1.myworkdayjobs.com'):\n"
+                "    try: urllib.request.urlopen('https://'+host+'/jobs')\n"
+                "    except RuntimeError as exc: assert 'Workday scheduled deferred' in str(exc)\n"
+                "    else: raise AssertionError('Workday request escaped hold')\n"
+                "assert urllib.request.urlopen('https://example.org/jobs')=='mocked response'\n"
+            )
+            # No real network even if the guard regresses.
+            harness=(
+                "import runpy,sys,urllib.request as ur\n"
+                "def mocked(url,*a,**kw):\n"
+                "    assert str(url)=='https://example.org/jobs', 'Unexpected network request'\n"
+                "    return 'mocked response'\n"
+                "ur.urlopen=mocked\n"
+                "sys.argv=sys.argv[1:]\n"
+                "runpy.run_path(sys.argv[0],run_name='__main__')\n"
+            )
+            env=dict(os.environ)
+            env.pop("AML339_WORKDAY_PLAN_REQUIRED",None)
+            result=subprocess.run([sys.executable,"-c",harness,str(guard),"run",
+                "--prior",str(prior),"--receipt",str(root/"receipt.json"),str(script)],
+                env=env,capture_output=True,text=True,timeout=10)
+            self.assertEqual(result.returncode,0,result.stderr)
+
     def test_merge_keeps_longest_future_deadline(self):
         def rec(h):return {"until":(STAMP+dt.timedelta(hours=h)).isoformat(),"status":429}
         data=merge({"a":rec(4),"b":rec(-1)},[{"a":rec(2),"c":rec(3)},{"a":rec(6)}],STAMP)
