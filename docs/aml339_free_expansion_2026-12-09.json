@@ -188,5 +188,47 @@
       }
     ],
     "coverage_added": 0
+  },
+  "open_data_qualification": {
+    "dataset": "https://dataportal.gov.lt/en/datasets/od000392",
+    "licence": "CC BY 4.0 (distribution metadata verified)",
+    "schema_run": 48368218489,
+    "filtered_run": 48368995388,
+    "checked_on": "2026-12-09",
+    "dataset_metadata_modified": "2026-12-03T19:36:55+00:00",
+    "terms": [
+      "AML",
+      "KYC",
+      "KYB",
+      "pinigų plovimo",
+      "Pinigų plovimo",
+      "sankcijų",
+      "atitikties",
+      "Atitikties",
+      "Compliance",
+      "compliance",
+      "Due Diligence"
+    ],
+    "matching_rows": 0,
+    "unique_candidates": 0,
+    "status": "DEPRIORITIZED_ZERO_YIELD",
+    "production_enabled": false,
+    "limitations": "Exact case-sensitive title fragments with active-status filter; metadata update is not evidence of fresh vacancy data. Zero results for tested queries does not establish zero AML hiring in Lithuania."
+  },
+  "expansion_decision": {
+    "date": "2026-12-09",
+    "priority": "Direct employer portals with genuine relevant hiring and documented permissible access; separate provider discovery from full employer coverage.",
+    "jobicy": {
+      "documentation": "https://jobicy.com/jobs-rss-feed",
+      "public_use": "Explicit attribution and original Jobicy link required; public API provides aggregator listing, original ATS links commercial.",
+      "status": "DISCOVERY_ONLY_UNVERIFIED",
+      "notes": "No direct application evidence verified. Do not count as employer coverage or loosen existing gates."
+    },
+    "b2spin": {
+      "employer": "https://www.b2spin.com/home",
+      "technical_run": 48366464118,
+      "status": "REUSE_REVIEW_PENDING",
+      "notes": "Public Ashby API documentation states last publication, not first publication; do not treat publishedAt as original publication. No employer-specific permission for public redistribution established."
+    }
   }
 }
