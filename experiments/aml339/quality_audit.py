@@ -30,6 +30,13 @@ TARGET = {
 }
 RX={k:re.compile(v,re.I) for k,v in TARGET.items()}
 MAIN=set(TARGET)-{"CDD/EDD/KYB"}
+# Existing KYC/KYB experience is also an independent hiring objective.
+# Do not promote generic due diligence, sales onboarding or title-only matches.
+RETURN_TAG="CDD/EDD/KYB"
+RETURN_DIRECT=re.compile(r"\b(?:KYC|KYB|CDD|EDD|know your (?:customer|client|business)|(?:customer|client|enhanced|ongoing|simplified) due diligence|(?:ultimate )?beneficial owners?(?:hip)?|UBOs?|titular(?:es)? real(?:es)?)\b",re.I)
+RETURN_CONTEXTUAL=re.compile(r"\b(?:periodic reviews?|(?:corporate|business|merchant|client|customer) onboarding|(?:corporate|business|client|customer|identity) (?:documents?|documentation)|ownership structures?|risk (?:ratings?|classification)|revisi[oó]n(?:es)? peri[oó]dica(?:s)?|documentaci[oó]n societaria|alta de clientes)\b",re.I)
+RETURN_ACTION=re.compile(r"\b(?:review\w*|perform\w*|conduct\w*|verif\w*|assess\w*|investigat\w*|process\w*|validat\w*|identif\w*|analys\w*|analyz\w*|complet\w*|maintain\w*|onboard\w*|collect\w*|carry out|carrying out|check\w*|refresh\w*|remediat\w*|evaluat\w*|resolv\w*|manag\w*|monitor\w*|revis\w*|realiz\w*|valid\w*|analiz\w*|evalu\w*|actualiz\w*)\b",re.I)
+RETURN_TITLE=re.compile(r"\b(?:KYC|KYB|CDD|EDD|know your (?:customer|client|business)|(?:customer|client|enhanced|ongoing) due diligence|(?:corporate|business|merchant|client|customer) onboarding|periodic review|client lifecycle|KYC remediation|titularidad real|diligencia debida)\b",re.I)
 WEIGHT={"SoF":20,"SoW":20,"PEP":13,"Sanctions screening":16,"Adverse media":16,
         "TM":9,"SAR/STR":7,"CDD/EDD/KYB":3,"Financial crime investigations":8}
 COUNTRY=re.compile(r"\b(?:Spain|España|Madrid|Lithuania|Lietuva|Vilnius|Kaunas|Estonia|Tallinn|Malta|Luxembourg)\b",re.I)
@@ -96,6 +103,15 @@ def evaluate(job, application_verified:bool):
     title_skills={k for k,r in RX.items() if r.search(title)}
     skills|=title_skills
     duties={k for mode,line in evidence if mode=="duties" for k,r in RX.items() if r.search(line)}
+    # Require operational duties, not just a generic mention in requirements.
+    return_context=bool(RETURN_DIRECT.search(title+" "+body))
+    return_lines=[line for mode,line in evidence if mode=="duties" and RETURN_ACTION.search(line)
+                  and (RETURN_DIRECT.search(line) or (return_context and RETURN_CONTEXTUAL.search(line)))]
+    if return_lines:
+        skills.add(RETURN_TAG)
+        duties.add(RETURN_TAG)
+    else:
+        duties.discard(RETURN_TAG)
     flags=[]; barriers=[]; traces=[]
     geo=role_geography(loc)
     if geo=="excluded_barcelona":barriers.append("Solo Barcelona")
@@ -147,8 +163,8 @@ def evaluate(job, application_verified:bool):
         flags.append("Francés C1/C2 o nativo posiblemente exigido; perfil acreditado B2")
     if re.search(r"\b(?:Ashby.publishedAt|last publication)\b",str(job.get("date_field",""))+" "+str(job.get("date_semantics","")),re.I):
         flags.append("Fecha Ashby podría reflejar republicación: no equivale a primera publicación demostrada")
-    if not (skills & MAIN):
-        flags.append("No acredita screening, SoF/SoW, TM o SAR; sólo CDD/EDD u otra función")
+    if not (skills & MAIN) and not return_lines:
+        flags.append("No acredita funciones objetivo ni tareas operativas KYC/KYB")
     recency=freshness(job.get("date"),hours=72)
     if recency!="fresh":flags.append("Publicación no confirmada dentro de las últimas 72 horas: "+recency)
     if not application_verified:flags.append("Candidatura directa no verificada")
@@ -171,7 +187,7 @@ def evaluate(job, application_verified:bool):
     score-=len(set(barriers))*20
     score-=len(set(flags))*2
     if barriers:classif="not_recommended"
-    elif not (skills & MAIN):classif="low_incremental_learning"
+    elif not (skills & MAIN) and not return_lines:classif="low_incremental_learning"
     elif recency=="fresh" and application_verified and geo=="target" and not flags:
         classif="possible_match_confirmed_recent"
     else:classif="manual_review"
@@ -179,7 +195,7 @@ def evaluate(job, application_verified:bool):
         "explicit_duties":sorted(duties),"barriers":list(dict.fromkeys(barriers)),
         "uncertainties":list(dict.fromkeys(flags)),
         "requirement_evidence":traces[:7],
-        "duty_evidence":[{"skill":k,"text":short_sentence(line)} for mode,line in evidence if mode=="duties" for k,rx in RX.items() if rx.search(line) and k in MAIN][:8],
+        "duty_evidence":([{"skill":k,"text":short_sentence(line)} for mode,line in evidence if mode=="duties" for k,rx in RX.items() if rx.search(line) and k in MAIN]+[{"skill":RETURN_TAG,"text":short_sentence(line)} for line in return_lines])[:8],
         "publication_status":recency,"original_posting_date":job.get("date"),
         "date_field":job.get("date_field"),"application_verified":application_verified,
         "training_mentioned":bool(role_training),"training_evidence":role_training,
@@ -188,7 +204,7 @@ def evaluate(job, application_verified:bool):
 
 def candidate(job):
     title=clean(job.get("title"))
-    return relevant(job) or bool(re.search(
+    return relevant(job) or bool(RETURN_TITLE.search(title)) or bool(re.search(
         r"\b(?:merchant (?:risk|review)|account (?:review|verification)|financial (?:investigator|integrity)|payment investigations?|transaction(?:al)? monitoring|sanctions? screening|(?:PEP|adverse media) screening|(?:junior |senior )?AML analyst)\b",title,re.I))
 
 def prioritize(job):
