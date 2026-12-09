@@ -1,0 +1,28 @@
+name: AML339 Smarkets offline enrollment validation
+on:
+  push:
+    branches: [aml339/enroll-smarkets]
+    paths: ['.github/workflows/aml339_smarkets_offline.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py' -v
+          python3 experiments/aml339/alert_history.py --self-test
+          python3 - <<'PY'
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          assert len(CORE+OPTIONAL)==len(set(CORE+OPTIONAL))==319
+          assert "external-smarkets" in OPTIONAL
+          print("SMARKETS_REGISTRY_PASS",len(CORE+OPTIONAL))
+          PY
