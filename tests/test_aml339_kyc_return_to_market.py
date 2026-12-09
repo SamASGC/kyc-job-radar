@@ -89,6 +89,40 @@ class ReturnToMarketTests(unittest.TestCase):
             self.assertNotIn("CDD/EDD/KYB",e["explicit_duties"],e)
             self.assertIsNone(item,(title,e,reason))
 
+    def test_kyc_platform_delivery_is_not_operational_kyc(self):
+        # Regression from the observed Alter Domus platform-delivery vacancy.
+        j=self.job(title="Senior Product & Delivery Specialist - KYC Platforms",
+                   description="\n".join([
+                       "Key Responsibilities",
+                       "Lead requirements workshops with KYC Operations and Client Onboarding.",
+                       "Validate KYC platform implementations and maintain the product roadmap.",
+                       "Manage IT initiatives and sprint planning.",
+                       "Requirements",
+                       "3 years of business analysis and IT delivery experience.",
+                       "English fluency required."]))
+        e,(item,reason)=self.evaluate_and_triage(j)
+        self.assertIsNone(item,e)
+        self.assertEqual(reason,"explicit_barrier")
+        self.assertNotIn("CDD/EDD/KYB",e["explicit_duties"],e)
+
+    def test_technology_workshops_are_not_kyc_duties_even_with_neutral_title(self):
+        j=self.job(title="KYC Analyst",description="\n".join([
+            "Key Responsibilities",
+            "Conduct requirements workshops with KYC and client onboarding stakeholders.",
+            "Validate KYC platform implementation and maintain user stories.",
+            "Requirements","Previous KYC experience.","English fluency required."]))
+        e,(item,reason)=self.evaluate_and_triage(j)
+        self.assertNotIn("CDD/EDD/KYB",e["explicit_duties"],e)
+        self.assertIsNone(item,(e,reason))
+
+    def test_mixed_technology_mentions_do_not_exclude_actual_kyb_duties(self):
+        j=self.job()
+        j["description"]=j["description"].replace("Requirements",
+            "Maintain KYC platform implementation backlog.\nRequirements")
+        e,(item,reason)=self.evaluate_and_triage(j)
+        self.assertIsNone(reason,e)
+        self.assertIn("CDD/EDD/KYB",item["confirmed_job_duties"])
+
     def test_existing_growth_duties_remain(self):
         j=self.job(title="Financial Crime Analyst",description="\n".join([
             "Key Responsibilities","Assess source of funds and source of wealth.",
