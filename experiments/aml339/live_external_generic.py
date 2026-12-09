@@ -122,7 +122,58 @@ def audit_smart_external(row):
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
 
+def ashby_public_keys(payload,slug):
+    if not isinstance(payload,dict) or str(payload.get("apiVersion"))!="1" or not isinstance(payload.get("jobs"),list):
+        raise ValueError("Unexpected Ashby public API contract")
+    keys=set()
+    for entry in payload["jobs"]:
+        if not isinstance(entry,dict) or type(entry.get("isListed")) is not bool:
+            raise ValueError("Missing explicit Ashby listing status")
+        if not entry["isListed"]:continue
+        k=ashby_job_key(entry.get("jobUrl"),slug)
+        if not k or k in keys or not str(entry.get("title","")).strip():
+            raise ValueError("Invalid or duplicate listed Ashby job")
+        keys.add(k)
+    if not keys:raise ValueError("No positive public listing evidence")
+    return keys
+
+def ashby_job_key(url,slug):
+    u=urlsplit(str(url or ""))
+    parts=u.path.strip("/").split("/")
+    if (u.scheme!="https" or u.netloc!="jobs.ashbyhq.com" or len(parts)!=2
+        or parts[0].casefold()!=slug.casefold()
+        or not re.fullmatch(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}",parts[1],re.I)):
+        return None
+    return parts[1].lower()
+
+def audit_ashby(row):
+    # Explicit employer board, not arbitrary tenant discovery.
+    slug="smarkets"
+    if (row["id"]!="external-smarkets" or row["careers_url"]!="https://jobs.ashbyhq.com/smarkets"
+        or row["route"]!=["ashby","api.ashbyhq.com",slug]):
+        raise ValueError("Unreviewed external Ashby route")
+    expected=ashby_public_keys(json.loads(read_page("https://api.ashbyhq.com/posting-api/job-board/"+slug)),slug)
+    original=Board.listing; previous=audit.candidate
+    def checked(board):
+        jobs=original(board)
+        keys=[ashby_job_key(j.get("url"),slug) for j in jobs]
+        if None in keys or len(keys)!=len(set(keys)) or set(keys)!=expected:
+            raise ValueError("Ashby extractor differs from public listed identities")
+        return jobs
+    Board.listing=checked; audit.candidate=candidate
+    try:result=audit_one(row,minutes=4)
+    finally:Board.listing=original; audit.candidate=previous
+    n=result.get("total_listed")
+    ok=(result.get("state")=="listing_extracted" and result.get("list_complete") is True
+        and n==len(expected) and result.get("relevant_leads")==len(result.get("audited",[]))
+        and result.get("unverified_in_scope")==0 and result.get("listing_untrackable_count")==0
+        and len(result.get("listing_role_keys",[]))==n)
+    if not ok:result.update(state="listing_failed",list_complete=False)
+    return result,ok
+
 def audit_config(row):
+    if row.get("route",[None])[0]=="ashby":
+        return audit_ashby(row)
     if row.get("route", [None])[0]=="smart_external":
         return audit_smart_external(row)
     if row.get("route", [None])[0]=="greenhouse":
