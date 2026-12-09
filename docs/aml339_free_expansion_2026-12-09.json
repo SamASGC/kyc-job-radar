@@ -1,0 +1,94 @@
+{
+  "schema": "aml339_free_expansion_research_v1",
+  "reviewed_on": "2026-12-09",
+  "budget_eur": 0,
+  "production_sources_at_snapshot": 317,
+  "production_verified_at_snapshot": 259,
+  "production_filter_merge": "759cf4362efbdaa284d2603f567491a963ebe201",
+  "status": "RESEARCH_ONLY_NO_ENROLLMENT",
+  "sources": [
+    {
+      "id": "paystrax",
+      "name": "PAYSTRAX",
+      "url": "https://paystrax.com/career/",
+      "evidence": "Official careers page includes Merchant Underwriting Analyst (KYB/KYC/AML) and Vilnius and Malta roles.",
+      "priority": "high",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
+    },
+    {
+      "id": "coingate",
+      "name": "CoinGate",
+      "url": "https://coingate.com/career/fincrime-kyb-specialist",
+      "evidence": "Official posting describes high-risk KYB, complex structures, EDD and ongoing monitoring; review local AML requirements.",
+      "priority": "high",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
+    },
+    {
+      "id": "paymont",
+      "name": "Paymont",
+      "url": "https://www.paymont.eu/career/",
+      "evidence": "Existing research candidate; official page shows CDD and KYB duties but role seniority needs review.",
+      "priority": "medium",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
+    },
+    {
+      "id": "moneybase",
+      "name": "Moneybase / Calamatta Cuschieri",
+      "url": "https://moneybase.com/careers",
+      "evidence": "Existing regulator research candidate; FIMA member job board has AML role evidence: https://fima.mt/careers/senior-aml-compliance-officer-moneybase",
+      "priority": "high",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
+    },
+    {
+      "id": "monavate",
+      "name": "Monavate",
+      "url": "https://www.monavate.com/careers",
+      "evidence": "Existing regulator research candidate; corporate careers page, listing completeness unverified.",
+      "priority": "medium",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
+    },
+    {
+      "id": "pax2pay",
+      "name": "Pax2Pay",
+      "url": "https://pax2pay.com/careers/",
+      "evidence": "Corporate careers portal located; verify target geography and route.",
+      "priority": "medium",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
+    },
+    {
+      "id": "colibrix-one",
+      "name": "Colibrix ONE",
+      "url": "https://apply.workable.com/colibrix-one/",
+      "evidence": "Existing research candidate; employer-branded ATS lists Junior AML Analyst. Workable access restrictions remain; no polling authorized.",
+      "priority": "high",
+      "production_enabled": false,
+      "full_alias_review_complete": false,
+      "automation_permission_verified": false,
+      "full_listing_audit_passed": false
+    }
+  ],
+  "next_gates": [
+    "Compare original immutable catalog, regulator queues and employer aliases before assigning source IDs.",
+    "Use documented authorized public ATS endpoints only; no paid API or Workday reactivation.",
+    "Require complete listing and relevant details plus verified original date and application route; preserve history and date-confidence lanes.",
+    "Keep inventory ceiling until capacity and history bounds have been reviewed."
+  ]
+}
