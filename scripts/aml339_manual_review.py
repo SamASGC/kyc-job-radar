@@ -69,21 +69,29 @@ def select(doc,verified_roles=(),now=None):
     for entry in entries:
         seen=validate(entry)
         identity=(employer_key(entry["employer"]),normalize(entry["title"]))
-        if entry["id"] in ids or identity in identities:raise ValueError("Duplicate manual lead")
-        ids.add(entry["id"]);identities.add(identity)
+        listing_identity=(identity,entry["review_url"]) if entry["employer"]=="PAYSTRAX" else identity
+        if entry["id"] in ids or listing_identity in identities:raise ValueError("Duplicate manual lead")
+        ids.add(entry["id"]);identities.add(listing_identity)
         if seen>now:raise ValueError("Future observation")
         if now>=seen+TTL or identity in existing:continue
         current.append({**entry,"status":"manual_verification_required",
                         "application_verified":False,"original_date":None,
                         "expires_at":(seen+TTL).isoformat()})
+    mode=doc.get("refresh_mode","manual_curation")
+    if mode not in ("manual_curation","daily_official_listing"):raise ValueError("Invalid refresh mode")
+    states=doc.get("source_status",{})
+    if not isinstance(states,dict) or not set(states)<=set(SOURCE_URLS):raise ValueError("Invalid source status")
+    for employer,state in states.items():
+        if not isinstance(state,dict) or state.get("state") not in ("listing_observed","unavailable","access_review_required") or timestamp(state["attempted_at"])>now:
+            raise ValueError("Invalid source observation status")
     return {"schema":"aml339_manual_review_v1","generated_at_utc":now.isoformat(),
-            "refresh_mode":"manual_curation","status":"ok","entries":current}
+            "refresh_mode":mode,"source_status":states,"status":"ok","entries":current}
 
 def load(path,verified_roles=(),now=None):
     """Fail closed for optional manual section, without interrupting audited feeds."""
     try:
         return select(json.loads(Path(path).read_text(encoding="utf-8")),verified_roles,now)
-    except (OSError,ValueError,TypeError) as exc:
+    except (OSError,ValueError,TypeError,KeyError) as exc:
         print("AML339_MANUAL_REVIEW_UNAVAILABLE",type(exc).__name__,flush=True)
         return {"schema":"aml339_manual_review_v1",
                 "generated_at_utc":(now or dt.datetime.now(UTC)).isoformat(),
@@ -105,8 +113,9 @@ def render(payload):
             f"{e(item['expires_at'])} (UTC; no es fecha de cierre de la oferta).</small></article>")
     message=("".join(cards) or "<p>No hay observaciones vigentes para revisar.</p>")
     if payload["status"]!="ok":message="<p>Sección no disponible; no se ha podido validar su inventario.</p>"
+    statuses="".join(f"<li>{e(name)}: {e({'listing_observed':'listado observado','unavailable':'no disponible','access_review_required':'acceso pendiente de revisión'}[state['state']])} · {e(state['attempted_at'])}</li>" for name,state in payload.get("source_status",{}).items())
     return ("<section id='manual-review'><h2>Oportunidades pendientes de verificación manual</h2>"
-            "<p>Listado complementario, actualizado mediante revisión manual. No son alertas "
+            "<p>Listado complementario, alimentado por una tarea independiente de revisión de portales oficiales con un intervalo mínimo de 24 horas entre intentos. No son alertas "
             "confirmadas ni fuentes con cobertura completa. La observación caduca a las 72 horas; "
             "no demuestra publicación reciente. Comprueba los requisitos y la candidatura.</p>"
-            f"{message}<p><a href='manual-review.json'>Datos independientes de revisión manual</a></p></section>")
+            f"{message}{'<ul>'+statuses+'</ul>' if statuses else ''}<p><a href='manual-review.json'>Datos independientes de revisión manual</a></p></section>")
