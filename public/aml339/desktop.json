@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-09T18:27:42+00:00",
-  "sources_expected": 317,
-  "sources_complete": 259,
-  "roles_evaluated": 1000,
+  "checked_at_utc": "2026-12-09T18:45:47+00:00",
+  "sources_expected": 319,
+  "sources_complete": 261,
+  "roles_evaluated": 1004,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -1511,7 +1511,7 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 124,
+      "listed": 125,
       "relevant": 18
     },
     {
@@ -1521,6 +1521,14 @@
       "reason": "workday_scheduled_deferred",
       "listed": null,
       "relevant": null
+    },
+    {
+      "id": "external-smarkets",
+      "name": "external-smarkets",
+      "status": "verified",
+      "reason": null,
+      "listed": 7,
+      "relevant": 0
     },
     {
       "id": "allica-bank",
@@ -2023,7 +2031,7 @@
       "name": "carta",
       "status": "verified",
       "reason": null,
-      "listed": 71,
+      "listed": 70,
       "relevant": 6
     },
     {
@@ -2031,7 +2039,7 @@
       "name": "coinbase",
       "status": "verified",
       "reason": null,
-      "listed": 252,
+      "listed": 250,
       "relevant": 29
     },
     {
@@ -2111,7 +2119,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 412,
+      "listed": 411,
       "relevant": 8
     },
     {
@@ -2455,7 +2463,7 @@
       "name": "robinhood",
       "status": "verified",
       "reason": null,
-      "listed": 185,
+      "listed": 184,
       "relevant": 15
     },
     {
@@ -2545,6 +2553,14 @@
       "reason": null,
       "listed": 6,
       "relevant": 1
+    },
+    {
+      "id": "b2spin",
+      "name": "b2spin",
+      "status": "verified",
+      "reason": null,
+      "listed": 19,
+      "relevant": 4
     }
   ],
   "jobs": [
@@ -2670,7 +2686,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-09T18:12:06.254316+00:00",
+    "created_at": "2026-12-09T18:36:56.369162+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
