@@ -53,7 +53,7 @@ jobs:
           cp "$GITHUB_WORKSPACE/current-main/data/aml339_http_cooldowns.json" prior.json
           mkdir -p evidence
           # One bounded attempt per exact catalog board; carry forward pauses.
-          for SOURCE in capimoney finary dourolabs.xyz; do
+          for SOURCE in smarkets; do
             python3 "$GITHUB_WORKSPACE/experiments/aml339/hourly_http_guard.py" run --prior prior.json --receipt "evidence/http_pause_$SOURCE.json" free_ashby_canary.py --source "$SOURCE" --active "$GITHUB_WORKSPACE/current-main/public/aml339/desktop.json" --out "evidence/candidate_$SOURCE.json" || echo "QUALIFICATION_NOT_PROVEN $SOURCE"
             python3 "$GITHUB_WORKSPACE/experiments/aml339/hourly_http_guard.py" merge --prior prior.json --receipts evidence --out next.json
             mv next.json prior.json
