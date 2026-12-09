@@ -20,54 +20,54 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, datetime as dt, re, urllib.request as ur
-          from urllib.parse import quote, urlsplit
+          from urllib.parse import urlsplit
           from pathlib import Path
-          endpoint="https://get.data.gov.lt/datasets/gov/uzt/ldv/Vieta"
-          columns="darbo_vietos_id,statusas,ikelimo_data,profesijos_pareigybes_pav,galioja_nuo,galioja_iki,ar_aktuali_siandien,darbo_vietos_sav_pav"
-          terms=("AML","KYC","KYB","pinigų plovimo","sankcijų","atitikties")
-          today=dt.datetime.now(dt.timezone.utc).date()
+          dataset="https://dataportal.gov.lt/en/datasets/od000392"
+          origin="https://api.dataportal.gov.lt"
+          metadata_url=origin+"/v1/datasets/od000392?lang=en&mode=full"
           class NoRedirect(ur.HTTPRedirectHandler):
               def redirect_request(self,*args,**kwargs):
                   raise ValueError("Unexpected redirect; manual review required")
           opener=ur.build_opener(NoRedirect())
-          def fetch(query):
-              url=endpoint+"?"+quote(query,safe='(),=&"')
-              with opener.open(ur.Request(url,headers={"Accept":"application/json","User-Agent":"AML339 public data qualification/1.0"}),timeout=20) as r:
+          def fetch(url,body=None):
+              u=urlsplit(url)
+              if u.scheme!="https" or u.netloc!="api.dataportal.gov.lt":
+                  raise ValueError("Unapproved endpoint")
+              data=None if body is None else json.dumps(body).encode()
+              with opener.open(ur.Request(url,data=data,headers={"Accept":"application/json","Content-Type":"application/json","User-Agent":"AML339 public data qualification/1.0"}),timeout=20) as r:
                   raw=r.read(1_000_001)
               if len(raw)>1_000_000:raise ValueError("Response exceeds bounded size")
-              obj=json.loads(raw)
-              if not isinstance(obj,dict) or not isinstance(obj.get("_data"),list):
-                  raise ValueError("Unexpected public API contract")
-              return obj["_data"]
-          # Verify the projection and status semantics before querying titles.
-          base=fetch('select('+columns+')&limit(1)')
-          if len(base)!=1 or not set(columns.split(",")).issubset(base[0]):
+              return json.loads(raw)
+          meta=fetch(metadata_url)
+          if not isinstance(meta,dict) or not meta.get("id"):
+              raise ValueError("Unexpected metadata")
+          def ccby(value):
+              s=json.dumps(value,ensure_ascii=False).lower()
+              return bool(re.search(r"cc[-_ ]?by[-_ ]?4(?:[._ ]?0)?\b|creativecommons\.org/licenses/by/4\.0|creative commons attribution 4\.0|cc by 4\.0",s)) and not re.search(r"\b(?:by[-_ ]?nc|by[-_ ]?nd|by[-_ ]?sa)\b",s)
+          base_licence=meta.get("licence")
+          dist=meta.get("distribution")
+          if not isinstance(dist,list):raise ValueError("Missing distribution metadata")
+          print("LT_METADATA",json.dumps({"id":meta.get("id"),"licence":base_licence,"modified":meta.get("modification_date"),"distributions":len(dist)},ensure_ascii=False))
+          options={}
+          for d in dist:
+              if not isinstance(d,dict):continue
+              link=(d.get("links") or {}).get("query") or {}
+              href=link.get("href","")
+              licence=d.get("licence") or base_licence
+              if not ccby(licence):continue
+              if link.get("method")!="POST" or not re.fullmatch(r"https://api\.dataportal\.gov\.lt/v1/data/organizations/[0-9]+/tables/[A-Za-z0-9_-]+/query",href):continue
+              options[href]=d
+          if not options:raise ValueError("No explicitly CC BY 4.0 licensed documented query distribution established")
+          english={k:v for k,v in options.items() if k.endswith("_en/query")}
+          choices=english or options
+          if len(choices)!=1:raise ValueError("Distribution identity ambiguous")
+          query=next(iter(choices))
+          columns="darbo_vietos_id,statusas,ikelimo_data,profesijos_pareigybes_pav,galioja_nuo,galioja_iki,ar_aktuali_siandien,darbo_vietos_sav_pav"
+          sample=fetch(query,{"select":columns,"limit":1})
+          rows=sample.get("data") if isinstance(sample,dict) else None
+          if not isinstance(rows,list) or len(rows)!=1 or not set(columns.split(",")).issubset(rows[0]):
               raise ValueError("Required projected fields missing")
-          active=fetch('ar_aktuali_siandien="1"&select('+columns+')&limit(1)')
-          if len(active)!=1 or str(active[0]["ar_aktuali_siandien"])!="1":
-              raise ValueError("Active-status filter not proven")
-          results={}
-          unique={}
-          for term in terms:
-              rows=fetch('ar_aktuali_siandien="1"&profesijos_pareigybes_pav.contains("'+term+'")&select('+columns+')&limit(100)')
-              if len(rows)>=100:raise ValueError("Bounded results may be incomplete")
-              valid=0
-              for row in rows:
-                  if str(row.get("ar_aktuali_siandien"))!="1":
-                      raise ValueError("Active filter mismatch")
-                  if term.casefold() not in str(row.get("profesijos_pareigybes_pav","")).casefold():
-                      raise ValueError("Title filter mismatch")
-                  try:
-                      start=dt.date.fromisoformat(row["galioja_nuo"])
-                      end=dt.date.fromisoformat(row["galioja_iki"])
-                  except (ValueError,TypeError,KeyError):continue
-                  if not start<=today<=end or str(row.get("statusas","")).lower()=="archyvuota":continue
-                  key=row.get("darbo_vietos_id")
-                  if not isinstance(key,str) or not key:raise ValueError("Missing job identity")
-                  unique[key]=True
-                  valid+=1
-              results[term]={"returned":len(rows),"valid_date_range":valid}
-          report={"mode":"RESEARCH_ONLY","source":"Lithuanian Employment Service / State Data Agency","dataset":"https://data.gov.lt/datasets/2894/?resource_version=211","licence":"CC BY 4.0","licence_url":"https://creativecommons.org/licenses/by/4.0/","api":endpoint,"checked_date":today.isoformat(),"title_terms":results,"unique_active_date_range_candidates":len(unique),"limitations":"Title-only leads; no verified direct application, original publication, language or employer fit. Not exhaustive of Lithuanian vacancies. No contact fields requested or stored."}
+          report={"mode":"RESEARCH_ONLY","source":"Lithuanian Employment Service / State Data Agency","dataset":dataset,"licence":"CC BY 4.0","query_endpoint":query,"checked_date":dt.datetime.now(dt.timezone.utc).date().isoformat(),"projection_verified":True,"limitations":"One schema/projection sample only; no active vacancy counts or direct application verified, no data row stored."}
           Path("lt_open_data_summary.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
           print("LT_OPEN_DATA_SUMMARY",json.dumps(report,ensure_ascii=False))
           PY
