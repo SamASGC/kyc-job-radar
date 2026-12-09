@@ -115,7 +115,7 @@ def render(payload):
     if payload["status"]!="ok":message="<p>Sección no disponible; no se ha podido validar su inventario.</p>"
     statuses="".join(f"<li>{e(name)}: {e({'listing_observed':'listado observado','unavailable':'no disponible','access_review_required':'acceso pendiente de revisión'}[state['state']])} · {e(state['attempted_at'])}</li>" for name,state in payload.get("source_status",{}).items())
     return ("<section id='manual-review'><h2>Oportunidades pendientes de verificación manual</h2>"
-            "<p>Listado complementario, con revisión de portales oficiales como máximo una vez cada 24 horas cuando se publica el radar. No son alertas "
+            "<p>Listado complementario, alimentado por una tarea independiente de revisión de portales oficiales con un intervalo mínimo de 24 horas entre intentos. No son alertas "
             "confirmadas ni fuentes con cobertura completa. La observación caduca a las 72 horas; "
             "no demuestra publicación reciente. Comprueba los requisitos y la candidatura.</p>"
             f"{message}{'<ul>'+statuses+'</ul>' if statuses else ''}<p><a href='manual-review.json'>Datos independientes de revisión manual</a></p></section>")
