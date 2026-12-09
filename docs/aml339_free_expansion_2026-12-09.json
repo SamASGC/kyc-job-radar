@@ -150,11 +150,11 @@
   ],
   "last_review": {
     "date": "2026-12-09",
-    "production_snapshot": "2026-12-09T16:38:37+00:00",
+    "production_snapshot": "2026-12-09T18:27:42+00:00",
     "configured": 317,
-    "verified": 258,
-    "policy_precision_commit": "8c408dc114e86cd8cde9801433d96daf6778bd52",
-    "notes": "Existing autonomous growth workflow is manual-dispatch only; no trigger available through connector. Keep new candidate list research-only until identity and permitted access are established."
+    "verified": 259,
+    "configured_registry_expected": 319,
+    "notes": "Keep full coverage distinct from listing-only research. Current published feed has not yet included recent enrollments; do not infer publication from repository changes."
   },
   "technical_qualification": {
     "date": "2026-12-09",
@@ -240,5 +240,45 @@
     "commit": "e0a495a127162c439bea50d1386f9b8de683bfa5",
     "status": "MERGED",
     "note": "Guarded CLI diagnostics without an explicit production Workday plan deny Workday requests."
+  },
+  "priority_employer_qualification": {
+    "date": "2026-12-09",
+    "run": 48375074619,
+    "scope": "One-time, bounded official career-page listing audit; robots checked, same-origin HTTPS GET/HEAD, existing HTTP cooldown guard, no LinkedIn retrieval or form submissions.",
+    "results": [
+      {
+        "id": "coingate",
+        "url": "https://coingate.com/career",
+        "status": "LISTING_ONLY_PASS",
+        "distinct_job_links": 10,
+        "production_enabled": false,
+        "blocker": "Official job details point to LinkedIn for application. KYB example requires fluent Lithuanian; exclude this specific role. No direct application verification."
+      },
+      {
+        "id": "lt-paystrax-official-external",
+        "url": "https://paystrax.com/career/",
+        "status": "LISTING_ONLY_PASS",
+        "distinct_external_ids": 7,
+        "production_enabled": false,
+        "blocker": "LinkedIn application routes; official listing does not establish full descriptions, original dates or application status. Keep original catalog ID."
+      },
+      {
+        "id": "caml",
+        "url": "https://www.caml.lt/career",
+        "status": "INLINE_TITLE_PASS",
+        "production_enabled": false,
+        "blocker": "Inline KYC/CDD title visible; no proven individual job ID, original date or verified application route."
+      },
+      {
+        "id": "ria-money-transfer",
+        "url": "https://careers.riamoneytransfer.com/search/jobs",
+        "status": "HTTP_403_STOPPED",
+        "production_enabled": false,
+        "blocker": "Official origin returned HTTP 403 to bounded diagnostic; no further automated attempts or alternate-origin access.",
+        "official_alerts": "https://careers.riamoneytransfer.com/search/compliance/jobs",
+        "note": "Official page exposes Set Up Job Alerts; no subscription created."
+      }
+    ],
+    "new_full_sources": 0
   }
 }
