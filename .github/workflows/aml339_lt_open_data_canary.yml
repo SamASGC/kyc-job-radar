@@ -1,0 +1,78 @@
+name: AML339 Lithuania open vacancy data qualification
+on:
+  pull_request:
+    paths: ['.github/workflows/aml339_lt_open_data_canary.yml']
+permissions:
+  contents: read
+concurrency:
+  group: aml339-lt-open-data-canary
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.head_ref == 'aml339/lt-open-data-canary' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Query explicitly licensed employment-service data (no personal contact fields)
+        run: |
+          python3 - <<'PY'
+          import json, datetime as dt, re, urllib.request as ur
+          from urllib.parse import quote, urlsplit
+          from pathlib import Path
+          endpoint="https://get.data.gov.lt/datasets/gov/uzt/ldv/Vieta"
+          columns="darbo_vietos_id,statusas,ikelimo_data,profesijos_pareigybes_pav,galioja_nuo,galioja_iki,ar_aktuali_siandien,darbo_vietos_sav_pav"
+          terms=("AML","KYC","KYB","pinigų plovimo","sankcijų","atitikties")
+          today=dt.datetime.now(dt.timezone.utc).date()
+          class NoRedirect(ur.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  raise ValueError("Unexpected redirect; manual review required")
+          opener=ur.build_opener(NoRedirect())
+          def fetch(query):
+              url=endpoint+"?"+quote(query,safe='(),=&"')
+              with opener.open(ur.Request(url,headers={"Accept":"application/json","User-Agent":"AML339 public data qualification/1.0"}),timeout=20) as r:
+                  raw=r.read(1_000_001)
+              if len(raw)>1_000_000:raise ValueError("Response exceeds bounded size")
+              obj=json.loads(raw)
+              if not isinstance(obj,dict) or not isinstance(obj.get("_data"),list):
+                  raise ValueError("Unexpected public API contract")
+              return obj["_data"]
+          # Verify the projection and status semantics before querying titles.
+          base=fetch('select('+columns+')&limit(1)')
+          if len(base)!=1 or not set(columns.split(",")).issubset(base[0]):
+              raise ValueError("Required projected fields missing")
+          active=fetch('ar_aktuali_siandien="1"&select('+columns+')&limit(1)')
+          if len(active)!=1 or str(active[0]["ar_aktuali_siandien"])!="1":
+              raise ValueError("Active-status filter not proven")
+          results={}
+          unique={}
+          for term in terms:
+              rows=fetch('ar_aktuali_siandien="1"&profesijos_pareigybes_pav.contains("'+term+'")&select('+columns+')&limit(100)')
+              if len(rows)>=100:raise ValueError("Bounded results may be incomplete")
+              valid=0
+              for row in rows:
+                  if str(row.get("ar_aktuali_siandien"))!="1":
+                      raise ValueError("Active filter mismatch")
+                  if term.casefold() not in str(row.get("profesijos_pareigybes_pav","")).casefold():
+                      raise ValueError("Title filter mismatch")
+                  try:
+                      start=dt.date.fromisoformat(row["galioja_nuo"])
+                      end=dt.date.fromisoformat(row["galioja_iki"])
+                  except (ValueError,TypeError,KeyError):continue
+                  if not start<=today<=end or str(row.get("statusas","")).lower()=="archyvuota":continue
+                  key=row.get("darbo_vietos_id")
+                  if not isinstance(key,str) or not key:raise ValueError("Missing job identity")
+                  unique[key]=True
+                  valid+=1
+              results[term]={"returned":len(rows),"valid_date_range":valid}
+          report={"mode":"RESEARCH_ONLY","source":"Lithuanian Employment Service / State Data Agency","dataset":"https://data.gov.lt/datasets/2894/?resource_version=211","licence":"CC BY 4.0","licence_url":"https://creativecommons.org/licenses/by/4.0/","api":endpoint,"checked_date":today.isoformat(),"title_terms":results,"unique_active_date_range_candidates":len(unique),"limitations":"Title-only leads; no verified direct application, original publication, language or employer fit. Not exhaustive of Lithuanian vacancies. No contact fields requested or stored."}
+          Path("lt_open_data_summary.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+          print("LT_OPEN_DATA_SUMMARY",json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lt-open-data-summary
+          path: lt_open_data_summary.json
+          retention-days: 7
