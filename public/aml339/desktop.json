@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-09T03:15:29+00:00",
+  "checked_at_utc": "2026-12-09T04:53:13+00:00",
   "sources_expected": 317,
-  "sources_complete": 259,
-  "roles_evaluated": 976,
+  "sources_complete": 258,
+  "roles_evaluated": 965,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -189,10 +189,10 @@
     {
       "id": "nium",
       "name": "nium",
-      "status": "verified",
-      "reason": null,
-      "listed": 37,
-      "relevant": 11
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "keyrock",
@@ -967,8 +967,8 @@
       "name": "checkout-com",
       "status": "verified",
       "reason": null,
-      "listed": 166,
-      "relevant": 19
+      "listed": 167,
+      "relevant": 20
     },
     {
       "id": "ocorian",
@@ -2031,7 +2031,7 @@
       "name": "coinbase",
       "status": "verified",
       "reason": null,
-      "listed": 256,
+      "listed": 255,
       "relevant": 29
     },
     {
@@ -2271,7 +2271,7 @@
       "name": "okx",
       "status": "verified",
       "reason": null,
-      "listed": 402,
+      "listed": 404,
       "relevant": 43
     },
     {
@@ -2295,8 +2295,8 @@
       "name": "paytm",
       "status": "verified",
       "reason": null,
-      "listed": 189,
-      "relevant": 15
+      "listed": 188,
+      "relevant": 14
     },
     {
       "id": "western-union",
@@ -2636,7 +2636,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-09T03:07:31.747685+00:00",
+    "created_at": "2026-12-09T04:44:42.837926+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
