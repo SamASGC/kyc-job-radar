@@ -1,0 +1,40 @@
+name: AML339 manual discovery qualification
+on:
+  push:
+    branches: [aml339/automatic-manual-review]
+    paths: ['.github/workflows/aml339_manual_discovery_canary.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline regression suite
+        run: python3 -m unittest discover -s tests -p 'test_aml339_*.py' -v
+      - name: Bounded live source check in temporary directory
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cp data/aml339_manual_review.json evidence/input.json
+          python3 scripts/aml339_manual_discovery.py --input evidence/input.json --shared-pauses data/aml339_http_cooldowns.json --local-pauses evidence/pauses.json --force
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("evidence/input.json").read_text())
+          print("MANUAL_LIVE_SUMMARY",json.dumps({"source_status":d["source_status"],"entries":[{k:r[k] for k in ("id","employer","title","location","review_url")} for r in d["entries"]]},ensure_ascii=False))
+          assert d["entries"],"No live candidate evidence"
+          assert any(x["state"]=="listing_observed" for x in d["source_status"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-manual-discovery-evidence
+          path: evidence/
+          retention-days: 7
