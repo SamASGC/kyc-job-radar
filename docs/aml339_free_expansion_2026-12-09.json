@@ -155,5 +155,38 @@
     "verified": 258,
     "policy_precision_commit": "8c408dc114e86cd8cde9801433d96daf6778bd52",
     "notes": "Existing autonomous growth workflow is manual-dispatch only; no trigger available through connector. Keep new candidate list research-only until identity and permitted access are established."
+  },
+  "technical_qualification": {
+    "date": "2026-12-09",
+    "pull_request": 167,
+    "method": "Single-run, read-only documented public Ashby API; sequential cooldown-guarded validation against pinned original extractor and production inventory, no Workday, no writes to production state.",
+    "api_documentation": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "results": [
+      {
+        "source": "doit",
+        "status": "RESPONSE_SIZE_LIMIT_EXCEEDED",
+        "run": 48366303230,
+        "limit_bytes": 5000000,
+        "production_enabled": false,
+        "notes": "Stopped; no retry or truncated listing accepted."
+      },
+      {
+        "source": "b2spin",
+        "original_catalog_id": "b2spin",
+        "status": "TECHNICAL_PASS_REVIEW_REQUIRED",
+        "run": 48366464118,
+        "artifact": 16312968943,
+        "listed_api": 19,
+        "listed_extractor": 19,
+        "matched": 4,
+        "covered": 4,
+        "skipped_outside_geography": 2,
+        "attempted_details": 2,
+        "unverified_in_scope": 0,
+        "production_enabled": false,
+        "notes": "Complete listing agreement and current extractor passed. Employer-specific reuse permission for a public feed and final enrollment review pending; no claim of suitable or recent job."
+      }
+    ],
+    "coverage_added": 0
   }
 }
