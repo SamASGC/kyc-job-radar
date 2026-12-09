@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from live_e2e18_full import audit_one
 from amlradar.sources import Board
 
-BOARDS={"capimoney":"Capi Money","finary":"Finary","dourolabs.xyz":"Douro Labs"}
+BOARDS={"capimoney":"Capi Money","finary":"Finary","dourolabs.xyz":"Douro Labs","smarkets":"Smarkets"}
 ORIGINAL_IDS={"capimoney":"capimoney","finary":"finary","dourolabs.xyz":"dourolabs"}
 ALLOWED={"api.ashbyhq.com","jobs.ashbyhq.com"}
 UUID=re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}",re.I)
@@ -60,6 +60,10 @@ def source_row(slug):
     matches=[r for r in catalog if [str(x).casefold() for x in r.get("route",[])]==route]
     if len(matches)>1:raise ValueError("Duplicate original route")
     if len(matches)==1 and matches[0]["id"]==ORIGINAL_IDS[slug]:return matches[0]
+    if slug=="smarkets" and not matches:
+        if any("smarkets" in (str(r.get("id",""))+" "+str(r.get("name",""))).casefold() for r in catalog):
+            raise ValueError("Existing original employer identity requires review")
+        return {"id":"external-smarkets","name":"Smarkets","careers_url":"https://jobs.ashbyhq.com/smarkets","route":route}
     raise ValueError("Exact original source identity not proven")
 
 def main():
