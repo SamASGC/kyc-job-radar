@@ -13,6 +13,7 @@ SITES={
  "danske-bank":("ejqi.fa.ocs.oraclecloud.eu","CX_1001"),
  "csc":("hczw.fa.us2.oraclecloud.com","CX_1001"),
  "citco":("fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com","CX_1"),
+ "amex":("careers.americanexpress.com","CX_1"),
 }
 TITLE=re.compile(r"\b(?:aml|kyc|kyb|cdd|edd|compliance|sanctions?|financial crime|fraud|risk|due diligence|money laundering|screening|mlro|onboarding|investigations?|financial security|client acceptance|client lifecycle)\b",re.I)
 TOTAL=re.compile(r"(?:Job search results\s+([\d,]+)|([\d,]+)\s+Open Jobs)",re.I)
@@ -28,7 +29,8 @@ def declared_total(body):
 
 def job_identity(href,host,site):
     u=urlsplit(href)
-    m=re.fullmatch(r"/hcmUI/CandidateExperience/en/sites/"+re.escape(site)+r"/job/([0-9]+)/?",u.path)
+    prefix="/en/sites/" if host=="careers.americanexpress.com" else "/hcmUI/CandidateExperience/en/sites/"
+    m=re.fullmatch(re.escape(prefix)+re.escape(site)+r"/job/([0-9]+)/?",u.path)
     if u.scheme=="https" and u.netloc==host and m:return m[1]
     return None
 
@@ -45,7 +47,8 @@ def self_test():
 
 def run(source,prior_path,receipt):
     host,site=SITES[source]
-    root=f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}"
+    prefix="/en/sites/" if source=="amex" else "/hcmUI/CandidateExperience/en/sites/"
+    root=f"https://{host}{prefix}{site}"
     prior=load(prior_path);new={};save(receipt,new)
     result={"id":source,"verified":False,"status":"INCOMPLETE","declared_total":None,"listed":0,"audited":[],"listing_complete":False,"errors":[]}
     deadline=time.monotonic()+240
@@ -183,7 +186,7 @@ def run(source,prior_path,receipt):
             if len(all_rows)!=expected:raise ValueError("Declared count not covered")
             result["listing_complete"]=True
             result["listing_ids"]=sorted(all_rows)
-            result["listing_role_keys"]=sorted({listing_identity("external-danske-bank",r) for r in all_rows.values()})
+            result["listing_role_keys"]=sorted({listing_identity("external-"+source,r) for r in all_rows.values()})
             if len(result["listing_role_keys"])!=expected or "" in result["listing_role_keys"]:raise ValueError("Untrackable listing identities")
             relevant=[r for r in all_rows.values() if TITLE.search(r["title"]) or candidate(r)]
             result["relevant"]=len(relevant)
@@ -283,7 +286,7 @@ def run(source,prior_path,receipt):
     return result
 
 def main():
-    a=argparse.ArgumentParser();a.add_argument("--source",choices=["danske-bank"],required=True);a.add_argument("--prior",type=Path,required=True);a.add_argument("--receipt",type=Path,required=True);a.add_argument("--out",type=Path,required=True);args=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("--source",choices=list(SITES),required=True);a.add_argument("--prior",type=Path,required=True);a.add_argument("--receipt",type=Path,required=True);a.add_argument("--out",type=Path,required=True);args=a.parse_args()
     self_test()
     result=run(args.source,args.prior,args.receipt)
     args.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
