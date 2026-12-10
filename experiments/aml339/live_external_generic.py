@@ -148,7 +148,7 @@ def ashby_job_key(url,slug):
 
 def audit_ashby(row):
     # Explicit employer board, not arbitrary tenant discovery.
-    slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent","external-patrianna":"patrianna"}.get(row["id"])
+    slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent","external-patrianna":"patrianna","external-bjak":"bjakcareer"}.get(row["id"])
     if (not slug or row["careers_url"]!="https://jobs.ashbyhq.com/"+slug
         or row["route"]!=["ashby","api.ashbyhq.com",slug]):
         raise ValueError("Unreviewed external Ashby route")
@@ -175,6 +175,8 @@ def audit_ashby(row):
 # Explicit direct employer boards reviewed in the December scale wave.
 # Exact same-origin inventory, not merely a subset of visible links.
 SCALE_DIRECT={
+    "external-lidion-bank":("https://lidion-bank-p-l-c.talexio.com/",r"^/jobs/[0-9]+/[a-z0-9-]+/?$","careers at lidion"),
+    "external-mga":("https://mga.talexio.com/",r"^/jobs/[0-9]+/[a-z0-9-]+/?$","job opportunities"),
     "external-embat":("https://embat.factorial.com/",r"^/job_posting/[a-z0-9-]+-[0-9]+/?$","open positions"),
     "external-bitfinex":("https://careers.bitfinex.com/",r"^/o/[a-z0-9-]+/?$","jobs"),
     "external-high-roller":("https://highroller-careers.com/",r"^/o/[a-z0-9-]+/?$","open positions"),
@@ -229,6 +231,9 @@ def audit_exact_direct(row):
     if sid=="external-ganado":
         counts={int(m) for m in re.findall(r"\b([0-9]+)\s+current openings\b",visible)}
         if counts!={len(expected)}:raise ValueError("Ganado advertised inventory count disagrees with visible job links")
+    if sid in ("external-lidion-bank","external-mga"):
+        counts={int(m) for m in re.findall(r"\bview all ([0-9]+) jobs\b",visible)}
+        if counts!={len(expected)}:raise ValueError("Talexio advertised count disagrees with visible links")
     if any(not rp.can_fetch(ua,"https://"+host+k) for k in expected):raise PermissionError("Job detail disallowed by robots")
     original=Board.listing;previous=audit.candidate
     def checked(board):
@@ -245,7 +250,7 @@ def audit_exact_direct(row):
         # This small explicitly reviewed board uses generic link labels and
         # some neutral titles hide AML duties. Audit all listed details, within
         # the existing hard 25-role bound; the evaluator still decides fit.
-        if sid=="external-ganado":return True
+        if sid in ("external-ganado","external-lidion-bank","external-mga"):return True
         return candidate(job) or candidate({"title":re.sub(r"[-_/]+"," ",k)})
     Board.listing=checked;audit.candidate=select
     try:result=audit_one(row,minutes=4)
