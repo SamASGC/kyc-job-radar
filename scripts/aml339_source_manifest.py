@@ -43,7 +43,7 @@ REG100_LIVE = ("reg100-be-paynovate", "reg100-lu-pingpong-europe-s-a")
 QUARANTINABLE_CORE = ("payabl", "corpay")
 STRICT_CORE = tuple(sid for sid in CORE if sid not in QUARANTINABLE_CORE)
 from external_live_registry import ids as external_live_ids, MAX_DYNAMIC_SOURCES
-MAX_CONFIGURED_SOURCES = 350
+MAX_CONFIGURED_SOURCES = 400
 EXTERNAL50_LIVE = external_live_ids(catalog=False)
 CATALOG_LIVE = external_live_ids(catalog=True)
 DYNAMIC_LIVE = EXTERNAL50_LIVE + CATALOG_LIVE

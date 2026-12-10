@@ -24,5 +24,5 @@ class PrimaryWave5Tests(unittest.TestCase):
         self.assertIn("external-fyorin",OPTIONAL)
         research=json.loads(Path("experiments/aml339/primary_wave5_20261210.json").read_text())
         self.assertFalse(({r["id"] for r in research["external"]}-set(expected)) & set(registry))
-        self.assertLessEqual(len(CORE+OPTIONAL),350)
+        self.assertLessEqual(len(CORE+OPTIONAL),400)
         self.assertEqual(len(CORE+OPTIONAL),len(set(CORE+OPTIONAL)))
