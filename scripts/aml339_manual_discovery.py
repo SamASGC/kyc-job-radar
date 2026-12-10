@@ -388,7 +388,31 @@ def baker_tilly(page,stamp,detail):
         out.append(item)
     return out,len(links)
 
-PARSERS=(("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
+def hub88(page,stamp,detail):
+    """Observe only the explicitly reviewed screening-related Legal Assistant."""
+    url="https://hub88.io/careers/legal-assistant/"
+    p=CareerLinks();p.feed(page)
+    links=[label for href,label in p.links if urljoin(manual.SOURCE_URLS["Hub88"],href)==url]
+    if not links:return [],0
+    if not any(re.search(r"\blegal assistant\b",x,re.I) for x in links):raise ValueError("Role identity missing")
+    h=Headings();h.feed(detail(url))
+    roles=[r for r in h.rows if r["level"]=="h1" and r["title"]=="Legal Assistant"]
+    if len(roles)!=1:raise ValueError("Role identity mismatch")
+    body=" ".join(roles[0]["text"])
+    if re.search(r"\b(?:no longer accepting|position filled|applications closed|vacancy closed)\b",body,re.I):return [],1
+    if not re.search(r"\bLocation:\s*Malta\b",body,re.I):raise ValueError("Role geography not established")
+    match=re.search(r"Key Responsibilities\s+(.*?)\s+Key skills\s*&\s*experience:\s*(.*?)\s+To apply\b",body,re.I)
+    if not match:raise ValueError("Incomplete scoped role detail")
+    duties,req=match.groups()
+    if not all(re.search(x,duties,re.I) for x in (r"\bKYC\b",r"\bKYB\b",r"\bsanctions\b",r"\bPEP\b",r"\badverse media\b",r"\bscreening[s]?\b")):raise ValueError("No direct screening duties")
+    if incompatible("Legal Assistant",req):return [],1
+    if re.search(r"\b(?:mandatory|required|must have|must possess)\b[^.;]{0,80}\b(?:degree|qualification|certification)\b",req,re.I):return [],1
+    item=entry("Hub88","hub88-legal-assistant","Legal Assistant","Malta",url,stamp)
+    item["requirements_status"]="reviewed_with_gaps"
+    item["reason"]="Ficha oficial con KYC/KYB y screening directo de sanciones, PEP y adverse media. Comprobar formación, fecha original y candidatura por correo; no es una alerta reciente confirmada."
+    return [item],1
+
+PARSERS=(("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
     (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):
@@ -411,7 +435,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
         save_pauses(receipt,{})
         state={"attempted_at":stamp.isoformat()}
         try:
-            if employer in ("CoinGate","VCFC","Baker Tilly Malta") or employer in manual.TEAMTAILOR_SOURCES:
+            if employer in ("CoinGate","VCFC","Baker Tilly Malta","Hub88") or employer in manual.TEAMTAILOR_SOURCES:
                 found,listed=fetch_board(employer,prior,receipt,parser,stamp)
             else:
                 page=fetch_board(employer,prior,receipt)

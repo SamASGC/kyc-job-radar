@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-10",
+  "scope": "research decisions only; new identity not certified before catalog and registry comparison",
+  "reviews": [
+    {
+      "employer": "Betclic Group",
+      "decision": "candidate_primary",
+      "url": "https://betclic-group.breezy.hr/",
+      "reason": "64 distinct visible links at review; Malta operations; previous Fraud & Payments Analyst. Exact public board proof required."
+    },
+    {
+      "employer": "Hub88",
+      "decision": "candidate_manual",
+      "url": "https://hub88.io/careers/legal-assistant/",
+      "reason": "Legal Assistant Malta; KYC/KYB, sanctions, PEP, adverse media; email application; not verified recent."
+    },
+    {
+      "employer": "SOFTSWISS",
+      "decision": "hold_pagination",
+      "url": "https://careers.softswiss.com/vacancies/",
+      "reason": "35 declared roles; six per page; do not infer completeness from page one."
+    },
+    {
+      "employer": "CaixaBank Operational Services",
+      "decision": "hold_adapter_identity",
+      "url": "https://www.peoplexperiencehub.com/",
+      "reason": "TalentClue listing, group identity and complete inventory unproven."
+    },
+    {
+      "employer": "Uría Menéndez",
+      "decision": "hold_inventory",
+      "url": null,
+      "reason": "Prior UTT AI/AML analyst role in Spain; no verified complete official inventory."
+    },
+    {
+      "employer": "Garrigues",
+      "decision": "hold_provider",
+      "url": null,
+      "reason": "Workday route; preserve existing provider hold."
+    },
+    {
+      "employer": "Deloitte Spain",
+      "decision": "hold_inventory",
+      "url": null,
+      "reason": "Madrid specialist recruitment evidence from third-party index; no qualified official inventory."
+    },
+    {
+      "employer": "Monex",
+      "decision": "hold_provider",
+      "url": null,
+      "reason": "Previously reviewed Workday; no retry."
+    },
+    {
+      "employer": "EY Spain",
+      "decision": "hold_provider",
+      "url": null,
+      "reason": "Málaga postings indexed; SuccessFactors route previously held."
+    },
+    {
+      "employer": "Payfuture",
+      "decision": "hold_inventory",
+      "url": "https://www.payfuture.net/careers/",
+      "reason": "Earlier junior AML and onboarding roles; official full inventory not established."
+    },
+    {
+      "employer": "Erevna",
+      "decision": "hold_inventory",
+      "url": null,
+      "reason": "Indexed employer recruitment evidence; no established complete board."
+    },
+    {
+      "employer": "BankingLab",
+      "decision": "hold_group_overlap",
+      "url": null,
+      "reason": "Bankera group overlap; AML product-development role not equivalent to AML operations."
+    },
+    {
+      "employer": "AutoKYC",
+      "decision": "hold_group_overlap",
+      "url": null,
+      "reason": "Bankera group overlap; role/geography mismatch."
+    },
+    {
+      "employer": "SpectroCoin",
+      "decision": "hold_group_overlap",
+      "url": null,
+      "reason": "Bankera group overlap; no separate enrollment."
+    },
+    {
+      "employer": "FIAU Malta",
+      "decision": "hold_adapter",
+      "url": "https://fiaumalta.org/about-us/careers/vacancies/",
+      "reason": "PeopleHR cross-origin application; permit identifiers are not publication dates."
+    },
+    {
+      "employer": "SOTEC Consulting",
+      "decision": "hold_inventory",
+      "url": null,
+      "reason": "No complete official inventory proven; earlier review remains held."
+    },
+    {
+      "employer": "E-Play24",
+      "decision": "hold_inventory",
+      "url": null,
+      "reason": "Earlier archived recruitment, no current verified full inventory."
+    },
+    {
+      "employer": "Kaizen Gaming",
+      "decision": "hold_adapter",
+      "url": null,
+      "reason": "Earlier JavaScript inventory hold retained."
+    },
+    {
+      "employer": "SkillOnNet",
+      "decision": "hold_pagination",
+      "url": null,
+      "reason": "Earlier Teamtailor pagination hold; target geography not demonstrated."
+    },
+    {
+      "employer": "Smart Gaming",
+      "decision": "hold_requirements",
+      "url": null,
+      "reason": "Dutch language requirement in indexed recruitment."
+    },
+    {
+      "employer": "White Hat Gaming",
+      "decision": "hold_adapter",
+      "url": null,
+      "reason": "Rippling route not qualified; visible technical role only."
+    },
+    {
+      "employer": "Apcopay",
+      "decision": "hold_scope",
+      "url": null,
+      "reason": "Only senior technical listing found in review."
+    },
+    {
+      "employer": "Hili Ventures",
+      "decision": "hold_scope",
+      "url": null,
+      "reason": "Legal/compliance role, target AML operational scope not established."
+    },
+    {
+      "employer": "ARQ Group Malta",
+      "decision": "hold_identity_scope",
+      "url": "https://arqgroup.com/careers/",
+      "reason": "Disambiguate from ARQ fintech; no proven relevant current vacancy."
+    },
+    {
+      "employer": "Gaming1",
+      "decision": "hold_scope",
+      "url": null,
+      "reason": "Malta hub; no confirmed target role."
+    },
+    {
+      "employer": "Anyfin",
+      "decision": "hold_geography",
+      "url": null,
+      "reason": "Stockholm recruitment; no approved target geography."
+    },
+    {
+      "employer": "Tether",
+      "decision": "hold_group_overlap",
+      "url": null,
+      "reason": "Potential Bitfinex overlap; do not enroll without identity and target evidence."
+    }
+  ],
+  "results": {
+    "betclic": {
+      "status": "qualified_job_pending_admission",
+      "run": 48668450046,
+      "job": 149587754616,
+      "artifact": 16465299849,
+      "listed": 64,
+      "unverified_in_scope": 0,
+      "errors": 0,
+      "blocker": "Overall run failed in unrelated Hub88 job due to incorrect employer key. Admission gate requires successful entire run. No retry or gate bypass; new independent qualification needed at approved interval."
+    },
+    "hub88": {
+      "status": "qualified_scoped_manual",
+      "run": 48668638632,
+      "job": 149588416375,
+      "scoped_roles": 1,
+      "original_date": null,
+      "application_verified": false
+    }
+  }
+}
