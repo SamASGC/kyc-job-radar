@@ -1,0 +1,187 @@
+{
+  "schema": "aml339_primary_wave10_review_v1",
+  "reviewed_on": "2026-12-10",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-fair-play",
+      "name": "Fair Play Casino / FPO Gambling",
+      "aliases": [
+        "fair play casino",
+        "fair play online",
+        "fpo gambling",
+        "janshen hahnraths"
+      ],
+      "careers_url": "https://werkenbijfairplay.nl/",
+      "route": [
+        "site_jobs",
+        "werkenbijfairplay.nl",
+        "^/o/[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-risk-team-leader-at-fair-play-online-casino-3916751643",
+      "employer_reference": "https://werkenbijfairplay.nl/online-vacatures",
+      "decision": "audit",
+      "reason": "First-party Recruitee-powered site lists exactly five current jobs across Netherlands/Malta with stable /o/ links. Prior Malta AML & Risk Team Leader and Payments & Fraud Analyst evidence. Current Malta customer support job requires Dutch, no current suitable role asserted."
+    },
+    {
+      "id": "external-play-north",
+      "name": "Play North",
+      "careers_url": "https://playnorth.bamboohr.com/careers",
+      "hiring_reference": "https://www.unirecruit.mt/jobs/2077348",
+      "decision": "hold_bamboohr",
+      "reason": "Official ATS identified by employer-advertised KYC Agent and Compliance Officer; browser-visible board has no readable job inventory, date conflict across mirrors (Oct 9 vs Nov 26); no direct admission."
+    },
+    {
+      "id": "external-altenar",
+      "name": "Altenar",
+      "careers_url": "https://altenar.com/en-us/career/",
+      "hiring_reference": "https://www.unirecruit.mt/jobs/2077999",
+      "decision": "hold_bamboohr",
+      "reason": "BambooHR source reported by official advert mirror; current board completeness not independently verified, prior AML compliance hiring."
+    },
+    {
+      "id": "external-immense",
+      "name": "Immense / Videoslots",
+      "careers_url": "https://videoslots.bamboohr.com/careers",
+      "hiring_reference": "https://karriera.mt/jobs/9e925e480b45b79352ed2786/payments-and-risk-analyst-videoslots",
+      "decision": "hold_bamboohr",
+      "reason": "Prior official site HTTP 404; BambooHR detail is a different candidate channel, do not treat as complete or retry blocked site. Board has no readable lines."
+    },
+    {
+      "id": "external-truevo",
+      "name": "Truevo",
+      "careers_url": "https://truevo.com/careers/",
+      "hiring_reference": "https://jobs.evolc.com/job/truevo-internal-auditor-pqbmk",
+      "decision": "hold_bamboohr",
+      "reason": "Historical AML/TM and internal audit evidence; current BambooHR source claimed by third-party; exact first-party identity and listing completeness pending."
+    },
+    {
+      "id": "external-monemon",
+      "name": "Monemon",
+      "careers_url": null,
+      "hiring_reference": "https://www.cv.ee/en/vacancy/1683210/monemon-as/aml-and-customer-operations-lead",
+      "decision": "hold_inventory",
+      "reason": "Tallinn named AML operations lead with TM alerts and team supervision; official complete employer inventory not established."
+    },
+    {
+      "id": "external-crowdestate",
+      "name": "Crowdestate",
+      "careers_url": "https://crowdestate.eu/",
+      "hiring_reference": "https://ee.linkedin.com/jobs/view/risk-and-compliance-officer-at-crowdestate-4484348874",
+      "decision": "hold_inventory",
+      "reason": "Estonian provider shifted from investment crowdfunding to payment infrastructure; risk/compliance hiring evidence. Original old closure does not prove current entity closed. No complete source established."
+    },
+    {
+      "id": "external-panpay",
+      "name": "PanPay Europe",
+      "careers_url": null,
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/aml-specialist-at-%E6%B3%9B%E4%BB%98-panpay-4196251377",
+      "decision": "hold_inventory",
+      "reason": "Lithuania historical AML recruitment; verify active regulatory status and first-party careers inventory before admission."
+    },
+    {
+      "id": "external-champgroup",
+      "name": "ChampGroup",
+      "careers_url": "https://champgroup.com/job-openings/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/payment-and-fraud-analyst-casino-at-champgroup-4205699521",
+      "decision": "hold_inventory",
+      "reason": "Malta fraud analyst evidence. Corporate jobs page not retrievable in public search open; no stable complete listing."
+    },
+    {
+      "id": "external-citco",
+      "name": "Citco",
+      "careers_url": "https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1",
+      "hiring_reference": "https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/21251",
+      "decision": "hold_oracle",
+      "reason": "Madrid senior AML & corporate secretarial role with PEP/sanctions screening; dedicated Oracle tenant requires access/complete listing review."
+    },
+    {
+      "id": "external-hsbc-malta",
+      "name": "HSBC Malta",
+      "careers_url": "https://www.hsbc.com.mt/careers/hbmt/",
+      "hiring_reference": "https://www.hsbc.com.mt/careers/hbmt/",
+      "decision": "hold_inline",
+      "reason": "Official page lists CDD/KYC related duties and email application route; no stable individual requisition identities established."
+    },
+    {
+      "id": "external-lafinteca",
+      "name": "LaFinteca / Victo Postanova SL",
+      "careers_url": "https://victo-postanova-sl.jobs.personio.com/",
+      "hiring_reference": "https://victo-postanova-sl.jobs.personio.com/job/2877990?language=en",
+      "decision": "hold_geography",
+      "reason": "First-party AML/KYB role explicitly Barcelona and completed bachelor's degree. No suitable target-country role evidenced."
+    },
+    {
+      "id": "external-aion-unicredit",
+      "name": "UniCredit Poland / Aion",
+      "careers_url": "https://aionbank.jobs.personio.com/",
+      "hiring_reference": "https://aionbank.jobs.personio.com/job/2732429?language=en",
+      "decision": "hold_requirements",
+      "reason": "Official 2LoD TM role Warsaw, requires five years and Polish fluency; do not broaden geography just for title."
+    },
+    {
+      "id": "external-evoke",
+      "name": "Evoke",
+      "careers_url": "https://careers.evokeplc.com/en/jobs/",
+      "hiring_reference": "https://careers.evokeplc.com/en/jobs/42108/aml-officer/",
+      "decision": "hold_pagination_language",
+      "reason": "IT-ES-PT title misleading: official description requires native Italian or Portuguese, despite ES in title. Distinguish from ROW role. No complete pagination proof."
+    },
+    {
+      "id": "external-platin-gaming",
+      "name": "Platin Gaming",
+      "careers_url": "https://platingaming.com/careers/jobs",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-specialist-at-platin-gaming-ltd-4471340864",
+      "decision": "hold_dates",
+      "reason": "Corporate listing includes AML Specialist, but large catalogue with identical Oct 28 2025 dates, not evidence of fresh openings."
+    },
+    {
+      "id": "external-cla-malta",
+      "name": "CLA Malta",
+      "careers_url": "https://clamalta.com/vacancies/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-analyst-at-cla-malta-4020505065",
+      "decision": "hold_inventory",
+      "reason": "Historical practical screening, bachelor preferred rather than mandatory in cited older role; employer inventory and original date not established."
+    },
+    {
+      "id": "external-accelerate",
+      "name": "Accelerate Recruitment",
+      "careers_url": "https://accelerate.mt/compliance-jobs/",
+      "hiring_reference": "https://accelerate.mt/compliance-jobs/",
+      "decision": "complementary_candidate",
+      "reason": "Recruitment agency explicitly notes incomplete public vacancy list; only separate complementary review, never complete employer source."
+    },
+    {
+      "id": "convera",
+      "name": "Convera",
+      "careers_url": "https://job-boards.eu.greenhouse.io/convera",
+      "hiring_reference": "https://job-boards.eu.greenhouse.io/convera/jobs/5057074101",
+      "decision": "existing_primary_review",
+      "reason": "Official Compliance Operations Associate Vilnius; EU board contains role in a crawl yesterday, current official inventory differs by crawl; check actual production and history before any missed-alert claim."
+    },
+    {
+      "id": "external-vcfc",
+      "name": "VCFC",
+      "careers_url": "https://vcfc.recruitee.com/",
+      "hiring_reference": "https://vcfc.recruitee.com/o/transaction-monitoring-payments-analyst-3",
+      "decision": "existing_complementary",
+      "reason": "Already monitored separately; role has direct TM and alert investigation, no duplicate primary polling."
+    },
+    {
+      "id": "external-wittix",
+      "name": "Wittix",
+      "careers_url": null,
+      "hiring_reference": "https://www.fintechcareers.com/job/52182/aml-ctf-compliance-officer-vilnius-3/",
+      "decision": "hold_inventory",
+      "reason": "New hiring evidence, no verified current full official board; third-party date does not establish original publication."
+    },
+    {
+      "id": "external-moneybase",
+      "name": "Moneybase",
+      "careers_url": "https://moneybase.com/careers",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/anti-money-laundering-officer-at-moneybase-4495813003",
+      "decision": "hold_inventory",
+      "reason": "Day-to-day CDD, TM and sanctions screening in Malta; exact official complete job list still unproven."
+    }
+  ]
+}
