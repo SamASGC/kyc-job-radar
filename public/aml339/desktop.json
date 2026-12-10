@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-09T22:44:34+00:00",
+  "checked_at_utc": "2026-12-10T00:45:10+00:00",
   "sources_expected": 319,
-  "sources_complete": 262,
-  "roles_evaluated": 1008,
+  "sources_complete": 260,
+  "roles_evaluated": 1002,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -47,8 +47,8 @@
       "name": "swedbank",
       "status": "verified",
       "reason": null,
-      "listed": 61,
-      "relevant": 4
+      "listed": 59,
+      "relevant": 3
     },
     {
       "id": "luminor",
@@ -63,7 +63,7 @@
       "name": "n26",
       "status": "verified",
       "reason": null,
-      "listed": 25,
+      "listed": 27,
       "relevant": 5
     },
     {
@@ -125,10 +125,10 @@
     {
       "id": "payabl",
       "name": "payabl",
-      "status": "verified",
-      "reason": null,
-      "listed": 22,
-      "relevant": 2
+      "status": "failed",
+      "reason": "no_live_source_evidence",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "airwallex",
@@ -215,7 +215,7 @@
       "name": "convera",
       "status": "verified",
       "reason": null,
-      "listed": 55,
+      "listed": 54,
       "relevant": 7
     },
     {
@@ -637,10 +637,10 @@
     {
       "id": "bigbank",
       "name": "bigbank",
-      "status": "verified",
-      "reason": null,
-      "listed": 10,
-      "relevant": 2
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "lightspark",
@@ -727,7 +727,7 @@
       "name": "citadele-banka-lt",
       "status": "verified",
       "reason": null,
-      "listed": 3,
+      "listed": 2,
       "relevant": 0
     },
     {
@@ -879,7 +879,7 @@
       "name": "seb",
       "status": "verified",
       "reason": null,
-      "listed": 150,
+      "listed": 148,
       "relevant": 14
     },
     {
@@ -1447,7 +1447,7 @@
       "name": "external-bet365",
       "status": "verified",
       "reason": null,
-      "listed": 62,
+      "listed": 61,
       "relevant": 4
     },
     {
@@ -1511,7 +1511,7 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 125,
+      "listed": 117,
       "relevant": 18
     },
     {
@@ -1903,7 +1903,7 @@
       "name": "consensys",
       "status": "verified",
       "reason": null,
-      "listed": 11,
+      "listed": 10,
       "relevant": 2
     },
     {
@@ -1911,8 +1911,8 @@
       "name": "crypto-com",
       "status": "verified",
       "reason": null,
-      "listed": 103,
-      "relevant": 15
+      "listed": 102,
+      "relevant": 14
     },
     {
       "id": "deutsche-bank",
@@ -2119,7 +2119,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 410,
+      "listed": 412,
       "relevant": 8
     },
     {
@@ -2183,7 +2183,7 @@
       "name": "imc",
       "status": "verified",
       "reason": null,
-      "listed": 133,
+      "listed": 131,
       "relevant": 6
     },
     {
@@ -2327,7 +2327,7 @@
       "name": "ramp",
       "status": "verified",
       "reason": null,
-      "listed": 187,
+      "listed": 188,
       "relevant": 9
     },
     {
@@ -2343,7 +2343,7 @@
       "name": "stripe",
       "status": "verified",
       "reason": null,
-      "listed": 739,
+      "listed": 740,
       "relevant": 29
     },
     {
@@ -2686,7 +2686,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-09T22:35:42.981533+00:00",
+    "created_at": "2026-12-10T00:37:49.560836+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
