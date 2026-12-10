@@ -74,10 +74,16 @@ def triage(employer_id,role):
             and date_field in KNOWN_FIRST_POSTING and evidence.get("original_posting_date"):
         lane="confirmed_recent"
     elif (cls=="manual_review" and publication in ("undated","boundary")
-          or cls=="manual_review" and publication=="fresh" and date_field not in KNOWN_FIRST_POSTING):
+          or cls in ("manual_review","possible_match_confirmed_recent") and publication=="fresh" and date_field not in KNOWN_FIRST_POSTING):
         lane="promising_date_unconfirmed"
     else:
         return None,"not_eligible_for_either_lane"
+    # Fresh-looking dates from an unapproved field never become confirmed dates.
+    # A fully compatible role with that ambiguity belongs to the review lane,
+    # not the rejection bucket. All earlier evidence gates remain mandatory.
+    limitations=list(evidence.get("uncertainties") or [])
+    if lane=="promising_date_unconfirmed" and publication=="fresh" and date_field not in KNOWN_FIRST_POSTING:
+        limitations.append("Fecha original de publicación no acreditada; no es una novedad confirmada.")
     # Neither lane asserts training is offered or that employer will accept the applicant.
     return {
         "lane":lane,"employer_id":employer_id,"role_key":key(employer_id,role),
@@ -86,7 +92,7 @@ def triage(employer_id,role):
         "date_field":date_field,"original_date":evidence.get("original_posting_date"),
         "confirmed_job_duties":sorted(duties),"skills_mentioned":evidence.get("functions"),
         "application_route_checked":True,
-        "limitations":evidence.get("uncertainties") or [],
+        "limitations":list(dict.fromkeys(limitations)),
         "note":("Suiza: no se ha verificado elegibilidad laboral, permiso ni aceptación de la candidatura. "
                 if geo=="swiss_future" else "") +
                "El anuncio se ha analizado automáticamente; no confirma formación ni elegibilidad profesional."
