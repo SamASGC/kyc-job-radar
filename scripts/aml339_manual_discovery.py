@@ -273,7 +273,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
             entries.extend(found)
             state.update(state="listing_observed",listed=listed,leads=len(found))
         except HTTPError as exc:
-            state.update(state="access_review_required" if exc.code in (401,403) else "unavailable",
+            state.update(state="access_review_required" if exc.code in (401,403,410) else "unavailable",
                          reason="HTTP "+str(exc.code))
         except PausedHost:
             state.update(state="unavailable",reason="provider cooldown")
