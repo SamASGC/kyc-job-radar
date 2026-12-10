@@ -1,0 +1,210 @@
+{
+  "schema": "aml339_wave13_review_v1",
+  "reviewed_on": "2026-12-10",
+  "base_commit": "a52576c1029a430c95f86fb427357e29c45cefc3",
+  "notes": [
+    "Research only; new_review means not found in inspected prior research ledgers, not verified new employer or enrollment. Original 339 catalog duplicate proof still required before any primary admission.",
+    "No original publication date inferred from crawler date or closing date. No Workday, Workable, BambooHR, Bizneo or prior blocked-provider retries.",
+    "Baker Tilly prior primary qualification not overridden. Scoped complementary observer only, after isolated live and regression evidence. RSM offline proof does not authorize requests or primary admission."
+  ],
+  "reviews": [
+    {
+      "id": "external-baker-tilly-malta",
+      "name": "Baker Tilly Malta",
+      "review_type": "revisited",
+      "careers_url": "https://www.bakertilly.mt/careers/vacancies/",
+      "hiring_reference": "https://www.bakertilly.mt/careers/vacancies/customer-due-diligence-cdd-executive/",
+      "decision": "complementary_candidate",
+      "reason": "Ten visible links including two CDD roles; detail pages describe screening and English, Maltese optional. Email application and no original publication date. Isolated scoped observer only; prior primary audit disposition preserved. No primary count."
+    },
+    {
+      "id": "external-rsm-malta",
+      "name": "RSM Malta",
+      "review_type": "new_review",
+      "careers_url": "https://rsm-malta-careers.talexio.com/jobs",
+      "hiring_reference": "https://rsm-malta-careers.talexio.com/jobs/92103/due-diligence-specialist",
+      "decision": "hold_pagination",
+      "reason": "Talexio declares 1–10 of 15. Individual role has daily screening and transaction review, published 29 Sep 2026. No observed navigable next-page link; no complete inventory or direct application claim. Offline proof added; no live Talexio polling."
+    },
+    {
+      "id": "external-wh-partners",
+      "name": "WH Partners",
+      "review_type": "new_review",
+      "careers_url": "https://whpartners.eu/careers/job-openings/",
+      "hiring_reference": "https://whpartners.eu/career/junior-aml-analyst/?e-page-fc9fb12=5",
+      "decision": "hold_inventory",
+      "reason": "Older Junior AML Analyst detail exists but is not among five visible current openings. No current opening or complete pagination established."
+    },
+    {
+      "id": "external-mamo-tcv",
+      "name": "Mamo TCV",
+      "review_type": "new_review",
+      "careers_url": "https://mamotcv.com/careers/junior-corporate-administrator/",
+      "hiring_reference": "https://www.nextmove.mt/CKQDN55P2M/valletta-malta/full-time/junior-compliance-officer",
+      "decision": "hold_inventory",
+      "reason": "Named Junior Compliance Officer via secondary listing; official other corporate/admin posts include applications but exact current AML role and complete board not established."
+    },
+    {
+      "id": "external-csb-group",
+      "name": "CSB Group",
+      "review_type": "new_review",
+      "careers_url": "https://www.csbgroup.com/risk-compliance/regulatory-compliance/",
+      "hiring_reference": "https://www.nextmove.mt/CHG0NPRDGR/swatar-malta/full-time/compliance-support-officer",
+      "decision": "hold_requirements_inventory",
+      "reason": "Recent named secondary advert; requires general compliance and local residence/work eligibility evidence. Official service page is not a careers inventory."
+    },
+    {
+      "id": "external-camilleri-galea",
+      "name": "Camilleri Galea",
+      "review_type": "new_review",
+      "careers_url": "https://cg.com.mt/careers/",
+      "hiring_reference": "https://cg.com.mt/careers/",
+      "decision": "hold_inline",
+      "reason": "Official inline Compliance and Corporate Officer, no complete distinct requisition inventory or original date proof."
+    },
+    {
+      "id": "external-aegis",
+      "name": "Aegis Corporate Services",
+      "review_type": "new_review",
+      "careers_url": null,
+      "hiring_reference": "https://www.nextmove.mt/CHUQQSJSB3/malta/full-time/corporate-aml-administrator",
+      "decision": "hold_inventory",
+      "reason": "Named Corporate & AML Administrator on third-party board; no first-party complete inventory."
+    },
+    {
+      "id": "external-finanzi",
+      "name": "Finanzi",
+      "review_type": "new_review",
+      "careers_url": null,
+      "hiring_reference": "https://www.nextmove.mt/CRC8XT87HH/malta/full-time/mlro-compliance-advisor",
+      "decision": "hold_requirements_inventory",
+      "reason": "MLRO role requires five years and degree; no eligible target role or first-party inventory."
+    },
+    {
+      "id": "external-corrieri-cilia",
+      "name": "Corrieri Cilia",
+      "review_type": "new_review",
+      "careers_url": "https://corriericilia.com/about-us/team/leana-grech",
+      "hiring_reference": "https://www.nextmove.mt/CVVSXNL6PI/birkirkara-malta/full-time/compliance-officer-mlro",
+      "decision": "hold_requirements_inventory",
+      "reason": "Senior MLRO and team leadership; first-party staff profile not a vacancy list. No complete source."
+    },
+    {
+      "id": "external-lux-international",
+      "name": "Lux International Payment System",
+      "review_type": "new_review",
+      "careers_url": null,
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/aml-kyc-specialistas-%C4%97-at-lux-international-payment-system-4417209652",
+      "decision": "hold_inventory_language",
+      "reason": "Named Lithuanian-language historical advert. No first-party inventory or language eligibility established."
+    },
+    {
+      "id": "external-finco",
+      "name": "Finco Trust",
+      "review_type": "revisited",
+      "careers_url": "https://fincotrust.com/careers/",
+      "hiring_reference": "https://fincotrust.com/careers/compliance-officer/",
+      "decision": "hold_requirements",
+      "reason": "New visible official board shows four roles with 31 Dec closing dates, supersedes earlier expired listing observation but not evidence of publication. Compliance Officer requires five years, degree and MFSA PQ approval. No current eligible AML role."
+    },
+    {
+      "id": "external-valyuz",
+      "name": "Valyuz",
+      "review_type": "revisited",
+      "careers_url": null,
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/kyc-specialist-odd-onboarding-at-valyuz-4495482741",
+      "decision": "hold_prior_inventory",
+      "reason": "Named KYC ODD recruitment; prior zero first-party board remains held; no LinkedIn automation."
+    },
+    {
+      "id": "external-wittix",
+      "name": "Wittix",
+      "review_type": "revisited",
+      "careers_url": null,
+      "hiring_reference": "https://www.fintechcareers.com/jobs/?filter-location=vilnius",
+      "decision": "hold_inventory",
+      "reason": "Secondary hiring evidence, no complete official board established; preserve hold."
+    },
+    {
+      "id": "external-rizzo-farrugia",
+      "name": "Rizzo Farrugia",
+      "review_type": "revisited",
+      "careers_url": "https://rizzofarrugia.com/job-opportunities/",
+      "hiring_reference": "https://rizzofarrugia.com/job-opportunities/compliance-and-aml-executive/",
+      "decision": "hold_inventory",
+      "reason": "Official detail closes 31 Dec, no publication date or complete landing proof; prior hold preserved."
+    },
+    {
+      "id": "external-central-bank-malta",
+      "name": "Central Bank of Malta",
+      "review_type": "revisited",
+      "careers_url": "https://www.centralbankmalta.org/en/current_opportunities_vacancies",
+      "hiring_reference": "https://www.centralbankmalta.org/en/current_opportunities_vacancies",
+      "decision": "hold_inventory",
+      "reason": "Official page shows KYC/TM responsibilities; specific current requisition and application contract not independently qualified."
+    },
+    {
+      "id": "external-moneybase",
+      "name": "Moneybase",
+      "review_type": "revisited",
+      "careers_url": "https://moneybase.com/careers",
+      "hiring_reference": "https://fima.mt/careers/senior-aml-compliance-officer-moneybase",
+      "decision": "hold_inventory",
+      "reason": "Named senior AML screening recruitment in association listing; no full first-party board proof."
+    },
+    {
+      "id": "external-malta-meridian",
+      "name": "Malta Meridian",
+      "review_type": "revisited",
+      "careers_url": "https://www.maltameridian.com/careers",
+      "hiring_reference": "https://www.maltameridian.com/careers/compliance-officer",
+      "decision": "quarantine_identity",
+      "reason": "Existing unverified regulated identity hold remains; no polling or application recommendation."
+    },
+    {
+      "id": "external-vcfc",
+      "name": "Valletta Credit Finance",
+      "review_type": "revisited",
+      "careers_url": "https://vcfc.recruitee.com/",
+      "hiring_reference": "https://vcfc.recruitee.com/o/transaction-monitoring-payments-analyst-3",
+      "decision": "already_complementary",
+      "reason": "Official TM role and existing complementary source; no duplicate enrollment."
+    },
+    {
+      "id": "external-caml",
+      "name": "CAML",
+      "review_type": "revisited",
+      "careers_url": "https://www.caml.lt/career",
+      "hiring_reference": "https://www.caml.lt/career",
+      "decision": "already_complementary",
+      "reason": "Existing manual observer; inline roles, some Lithuanian or local experience requirements. No duplicate."
+    },
+    {
+      "id": "external-paystrax",
+      "name": "PAYSTRAX",
+      "review_type": "revisited",
+      "careers_url": "https://paystrax.com/career/",
+      "hiring_reference": "https://paystrax.com/career/",
+      "decision": "already_complementary",
+      "reason": "Official site links underwriting and ODD roles to LinkedIn; existing complementary source, no duplicate polling."
+    },
+    {
+      "id": "external-amex",
+      "name": "American Express",
+      "review_type": "revisited",
+      "careers_url": null,
+      "hiring_reference": "https://careers.americanexpress.com/en/sites/CX_1/job/26016453",
+      "decision": "hold_prior_access_failure",
+      "reason": "Indexed official Madrid role dated Dec 2; prior Oracle robots/access hold remains; no direct retry."
+    },
+    {
+      "id": "external-evoke",
+      "name": "Evoke",
+      "review_type": "revisited",
+      "careers_url": "https://careers.evokeplc.com/en/jobs/",
+      "hiring_reference": "https://careers.evokeplc.com/en/jobs/42052/cdd-officer/",
+      "decision": "hold_pagination",
+      "reason": "New indexed CDD role does not resolve prior pagination proof failure; no retry or date promotion."
+    }
+  ]
+}

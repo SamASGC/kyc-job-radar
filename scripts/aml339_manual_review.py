@@ -28,6 +28,7 @@ SOURCE_URLS={
     "VCFC":"https://vcfc.recruitee.com/",
     "Zerafa":"https://www.zerafa.com.mt/careers/",
     "GVZH":"https://gvzh.mt/careers-malta-legal-jobs/",
+    "Baker Tilly Malta":"https://www.bakertilly.mt/careers/vacancies/",
 }
 REQUIRED={"id","employer","title","location","source_url","review_url",
           "observed_at","requirements_status","reason"}
@@ -56,6 +57,7 @@ def employer_key(value):
     if key in ("italentplusagencia","italentplus"):return "italentplus"
     if key in ("jobmatchingpartneragencia","jobmatchingpartner"):return "jobmatchingpartner"
     if key in ("iute","iutegroup"):return "iutegroup"
+    if key in ("bakertillymalta","externalbakertillymalta"):return "bakertillymalta"
     return key
 
 def validate(entry):
@@ -70,7 +72,13 @@ def validate(entry):
     link=urlsplit(entry["review_url"])
     if entry["employer"] in TEAMTAILOR_SOURCES and entry["review_url"]==entry["source_url"]:
         raise ValueError("Individual Teamtailor job link required")
+    if entry["employer"]=="Baker Tilly Malta" and not (
+        link.scheme=="https" and link.netloc=="www.bakertilly.mt"
+        and re.fullmatch(r"/careers/vacancies/customer-due-diligence-cdd-(?:associate|executive)/",link.path)
+        and not link.query and not link.fragment):
+        raise ValueError("Individual reviewed Baker Tilly role required")
     if entry["review_url"]!=entry["source_url"] and not (
+        entry["employer"]=="Baker Tilly Malta") and not (
         entry["employer"]=="PAYSTRAX" and link.scheme=="https"
         and link.netloc=="www.linkedin.com" and LINKEDIN.fullmatch(link.path)
         and not link.query and not link.fragment) and not (

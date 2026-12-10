@@ -335,7 +335,60 @@ def inline_professional(page,stamp,employer):
 def inline_parser(employer):
     return lambda page,stamp:inline_professional(page,stamp,employer)
 
-PARSERS=(("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
+
+# Scoped professional-services observations only; never assert full inventory,
+# original date or an application that has been verified. A linked role must
+# still be present on the employer's listing on every refresh.
+BAKER_ROLES={
+    "customer-due-diligence-cdd-associate":"Customer Due Diligence (CDD) Associate",
+    "customer-due-diligence-cdd-executive":"Customer Due Diligence (CDD) Executive",
+}
+def baker_tilly(page,stamp,detail):
+    base=manual.SOURCE_URLS["Baker Tilly Malta"]
+    parser=CareerLinks();parser.feed(page)
+    if not re.search(r"\bVacancies\b"," ".join(parser.visible),re.I):
+        raise ValueError("Vacancies section missing")
+    if re.search(r"\b(?:load more|show more|next page|more vacancies)\b"," ".join(parser.visible),re.I):
+        raise ValueError("Unreviewed pagination")
+    links={}
+    for href,label in parser.links:
+        u=urlsplit(urljoin(base,href))
+        if u.scheme!="https" or u.netloc!="www.bakertilly.mt" or u.query or u.fragment:continue
+        match=re.fullmatch(r"/careers/vacancies/([a-z0-9-]+)/?",u.path)
+        if not match or match[1] not in BAKER_ROLES:continue
+        if not label:raise ValueError("Missing linked role label")
+        links[match[1]]="https://www.bakertilly.mt"+u.path.rstrip("/")+"/"
+    out=[]
+    for slug,url in sorted(links.items()):
+        title=BAKER_ROLES[slug]
+        p=Headings();p.feed(detail(url))
+        headings={r["title"] for r in p.rows if r["level"]=="h1"}
+        if headings!={title}:raise ValueError("Baker Tilly detail identity mismatch")
+        roles=[r for r in p.rows if r["title"].casefold()=="role responsibilities"]
+        req=[r for r in p.rows if r["title"].casefold()=="educational and skill requirements"]
+        loc=[r for r in p.rows if r["title"].casefold()=="job location"]
+        if len(roles)!=1 or len(req)!=1 or len(loc)!=1:raise ValueError("Incomplete role detail")
+        duties=" ".join(roles[0]["text"])
+        requirements="\n".join(req[0]["text"])
+        all_text=" ".join(r["title"]+" "+" ".join(r["text"]) for r in p.rows)
+        if re.search(r"\b(?:no longer accepting|position filled|applications closed|vacancy closed)\b",all_text,re.I):continue
+        if not re.search(r"\bscreening\b",duties,re.I) or not re.search(r"\bdue diligence\b",duties,re.I):
+            raise ValueError("No direct screening and CDD evidence")
+        if not re.search(r"\bMalta\b"," ".join(loc[0]["text"]),re.I):
+            raise ValueError("Role geography not established")
+        if not re.search(r"\bEnglish\b",requirements,re.I):raise ValueError("Role language evidence missing")
+        # Strip only the explicitly optional wording seen on these exact roles.
+        # All other language and experience barriers use the unchanged filter.
+        required=re.sub(r"\bproficiency in Maltese considered an asset\b","",requirements,flags=re.I)
+        if incompatible(title,required):continue
+        if re.search(r"\b(?:mandatory|required|must have|must possess)\b[^.;\n]{0,80}\b(?:degree|qualification|certification)\b",required,re.I):continue
+        item=entry("Baker Tilly Malta","bakertilly-malta-"+slug,title,"Malta",url,stamp)
+        item["requirements_status"]="reviewed_with_gaps"
+        item["reason"]="Ficha oficial con CDD y screening; comprobar requisitos de formación, fecha original y candidatura por correo. No es una alerta reciente confirmada."
+        out.append(item)
+    return out,len(links)
+
+PARSERS=(("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
     (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):
@@ -358,7 +411,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
         save_pauses(receipt,{})
         state={"attempted_at":stamp.isoformat()}
         try:
-            if employer in ("CoinGate","VCFC") or employer in manual.TEAMTAILOR_SOURCES:
+            if employer in ("CoinGate","VCFC","Baker Tilly Malta") or employer in manual.TEAMTAILOR_SOURCES:
                 found,listed=fetch_board(employer,prior,receipt,parser,stamp)
             else:
                 page=fetch_board(employer,prior,receipt)

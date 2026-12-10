@@ -1,0 +1,45 @@
+name: AML339 wave 13 professional-services qualification
+on:
+  push:
+    branches: [aml339/wave13-professional-services-20261210]
+    paths: [.github/workflows/aml339_wave13_professional_qualification.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Offline manual and pagination regression
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
+      - name: Isolated first-party Baker Tilly observation
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts import aml339_manual_discovery as d
+          from scripts import aml339_manual_review as m
+          prior=d.merge_pauses(d.load_pauses(Path("data/aml339_http_cooldowns.json")),[d.load_pauses(Path("data/aml339_manual_review_pauses.json"))],d.now())
+          receipt=Path("evidence/http_pause_baker_tilly.json")
+          d.save_pauses(receipt,{})
+          try:
+              stamp=d.now()
+              rows,n=d.fetch_board("Baker Tilly Malta",prior,receipt,d.baker_tilly,stamp)
+              m.select({"schema":"aml339_manual_review_input_v1","entries":rows},now=stamp)
+              result={"observed":True,"scoped_roles":n,"entries":rows}
+          except Exception as exc:
+              result={"observed":False,"error":type(exc).__name__+": "+str(exc)[:240]}
+          Path("evidence/wave13.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print("WAVE13_BAKER_TILLY",json.dumps(result,ensure_ascii=False),flush=True)
+          assert result["observed"] and result["scoped_roles"]==2 and len(result["entries"])==2,"Scoped role evidence not qualified"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave13-evidence
+          path: evidence/
+          retention-days: 30
