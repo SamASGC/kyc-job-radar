@@ -1,13 +1,13 @@
 {
-  "checked_at_utc": "2026-12-10T15:18:10+00:00",
-  "sources_complete": 277,
-  "source_count": 277,
-  "sources_expected": 335,
+  "checked_at_utc": "2026-12-10T15:37:11+00:00",
+  "sources_complete": 282,
+  "source_count": 282,
+  "sources_expected": 340,
   "catalog_live_expected": 137,
   "catalog_live_verified": 105,
   "external50_research_leads": 50,
-  "external50_live_expected": 51,
-  "external50_live_verified": 29,
+  "external50_live_expected": 56,
+  "external50_live_verified": 34,
   "growth50_expected": 50,
   "growth50_verified": 49,
   "reg100_research_leads": 100,
@@ -39,7 +39,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T15:09:01.759228+00:00",
+    "created_at": "2026-12-10T15:28:27.503418+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -164,7 +164,7 @@
       "western-union": "westernunion.wd5.myworkdayjobs.com"
     }
   },
-  "expanded_sources_complete": 261,
+  "expanded_sources_complete": 266,
   "missing_or_failed_expansion": {
     "aztec-group": "workday_scheduled_deferred",
     "remitly": "workday_scheduled_deferred",
@@ -223,20 +223,20 @@
     "loyens-loeff": "workday_scheduled_deferred",
     "fdj-united": "workday_scheduled_deferred"
   },
-  "roles_evaluated": 1074,
+  "roles_evaluated": 1097,
   "current_qualifying": 9,
   "quality_diagnostics": {
     "schema": "aml339_quality_diagnostics_v1",
-    "evaluated_rows": 1074,
+    "evaluated_rows": 1097,
     "qualified_rows_by_lane": {
       "promising_date_unconfirmed": 9
     },
     "rejected_rows_by_reason": {
-      "explicit_barrier": 869,
+      "explicit_barrier": 890,
       "no_incremental_aml_content": 46,
-      "target_functions_not_in_job_duties": 44,
-      "not_eligible_for_either_lane": 12,
-      "unconfirmed_or_outside_geography": 94
+      "target_functions_not_in_job_duties": 43,
+      "not_eligible_for_either_lane": 13,
+      "unconfirmed_or_outside_geography": 96
     },
     "fresh_untrusted_date_review_rows": 1,
     "fresh_known_date_uncertain_rejected_rows": 1
@@ -247,10 +247,10 @@
   },
   "new_counts": {
     "confirmed_recent": 0,
-    "promising_date_unconfirmed": 1
+    "promising_date_unconfirmed": 0
   },
   "novelty_guard_enabled": true,
-  "listing_ids_added_to_tracking_index_not_new_publications": 29,
+  "listing_ids_added_to_tracking_index_not_new_publications": 1802,
   "sources_previously_baselined": 335,
   "limitations": [
     "Source discovery does not imply all 50 regulated companies have viable official job boards",
