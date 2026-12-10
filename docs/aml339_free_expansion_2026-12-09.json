@@ -568,5 +568,94 @@
       }
     ],
     "notes": "Exact public ATS identity equality, original catalog IDs and unchanged eligibility, date, detail and novelty gates; zero unverified in-scope details among admitted sources. No suitable role claim. New production periodic publication not yet observed. Older unrelated enrollment canaries also triggered by registry change; wave3 failed on scheduled Workday deferral, no guard bypass; dedicated qualification, full regression and quality gates passed before merge. Future registry batches should avoid unnecessary historical canary reruns without weakening enrollment checks."
+  },
+  "primary_scale_confirmation_2026_12_10": {
+    "pr177": {
+      "configured": 330,
+      "verified_at_0219": 272,
+      "qualification_run": 48454084651,
+      "added": 8
+    },
+    "pr178": {
+      "configured": 335,
+      "qualification_run": 48455577038,
+      "added": 5,
+      "regression_tests": 207
+    },
+    "published": {
+      "checked_at_utc": "2026-12-10T02:30:12+00:00",
+      "configured": 335,
+      "verified": 276,
+      "roles_evaluated": 1069,
+      "all_five_new_sources_verified": true,
+      "workday_scheduled_deferred": 57,
+      "no_live_source_evidence": [
+        "payabl"
+      ],
+      "partial_or_failed_listing": [
+        "bigbank"
+      ]
+    },
+    "complementary": {
+      "listing_observed": 10,
+      "entries": 6,
+      "paymont": "access_review_required HTTP 410"
+    }
+  },
+  "oracle_pinpoint_research_2026_12_10": {
+    "budget_eur": 0,
+    "production_sources_added": 0,
+    "oracle": {
+      "run": 48456469304,
+      "branch": "aml339/oracle-recovery-wave-20261210",
+      "results": [
+        {
+          "id": "citco",
+          "status": "HOLD_ROBOTS_HTTP_404"
+        },
+        {
+          "id": "csc",
+          "status": "HOLD_ROBOTS_HTTP_404"
+        },
+        {
+          "id": "amex",
+          "status": "HOLD_ROBOTS_HTTP_302"
+        }
+      ],
+      "notes": "Qualification intentionally stopped before browser navigation because the new-source policy requires readable robots instructions without redirects. Not a claim that the career portals are closed or that HTTP 404 on robots is itself an access denial. No bypass or production promotion."
+    },
+    "pinpoint": {
+      "run": 48457110159,
+      "diagnostic_run": 48457217718,
+      "branch": "aml339/pinpoint-batch-20261210",
+      "provider_docs": "https://developers.pinpointhq.com/docs/jobs-json-endpoint",
+      "rss_docs": "https://help.pinpoint.support/en/articles/5878344-how-to-list-pinpoint-jobs-on-any-website",
+      "results": [
+        {
+          "id": "external-bdo-malta",
+          "json_postings": 18,
+          "rss_example": "/jobs/530846",
+          "json_example_id": "525366",
+          "status": "HOLD_UNRECONCILED_IDENTITIES"
+        },
+        {
+          "id": "external-gaming-innovation-group",
+          "json_postings": 17,
+          "rss_example": "/jobs/539364",
+          "status": "HOLD_UNRECONCILED_IDENTITIES"
+        },
+        {
+          "id": "external-anthesis",
+          "json_postings": 46,
+          "rss_example": "/jobs/398727",
+          "status": "HOLD_UNRECONCILED_IDENTITIES"
+        },
+        {
+          "id": "external-davies",
+          "status": "HOLD_RESPONSE_LIMIT_2MB"
+        }
+      ],
+      "notes": "Documented postings JSON supports multiple postings for each job; RSS numeric identifiers do not match JSON IDs. Never match by title alone, since multiple distinct postings can share titles. A rendered public board or employer-provided complete inventory mapping is required before primary enrollment. Prototype remains isolated, not production-tested. No further retry of oversized feed or Oracle robots failures."
+    }
   }
 }
