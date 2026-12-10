@@ -57,6 +57,32 @@ def run(source,prior_path,receipt):
     if paused(host):
         result["errors"].append("Provider cooldown active")
         return result
+    # New sites require an explicit readable robots policy; do not retry an
+    # access denial, guess a private endpoint or override a provider pause.
+    robots=None
+    if source!="danske-bank":
+        from urllib.robotparser import RobotFileParser
+        from urllib.request import build_opener,HTTPRedirectHandler,Request
+        from hourly_http_guard import Guard
+        class NoRedirect(HTTPRedirectHandler):
+            def redirect_request(self,*a,**kw):return None
+        try:
+            guard=Guard(prior,receipt,set())
+            opener=build_opener(NoRedirect())
+            req=Request("https://"+host+"/robots.txt",headers={"User-Agent":"AML339-source-audit/1.0"})
+            with guard.request(opener.open,req,timeout=12) as res:
+                raw=res.read(100001)
+            if len(raw)>100000 or not re.search(br"(?im)^\s*user-agent\s*:",raw):
+                raise ValueError("Unreadable robots policy")
+            robots=RobotFileParser();robots.parse(raw.decode("utf-8").splitlines())
+            ua="AML339-source-audit/1.0"
+            if not all(robots.can_fetch(agent,root+"/jobs") for agent in (ua,"*")):
+                raise PermissionError("Public list disallowed by robots")
+            if any(robots.crawl_delay(agent) or robots.request_rate(agent) for agent in (ua,"*")):
+                raise PermissionError("Robots pacing needs separate review")
+        except Exception as exc:
+            result["errors"].append(type(exc).__name__+": "+str(exc)[:180])
+            return result
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         ctx=browser.new_context(locale="en-US",service_workers="block")
@@ -70,6 +96,9 @@ def run(source,prior_path,receipt):
             # Public page rendering only. Block nonessential assets and all methods
             # other than GET/HEAD; never submit an application, form or tracking POST.
             if route.request.method not in ("GET","HEAD") or route.request.resource_type in ("image","media","font"):
+                route.abort()
+                return
+            if robots is not None and u.hostname==host and not all(robots.can_fetch(agent,route.request.url) for agent in ("AML339-source-audit/1.0","*")):
                 route.abort()
                 return
             if route.request.is_navigation_request() and u.hostname!=host:
