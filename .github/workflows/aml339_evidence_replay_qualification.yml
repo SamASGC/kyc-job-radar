@@ -1,0 +1,29 @@
+name: AML339 evidence replay qualification
+on:
+  push:
+    branches: [aml339/evidence-replay-20261210]
+    paths: [.github/workflows/aml339_evidence_replay_qualification.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48532209714
+          github-token: ${{ github.token }}
+          pattern: aml339-*
+          path: evidence
+      - run: python3 scripts/aml339_evidence_replay.py --root evidence --out replay-diagnostics.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-diagnostics
+          path: replay-diagnostics.json
+          retention-days: 7
