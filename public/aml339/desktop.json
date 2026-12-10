@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-10T19:19:32+00:00",
-  "sources_expected": 344,
-  "sources_complete": 286,
-  "roles_evaluated": 1114,
+  "checked_at_utc": "2026-12-10T19:43:53+00:00",
+  "sources_expected": 345,
+  "sources_complete": 284,
+  "roles_evaluated": 1104,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 526,
+      "listed": 527,
       "relevant": 56
     },
     {
@@ -967,7 +967,7 @@
       "name": "checkout-com",
       "status": "verified",
       "reason": null,
-      "listed": 159,
+      "listed": 158,
       "relevant": 20
     },
     {
@@ -1047,7 +1047,7 @@
       "name": "tide",
       "status": "verified",
       "reason": null,
-      "listed": 89,
+      "listed": 90,
       "relevant": 8
     },
     {
@@ -1125,10 +1125,10 @@
     {
       "id": "emi-zen-lt",
       "name": "emi-zen-lt",
-      "status": "verified",
-      "reason": null,
-      "listed": 19,
-      "relevant": 10
+      "status": "failed",
+      "reason": "unverified_in_scope_details",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "emi-andaria-mt",
@@ -1543,7 +1543,7 @@
       "name": "external-evolution",
       "status": "verified",
       "reason": null,
-      "listed": 282,
+      "listed": 283,
       "relevant": 5
     },
     {
@@ -1583,7 +1583,7 @@
       "name": "external-talan",
       "status": "verified",
       "reason": null,
-      "listed": 447,
+      "listed": 448,
       "relevant": 2
     },
     {
@@ -1665,6 +1665,14 @@
       "reason": null,
       "listed": 12,
       "relevant": 0
+    },
+    {
+      "id": "external-market-pay",
+      "name": "external-market-pay",
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "allica-bank",
@@ -1749,10 +1757,10 @@
     {
       "id": "creem",
       "name": "creem",
-      "status": "verified",
-      "reason": null,
-      "listed": 2,
-      "relevant": 0
+      "status": "failed",
+      "reason": "no_live_source_evidence",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "falconx",
@@ -2255,7 +2263,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 417,
+      "listed": 418,
       "relevant": 9
     },
     {
@@ -2479,7 +2487,7 @@
       "name": "stripe",
       "status": "verified",
       "reason": null,
-      "listed": 727,
+      "listed": 726,
       "relevant": 27
     },
     {
@@ -2904,7 +2912,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T19:09:53.907787+00:00",
+    "created_at": "2026-12-10T19:34:42.575931+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
