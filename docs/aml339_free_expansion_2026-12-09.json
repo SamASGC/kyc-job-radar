@@ -522,5 +522,51 @@
     ],
     "changes": "Recognize Education, Skills & Experience/Requirements and About You; mandatory MQF degrees, legal-profession titles, local experience and iGaming requirements; optional criteria retained; separate RSS and detail requirement checks; strict title match unchanged. First test run failed on MQF regex boundary and no live requests occurred; corrected before passing canary.",
     "limitations": "No new primary sources or alert history changes. First periodic execution and public publishing of new complementary sources not yet observed."
+  },
+  "primary_provider_batch_2026_12_10": {
+    "pr": 176,
+    "merge": "5a94307e438ddbd310b80b647a9e7566cb8a4ce8",
+    "inventory_run": 48451092419,
+    "canary_run": 48451340586,
+    "sporty_migration_run": 48451650724,
+    "regression_run": 48451784852,
+    "quality_gates_run": 48451784726,
+    "regression_tests_passed": 203,
+    "configured_before": 319,
+    "configured_after": 322,
+    "public_verified_at_previous_snapshot": 260,
+    "results": [
+      {
+        "id": "finary",
+        "listed": 6,
+        "relevant": 1,
+        "details_attempted": 0,
+        "excluded_geography": 1,
+        "status": "ENROLLED_PRIMARY"
+      },
+      {
+        "id": "dourolabs",
+        "listed": 3,
+        "relevant": 0,
+        "details_attempted": 0,
+        "status": "ENROLLED_PRIMARY"
+      },
+      {
+        "id": "rushstreetinteractive",
+        "listed": 20,
+        "relevant": 1,
+        "details_attempted": 1,
+        "status": "ENROLLED_PRIMARY"
+      },
+      {
+        "id": "sportygroup",
+        "status": "HOLD_INVENTORY_MISMATCH_AND_EU_DNS_FAILURE"
+      },
+      {
+        "id": "capimoney",
+        "status": "HOLD_HTTP_404"
+      }
+    ],
+    "notes": "Exact public ATS identity equality, original catalog IDs and unchanged eligibility, date, detail and novelty gates; zero unverified in-scope details among admitted sources. No suitable role claim. New production periodic publication not yet observed. Older unrelated enrollment canaries also triggered by registry change; wave3 failed on scheduled Workday deferral, no guard bypass; dedicated qualification, full regression and quality gates passed before merge. Future registry batches should avoid unnecessary historical canary reruns without weakening enrollment checks."
   }
 }
