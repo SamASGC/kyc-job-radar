@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-10T02:30:12+00:00",
+  "checked_at_utc": "2026-12-10T02:47:33+00:00",
   "sources_expected": 335,
-  "sources_complete": 276,
-  "roles_evaluated": 1069,
+  "sources_complete": 277,
+  "roles_evaluated": 1073,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 524,
+      "listed": 525,
       "relevant": 55
     },
     {
@@ -637,10 +637,10 @@
     {
       "id": "bigbank",
       "name": "bigbank",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 10,
+      "relevant": 2
     },
     {
       "id": "lightspark",
@@ -1095,7 +1095,7 @@
       "name": "flagright",
       "status": "verified",
       "reason": null,
-      "listed": 7,
+      "listed": 8,
       "relevant": 0
     },
     {
@@ -1528,7 +1528,7 @@
       "status": "verified",
       "reason": null,
       "listed": 7,
-      "relevant": 0
+      "relevant": 1
     },
     {
       "id": "external-entain",
@@ -1664,7 +1664,7 @@
       "status": "verified",
       "reason": null,
       "listed": 18,
-      "relevant": 3
+      "relevant": 4
     },
     {
       "id": "coinspaid",
@@ -2343,7 +2343,7 @@
       "name": "okx",
       "status": "verified",
       "reason": null,
-      "listed": 404,
+      "listed": 405,
       "relevant": 46
     },
     {
@@ -2407,7 +2407,7 @@
       "name": "stripe",
       "status": "verified",
       "reason": null,
-      "listed": 737,
+      "listed": 736,
       "relevant": 29
     },
     {
@@ -2808,13 +2808,31 @@
       "geography": "target",
       "first_seen": "2026-12-09T16:38:37+00:00",
       "new_in_scan": false
+    },
+    {
+      "role_key": "ba70d42c06775f78f682bb2c",
+      "employer_id": "wise",
+      "title": "Compliance Senior Specialist - FinCrime Operations",
+      "url": "https://jobs.smartrecruiters.com/Wise/744000165807808-compliance-senior-specialist-fincrime-operations",
+      "location": "Tallinn, , Estonia",
+      "lane": "promising_date_unconfirmed",
+      "original_date": "2026-12-07T17:23:47.095Z",
+      "confirmed_job_duties": [
+        "Financial crime investigations",
+        "PEP",
+        "SAR/STR",
+        "TM"
+      ],
+      "geography": "target",
+      "first_seen": "2026-12-10T02:47:33+00:00",
+      "new_in_scan": false
     }
   ],
   "workday_schedule": {
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T02:21:59.921549+00:00",
+    "created_at": "2026-12-10T02:39:37.405320+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
