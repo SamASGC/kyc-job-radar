@@ -1,0 +1,200 @@
+{
+  "schema": "aml339_primary_wave6_review_v1",
+  "reviewed_on": "2026-12-10",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-lidion-bank",
+      "name": "Lidion Bank",
+      "aliases": [
+        "Lidion Bank plc",
+        "AgriBank",
+        "AgriBank plc"
+      ],
+      "careers_url": "https://lidion-bank-p-l-c.talexio.com/",
+      "route": [
+        "site_jobs",
+        "lidion-bank-p-l-c.talexio.com",
+        "^/jobs/[0-9]+/[a-z0-9-]+/?$"
+      ],
+      "decision": "audit",
+      "reason": "Official bank links Talexio; home advertises exactly two visible jobs; previous onboarding role. Require advertised count, robots and independent listing equality.",
+      "reference": "https://www.lidionbank.com/"
+    },
+    {
+      "id": "external-mga",
+      "name": "Malta Gaming Authority",
+      "aliases": [
+        "MGA"
+      ],
+      "careers_url": "https://mga.talexio.com/",
+      "route": [
+        "site_jobs",
+        "mga.talexio.com",
+        "^/jobs/[0-9]+/[a-z0-9-]+/?$"
+      ],
+      "decision": "audit",
+      "reason": "Official regulator links Talexio; home advertises exactly two visible jobs; previously hired AML Officer. Open application is not a new job.",
+      "reference": "https://www.mga.org.mt/who-we-are/careers/"
+    },
+    {
+      "id": "external-bjak",
+      "name": "BJAK",
+      "aliases": [
+        "Bjakcareer",
+        "Doit Lithuania",
+        "Doit"
+      ],
+      "careers_url": "https://jobs.ashbyhq.com/bjakcareer",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "bjakcareer"
+      ],
+      "decision": "audit",
+      "reason": "Employer ATS advertises Lithuania AML/compliance director; potential future team growth. Exact duplicate and listing checks required.",
+      "reference": "https://jobs.ashbyhq.com/bjakcareer/1be7d89b-06ad-4289-8671-ae2b0b88d1ba"
+    },
+    {
+      "id": "external-rsm-malta",
+      "name": "RSM Malta",
+      "careers_url": "https://rsm-malta-careers.talexio.com/jobs",
+      "decision": "hold",
+      "reason": "Official RSM links board; 15 advertised jobs but only 10 visible on first page. Due Diligence Specialist published 29 September, not new. Pagination adapter required."
+    },
+    {
+      "id": "external-moneybase",
+      "name": "Moneybase / Calamatta Cuschieri",
+      "careers_url": "https://moneybase.com/careers",
+      "decision": "hold",
+      "reason": "AML hiring evidence; careers landing lacks established complete job inventory."
+    },
+    {
+      "id": "external-wh-partners",
+      "name": "WH Partners",
+      "careers_url": "https://whpartners.eu/careers/job-openings/",
+      "decision": "hold",
+      "reason": "Junior AML Analyst evidence on official site; filtered/paginated archive completeness not established."
+    },
+    {
+      "id": "external-mamo-tcv",
+      "name": "Mamo TCV Advocates",
+      "careers_url": "https://mamotcv.com/careers/",
+      "decision": "hold",
+      "reason": "Junior Compliance Officer on Jobsplus/EURES mirror; not on current visible official list. Direct inventory and link identities need review."
+    },
+    {
+      "id": "external-csb-group",
+      "name": "CSB Group",
+      "careers_url": "https://www.csbgroup.com/careers/",
+      "decision": "hold",
+      "reason": "AML support hiring evidence; load-more listing and email application routes need review."
+    },
+    {
+      "id": "external-finance-incorporated",
+      "name": "Finance Incorporated",
+      "careers_url": "https://newsite.financeincorp.com/careers/",
+      "decision": "hold",
+      "reason": "Regulated payments employer and ongoing client monitoring function; no usable job inventory established."
+    },
+    {
+      "id": "external-nextstep-solutions",
+      "name": "NextStep Solutions",
+      "careers_url": "https://nextstepsolutions.com.mt/careers/",
+      "decision": "hold",
+      "reason": "AML Analyst duties on inline careers page; contradictory no-vacancy text and email-only route."
+    },
+    {
+      "id": "external-european-merchant-bank",
+      "name": "European Merchant Bank",
+      "careers_url": "https://em.bank/career/",
+      "decision": "hold",
+      "reason": "Lithuania bank with previous TM hiring; official page shows no vacancies."
+    },
+    {
+      "id": "external-moasi",
+      "name": "MOASI",
+      "careers_url": "https://www.moasi.eu/career/",
+      "decision": "hold",
+      "reason": "AML hiring evidence; Lithuanian requirement and inline page; no stable complete listing."
+    },
+    {
+      "id": "external-trident-trust",
+      "name": "Trident Trust",
+      "careers_url": "https://www.tridenttrust.com/about-us/careers/current-vacancies",
+      "decision": "hold",
+      "reason": "Client acceptance and AML regulatory roles; embedded third-party feed, complete inventory not verified."
+    },
+    {
+      "id": "external-novum-bank",
+      "name": "Novum Bank",
+      "careers_url": "https://www.novumbankgroup.com/career",
+      "decision": "hold",
+      "reason": "Junior AML hiring evidence; BambooHR route not qualified."
+    },
+    {
+      "id": "external-platin-gaming",
+      "name": "Platin Gaming",
+      "careers_url": "https://platingaming.com/careers",
+      "decision": "hold",
+      "reason": "AML/KYC/fraud titles but old uniform dates; genuine current inventory not established."
+    },
+    {
+      "id": "external-camilleri-galea",
+      "name": "Camilleri Galea",
+      "careers_url": "https://cg.com.mt/careers/",
+      "decision": "hold",
+      "reason": "Compliance/AML duties; inline/email route not qualified."
+    },
+    {
+      "id": "external-corrieri-cilia",
+      "name": "Corrieri Cilia",
+      "decision": "hold",
+      "reason": "Named MLRO recruitment via NextMove; official job inventory not identified."
+    },
+    {
+      "id": "external-finanzi",
+      "name": "Finanzi",
+      "decision": "hold",
+      "reason": "Named MLRO hiring evidence; official inventory not identified."
+    },
+    {
+      "id": "external-lifestar",
+      "name": "LifeStar Insurance",
+      "decision": "hold",
+      "reason": "MLRO recruitment evidence; official inventory not qualified."
+    },
+    {
+      "id": "external-citco",
+      "name": "Citco",
+      "decision": "hold",
+      "reason": "Madrid AML/CDD roles; Oracle route not approved and potential catalog overlap."
+    },
+    {
+      "id": "external-monex",
+      "name": "Monex Europe",
+      "decision": "hold",
+      "reason": "Madrid compliance hiring; Workday suspended, no direct polling."
+    },
+    {
+      "id": "external-mandaris",
+      "name": "Mandaris",
+      "decision": "hold",
+      "reason": "Historical Malta MLRO and onboarding/ongoing review duties; official inventory not established."
+    },
+    {
+      "id": "external-malta-meridian",
+      "name": "Malta Meridian",
+      "careers_url": "https://www.maltameridian.com/careers/compliance-officer",
+      "decision": "hold",
+      "reason": "Quarantine: legal employer identity not independently established; do not apply or poll."
+    },
+    {
+      "id": "external-go-malta",
+      "name": "GO Malta",
+      "careers_url": "https://go.talexio.com/",
+      "decision": "hold",
+      "reason": "Fraud/revenue assurance rather than core AML; advertised role requires Maltese; lower priority."
+    }
+  ]
+}
