@@ -93,3 +93,16 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(manual.validate(row),NOW)
         for link in ("https://coingate.com.example/career/kyc-analyst","https://coingate.com/career/kyc-analyst?next=1","https://www.linkedin.com/jobs/view/123/"):
             with self.assertRaises(ValueError):manual.validate(dict(row,review_url=link))
+
+    @patch.object(discovery,"PARSERS",(("Paymont",discovery.paymont),))
+    def test_removed_portal_requires_access_review_and_never_retries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);source=root/"input.json";shared=root/"shared.json";local=root/"local.json"
+            source.write_text(json.dumps({"schema":"aml339_manual_review_input_v1","entries":[]}))
+            shared.write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":{}}))
+            with patch.object(discovery,"now",return_value=NOW),patch.object(discovery,"fetch_board",side_effect=HTTPError("https://www.paymont.eu/career/",410,"Gone",{},None)):
+                result=discovery.refresh(source,shared,local)
+            self.assertEqual(result["source_status"]["Paymont"]["state"],"access_review_required")
+            with patch.object(discovery,"now",return_value=NOW+dt.timedelta(days=3)),patch.object(discovery,"fetch_board",side_effect=AssertionError("Must not fetch again")):
+                later=discovery.refresh(source,shared,local)
+            self.assertEqual(later["source_status"]["Paymont"],result["source_status"]["Paymont"])
