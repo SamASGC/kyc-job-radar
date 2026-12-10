@@ -288,7 +288,7 @@ def inline_professional(page,stamp,employer):
     inference; the listing itself is the manual review URL.
     """
     config={
-        "Zerafa":("h2","Client Services Executive",("Junior Lawyer","Law Students / Summer Interns"),"Valletta, Malta"),
+        "Zerafa":("h2","Client Services Executive",("Junior Lawyer","Law Students / Summer Interns"),"Malta"),
         "GVZH":("h2","Compliance Administrator | Malta",("Corporate Services Executive | Malta",),"Malta"),
     }
     level,title,ends,loc=config[employer]
@@ -320,9 +320,13 @@ def inline_professional(page,stamp,employer):
     if employer=="Zerafa":
         if not re.search(r"\bMalta Business Registry\b",text,re.I) or not re.search(r"\bValletta\b"," ".join(" ".join(row["text"]) for row in p.rows),re.I):
             raise ValueError("Local employer and role geography not established")
-        note="Funciones explícitas de investigación de coincidencias de sanciones/adverse media y CDD corporativo; confirmar sede, proporción de tareas y fecha original. La titulación aparece como ventaja, no como requisito absoluto en la ficha observada."
+        if not re.search(r"\bsanctions screening\b",text,re.I) or not re.search(r"\badverse media\b",text,re.I):
+            raise ValueError("Specific screening duties no longer established")
+        note="Funciones explícitas de investigación de coincidencias de sanciones/adverse media y CDD corporativo; confirmar sede, proporción de tareas, requisitos y fecha original."
     else:
-        note="Funciones de screening, revisión de SoF/SoW y CDD junto a tareas administrativas; comprobar peso real, experiencia exigida, fecha original y vía de candidatura."
+        if not re.search(r"\bsource of (?:wealth|funds)\b|\bSo[FW]\b",text,re.I):
+            raise ValueError("Source-of-funds/wealth duty no longer established")
+        note="Funciones de screening y revisión de origen de fondos/patrimonio junto a tareas administrativas; comprobar peso real, experiencia exigida, fecha original y vía de candidatura."
     item=entry(employer,manual.normalize(employer)+"-"+manual.normalize(title),title,loc,manual.SOURCE_URLS[employer],stamp)
     item["requirements_status"]="reviewed_with_gaps"
     item["reason"]=note

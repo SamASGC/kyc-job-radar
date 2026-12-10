@@ -4,7 +4,7 @@ from scripts.aml339_manual_discovery import inline_professional
 from scripts import aml339_manual_review as manual
 
 NOW=dt.datetime(2026,12,10,tzinfo=dt.timezone.utc)
-ZER="<h1>Careers</h1><h2>Client Services Executive</h2><p>CDD AML and investigating hits from sanctions screening. Malta Business Registry.</p><p>Required Qualifications and Experience</p><p>Excellent English. Degree advantageous.</p><h2>Junior Lawyer</h2><h5>Contact Us</h5><p>Valletta, Malta</p>"
+ZER="<h1>Careers</h1><h2>Client Services Executive</h2><p>CDD AML and investigating hits from sanctions screening and adverse media. Malta Business Registry.</p><p>Required Qualifications and Experience</p><p>Excellent English. Degree advantageous.</p><h2>Junior Lawyer</h2><h5>Contact Us</h5><p>Valletta, Malta</p>"
 GVZH="<h2>Compliance Administrator | Malta</h2><h3>Job duties</h3><p>Carrying out screening on clients, CDD and SoF.</p><h3>Qualifications and Experience</h3><p>Previous experience. English.</p><h2>Corporate Services Executive | Malta</h2>"
 
 class InlineProfessionalTests(unittest.TestCase):
@@ -12,7 +12,7 @@ class InlineProfessionalTests(unittest.TestCase):
         rows,n=inline_professional(ZER,NOW,"Zerafa")
         self.assertEqual(n,1)
         self.assertEqual(len(rows),1)
-        self.assertEqual(rows[0]["location"],"Valletta, Malta")
+        self.assertEqual(rows[0]["location"],"Malta")
         payload=manual.select({"schema":"aml339_manual_review_input_v1","entries":rows},now=NOW)
         self.assertFalse(payload["entries"][0]["application_verified"])
         self.assertIsNone(payload["entries"][0]["original_date"])
