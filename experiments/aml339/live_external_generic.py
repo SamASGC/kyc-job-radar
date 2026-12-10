@@ -295,7 +295,9 @@ def pinpoint_rows(payload,rss,host):
             m=re.fullmatch(r"/(?:[a-z]{2}/)?jobs/([0-9]+)/?",u.path)
             ids=numeric.get(m[1],[]) if m and u.scheme=="https" and u.netloc==host and not u.query and not u.fragment else []
             k=ids[0] if len(ids)==1 else None
-        if k not in rows or k in seen:raise ValueError("RSS identity mismatch or duplicate")
+        if k not in rows or k in seen:
+            print("PINPOINT_IDENTITY_DIAGNOSTIC",json.dumps({"host":host,"rss_path":urlsplit(href).path,"rss_host":urlsplit(href).netloc,"rss_query_names":[x.split("=",1)[0] for x in urlsplit(href).query.split("&") if x],"rss_title":title[:120],"json_examples":[{"path":urlsplit(j["url"]).path,"id":j["pinpoint_id"],"title":j["title"][:120]} for j in list(rows.values())[:6]],"json_count":len(rows),"seen_count":len(seen),"duplicate":k in seen}),flush=True)
+            raise ValueError("RSS identity mismatch or duplicate")
         job=rows[k]
         if norm(title) not in (norm(job["title"]),norm(job["title"]+" - "+job["location"])):
             raise ValueError("RSS title mismatch")
