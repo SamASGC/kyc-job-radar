@@ -176,10 +176,7 @@ def audit_ashby(row):
 # Exact same-origin inventory, not merely a subset of visible links.
 SCALE_DIRECT={
     "external-high-roller":("https://highroller-careers.com/",r"^/o/[a-z0-9-]+/?$","open positions"),
-    "external-immense-group":("https://www.immensegroup.com/careers/positions/",r"^/careers/positions/[0-9]+-[a-z0-9-]+/?$","payments and risk"),
     "external-greentube":("https://careers.greentube.com/",r"^/[^/]+-eng-j[0-9]+\.html$","job offers"),
-    "external-sms-group-mt":("https://sms.com.mt/careers/",r"^/careers/[a-z0-9-]+/?$","job opportunities"),
-    "external-baker-tilly-malta":("https://www.bakertilly.mt/careers/vacancies/",r"^/careers/vacancies/[a-z0-9-]+/?$","vacancies"),
 }
 def positive_inventory(result,expected):
     n=result.get("total_listed")
