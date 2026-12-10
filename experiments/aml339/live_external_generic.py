@@ -246,7 +246,169 @@ def audit_exact_direct(row):
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
 
+
+# Official documented public Pinpoint feeds (all postings, not deprecated jobs.json).
+PINPOINT_BOARDS={
+    "external-bdo-malta":("bdo-malta.pinpointhq.com","BDO Malta"),
+    "external-gaming-innovation-group":("gig.pinpointhq.com","Gaming Innovation Group"),
+    "external-davies":("davies.pinpointhq.com","Davies"),
+    "external-anthesis":("anthesisgroup.pinpointhq.com","Anthesis Group"),
+}
+def pinpoint_key(url,host):
+    u=urlsplit(str(url or ""))
+    m=re.fullmatch(r"/(?:[a-z]{2}(?:-[A-Za-z]{2})?/)?postings/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})/?",u.path,re.I)
+    return m[1].lower() if u.scheme=="https" and u.netloc==host and m and not u.query and not u.fragment else None
+
+def pinpoint_rows(payload,rss,host):
+    import xml.etree.ElementTree as ET
+    from amlradar.model import plain
+    def norm(s):return " ".join(plain(str(s or "")).split()).casefold()
+    if not isinstance(payload,dict) or not isinstance(payload.get("data"),list) or not 0<len(payload["data"])<=300:
+        raise ValueError("Invalid or oversized Pinpoint posting inventory")
+    if payload.get("next") or (isinstance(payload.get("links"),dict) and payload["links"].get("next")):
+        raise ValueError("Unexpected pagination")
+    rows={};numeric={}
+    for x in payload["data"]:
+        if not isinstance(x,dict):raise ValueError("Malformed posting")
+        k=pinpoint_key(x.get("url"),host);ident=str(x.get("id",""))
+        title=str(x.get("title","")).strip();loc=x.get("location")
+        if not k or k in rows or not ident or not title or not isinstance(loc,dict) or not str(loc.get("name","")).strip():
+            raise ValueError("Untrackable or duplicate Pinpoint posting")
+        if x.get("path")!=urlsplit(x["url"]).path:raise ValueError("Posting path mismatch")
+        if not isinstance(x.get("description"),str) or not x["description"].strip():raise ValueError("Missing description")
+        if any(x.get(f) is not None and not isinstance(x[f],str) for f in ("key_responsibilities","skills_knowledge_expertise")):
+            raise ValueError("Invalid posting sections")
+        body=x["description"]
+        if x.get("key_responsibilities"):body+="\n<h2>Key Responsibilities</h2>\n"+x["key_responsibilities"]
+        if x.get("skills_knowledge_expertise"):body+="\n<h2>Requirements</h2>\n"+x["skills_knowledge_expertise"]
+        rows[k]={"title":title,"url":x["url"],"location":str(loc["name"]).strip(),"description":body,"pinpoint_id":ident}
+        numeric.setdefault(ident,[]).append(k)
+    if re.search(r"<!\s*(?:DOCTYPE|ENTITY)",rss,re.I):raise ValueError("Unsafe RSS")
+    root=ET.fromstring(rss)
+    if root.tag!="rss":raise ValueError("Not RSS")
+    seen=set()
+    for item in root.findall("./channel/item"):
+        href=(item.findtext("link") or "").strip();title=(item.findtext("title") or "").strip()
+        k=pinpoint_key(href,host)
+        if not k:
+            u=urlsplit(href)
+            m=re.fullmatch(r"/(?:[a-z]{2}/)?jobs/([0-9]+)/?",u.path)
+            ids=numeric.get(m[1],[]) if m and u.scheme=="https" and u.netloc==host and not u.query and not u.fragment else []
+            k=ids[0] if len(ids)==1 else None
+        if k not in rows or k in seen:raise ValueError("RSS identity mismatch or duplicate")
+        job=rows[k]
+        if norm(title) not in (norm(job["title"]),norm(job["title"]+" - "+job["location"])):
+            raise ValueError("RSS title mismatch")
+        seen.add(k)
+    if seen!=set(rows):raise ValueError("RSS and JSON posting inventories differ")
+    return rows
+
+def audit_pinpoint(row):
+    from urllib.request import Request,build_opener,HTTPRedirectHandler
+    from urllib.robotparser import RobotFileParser
+    from html.parser import HTMLParser
+    import time
+    from amlradar.model import plain
+    from quality_audit import evaluate,role_geography,prioritize
+    from two_lane_alert_preview import listing_identity
+    sid=row["id"];host,name=PINPOINT_BOARDS[sid]
+    root="https://"+host
+    if row["name"]!=name or row["careers_url"]!=root+"/jobs" or row["route"]!=["pinpoint_public",host,"postings.json"]:
+        raise ValueError("Unreviewed Pinpoint route")
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self,*a,**kw):return None
+    opener=build_opener(NoRedirect())
+    last=None;robots=None;interval=1.0;deadline=time.monotonic()+240
+    def fetch(url):
+        nonlocal last
+        u=urlsplit(url)
+        if u.scheme!="https" or u.netloc!=host or u.query or u.fragment:raise ValueError("Unreviewed URL")
+        if robots is not None and not all(robots.can_fetch(agent,url) for agent in ("AML339-source-audit/1.0","*")):
+            raise PermissionError("Robots disallows "+u.path)
+        if last is not None:time.sleep(max(0,interval-(time.monotonic()-last)))
+        if time.monotonic()>deadline:raise TimeoutError("Source read budget")
+        last=time.monotonic()
+        with opener.open(Request(url,headers={"User-Agent":"AML339-source-audit/1.0","Accept":"text/html, application/json, application/rss+xml, application/xml, text/plain"}),timeout=12) as res:
+            raw=res.read(2_000_001)
+        if len(raw)>2_000_000:raise ValueError("Response exceeds read budget")
+        return raw.decode("utf-8")
+    raw=fetch(root+"/robots.txt")
+    if not re.search(r"(?im)^\s*user-agent\s*:",raw):raise ValueError("No readable robots directives")
+    robots=RobotFileParser();robots.parse(raw.splitlines())
+    for agent in ("AML339-source-audit/1.0","*"):
+        rate=robots.request_rate(agent)
+        interval=max(interval,robots.crawl_delay(agent) or 1,rate.seconds/rate.requests if rate else 1)
+    if interval>10:raise ValueError("Robots pacing exceeds bounded audit")
+    rows=pinpoint_rows(json.loads(fetch(root+"/postings.json")),fetch(root+"/jobs.rss"),host)
+    class Page(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True);self.h1=[];self.inh=False;self.links=[];self.form=None;self.forms=[];self.label=None;self.visible=[];self.hidden=0
+        def handle_starttag(self,t,attrs):
+            a=dict(attrs)
+            if t in ("script","style","template"):self.hidden+=1
+            if self.hidden:return
+            if t=="h1":self.inh=True
+            if t=="a" and a.get("href") and "hidden" not in a and a.get("aria-disabled")!="true":self.label=[a["href"],[]]
+            if t=="form":self.form={"action":a.get("action",""),"method":a.get("method","").lower(),"fields":[]}
+            if self.form is not None and t in ("input","textarea","select") and "disabled" not in a:
+                self.form["fields"].append((a.get("name",""),a.get("type","").lower()))
+        def handle_endtag(self,t):
+            if t in ("script","style","template"):self.hidden=max(0,self.hidden-1);return
+            if self.hidden:return
+            if t=="h1":self.inh=False
+            if t=="a" and self.label:self.links.append((self.label[0]," ".join(self.label[1]).strip()));self.label=None
+            if t=="form" and self.form is not None:self.forms.append(self.form);self.form=None
+        def handle_data(self,d):
+            if self.hidden:return
+            self.visible.append(d)
+            if self.inh:self.h1.append(d)
+            if self.label:self.label[1].append(d)
+    def norm(s):return " ".join(plain(str(s or "")).split()).casefold()
+    def verify(job):
+        url=job["url"];path=urlsplit(url).path.rstrip("/")
+        p=Page();p.feed(fetch(url));body=norm(" ".join(p.visible))
+        if norm(" ".join(p.h1))!=norm(job["title"]) or norm(job["location"]) not in body:
+            raise ValueError("Posting title/location not confirmed")
+        if re.search(r"no longer accepting applications|job is no longer available|position has been filled",body):raise ValueError("Closed posting")
+        app=root+path+"/applications/new"
+        if not any(urljoin(url,h)==app and re.search(r"\bapply(?: now)?\b",label,re.I) for h,label in p.links):
+            raise ValueError("Same-posting apply link unavailable")
+        form=Page();form.feed(fetch(app))
+        def actual(f):
+            a=urlsplit(urljoin(app,f["action"]))
+            # A POST form is merely inspected; no data is entered or submitted.
+            if a.scheme!="https" or a.netloc!=host or f["method"]!="post" or a.path.rstrip("/")!=path+"/applications":return False
+            fields=[(n.casefold(),t) for n,t in f["fields"]]
+            return any("email" in n or t=="email" for n,t in fields) and any("first_name" in n or "firstname" in n for n,t in fields)
+        if not any(actual(f) for f in form.forms):raise ValueError("Individual application form not confirmed")
+        job["apply_url"]=app
+    result={"source_id":sid,"employer":name,"state":"listing_extracted","list_complete":True,
+        "total_listed":len(rows),"relevant_leads":0,"audited_offset":0,"audited":[],"warnings":[],"errors":[],
+        "skipped_details_outside_geo":0,"attempted_in_scope_details":0,"skipped_application_after_detail_geo":0,
+        "unverified_in_scope":0,"listing_role_keys":sorted({listing_identity(sid,j) for j in rows.values()}),
+        "listing_untrackable_count":0}
+    selected=sorted((j for j in rows.values() if candidate(j)),key=prioritize);result["relevant_leads"]=len(selected)
+    for job in selected:
+        geo=role_geography(job["location"]);verified=False;err=""
+        if geo in ("outside_scope","excluded_barcelona"):
+            result["skipped_details_outside_geo"]+=1;err="LOCATION_OUTSIDE_SCOPE: detail not fetched"
+        else:
+            result["attempted_in_scope_details"]+=1
+            try:verify(job);verified=True
+            except Exception as exc:
+                result["unverified_in_scope"]+=1;err=type(exc).__name__+": "+str(exc)[:180]
+        result["audited"].append({"title":job["title"],"url":job["url"],"apply_url":job.get("apply_url") if verified else None,
+            "location":job["location"],"hiring_organization":"","description_length":len(plain(job["description"])),
+            "verification_error":err,"detail_skipped_outside_geo":geo in ("outside_scope","excluded_barcelona"),
+            "application_skipped_after_detail_geo":False,"evaluation":evaluate(job,verified)})
+        if result["unverified_in_scope"]:break
+    ok=positive_inventory(result,rows) and "" not in result["listing_role_keys"]
+    if not ok:result.update(state="listing_failed",list_complete=False)
+    return result,ok
+
+
 def audit_config(row):
+    if row.get('id') in PINPOINT_BOARDS:return audit_pinpoint(row)
     if row.get("id") in SCALE_DIRECT:
         return audit_exact_direct(row)
     if row.get("route",[None])[0]=="ashby":
