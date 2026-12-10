@@ -81,6 +81,17 @@ def sections(description):
         parsed.append((mode,line))
     return parsed
 
+# An explicit country-only list is a set of advertised alternatives, not an
+# inferred remote-work permission. Reject city/country ambiguity, Barcelona,
+# travel restrictions and unrecognized terms rather than guessing.
+TARGET_COUNTRY_OPTIONS=frozenset(("spain","españa","malta","lithuania","lietuva","estonia","luxembourg"))
+OTHER_COUNTRY_OPTIONS=frozenset(("south africa","poland","bulgaria","portugal","romania","latvia","cyprus","greece","france","germany","italy","netherlands","belgium","sweden","finland","denmark","norway","ireland","united kingdom","uk","united states","usa","canada","australia","switzerland","czech republic","czechia","hungary","serbia","slovakia","slovenia","austria","croatia"))
+def explicit_target_country_options(loc):
+    parts=[x.strip().casefold() for x in re.split(r"[/,;]",clean(loc))]
+    return (len(parts)>=2 and len(parts)==len(set(parts))
+            and set(parts)<=TARGET_COUNTRY_OPTIONS|OTHER_COUNTRY_OPTIONS
+            and bool(set(parts)&TARGET_COUNTRY_OPTIONS))
+
 def role_geography(loc):
     loc=clean(loc)
     if not loc:return "unknown"
@@ -90,6 +101,7 @@ def role_geography(loc):
         if re.search(r"\bMadrid\b|\bVilnius\b|\bTallinn\b|\bLuxembourg\b|\bMalta\b|\bKaunas\b",loc,re.I):
             return "mixed_location_review"
         return "excluded_barcelona"
+    if explicit_target_country_options(loc):return "target"
     if COUNTRY.search(loc) and OUTSIDE.search(loc):return "mixed_location_review"
     if COUNTRY.search(loc):return "target"
     if SWISS.search(loc):return "swiss_future"
@@ -124,6 +136,7 @@ def evaluate(job, application_verified:bool):
     geo=role_geography(loc)
     if geo=="excluded_barcelona":barriers.append("Solo Barcelona")
     if geo=="outside_scope":barriers.append("Ubicación publicada fuera de países objetivo")
+    if explicit_target_country_options(loc):flags.append("Varios países anunciados; confirmar sede concreta y condiciones de contratación")
     if geo in ("unknown","remote_location_review","mixed_location_review"):
         flags.append("Ubicación/posibilidad de trabajar desde país objetivo por verificar")
     if geo=="swiss_future":flags.append("Suiza: vía profesional futura; no asumir elegibilidad actual")
@@ -137,11 +150,15 @@ def evaluate(job, application_verified:bool):
     for mode,line in evidence:
         if mode!="requirements" or OPTIONAL.search(line):continue
         if len(line)>500:continue
-        if UNSUPPORTED_LANGUAGE.search(line) and MANDATORY_WORDS.search(line):
+        # A nationality adjective in a regulatory requirement is not by itself
+        # a language requirement. Remove only explicitly non-language phrases;
+        # any remaining unsupported language is still assessed conservatively.
+        language_line=re.sub(r"\b(?:Maltese|Lithuanian|Estonian|Latvian|German|Dutch|Italian|Polish|Portuguese|Russian|Swedish|Finnish|Danish)\s+(?:AML(?:/CFT)?\s+)?(?:laws?|legislation|regulations?|regulatory (?:framework|requirements?|environment)|market|financial (?:sector|regulations?))\b","",line,flags=re.I)
+        if UNSUPPORTED_LANGUAGE.search(language_line) and MANDATORY_WORDS.search(line):
             language_alternative=bool(re.search(
                 r"\b(?:English|Spanish|French)\s*(?:and\s*/\s*or|or|/)\s*(?:Maltese|Lithuanian|Estonian|Latvian|German|Russian|Italian|Polish|Dutch|Portuguese)\b|"
                 r"\b(?:Maltese|Lithuanian|Estonian|Latvian|German|Russian|Italian|Polish|Dutch|Portuguese)\s*(?:or|/)\s*(?:English|Spanish|French)\b",
-                line,re.I))
+                language_line,re.I))
             if not language_alternative:barriers.append("Idioma adicional obligatorio no acreditado")
             traces.append({"kind":"language_alternative" if language_alternative else "language_requirement","text":short_sentence(line)})
         if re.search(r"\b(?:bachelor(?:'s)?|master(?:'s)?|university|law)\s+(?:degree|diploma)\b|\b(?:university degree|degree in (?:law|finance|business|economics|accounting|banking)|completed degree)\b",line,re.I) and MANDATORY_WORDS.search(line):
@@ -203,7 +220,7 @@ def evaluate(job, application_verified:bool):
     score-=len(set(flags))*2
     if barriers:classif="not_recommended"
     elif not (skills & MAIN) and not return_lines:classif="low_incremental_learning"
-    elif recency=="fresh" and application_verified and geo=="target" and not flags:
+    elif recency=="fresh" and application_verified and geo=="target" and not [f for f in flags if f!="Varios países anunciados; confirmar sede concreta y condiciones de contratación"]:
         classif="possible_match_confirmed_recent"
     else:classif="manual_review"
     return {"class":classif,"score":score,"geography":geo,"functions":sorted(skills),
