@@ -12,6 +12,8 @@ from urllib.parse import urlsplit
 UTC=dt.timezone.utc
 TTL=dt.timedelta(hours=72)  # age of observation, NOT age of publication
 TEAMTAILOR_SOURCES={
+    "Iute Group":"https://careers.iute.com/jobs",
+    "JobMatchingPartner (agencia)":"https://www.jobmatchingpartner.com/jobs",
     "May Business Consulting":"https://jobs.mayconsulting.es/jobs",
     "Nordplay":"https://careers.nordplay.com/jobs",
     "HHHub (agencia)":"https://careers.hhhub.eu/jobs",
@@ -50,6 +52,8 @@ def employer_key(value):
     if key in ("vcfc","externalvcfc","vallettacreditfinancecorporation","vallettacreditfinancecorporationltd"):return "vcfc"
     if key in ("hhhubagencia","hhhub","hhhubseleccionfintechaml"):return "hhhub"
     if key in ("italentplusagencia","italentplus"):return "italentplus"
+    if key in ("jobmatchingpartneragencia","jobmatchingpartner"):return "jobmatchingpartner"
+    if key in ("iute","iutegroup"):return "iutegroup"
     return key
 
 def validate(entry):
