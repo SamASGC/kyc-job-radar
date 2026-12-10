@@ -280,5 +280,27 @@
       }
     ],
     "new_full_sources": 0
+  },
+  "followup_2026_12_10": {
+    "phoenix_payments": {
+      "official": "https://www.phoenix-payments.com/",
+      "hiring_evidence": "https://lt.linkedin.com/jobs/view/anti-money-laundering-specialist-at-phoenix-payments-4496453020",
+      "status": "RESEARCH_ONLY",
+      "reason": "Current advertised role requires Lithuanian fluency; official standalone job listing not verified."
+    },
+    "moneybase": {
+      "official": "https://moneybase.com/careers",
+      "hiring_evidence": "https://www.nextmove.mt/CZE8A07TEI/birkirkara-malta/full-time/anti-money-laundering-officer",
+      "status": "RESEARCH_ONLY",
+      "reason": "NextMove individual employer advert observed; employer-specific complete listing not established. FIMA terms expressly require prior written consent for automated collection. No automatic requests to FIMA.",
+      "fima_terms": "https://fima.mt/terms-and-conditions"
+    },
+    "vcfc": {
+      "official": "https://vcfc.recruitee.com/",
+      "hiring_evidence": "https://vcfc.recruitee.com/o/transaction-monitoring-payments-analyst-3",
+      "status": "ISOLATED_CANARY_PENDING",
+      "provider_auth_change": "https://docs.recruitee.com/reference/authentication-1",
+      "note": "Recruitee documents mandatory Careers Site API token from 2027-02-10; public career HTML only subject to applicable access conditions, no token workaround or external form requests."
+    }
   }
 }
