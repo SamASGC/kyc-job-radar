@@ -256,7 +256,7 @@ def fetch_board(employer,prior,receipt,parser=None,stamp=None):
             raise PermissionError("Robots permission not established")
         if last is not None:time.sleep(max(0,interval-(time.monotonic()-last)))
         last=time.monotonic()
-        req=Request(target,headers={"User-Agent":UA,"Accept":"text/html,text/plain"})
+        req=Request(target,headers={"User-Agent":UA,"Accept":"application/rss+xml, application/xml, text/xml" if u.path.endswith(".rss") else "text/html,text/plain"})
         with guard.request(opener.open,req,timeout=15) as response:
             raw=response.read(2_000_001)
         if len(raw)>2_000_000:raise ValueError("Response exceeds bounded size")
