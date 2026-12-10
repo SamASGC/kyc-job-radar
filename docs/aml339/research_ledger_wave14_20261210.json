@@ -164,5 +164,25 @@
       "url": null,
       "reason": "Potential Bitfinex overlap; do not enroll without identity and target evidence."
     }
-  ]
+  ],
+  "results": {
+    "betclic": {
+      "status": "qualified_job_pending_admission",
+      "run": 48668450046,
+      "job": 149587754616,
+      "artifact": 16465299849,
+      "listed": 64,
+      "unverified_in_scope": 0,
+      "errors": 0,
+      "blocker": "Overall run failed in unrelated Hub88 job due to incorrect employer key. Admission gate requires successful entire run. No retry or gate bypass; new independent qualification needed at approved interval."
+    },
+    "hub88": {
+      "status": "qualified_scoped_manual",
+      "run": 48668638632,
+      "job": 149588416375,
+      "scoped_roles": 1,
+      "original_date": null,
+      "application_verified": false
+    }
+  }
 }
