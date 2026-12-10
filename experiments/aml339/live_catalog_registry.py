@@ -8,6 +8,9 @@ from amlradar.sources import Board
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 from live_external50_wave02 import read_page
+from live_external_generic import audit_greenhouse, ashby_public_keys, ashby_job_key
+import live_e2e18_full as audit
+from live_external50_wave02 import candidate as external_candidate
 import re
 
 HOST="jobs.banquedeluxembourg.com"
@@ -90,6 +93,40 @@ def audit_banque(row):
     return r
 
 
+
+# Exact original-catalog candidates, reviewed against public provider routes.
+# This preserves the immutable catalog identity and adds independent ATS
+# inventory checks for each new enrollment.
+PUBLIC_BATCH_IDS=frozenset(("finary","capimoney","dourolabs","sportygroup","rushstreetinteractive"))
+def audit_public_batch(row):
+    if row["id"] not in PUBLIC_BATCH_IDS:raise ValueError("Unreviewed source")
+    route=row.get("route",[])
+    if len(route)!=3:raise ValueError("Invalid source route")
+    if route[0]=="greenhouse":
+        r,ok=audit_greenhouse(row)
+        if not ok:r.update(state="listing_failed",list_complete=False)
+        return r
+    if route[:2]!=["ashby","api.ashbyhq.com"]:raise ValueError("Unapproved public provider")
+    slug=route[2]
+    u=urlsplit(row["careers_url"])
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+",slug) or u.scheme!="https" or u.netloc!="jobs.ashbyhq.com" or u.path.strip("/")!=slug or u.query or u.fragment:
+        raise ValueError("Unapproved Ashby route")
+    # Documented listed-only public endpoint. The original extractor must
+    # produce exactly the same unique IDs; no truncation or hidden vacancies.
+    expected=ashby_public_keys(json.loads(read_page("https://api.ashbyhq.com/posting-api/job-board/"+slug)),slug)
+    original=Board.listing;previous=audit.candidate
+    def checked(board):
+        jobs=original(board)
+        keys=[ashby_job_key(j.get("url"),slug) for j in jobs]
+        if None in keys or len(keys)!=len(set(keys)) or set(keys)!=expected:
+            raise ValueError("Ashby extractor differs from public listed identities")
+        return jobs
+    Board.listing=checked;audit.candidate=external_candidate
+    try:r=audit_one(row,minutes=4)
+    finally:Board.listing=original;audit.candidate=previous
+    if r.get("total_listed")!=len(expected):r.update(state="listing_failed",list_complete=False)
+    return r
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--source",required=True,choices=ids(catalog=True));p.add_argument("--out",required=True);a=p.parse_args()
     catalog=Path("fuentes.json")
@@ -98,7 +135,7 @@ def main():
     if len(rows)!=339 or len(by)!=339 or not set(ids(catalog=True)).issubset(by):raise ValueError("Original catalog identity mismatch")
     row=by[a.source]
     if "workable" in str(row.get("route",[])).lower():raise ValueError("Blocked provider not enrolled")
-    r=audit_banque(row) if a.source=="banque-de-luxembourg" else audit_one(row,minutes=4)
+    r=audit_banque(row) if a.source=="banque-de-luxembourg" else audit_public_batch(row) if a.source in PUBLIC_BATCH_IDS else audit_one(row,minutes=4)
     if catalog.read_bytes()!=original:raise ValueError("Catalog mutated during audit")
     ok=(r.get("state")=="listing_extracted" and r.get("list_complete") is True
         and type(r.get("total_listed")) is int and r["total_listed"]>0
