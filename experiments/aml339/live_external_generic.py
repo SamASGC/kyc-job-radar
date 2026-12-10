@@ -175,6 +175,7 @@ def audit_ashby(row):
 # Explicit direct employer boards reviewed in the December scale wave.
 # Exact same-origin inventory, not merely a subset of visible links.
 SCALE_DIRECT={
+    "external-betclic":("https://betclic-group.breezy.hr/",r"^/p/[a-f0-9]{14}-[a-z0-9-]+/?$","our openings"),
     "external-fair-play":("https://werkenbijfairplay.nl/",r"^/o/[a-z0-9-]+/?$","vacatures"),
     "external-market-pay":("https://careers.market-pay.com/jobs",r"^/(?:fr/)?jobs/[0-9]+-[a-z0-9-]+/?$","jobs"),
     "external-multisafepay":("https://careers.multisafepay.com/",r"^/o/[a-z0-9-]+/?$","open positions"),
@@ -227,8 +228,12 @@ def audit_exact_direct(row):
         return u.path.rstrip("/") if u.scheme=="https" and u.netloc==host and re.fullmatch(pattern,u.path) and not u.query and not u.fragment else None
     p=Inventory();p.feed(read_page(url));visible=" ".join(" ".join(p.visible).split()).casefold()
     expected={key(h) for h in p.links if key(h)}
-    if marker not in visible or not 0<len(expected)<=25 or p.pagination or re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible):
+    if marker not in visible or not 0<len(expected)<=(100 if sid=="external-betclic" else 25) or p.pagination or re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible):
         raise ValueError("Single complete public listing not established")
+    if sid=="external-betclic":
+        # Same requisition can appear under multiple locations; distinct URL aliases cannot count twice.
+        ids={k.split("/")[2].split("-")[0] for k in expected}
+        if len(ids)!=len(expected):raise ValueError("Breezy requisition aliases disagree")
     if sid=="external-ganado":
         counts={int(m) for m in re.findall(r"\b([0-9]+)\s+current openings\b",visible)}
         if counts!={len(expected)}:raise ValueError("Ganado advertised inventory count disagrees with visible job links")
