@@ -62,6 +62,8 @@ def validate(entry):
     if SOURCE_URLS.get(entry["employer"])!=entry["source_url"]:
         raise ValueError("Unreviewed source")
     link=urlsplit(entry["review_url"])
+    if entry["employer"] in TEAMTAILOR_SOURCES and entry["review_url"]==entry["source_url"]:
+        raise ValueError("Individual Teamtailor job link required")
     if entry["review_url"]!=entry["source_url"] and not (
         entry["employer"]=="PAYSTRAX" and link.scheme=="https"
         and link.netloc=="www.linkedin.com" and LINKEDIN.fullmatch(link.path)
