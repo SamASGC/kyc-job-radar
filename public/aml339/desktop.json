@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-10T02:19:09+00:00",
-  "sources_expected": 330,
-  "sources_complete": 272,
-  "roles_evaluated": 1025,
+  "checked_at_utc": "2026-12-10T02:30:12+00:00",
+  "sources_expected": 335,
+  "sources_complete": 276,
+  "roles_evaluated": 1069,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 523,
+      "listed": 524,
       "relevant": 55
     },
     {
@@ -637,10 +637,10 @@
     {
       "id": "bigbank",
       "name": "bigbank",
-      "status": "verified",
-      "reason": null,
-      "listed": 10,
-      "relevant": 2
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "lightspark",
@@ -1535,8 +1535,8 @@
       "name": "external-entain",
       "status": "verified",
       "reason": null,
-      "listed": 261,
-      "relevant": 6
+      "listed": 260,
+      "relevant": 5
     },
     {
       "id": "external-evolution",
@@ -1561,6 +1561,38 @@
       "reason": null,
       "listed": 14,
       "relevant": 3
+    },
+    {
+      "id": "external-embat",
+      "name": "external-embat",
+      "status": "verified",
+      "reason": null,
+      "listed": 16,
+      "relevant": 1
+    },
+    {
+      "id": "external-bitfinex",
+      "name": "external-bitfinex",
+      "status": "verified",
+      "reason": null,
+      "listed": 3,
+      "relevant": 2
+    },
+    {
+      "id": "external-talan",
+      "name": "external-talan",
+      "status": "verified",
+      "reason": null,
+      "listed": 449,
+      "relevant": 2
+    },
+    {
+      "id": "external-bertelsmann-riverty",
+      "name": "external-bertelsmann-riverty",
+      "status": "verified",
+      "reason": null,
+      "listed": 1006,
+      "relevant": 37
     },
     {
       "id": "allica-bank",
@@ -2063,7 +2095,7 @@
       "name": "carta",
       "status": "verified",
       "reason": null,
-      "listed": 68,
+      "listed": 67,
       "relevant": 5
     },
     {
@@ -2649,6 +2681,14 @@
       "reason": null,
       "listed": 2,
       "relevant": 0
+    },
+    {
+      "id": "nubank",
+      "name": "nubank",
+      "status": "verified",
+      "reason": null,
+      "listed": 99,
+      "relevant": 5
     }
   ],
   "jobs": [
@@ -2774,7 +2814,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T02:11:08.535179+00:00",
+    "created_at": "2026-12-10T02:21:59.921549+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
