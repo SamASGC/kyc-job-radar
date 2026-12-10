@@ -11,7 +11,14 @@ from urllib.parse import urlsplit
 
 UTC=dt.timezone.utc
 TTL=dt.timedelta(hours=72)  # age of observation, NOT age of publication
+TEAMTAILOR_SOURCES={
+    "May Business Consulting":"https://jobs.mayconsulting.es/jobs",
+    "Nordplay":"https://careers.nordplay.com/jobs",
+    "HHHub (agencia)":"https://careers.hhhub.eu/jobs",
+    "iTalent PLUS (agencia)":"https://italentplus.teamtailor.com/jobs",
+}
 SOURCE_URLS={
+    **TEAMTAILOR_SOURCES,
     "PAYSTRAX":"https://paystrax.com/career/",
     "CAML":"https://www.caml.lt/career",
     "CoinGate":"https://coingate.com/career",
@@ -41,6 +48,8 @@ def employer_key(value):
     if key in ("coingate","externalcoingate","uabdecentralized"):return "coingate"
     if key in ("paymont","externalpaymont","paymontuab"):return "paymont"
     if key in ("vcfc","externalvcfc","vallettacreditfinancecorporation","vallettacreditfinancecorporationltd"):return "vcfc"
+    if key in ("hhhubagencia","hhhub","hhhubseleccionfintechaml"):return "hhhub"
+    if key in ("italentplusagencia","italentplus"):return "italentplus"
     return key
 
 def validate(entry):
@@ -63,7 +72,11 @@ def validate(entry):
         entry["employer"]=="VCFC" and link.scheme=="https"
         and link.netloc=="vcfc.recruitee.com" and re.fullmatch(r"/o/[a-z0-9-]+/?",link.path)
         and not link.query and not link.fragment):
-        raise ValueError("Unreviewed manual link")
+        if not (entry["employer"] in TEAMTAILOR_SOURCES and link.scheme=="https"
+                and link.netloc==urlsplit(TEAMTAILOR_SOURCES[entry["employer"]]).netloc
+                and re.fullmatch(r"/jobs/[0-9]+-[^/]+/?",link.path)
+                and not link.query and not link.fragment and not link.username and not link.password):
+            raise ValueError("Unreviewed manual link")
     location=entry["location"].casefold()
     if "barcelona" in location or not any(location.endswith(c) for c in COUNTRIES):
         raise ValueError("Outside approved geography")
@@ -81,7 +94,7 @@ def select(doc,verified_roles=(),now=None):
     for entry in entries:
         seen=validate(entry)
         identity=(employer_key(entry["employer"]),normalize(entry["title"]))
-        listing_identity=(identity,entry["review_url"]) if entry["employer"]=="PAYSTRAX" else identity
+        listing_identity=(identity,entry["review_url"]) if entry["employer"]=="PAYSTRAX" or entry["employer"] in TEAMTAILOR_SOURCES else identity
         if entry["id"] in ids or listing_identity in identities:raise ValueError("Duplicate manual lead")
         ids.add(entry["id"]);identities.add(listing_identity)
         if seen>now:raise ValueError("Future observation")
