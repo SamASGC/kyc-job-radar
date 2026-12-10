@@ -65,13 +65,19 @@ def sections(description):
     # hands-on responsibility in unrelated payment operations roles.
     h_req=re.compile(r"^(?:what we need from you|essential(?: skills| requirements| qualifications)?|minimum qualifications?|skills(?: and| &)? experience|requirements?|qualifications?|criteria|your profile|what you(?:'ll| will) bring|competencies(?: and| &)? experience)\s*:?$",re.I)
     h_optional=re.compile(r"^(?:desirable|nice to have|preferred(?: skills| qualifications)?|additional qualifications?|bonus points)\s*:?$",re.I)
+    # Exact additional labels observed on public FYST, LeoVegas and Spanish
+    # employer adverts. Recognize headings, not ordinary duty sentences.
+    extra_duty=re.compile(r"^(?:your mission|role expectations and responsibilities|what you will be responsible for|you will be responsible for|responsabilidades(?: principales)?|funciones(?: principales)?|tus funciones|tu misi[oó]n)\s*:?$",re.I)
+    extra_req=re.compile(r"^(?:what makes you a great fit|what we.re looking for|our successful candidate will have the following|education\s*,\s*skills\s*(?:&|and)\s*experience|what you need to succeed|(?:qu[eé] )?buscamos(?: en ti)?|requisitos(?: imprescindibles)?|perfil(?: requerido)?|formaci[oó]n y experiencia)\s*[:?]?$",re.I)
+    extra_optional=re.compile(r"^(?:se valorar[aá]|requisitos deseables|valoramos|deseable)\s*:?$",re.I)
+    extra_other=re.compile(r"^(?:why you.ll love it here|our values|our culture|lo que ofrecemos|qu[eé] ofrecemos|beneficios)\s*:?$",re.I)
     h_other=re.compile(r"^(?:what (?:you can expect|we offer)|we offer|our benefits|benefits|perks|about us|why join)\s*:?$",re.I)
     for line in lines:
         heading=line.strip()
-        if len(heading)<110 and h_optional.fullmatch(heading):mode="optional"
-        elif len(heading)<110 and (h_req.fullmatch(heading) or REQ.search(heading)):mode="requirements"
-        elif len(heading)<110 and DUTY.search(heading):mode="duties"
-        elif len(heading)<110 and h_other.fullmatch(heading):mode="other"
+        if len(heading)<110 and (h_optional.fullmatch(heading) or extra_optional.fullmatch(heading)):mode="optional"
+        elif len(heading)<110 and (h_req.fullmatch(heading) or extra_req.fullmatch(heading) or REQ.search(heading)):mode="requirements"
+        elif len(heading)<110 and (extra_duty.fullmatch(heading) or DUTY.search(heading)):mode="duties"
+        elif len(heading)<110 and (h_other.fullmatch(heading) or extra_other.fullmatch(heading)):mode="other"
         parsed.append((mode,line))
     return parsed
 
@@ -141,10 +147,17 @@ def evaluate(job, application_verified:bool):
         if re.search(r"\b(?:bachelor(?:'s)?|master(?:'s)?|university|law)\s+(?:degree|diploma)\b|\b(?:university degree|degree in (?:law|finance|business|economics|accounting|banking)|completed degree)\b",line,re.I) and MANDATORY_WORDS.search(line):
             flags.append("Titulación universitaria terminada posiblemente obligatoria (Derecho en curso)")
             traces.append({"kind":"degree_requirement","text":short_sentence(line)})
-        n=[int(m.group(1)) for m in YEAR_REQUIREMENT.finditer(line)]
+        # A range (e.g. 2–4 years) is not a four-year minimum.
+        # Remove the range upper bound before existing minimum checks.
+        minimum_line=re.sub(r"\b(\d+)\s*(?:[-–—]|to)\s*\d+\s*\+?\s*(years?|yrs?)\b",r"\1 \2",line,flags=re.I)
+        n=[int(m.group(1)) for m in YEAR_REQUIREMENT.finditer(minimum_line)]
         if n and max(n)>3 and re.search(r"\bexperience\b",line,re.I) and not OPTIONAL.search(line):
             barriers.append("Exige más de tres años de experiencia")
             traces.append({"kind":"years_requirement","text":short_sentence(line)})
+        if re.search(r"\bEnglish\b.{0,30}\bC2\b|\bC2\b.{0,30}\bEnglish\b",line,re.I) and MANDATORY_WORDS.search(line):
+            if not re.search(r"\bC1\s*(?:[/–-]|or|to)\s*C2\b",line,re.I):
+                barriers.append("Inglés C2 obligatorio no acreditado")
+                traces.append({"kind":"english_c2_requirement","text":short_sentence(line)})
         if PRACTICAL.search(line) and PRIORITY_SKILLS.search(line):
             # A sentence offering KYB/KYC as an alternative is not a hard technical requirement.
             alternatives=bool(re.search(r"\b(?:KYC|KYB|CDD)\b",line,re.I) and re.search(r"\bor\b|such as|e\.g\.",line,re.I))
@@ -204,8 +217,27 @@ def evaluate(job, application_verified:bool):
         "training_note":"El anuncio puede mencionar formación, pero no demuestra acceso a todas las funciones objetivo." if role_training else
         "No se presume formación técnica ni aceptación de candidatos sin experiencia práctica."}
 
+# Selection only: already-present posting descriptions can rescue neutral
+# operational titles. No extra detail requests just to obtain a description.
+# Require action + named financial-crime task in a recognized duty section;
+# this never substitutes for the full evaluator or application verification.
+NEUTRAL_OPERATION_TITLE=re.compile(r"\b(?:operations?|operaciones|underwrit\w*|client services?|investor services?|investor registration|account opening|merchant services?|back[- ]office|payments?|customer protection|player protection|registro de inversores|apertura de cuentas|analista de clientes)\b",re.I)
+def description_candidate(job):
+    title=clean(job.get("title"))
+    if not NEUTRAL_OPERATION_TITLE.search(title) or SENIOR_TITLE.search(title) or TECH_TITLE.search(title):
+        return False
+    if role_geography(job.get("location")) in ("outside_scope","excluded_barcelona"):return False
+    body=plain(job.get("description"))
+    if not body:return False
+    for mode,line in sections(body):
+        if mode!="duties" or not RETURN_ACTION.search(line) or RETURN_NON_OPERATIONS.search(line):continue
+        if RETURN_DIRECT.search(line) or any(RX[k].search(line) for k in MAIN-{"Financial crime investigations"}) or RX["Financial crime investigations"].search(line):
+            return True
+    return False
+
 def candidate(job):
     title=clean(job.get("title"))
+    if description_candidate(job):return True
     return relevant(job) or bool(RETURN_TITLE.search(title)) or bool(re.search(
         r"\b(?:merchant (?:risk|review)|account (?:review|verification)|financial (?:investigator|integrity)|payment investigations?|transaction(?:al)? monitoring|sanctions? screening|(?:PEP|adverse media) screening|(?:junior |senior )?AML analyst)\b",title,re.I))
 
