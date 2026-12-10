@@ -1,0 +1,53 @@
+name: AML339 primary scale qualification
+on:
+  push:
+    branches: [aml339/primary-scale-wave-20261210]
+    paths: [.github/workflows/aml339_primary_scale_qualification.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        group: [smart, lever, greenhouse, personio, direct]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and validate pinned original
+        shell: bash
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/aml339"
+          python3 - <<'PY'
+          import os,zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              assert sum(f.file_size for f in z.infolist())<800000
+              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
+          PY
+          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,live_external50_wave02.py,live_external50_next.py,live_external_generic.py,external_live_registry.py,external_live_registry.json,live_catalog_registry.py,hourly_http_guard.py,primary_scale_wave_20261210.json} "$RUNNER_TEMP/aml339/"
+          cp data/aml339_http_cooldowns.json "$RUNNER_TEMP/aml339/prior.json"
+          cd "$RUNNER_TEMP/aml339"
+          python3 repair_sources_20261121.py
+          python3 quality_audit.py --self-test
+      - name: Qualify candidates under the existing HTTP guard
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          cd "$RUNNER_TEMP/aml339"
+          python3 - <<'PY'
+          import json,os,subprocess,re,unicodedata
+          from pathlib import Path
+          from hourly_http_guard import load,merge,save,now
+          research=json.loads(Path("primary_scale_wave_20261210.json").read_text())
+          print("RESEARCH_TYPE",type(research).__name__,list(research)[:15] if isinstance(research,dict) else len(research))
+          rows=research.get("candidates",research.get("entries",research.get("companies",[]))) if isinstance(research,dict) else research
+          if not rows and isinstance(research,dict):
+              rows=[r for v in research.values() if isinstance(v,list) for r in v if isinstance(r,dict) and ("source_id" in r or "id" in r)]
+          print("ROW_KEYS",list(rows[0]) if rows else [])
+          assert rows
+          PY
