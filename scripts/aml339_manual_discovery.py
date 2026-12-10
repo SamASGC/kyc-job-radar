@@ -14,6 +14,7 @@ from urllib.error import HTTPError
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"/"aml339"))
 from scripts import aml339_manual_review as manual
+from scripts import aml339_teamtailor_manual as teamtailor
 from hourly_http_guard import Guard, load as load_pauses, merge as merge_pauses, save as save_pauses, PausedHost
 
 UTC=dt.timezone.utc
@@ -246,14 +247,14 @@ def fetch_board(employer,prior,receipt,parser=None,stamp=None):
     url=manual.SOURCE_URLS[employer];origin=urlsplit(url).netloc
     guard=Guard(prior,receipt,set())
     opener=build_opener(SameOrigin())
-    rules=None;last=None
+    rules=None;last=None;interval=1.0
     def fetch(target):
         nonlocal last
         u=urlsplit(target)
         if u.scheme!="https" or u.netloc!=origin:raise ValueError("Outside reviewed origin")
         if u.path!="/robots.txt" and (rules is None or not rules.can_fetch(UA,target)):
             raise PermissionError("Robots permission not established")
-        if last is not None:time.sleep(max(0,1.0-(time.monotonic()-last)))
+        if last is not None:time.sleep(max(0,interval-(time.monotonic()-last)))
         last=time.monotonic()
         req=Request(target,headers={"User-Agent":UA,"Accept":"text/html,text/plain"})
         with guard.request(opener.open,req,timeout=15) as response:
@@ -266,8 +267,9 @@ def fetch_board(employer,prior,receipt,parser=None,stamp=None):
     if not rules.can_fetch(UA,url):raise PermissionError("Robots disallows career page")
     # Honor any explicit crawl delay before the listing request.
     delay=rules.crawl_delay(UA)
-    if delay and delay>10:raise ValueError("Crawl delay exceeds audit budget")
-    if delay:time.sleep(delay)
+    rate=rules.request_rate(UA)
+    interval=max(1.0,delay or 1.0,rate.seconds/rate.requests if rate else 1.0)
+    if interval>10:raise ValueError("Crawl delay exceeds audit budget")
     page=fetch(url)
     return parser(page,stamp,fetch) if parser is not None else page
 
@@ -276,7 +278,11 @@ def atomic_json(path,doc):
     temp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(path)
 
-PARSERS=(("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))
+def teamtailor_parser(employer):
+    return lambda page,stamp,fetch:teamtailor.parse_board(employer,page,stamp,fetch)
+
+PARSERS=(("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
+    (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):
     doc=json.loads(input_file.read_text(encoding="utf-8"))
@@ -298,7 +304,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
         save_pauses(receipt,{})
         state={"attempted_at":stamp.isoformat()}
         try:
-            if employer in ("CoinGate","VCFC"):
+            if employer in ("CoinGate","VCFC") or employer in manual.TEAMTAILOR_SOURCES:
                 found,listed=fetch_board(employer,prior,receipt,parser,stamp)
             else:
                 page=fetch_board(employer,prior,receipt)
