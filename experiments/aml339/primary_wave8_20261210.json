@@ -1,0 +1,178 @@
+{
+  "schema": "aml339_primary_wave8_review_v1",
+  "reviewed_on": "2026-12-10",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-market-pay",
+      "name": "Market Pay",
+      "aliases": [
+        "market pay",
+        "marketpay",
+        "market pay nordic baltics",
+        "market pay gateway"
+      ],
+      "careers_url": "https://careers.market-pay.com/jobs",
+      "route": [
+        "site_jobs",
+        "careers.market-pay.com",
+        "^/(?:fr/)?jobs/[0-9]+-[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://careers.market-pay.com/jobs/8707707-customer-operations-specialist",
+      "reason": "2026-12-10 independent official page advertised 12 vacancies, two links actually use /fr/jobs/ (8749722 and 8638431). Original exact audit omitted these locales. Requalify exact same-origin bilingual route, advertised inventory and unique numeric job IDs; inspect all bounded role details. No date or application exceptions.",
+      "decision": "audit"
+    },
+    {
+      "id": "external-evoke",
+      "name": "Evoke / William Hill / 888",
+      "careers_url": "https://careers.evokeplc.com/en/jobs/",
+      "hiring_reference": "https://careers.evokeplc.com/en/jobs/42052/cdd-officer/",
+      "decision": "hold",
+      "reason": "Revisit: 93 jobs across 8 public pages, actual Malta CDD Officer and AML Officer roles. Corporate job alerts/talent community explicitly offered. Pagination requires separate full contract; not enrolled."
+    },
+    {
+      "id": "external-fayara",
+      "name": "Fayara Group",
+      "careers_url": "https://fayara.com/careers/",
+      "hiring_reference": "https://jobs.ashbyhq.com/fayaracareers/dfd81c91-d4c7-4ba1-89ed-5299bbc21ccd",
+      "decision": "hold",
+      "reason": "Official site currently lists 5 roles but no Payments Onboarding Specialist and no employer-confirmed Ashby link established. Do not equate older ATS listing with active official inventory."
+    },
+    {
+      "id": "external-komply",
+      "name": "Komply",
+      "careers_url": "https://komply.com.mt/careers/",
+      "hiring_reference": "https://komply.com.mt/services/",
+      "decision": "hold",
+      "reason": "AML, CDD and sanctions consultancy in Malta; careers page offers general application without positive specific vacancy proof."
+    },
+    {
+      "id": "external-alunafi",
+      "name": "Alunafi",
+      "careers_url": "https://alunafi.com/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/onboarding-qa-officer-at-alunafi-worldwide-digital-payments-4487487822",
+      "decision": "hold",
+      "reason": "Named regulated payments employer with onboarding QA and Deputy MLRO recruiting; no employer-owned complete board established."
+    },
+    {
+      "id": "external-mfsa",
+      "name": "Malta Financial Services Authority",
+      "careers_url": "https://www.mfsa.mt/careers/",
+      "hiring_reference": "https://www.nextmove.mt/CPNKZO74UV/malta/full-time/senior-analyst-advisory-financial-crime-compliance",
+      "decision": "hold",
+      "reason": "Official careers landing and Talexio board. Senior financial-crime advisory role evidenced, but Talexio routes have previously failed and the new inventory not qualified."
+    },
+    {
+      "id": "external-hsbc-malta",
+      "name": "HSBC Bank Malta",
+      "careers_url": "https://www.hsbc.com.mt/careers/hbmt/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/cdd-review-officer-at-hsbc-3875003248",
+      "decision": "hold",
+      "reason": "Official local careers page and historical CDD recruitment. Inline/email-based applications; stable individual job identities and original dates not verified."
+    },
+    {
+      "id": "external-amex",
+      "name": "American Express",
+      "careers_url": "https://careers.americanexpress.com/en/sites/CX_1/jobs",
+      "hiring_reference": "https://careers.americanexpress.com/en/sites/CX_1/job/26016453",
+      "decision": "hold",
+      "reason": "Madrid AML Compliance Analyst posted Dec 2; different Oracle employer site, exact access/inventory contract not established. No reuse of Danske authorization."
+    },
+    {
+      "id": "external-ey",
+      "name": "EY",
+      "careers_url": "https://careers.ey.com/ey/search/",
+      "hiring_reference": "https://careers.ey.com/ey/job/Malaga-KYC-%26-AML-EY-GDS-Spain-Hybrid-29590/1458507133/",
+      "decision": "hold",
+      "reason": "Revisit: real junior KYC/AML in Malaga and new German/Romanian merchant roles; country and language must be applied. SuccessFactors pagination/date/duplicate contract not qualified."
+    },
+    {
+      "id": "external-ifgl",
+      "name": "International Financial Group / IFGL",
+      "careers_url": "https://www.ifg-ltd.com/careers/vacancies/",
+      "hiring_reference": "https://www.ifg-ltd.com/careers/vacancies/aml-technician-remediation-team-dec-26.htm",
+      "decision": "hold",
+      "reason": "Official remediation job includes screening software and trusts/corporates. Location/target geography needs verification; no enrollment."
+    },
+    {
+      "id": "external-accelerate",
+      "name": "Accelerate Recruitment",
+      "careers_url": "https://accelerate.mt/compliance-jobs/",
+      "hiring_reference": "https://www.nextmove.mt/CFCIDNPXBE/malta/full-time/junior-aml-analyst-a-growing-team-career",
+      "decision": "hold",
+      "reason": "Recruiter not direct employer; junior AML evidence. Consider only separate complementary source, not primary."
+    },
+    {
+      "id": "external-boston-link",
+      "name": "Boston Link",
+      "careers_url": "https://www.boston-link.com/latest-careers/",
+      "hiring_reference": "https://www.boston-link.com/latest-careers/job/621033-compliance-and-aml-associate",
+      "decision": "hold",
+      "reason": "Recruiter, not final employer; compliance associate evidence. Complementary review only."
+    },
+    {
+      "id": "external-truevo",
+      "name": "Truevo Payments",
+      "careers_url": "https://truevo.com/careers/",
+      "hiring_reference": "https://jobs.smartrecruiters.com/truevopayments/743999660846472",
+      "decision": "hold",
+      "reason": "Revisit: old SmartRecruiters legal role remains indexed but current board ownership and completeness unestablished. No speculative polling."
+    },
+    {
+      "id": "external-ganado",
+      "name": "Ganado Advocates",
+      "careers_url": "https://ganado.com/careers/",
+      "hiring_reference": "https://www.nextmove.mt/CKPRF77DOT/malta/full-time/aml-screening-support-officer",
+      "decision": "already_covered",
+      "reason": "Already verified primary. New agency advert is anonymous, not proven same employer or original publication date; no automatic duplicate or fresh-alert claim."
+    },
+    {
+      "id": "external-alter-domus",
+      "name": "Alter Domus",
+      "careers_url": "https://careers.alterdomus.com/",
+      "hiring_reference": "https://careers.alterdomus.com/en/job/vilnius/aml-kyc-ongoing-due-diligence-officer/38735/47578526336",
+      "decision": "already_covered",
+      "reason": "Existing primary employer. Official listing indexed as 3 days old; verify exact posted time and existing history before claiming missed alert."
+    },
+    {
+      "id": "external-bankera",
+      "name": "Bankera / Pervesk / BankingLab",
+      "careers_url": "https://careers.bankera.com/",
+      "hiring_reference": "https://www.nextmove.mt/CSEVBGCIGS/kaunas-lithuania/full-time/aml-specialist-transaction-monitoring-vilnius-kaunas",
+      "decision": "already_covered",
+      "reason": "Existing Bankera primary. Related companies not assumed separate complete employers; no duplicate source."
+    },
+    {
+      "id": "external-nex-pay",
+      "name": "Nexpay",
+      "careers_url": "https://paynexpay.com/careers",
+      "hiring_reference": "https://paynexpay.recruitee.com/o/senior-aml-officer-acquiring-transaction-monitoring",
+      "decision": "already_covered",
+      "reason": "Already monitored; senior TM role evidence, no duplicate."
+    },
+    {
+      "id": "external-strike",
+      "name": "Strike",
+      "careers_url": "https://job-boards.greenhouse.io/strike",
+      "hiring_reference": "https://job-boards.greenhouse.io/strike/jobs/5821207004",
+      "decision": "already_covered",
+      "reason": "Already monitored; Malta MLRO posting not junior operational role."
+    },
+    {
+      "id": "external-bnf-bank",
+      "name": "BNF Bank",
+      "careers_url": "https://www.bnf.bank/careers/open-roles/financial-crime-compliance-analyst",
+      "hiring_reference": "https://www.bnf.bank/careers/open-roles/financial-crime-compliance-analyst",
+      "decision": "already_covered",
+      "reason": "Already monitored primary; official financial crime compliance analyst evidence. Original date not proved from crawl."
+    },
+    {
+      "id": "external-neo-finance",
+      "name": "NEO Finance",
+      "careers_url": "https://careers.neofinance.com/jobs",
+      "hiring_reference": "https://careers.neofinance.com/jobs/7724779-anti-money-laundering-aml-specialist",
+      "decision": "already_covered",
+      "reason": "Already monitored; old AML specialist advert not novelty."
+    }
+  ]
+}
