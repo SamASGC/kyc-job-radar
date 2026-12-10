@@ -1,0 +1,38 @@
+name: AML339 CoinGate and Paymont qualification
+on:
+  push:
+    branches: [aml339/manual-coingate-paymont]
+    paths: ['.github/workflows/aml339_manual_coingate_paymont_canary.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py' -v
+      - name: Qualify only the two new official boards
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cp data/aml339_manual_review.json evidence/input.json
+          python3 scripts/aml339_manual_discovery.py --input evidence/input.json --shared-pauses data/aml339_http_cooldowns.json --local-pauses evidence/pauses.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("evidence/input.json").read_text())
+          print("MANUAL_EXPANSION_SUMMARY",json.dumps(d["source_status"],ensure_ascii=False),flush=True)
+          assert all(d["source_status"][e]["state"]=="listing_observed" for e in ("CoinGate","Paymont"))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: manual-coingate-paymont-evidence
+          path: evidence/
+          retention-days: 7
