@@ -10,15 +10,16 @@ COUNT=re.compile(r"\b(\d+)\s+(?:jobs?|vacantes?|ofertas?(?:\s+de\s+empleo)?|offr
 AML=re.compile(r"\b(?:AML|KYC|KYB|CDD|EDD|financial crime|anti.money laundering|transaction monitoring|due diligence|sanctions|screening|merchant underwriting|source of (?:funds|wealth)|prevenci[oó]n de blanqueo)\b",re.I)
 TITLE=re.compile(AML.pattern+r"|\b(?:compliance|fraud analyst)\b",re.I)
 DUTIES=re.compile(r"\b(?:perform|conduct|handling|review|analyse|analyze|monitor|realizar|ejecutar|gestionar|analizar)\w*\b.{0,100}\b(?:AML|KYC|KYB|screening|transaction monitoring|due diligence|sanctions)\b",re.I)
-EXCLUDE=re.compile(r"\b(?:senior|lead|head|director|manager|MLRO|principal|engineer|developer|product|platform|sales|intern|analista de datos|automatizaci[oó]n|programador|ingeniero|jefe|responsable de equipo)\b",re.I)
+EXCLUDE=re.compile(r"\b(?:senior|lead|head|director|manager|MLRO|principal|engineer|developer|product|platform|sales|intern|analista de datos|automatizaci[oó]n|programador|ingeniero|jefe|responsable de equipo|lawyer|advocate|legal counsel|abogado|abogada)\b",re.I)
 LANGS=r"(?:Lithuanian|Estonian|Maltese|German|Italian|Swedish|Norwegian|Danish|Finnish|Dutch|Polish|Russian|Portuguese|Latvian|lituano|estonio|malt[eé]s|alem[aá]n|italiano|sueco|noruego|dan[eé]s|fin[eé]s|neerland[eé]s|polaco|ruso|portugu[eé]s|let[oó]n)"
 LANG_TITLE=re.compile(r"\b"+LANGS+r"\s*[- ]?\s*speaking\b",re.I)
 LANG_REQ=re.compile(r"\b(?:fluen\w*|native|proficien\w*|command|spoken|written|required|mandatory|professional|dominio|fluidez|nivel alto|nivel avanzado)\b[^.;\n]{0,80}\b"+LANGS+r"\b|\b"+LANGS+r"\b[^.;\n]{0,45}\b(?:fluen\w*|native|proficien\w*|language skills|spoken|written|required|mandatory|obligatorio)\b",re.I)
 YEARS=re.compile(r"\b(?:[4-9]|[1-9][0-9])\+?\s*(?:years|yrs|a[nñ]os)\b",re.I)
-DEGREE=re.compile(r"\b(?:titulaci[oó]n universitaria|formaci[oó]n universitaria|bachelor.s degree|university degree)\b",re.I)
+DEGREE=re.compile(r"\b(?:titulaci[oó]n universitaria|formaci[oó]n universitaria|bachelor.s degree|bachelor(?:\s*\(MQF Level\s*\d+\)\s+in|\s+in)|university degree|advanced compliance certifications|degree in (?:banking|finance|law|criminology))\b",re.I)
+LOCAL_EXPERIENCE=re.compile(r"\b(?:experience|experiencia)\b[^.;\n]{0,80}\b(?:in Malta|in Lithuania|in Estonia|en Malta|en Lituania|en Estonia)\b|\b(?:iGaming industry experience|experience (?:of |in )?working with (?:both )?MGA)\b",re.I)
 SPECIFIC_SCREENING=re.compile(r"\bexperiencia (?:espec[ií]fica )?en AML Screening\b",re.I)
-REQ=re.compile(r"^(?:(?:your |job |key |minimum )?(?:requirements|qualifications)|what you (?:bring|need)|what we expect|requisitos|qu[eé] buscamos|perfil requerido)\s*[:：]?$",re.I)
-END=re.compile(r"^(?:nice to have|desirable|preferred qualifications|mejor si tienes|se valorar[aá]|what we offer|ofrecemos|benefits|about (?:us|the company)|key competencies|the employer offers|location|department|salary)\b",re.I)
+REQ=re.compile(r"^(?:(?:your |job |key |minimum )?(?:requirements|qualifications)|what you (?:bring|need)|what we expect|education\s*,\s*skills\s*(?:&|and)\s*(?:experience|requirements)|skills\s*(?:&|and)\s*(?:experience|requirements)|about you|requisitos|qu[eé] buscamos|perfil requerido)\s*[:：]?$",re.I)
+END=re.compile(r"^(?:nice to have|desirable|preferred qualifications|mejor si tienes|se valorar[aá]|what we offer|ofrecemos|about (?:the|this) role|benefits|about (?:us|the company)|key competencies|the employer offers|location|department|salary)\b",re.I)
 BLOCKS=("p","li","div","section","h1","h2","h3","h4","h5","h6","br")
 
 class Page(HTMLParser):
@@ -69,7 +70,7 @@ def incompatible(title,req):
         # Split clauses so optional wording cannot cancel a separate mandatory one.
         for clause in re.split(r"[.;]",line):
             if re.search(r"\b(?:advantage|nice to have|optional|plus|desirable|se valorar[aá]|deseable)\b",clause,re.I):continue
-            if LANG_REQ.search(clause) or YEARS.search(clause) or DEGREE.search(clause) or SPECIFIC_SCREENING.search(clause):return True
+            if LANG_REQ.search(clause) or YEARS.search(clause) or DEGREE.search(clause) or SPECIFIC_SCREENING.search(clause) or LOCAL_EXPERIENCE.search(clause):return True
     return False
 
 def rss_rows(raw,origin,stamp):
@@ -120,11 +121,15 @@ def parse_board(employer,page,stamp,fetch):
     entries=[]
     for ident,url,title,req,places in candidates:
         detail=Page().finish(fetch(url))
-        if {norm(x) for x in detail.headings}!={norm(title)}:raise ValueError("Detail title mismatch")
+        # A conflicting H1 never authorizes a lead. Keep the whole portal
+        # fail-closed until the actual discrepancy is diagnosed.
+        observed={norm(x) for x in detail.headings if norm(x)}
+        if observed!={norm(title)}:
+            raise ValueError("Detail title mismatch for "+ident+": "+repr(detail.headings)[:140])
         if re.search(r"no longer accepting applications|job is no longer available|oferta ya no est[aá] disponible|offre expirée"," ".join(detail.lines),re.I):continue
         detail_req=requirements(detail.lines)
         if not detail_req and not req:continue
-        if incompatible(title,detail_req or req):continue
+        if incompatible(title,req) or incompatible(title,detail_req):continue
         if not AML.search(" ".join(detail.lines)):continue
         loc=sorted(places)[0] if len(places)==1 else None
         if not loc:continue

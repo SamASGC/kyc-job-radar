@@ -45,3 +45,19 @@ class TeamtailorManualTests(unittest.TestCase):
         self.assertTrue(tt.incompatible("Transaction Monitoring Specialist",["Professional written and spoken Lithuanian and English."]))
     def test_requirements_detail_can_disqualify(self):
         self.assertEqual(parse(fixture(),detail="<h1>Compliance Analyst</h1><p>AML reviews</p><h2>Requirements</h2><p>Fluent Lithuanian and English</p>")[0],[])
+
+    def test_agency_requirements_headings_and_hard_local_experience(self):
+        for req in ("2+ years' work experience in Compliance & AML in Malta",
+                    "iGaming industry experience",
+                    "Bachelor (MQF Level 6) in Law",
+                    "Fluency in Maltese and English at a native level"):
+            with self.subTest(req=req):
+                self.assertEqual(parse(fixture(req=req).replace("Requirements","Education, Skills &amp; Experience"))[0],[])
+        self.assertEqual(parse(fixture(title="Compliance Analyst (Advocate)"))[0],[])
+        self.assertEqual(parse(fixture(title="Associate (Lawyer) Corporate & Commercial"))[0],[])
+        self.assertFalse(tt.incompatible("KYC Analyst",["Degree in banking is a plus","English"]))
+        self.assertEqual(len(parse(fixture(),detail="<h1>Compliance Analyst</h1><p>AML review</p><h2>Education, Skills &amp; Experience</h2><p>English</p><h1>Compliance Analyst</h1>")[0]),1)
+    def test_rss_and_detail_requirements_both_apply(self):
+        self.assertEqual(parse(fixture(),detail="<h1>Compliance Analyst</h1><p>AML reviews</p><h2>Education, Skills &amp; Experience</h2><p>2 years AML experience in Malta</p>")[0],[])
+        with self.assertRaisesRegex(ValueError,"Detail title mismatch for 123"):
+            parse(fixture(),detail="<h1>Other role</h1>")
