@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-10T22:57:27+00:00",
+  "checked_at_utc": "2026-12-10T23:13:48+00:00",
   "sources_expected": 346,
-  "sources_complete": 287,
-  "roles_evaluated": 1104,
+  "sources_complete": 288,
+  "roles_evaluated": 1130,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -47,7 +47,7 @@
       "name": "swedbank",
       "status": "verified",
       "reason": null,
-      "listed": 65,
+      "listed": 64,
       "relevant": 3
     },
     {
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 528,
+      "listed": 527,
       "relevant": 56
     },
     {
@@ -837,10 +837,10 @@
     {
       "id": "alter-domus",
       "name": "alter-domus",
-      "status": "failed",
-      "reason": "unverified_in_scope_details",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 224,
+      "relevant": 27
     },
     {
       "id": "aps-bank",
@@ -1511,8 +1511,8 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 129,
-      "relevant": 21
+      "listed": 123,
+      "relevant": 20
     },
     {
       "id": "external-ssctech",
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1033,
+      "listed": 1030,
       "relevant": 37
     },
     {
@@ -2191,7 +2191,7 @@
       "name": "coinbase",
       "status": "verified",
       "reason": null,
-      "listed": 251,
+      "listed": 252,
       "relevant": 31
     },
     {
@@ -2271,7 +2271,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 419,
+      "listed": 418,
       "relevant": 9
     },
     {
@@ -2781,6 +2781,41 @@
   ],
   "jobs": [
     {
+      "role_key": "5f0f6b7cb796e71731b2e1e9",
+      "employer_id": "alter-domus",
+      "title": "AML/KYC Officer - Investor Services Officer",
+      "url": "https://careers.alterdomus.com/en/job/luxembourg/aml-kyc-officer-investor-services-officer/38735/47578533120",
+      "location": "Luxembourg",
+      "lane": "promising_date_unconfirmed",
+      "original_date": "2026-12-07",
+      "confirmed_job_duties": [
+        "Adverse media",
+        "CDD/EDD/KYB",
+        "PEP",
+        "Sanctions screening",
+        "SoF",
+        "SoW"
+      ],
+      "geography": "target",
+      "first_seen": "2026-12-07T22:15:58+00:00",
+      "new_in_scan": false
+    },
+    {
+      "role_key": "d5af26dfde2c16a26f97f6cf",
+      "employer_id": "alter-domus",
+      "title": "AML/KYC Ongoing Due Diligence Officer",
+      "url": "https://careers.alterdomus.com/en/job/vilnius/aml-kyc-ongoing-due-diligence-officer/38735/47578526336",
+      "location": "Vilnius, Lithuania",
+      "lane": "promising_date_unconfirmed",
+      "original_date": "2026-12-07",
+      "confirmed_job_duties": [
+        "CDD/EDD/KYB"
+      ],
+      "geography": "target",
+      "first_seen": "2026-12-09T16:38:37+00:00",
+      "new_in_scan": false
+    },
+    {
       "role_key": "02b707830ed19c0ee02f59a4",
       "employer_id": "aps-bank",
       "title": "APS.106.26 - Account Activity Analyst\n \n \n \n Birkirkara\n \n \n \n \n\n \n \n \n \n Dec. 24, 2026\n \n \n \n \n\n\n\n \n \n \n Transaction Monitoring\n \n \n \n \n Full-time\n \n | \n Hybrid\n \n \n \n \n \n \n\n \n \n \n \n Dec. 24, 2026",
@@ -2885,7 +2920,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T22:49:24.903115+00:00",
+    "created_at": "2026-12-10T23:05:15.285557+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",

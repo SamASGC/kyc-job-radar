@@ -1,7 +1,7 @@
 {
-  "checked_at_utc": "2026-12-10T22:57:27+00:00",
-  "sources_complete": 287,
-  "source_count": 287,
+  "checked_at_utc": "2026-12-10T23:13:48+00:00",
+  "sources_complete": 288,
+  "source_count": 288,
   "sources_expected": 346,
   "catalog_live_expected": 137,
   "catalog_live_verified": 105,
@@ -9,7 +9,7 @@
   "external50_live_expected": 62,
   "external50_live_verified": 40,
   "growth50_expected": 50,
-  "growth50_verified": 48,
+  "growth50_verified": 49,
   "reg100_research_leads": 100,
   "reg100_live_expected": 2,
   "reg100_live_verified": 2,
@@ -39,7 +39,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T22:49:24.903115+00:00",
+    "created_at": "2026-12-10T23:05:15.285557+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -164,10 +164,9 @@
       "western-union": "westernunion.wd5.myworkdayjobs.com"
     }
   },
-  "expanded_sources_complete": 271,
+  "expanded_sources_complete": 272,
   "missing_or_failed_expansion": {
     "aztec-group": "workday_scheduled_deferred",
-    "alter-domus": "unverified_in_scope_details",
     "remitly": "workday_scheduled_deferred",
     "external-saxo-bank": "workday_scheduled_deferred",
     "external-fidelity-international": "workday_scheduled_deferred",
@@ -224,35 +223,35 @@
     "loyens-loeff": "workday_scheduled_deferred",
     "fdj-united": "workday_scheduled_deferred"
   },
-  "roles_evaluated": 1104,
-  "current_qualifying": 6,
+  "roles_evaluated": 1130,
+  "current_qualifying": 8,
   "quality_diagnostics": {
     "schema": "aml339_quality_diagnostics_v1",
-    "evaluated_rows": 1104,
+    "evaluated_rows": 1130,
     "qualified_rows_by_lane": {
-      "promising_date_unconfirmed": 6
+      "promising_date_unconfirmed": 8
     },
     "rejected_rows_by_reason": {
-      "explicit_barrier": 896,
-      "no_incremental_aml_content": 45,
-      "target_functions_not_in_job_duties": 39,
-      "not_eligible_for_either_lane": 14,
-      "unconfirmed_or_outside_geography": 104
+      "explicit_barrier": 914,
+      "no_incremental_aml_content": 47,
+      "target_functions_not_in_job_duties": 41,
+      "not_eligible_for_either_lane": 15,
+      "unconfirmed_or_outside_geography": 105
     },
     "fresh_untrusted_date_review_rows": 0,
     "fresh_known_date_uncertain_rejected_rows": 1
   },
   "current_lanes": {
     "confirmed_recent": 0,
-    "promising_date_unconfirmed": 6
+    "promising_date_unconfirmed": 8
   },
   "new_counts": {
     "confirmed_recent": 0,
     "promising_date_unconfirmed": 0
   },
   "novelty_guard_enabled": true,
-  "listing_ids_added_to_tracking_index_not_new_publications": 17,
-  "sources_previously_baselined": 345,
+  "listing_ids_added_to_tracking_index_not_new_publications": 4,
+  "sources_previously_baselined": 346,
   "limitations": [
     "Source discovery does not imply all 50 regulated companies have viable official job boards",
     "No automatic email/push delivery",
