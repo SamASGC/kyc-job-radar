@@ -31,6 +31,7 @@ on:
       - "experiments/aml339/live_growth50_probe.py"
       - "tests/test_aml339_growth50.py"
       - "scripts/aml339_pages_ready.py"
+      - "scripts/aml339_publication_revision.py"
   schedule:
     # Hourly production scans, with a separate daily slot for Workable/Payabl.
     - cron: "23 0-6,8-23 * * *"
@@ -57,7 +58,11 @@ jobs:
     permissions: {contents: read}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main, persist-credentials: false}
+        with: {ref: main, fetch-depth: 0, persist-credentials: false}
+      - name: Confirm scan contract still matches the triggering revision
+        env:
+          SCAN_SHA: ${{ github.sha }}
+        run: python3 scripts/aml339_publication_revision.py "$SCAN_SHA"
       - name: Load latest persistent provider pause ledger
         run: |
           mkdir -p cooldown
@@ -660,6 +665,11 @@ jobs:
       url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - name: Confirm scan contract still matches the triggering revision
+        env:
+          SCAN_SHA: ${{ github.sha }}
+        run: python3 scripts/aml339_publication_revision.py "$SCAN_SHA"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -846,7 +856,8 @@ jobs:
             echo "AML339_NO_CHANGES"
           else
             git commit -m "aml339: publish guarded 18-plus verified expansion [skip ci]"
-            git pull --rebase origin main
+            # Never rebase a derived history onto a changed state. A concurrent
+            # main update must fail this push, not overwrite newer history.
             git push origin HEAD:main
           fi
       - name: Preserve complete alert audit for troubleshooting
