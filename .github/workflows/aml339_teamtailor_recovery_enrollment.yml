@@ -17,7 +17,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
-      - run: python3 experiments/aml339/teamtailor_recovery_qualification.py
+      - name: Run after passing corrected requirements regressions
+        run: python3 experiments/aml339/teamtailor_recovery_qualification.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
