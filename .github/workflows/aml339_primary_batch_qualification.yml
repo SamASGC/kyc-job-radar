@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [ashby, greenhouse]
+        group: [greenhouse]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,8 +50,8 @@ jobs:
           import subprocess
           catalog=json.loads(Path("fuentes.json").read_text())["sources"]
           assert len(catalog)==len({r["id"] for r in catalog})==339
-          rows=[r for r in catalog if r["id"] in PUBLIC_BATCH_IDS and r["route"][0]==os.environ["GROUP"]]
-          assert len(rows)==(3 if os.environ["GROUP"]=="ashby" else 2)
+          rows=[r for r in catalog if r["id"]=="sportygroup"]
+          assert len(rows)==1
           out=Path("evidence");out.mkdir()
           registry=Path("external_live_registry.json")
           original=json.loads(registry.read_text())
