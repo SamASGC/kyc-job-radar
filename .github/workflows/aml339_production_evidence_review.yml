@@ -1,0 +1,44 @@
+name: AML339 production evidence inspection (read only)
+on:
+  push:
+    branches: [aml339/production-evidence-review-20261210]
+    paths: [.github/workflows/aml339_production_evidence_review.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48653481255
+          name: aml339-regulated-source-emi-zen-lt
+          path: zen
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48653481255
+          name: aml339-expansion-source-convera
+          path: convera
+      - name: Inspect bounded public-role diagnostics without rescanning
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for folder,sid in (("zen","emi-zen-lt"),("convera","convera")):
+              paths=[p for p in Path(folder).rglob("*.json") if not p.name.startswith("http_pause_")]
+              assert len(paths)==1
+              doc=json.loads(paths[0].read_text())
+              assert len(doc["sources"])==1
+              source=doc["sources"][0]
+              assert source["source_id"]==sid
+              print("SOURCE_EVIDENCE",json.dumps({k:source.get(k) for k in ("source_id","state","total_listed","relevant_leads","unverified_in_scope","list_complete","errors")}))
+              for role in source.get("audited",[]):
+                  ev=role.get("evaluation") or {}
+                  if not isinstance(ev,dict):
+                      ev={}
+                  print("ROLE_EVIDENCE",json.dumps({"source":sid,"title":role.get("title"),"url":role.get("url"),"verification_error":role.get("verification_error"),"class":ev.get("class"),"date_field":ev.get("date_field"),"original_posting_date":ev.get("original_posting_date"),"publication_status":ev.get("publication_status"),"uncertainties":ev.get("uncertainties"),"reasons":ev.get("reasons"),"blockers":ev.get("blockers")},ensure_ascii=False))
+          PY
