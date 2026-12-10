@@ -2031,6 +2031,29 @@
       "audit_artifact": 16436690929,
       "audit_manifest": "experiments/aml339/primary_wave7_20261210.json",
       "review_note": "12/12 unique listings, zero relevant selected and zero unverified details; no currently suitable vacancy asserted."
+    },
+    {
+      "id": "external-market-pay",
+      "name": "Market Pay",
+      "aliases": [
+        "market pay",
+        "marketpay",
+        "market pay nordic baltics",
+        "market pay gateway"
+      ],
+      "careers_url": "https://careers.market-pay.com/jobs",
+      "route": [
+        "site_jobs",
+        "careers.market-pay.com",
+        "^/(?:fr/)?jobs/[0-9]+-[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://careers.market-pay.com/jobs/8707707-customer-operations-specialist",
+      "job_pattern": "^/(?:fr/)?jobs/[0-9]+-[a-z0-9-]+/?$",
+      "driver": "generic",
+      "audit_run": 48625407070,
+      "audit_artifact": 16442868493,
+      "audit_manifest": "experiments/aml339/primary_wave8_20261210.json",
+      "review_note": "13/13 unique listings, all 13 selected for detail assessment before eligibility, zero unverified in-scope details. Bilingual same-origin route and numeric identities checked; no current suitable vacancy claim."
     }
   ]
 }
