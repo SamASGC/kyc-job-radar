@@ -180,7 +180,6 @@ SCALE_DIRECT={
     "external-high-roller":("https://highroller-careers.com/",r"^/o/[a-z0-9-]+/?$","open positions"),
     "external-greentube":("https://careers.greentube.com/",r"^/[^/]+-eng-j[0-9]+\.html$","job offers"),
     "external-ganado":("https://ganado.com/careers/",r"^/vacancy/[a-z0-9-]+/?$","current openings"),
-    "external-immense":("https://www.immensegroup.com/careers/positions/",r"^/careers/positions/[0-9]+-[a-z0-9-]+/?$","vacancies"),
 }
 def positive_inventory(result,expected):
     n=result.get("total_listed")
@@ -243,10 +242,10 @@ def audit_exact_direct(row):
         return jobs
     def select(job):
         k=key(job.get("url")) or ""
-        # Two small explicitly reviewed boards use generic link labels and
+        # This small explicitly reviewed board uses generic link labels and
         # some neutral titles hide AML duties. Audit all listed details, within
         # the existing hard 25-role bound; the evaluator still decides fit.
-        if sid in ("external-ganado","external-immense"):return True
+        if sid=="external-ganado":return True
         return candidate(job) or candidate({"title":re.sub(r"[-_/]+"," ",k)})
     Board.listing=checked;audit.candidate=select
     try:result=audit_one(row,minutes=4)
