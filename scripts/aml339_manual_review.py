@@ -26,6 +26,8 @@ SOURCE_URLS={
     "CoinGate":"https://coingate.com/career",
     "Paymont":"https://www.paymont.eu/career/",
     "VCFC":"https://vcfc.recruitee.com/",
+    "Zerafa":"https://www.zerafa.com.mt/careers/",
+    "GVZH":"https://gvzh.mt/careers-malta-legal-jobs/",
 }
 REQUIRED={"id","employer","title","location","source_url","review_url",
           "observed_at","requirements_status","reason"}

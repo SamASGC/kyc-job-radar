@@ -281,7 +281,57 @@ def atomic_json(path,doc):
 def teamtailor_parser(employer):
     return lambda page,stamp,fetch:teamtailor.parse_board(employer,page,stamp,fetch)
 
-PARSERS=(("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
+
+def inline_professional(page,stamp,employer):
+    """Observe bounded, explicitly described roles on a local professional firm's
+    careers page. No full-inventory claim, no application verification, no date
+    inference; the listing itself is the manual review URL.
+    """
+    config={
+        "Zerafa":("h2","Client Services Executive",("Junior Lawyer","Law Students / Summer Interns"),"Valletta, Malta"),
+        "GVZH":("h2","Compliance Administrator | Malta",("Corporate Services Executive | Malta",),"Malta"),
+    }
+    level,title,ends,loc=config[employer]
+    p=Headings();p.feed(page)
+    starts=[i for i,row in enumerate(p.rows) if row["level"]==level and row["title"].casefold()==title.casefold()]
+    if len(starts)!=1:
+        raise ValueError("Inline role heading missing or ambiguous")
+    start=starts[0]
+    finish=next((i for i in range(start+1,len(p.rows)) if p.rows[i]["level"]==level),None)
+    if finish is None or p.rows[finish]["title"] not in ends:
+        raise ValueError("Inline role boundary not established")
+    rows=p.rows[start:finish]
+    text="\n".join(row["title"]+"\n"+"\n".join(row["text"]) for row in rows)
+    # Do not qualify mere company service descriptions or generic applications.
+    if not re.search(r"\b(?:sanctions screening|carrying out screening|investigating hits)\b",text,re.I):
+        raise ValueError("No explicitly described operational screening duty")
+    if not re.search(r"\b(?:AML|CDD|KYC)\b",text,re.I):
+        raise ValueError("No explicit financial crime context")
+    if not re.search(r"\b(?:qualifications and experience|required qualifications|previous experience)\b",text,re.I):
+        raise ValueError("Requirements section missing")
+    if not re.search(r"\b(?:English)\b",text,re.I):
+        raise ValueError("Role language evidence missing")
+    if re.search(r"\b(?:no longer accepting|position filled|applications closed|vacancy closed)\b",text,re.I):
+        return [],1
+    # A new language/experience barrier is a reason to withhold, not infer fit.
+    req=re.split(r"(?i)(?:required qualifications and experience|qualifications and experience)",text,maxsplit=1)
+    if len(req)!=2 or incompatible(title,req[1]):
+        return [],1
+    if employer=="Zerafa":
+        if not re.search(r"\bMalta Business Registry\b",text,re.I) or not re.search(r"\bValletta\b"," ".join(" ".join(row["text"]) for row in p.rows),re.I):
+            raise ValueError("Local employer and role geography not established")
+        note="Funciones explícitas de investigación de coincidencias de sanciones/adverse media y CDD corporativo; confirmar sede, proporción de tareas y fecha original. La titulación aparece como ventaja, no como requisito absoluto en la ficha observada."
+    else:
+        note="Funciones de screening, revisión de SoF/SoW y CDD junto a tareas administrativas; comprobar peso real, experiencia exigida, fecha original y vía de candidatura."
+    item=entry(employer,manual.normalize(employer)+"-"+manual.normalize(title),title,loc,manual.SOURCE_URLS[employer],stamp)
+    item["requirements_status"]="reviewed_with_gaps"
+    item["reason"]=note
+    return [item],1
+
+def inline_parser(employer):
+    return lambda page,stamp:inline_professional(page,stamp,employer)
+
+PARSERS=(("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
     (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):

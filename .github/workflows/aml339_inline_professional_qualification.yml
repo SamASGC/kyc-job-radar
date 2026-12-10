@@ -1,0 +1,48 @@
+name: AML339 inline professional and public ATS-link qualification
+on:
+  push:
+    branches: [aml339/bamboohr-public-inventory-20261210]
+    paths: [.github/workflows/aml339_inline_professional_qualification.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Offline targeted and manual regression
+        run: python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
+      - name: Live isolated public role observations
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts import aml339_manual_discovery as d
+          from scripts import aml339_manual_review as m
+          prior=d.merge_pauses(d.load_pauses(Path("data/aml339_http_cooldowns.json")),[d.load_pauses(Path("data/aml339_manual_review_pauses.json"))],d.now())
+          result={}
+          for employer in ("Zerafa","GVZH"):
+              receipt=Path("evidence/http_pause_"+employer.lower()+".json")
+              d.save_pauses(receipt,{})
+              try:
+                  stamp=d.now()
+                  page=d.fetch_board(employer,prior,receipt)
+                  rows,n=d.inline_professional(page,stamp,employer)
+                  m.select({"schema":"aml339_manual_review_input_v1","entries":rows},now=stamp)
+                  result[employer]={"observed":True,"scoped_roles":n,"entries":rows}
+              except Exception as exc:
+                  result[employer]={"observed":False,"error":type(exc).__name__+": "+str(exc)[:240]}
+              prior=d.merge_pauses(prior,[d.load_pauses(receipt)],d.now())
+              print("INLINE_QUALIFICATION",employer,json.dumps(result[employer],ensure_ascii=False),flush=True)
+          Path("evidence/inline.json").write_text(json.dumps(result,indent=2,ensure_ascii=False))
+          assert all(x["observed"] for x in result.values()),"At least one source remains unqualified"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-inline-qualification-evidence
+          path: evidence/
+          retention-days: 30
