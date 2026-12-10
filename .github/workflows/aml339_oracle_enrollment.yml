@@ -8,10 +8,31 @@ on:
       - 'experiments/aml339/external_live_registry.json'
       - '.github/workflows/aml339_main18.yml'
       - '.github/workflows/aml339_oracle_enrollment.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  scope:
+    name: Determine whether historical enrollment group changed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      required: ${{ steps.scope.outputs.required }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: python3 scripts/aml339_enrollment_scope.py external-danske-bank --force-path experiments/aml339/live_oracle.py --force-path experiments/aml339/audit_danske_quality.py
   audit:
+    needs: scope
+    if: ${{ needs.scope.outputs.required == 'true' }}
     name: Audit oracle-enrollment ${{ matrix.source }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -24,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/checkout@v4
         with:
           ref: main

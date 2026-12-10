@@ -1,0 +1,30 @@
+name: AML339 changed-source audit evidence
+on:
+  pull_request:
+    paths:
+      - 'experiments/aml339/external_live_registry.json'
+      - 'scripts/aml339_enrollment_evidence.py'
+      - 'scripts/aml339_enrollment_scope.py'
+      - 'tests/test_aml339_enrollment_evidence.py'
+      - '.github/workflows/aml339_enrollment_evidence.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate new or changed registry rows from archived real audits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/aml339_enrollment_evidence.py
+      - name: Offline source-admission safety tests
+        run: python3 -m unittest discover -s tests -p 'test_aml339_enrollment_evidence.py' -v

@@ -5,10 +5,31 @@ on:
       - 'experiments/aml339/external_live_registry.json'
       - 'tests/test_aml339_hiring_first_enrollment.py'
       - '.github/workflows/aml339_hiring_first_enrollment.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  scope:
+    name: Determine whether historical enrollment group changed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      required: ${{ steps.scope.outputs.required }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: python3 scripts/aml339_enrollment_scope.py vontobel state-street northern-trust robinhood pwc-experienced guidehouse capco loyens-loeff
   audit:
+    needs: scope
+    if: ${{ needs.scope.outputs.required == 'true' }}
     name: Verify production driver ${{ matrix.source }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -21,7 +42,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -72,8 +93,8 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   report:
-    needs: audit
-    if: always()
+    needs: [scope, audit]
+    if: ${{ always() && needs.scope.outputs.required == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
