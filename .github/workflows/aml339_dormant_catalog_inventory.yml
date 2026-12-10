@@ -1,0 +1,40 @@
+name: AML339 dormant catalog inventory (offline)
+on:
+  push:
+    branches: [aml339/dormant-catalog-inventory-20261210]
+    paths: [.github/workflows/aml339_dormant_catalog_inventory.yml]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import json,zipfile,collections
+          from pathlib import Path
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              rows=json.loads(z.read("fuentes.json"))["sources"]
+          assert len(rows)==len({r["id"] for r in rows})==339
+          active=set(CORE+OPTIONAL)
+          prior={}
+          for p in Path("experiments/aml339").glob("primary*20261210.json"):
+              d=json.loads(p.read_text())
+              for r in d.get("catalog",[])+d.get("external",[]):
+                  prior[r["id"]]=r.get("decision")
+          dormant=[{"id":r["id"],"name":r.get("name"),"route":r.get("route"),"careers_url":r.get("careers_url"),"prior":prior.get(r["id"])} for r in rows if r["id"] not in active]
+          print("DORMANT_COUNTS",json.dumps(collections.Counter((r["route"] or ["unknown"])[0] for r in dormant)))
+          for r in dormant:
+              print("DORMANT",json.dumps(r,ensure_ascii=False))
+          Path("dormant.json").write_text(json.dumps(dormant,indent=2,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dormant-catalog-inventory
+          path: dormant.json
+          retention-days: 30
