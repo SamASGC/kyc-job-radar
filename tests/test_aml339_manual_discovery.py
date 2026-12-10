@@ -106,3 +106,21 @@ class DiscoveryTests(unittest.TestCase):
             with patch.object(discovery,"now",return_value=NOW+dt.timedelta(days=3)),patch.object(discovery,"fetch_board",side_effect=AssertionError("Must not fetch again")):
                 later=discovery.refresh(source,shared,local)
             self.assertEqual(later["source_status"]["Paymont"],result["source_status"]["Paymont"])
+
+    def test_vcfc_exact_listing_identity_and_requirements(self):
+        page='<h2>Open positions</h2><a href="/o/tm">Transaction Monitoring Analyst</a><a href="/o/tm">View job</a><a href="/o/fraud">Fraud Analyst</a><a href="/o/manager">Operations Manager</a>'
+        def detail(url):
+            title="Transaction Monitoring Analyst" if url.endswith("/tm") else "Fraud Analyst"
+            req="Experience in AML or payments" if url.endswith("/tm") else "At least 5 years of fraud experience"
+            return f'<h1>{title}</h1><h2>Job description</h2><p>Investigate AML transaction monitoring alerts.</p><h2>Job requirements</h2><p>{req}</p><p>Birkirkara, Birkirkara, Malta</p>'
+        rows,total=discovery.vcfc(page,NOW,detail)
+        self.assertEqual(total,3)
+        self.assertEqual([x["id"] for x in rows],["vcfc-tm"])
+        self.assertEqual(manual.validate(rows[0]),NOW)
+        with self.assertRaises(ValueError):
+            manual.validate(dict(rows[0],review_url="https://other.recruitee.com/o/tm"))
+        with self.assertRaises(ValueError):
+            discovery.vcfc(page,NOW,lambda url:detail(url).replace("Transaction Monitoring Analyst","Different role"))
+        with self.assertRaises(ValueError):
+            discovery.vcfc(page.replace("Open positions","About us"),NOW,detail)
+        self.assertEqual(discovery.vcfc(page,NOW,lambda url:detail(url).replace("Experience in AML or payments","Fluent in Maltese"))[0],[])

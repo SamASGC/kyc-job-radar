@@ -16,6 +16,7 @@ SOURCE_URLS={
     "CAML":"https://www.caml.lt/career",
     "CoinGate":"https://coingate.com/career",
     "Paymont":"https://www.paymont.eu/career/",
+    "VCFC":"https://vcfc.recruitee.com/",
 }
 REQUIRED={"id","employer","title","location","source_url","review_url",
           "observed_at","requirements_status","reason"}
@@ -39,6 +40,7 @@ def employer_key(value):
     if key in ("caml","externalcaml","camluab"):return "caml"
     if key in ("coingate","externalcoingate","uabdecentralized"):return "coingate"
     if key in ("paymont","externalpaymont","paymontuab"):return "paymont"
+    if key in ("vcfc","externalvcfc","vallettacreditfinancecorporation","vallettacreditfinancecorporationltd"):return "vcfc"
     return key
 
 def validate(entry):
@@ -57,6 +59,9 @@ def validate(entry):
         and not link.query and not link.fragment) and not (
         entry["employer"]=="CoinGate" and link.scheme=="https"
         and link.netloc=="coingate.com" and re.fullmatch(r"/career/[a-z0-9-]+/?",link.path)
+        and not link.query and not link.fragment) and not (
+        entry["employer"]=="VCFC" and link.scheme=="https"
+        and link.netloc=="vcfc.recruitee.com" and re.fullmatch(r"/o/[a-z0-9-]+/?",link.path)
         and not link.query and not link.fragment):
         raise ValueError("Unreviewed manual link")
     location=entry["location"].casefold()

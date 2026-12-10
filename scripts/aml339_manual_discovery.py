@@ -203,6 +203,41 @@ def paymont(page,stamp):
         out.append(item)
     return out,len(grouped)
 
+def vcfc(page,stamp,detail):
+    p=CareerLinks();p.feed(page)
+    if not re.search(r"\bOpen positions\b"," ".join(p.visible),re.I):
+        raise ValueError("VCFC public listing section missing")
+    by={}
+    for href,label in p.links:
+        u=urlsplit(urljoin(manual.SOURCE_URLS["VCFC"],href))
+        if u.scheme!="https" or u.netloc!="vcfc.recruitee.com" or not re.fullmatch(r"/o/[a-z0-9-]+/?",u.path) or u.query or u.fragment:continue
+        url="https://vcfc.recruitee.com"+u.path.rstrip("/")
+        if not label or label.casefold()=="view job":continue
+        if url in by and by[url]!=label:raise ValueError("Conflicting public role label")
+        by[url]=label
+    if not by or len(by)>50:raise ValueError("Unproven or oversized public board")
+    candidates=[url for url,title in by.items() if (RELEVANT.search(title) or re.search(r"\bfraud analyst\b",title,re.I)) and not incompatible(title,"")]
+    if len(candidates)>6:raise ValueError("VCFC detail budget exceeded")
+    out=[]
+    for url in candidates:
+        parser=Headings();parser.feed(detail(url))
+        titles={r["title"] for r in parser.rows if r["level"]=="h1"}
+        req=[r for r in parser.rows if r["title"].casefold()=="job requirements"]
+        desc=[r for r in parser.rows if r["title"].casefold()=="job description"]
+        if titles!={by[url]} or len(req)!=1 or not req[0]["text"] or len(desc)!=1 or not desc[0]["text"]:
+            raise ValueError("VCFC role title or detail not established")
+        title=by[url]
+        requirements="\n".join(req[0]["text"])
+        if incompatible(title,requirements):continue
+        if not RELEVANT.search(" ".join(desc[0]["text"])):continue
+        if not re.search(r"\bBirkirkara,\s*(?:Birkirkara,\s*)?Malta\b"," ".join(" ".join(r["text"]) for r in parser.rows),re.I):
+            raise ValueError("VCFC role location missing")
+        item=entry("VCFC","vcfc-"+url.rsplit("/",1)[1],title,"Birkirkara, Malta",url,stamp)
+        item["requirements_status"]="reviewed_with_gaps"
+        item["reason"]="Ficha del portal empresarial observada; revisar experiencia exigida, especialmente herramientas de TM, fecha original y candidatura."
+        out.append(item)
+    return out,len(by)
+
 class SameOrigin(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         raise ValueError("Redirect requires review")
@@ -241,7 +276,7 @@ def atomic_json(path,doc):
     temp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(path)
 
-PARSERS=(("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont))
+PARSERS=(("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):
     doc=json.loads(input_file.read_text(encoding="utf-8"))
@@ -263,7 +298,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
         save_pauses(receipt,{})
         state={"attempted_at":stamp.isoformat()}
         try:
-            if employer=="CoinGate":
+            if employer in ("CoinGate","VCFC"):
                 found,listed=fetch_board(employer,prior,receipt,parser,stamp)
             else:
                 page=fetch_board(employer,prior,receipt)
