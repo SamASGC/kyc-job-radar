@@ -51,7 +51,8 @@ class TeamtailorManualTests(unittest.TestCase):
                     "iGaming industry experience",
                     "Bachelor (MQF Level 6) in Law",
                     "Fluency in Maltese and English at a native level"):
-            self.assertEqual(parse(fixture(req=req).replace("Requirements","Education, Skills &amp; Experience"))[0],[])
+            with self.subTest(req=req):
+                self.assertEqual(parse(fixture(req=req).replace("Requirements","Education, Skills &amp; Experience"))[0],[])
         self.assertEqual(parse(fixture(title="Compliance Analyst (Advocate)"))[0],[])
         self.assertEqual(parse(fixture(title="Associate (Lawyer) Corporate & Commercial"))[0],[])
         self.assertFalse(tt.incompatible("KYC Analyst",["Degree in banking is a plus","English"]))
