@@ -657,5 +657,65 @@
       ],
       "notes": "Documented postings JSON supports multiple postings for each job; RSS numeric identifiers do not match JSON IDs. Never match by title alone, since multiple distinct postings can share titles. A rendered public board or employer-provided complete inventory mapping is required before primary enrollment. Prototype remains isolated, not production-tested. No further retry of oversized feed or Oracle robots failures."
     }
+  },
+  "duty_recall_precision_2026_12_10": {
+    "pr": 179,
+    "merge": "ca4d06d265840921c1d3de4c40a8083f79065008",
+    "regression_run": 48458151918,
+    "quality_run": 48458151905,
+    "regression_tests_passed": 214,
+    "new_tests": 7,
+    "production_sources_added": 0,
+    "budget_eur": 0,
+    "changes": [
+      "Neutral operational title selection from already-available duty evidence",
+      "Recognize additional English and Spanish section headings",
+      "Experience range minimum rather than upper bound",
+      "Mandatory English C2 barrier; retain C1/C2 alternative"
+    ],
+    "official_examples": [
+      {
+        "employer": "FYST",
+        "url": "https://jobs.ashbyhq.com/fyst/552d97fb-5239-4272-a434-857cb7ccc763",
+        "note": "Neutral title with KYC duties and mandatory Russian; regression must reject recommendation"
+      },
+      {
+        "employer": "Smarkets",
+        "url": "https://jobs.ashbyhq.com/smarkets/1d074712-6f3e-4b1d-9a12-f1486e12c165/",
+        "note": "Neutral title with verification duties and mandatory English C2; regression must reject recommendation"
+      },
+      {
+        "employer": "Alpaca",
+        "url": "https://job-boards.greenhouse.io/alpaca/jobs/6146994004",
+        "note": "Neutral operations title with KYC duties; actual suitability not asserted"
+      },
+      {
+        "employer": "Squads",
+        "url": "https://jobs.ashbyhq.com/squads/cde35094-6022-4354-8db9-8f392ef81613",
+        "note": "Operational onboarding title and KYB duties; actual suitability not asserted"
+      }
+    ],
+    "limits": "Offline tests passed on paraphrased fixtures. No live recall delta or extra suitable vacancy demonstrated; fresh production run 48458223976 queued at check. No extra listing-only discovery network requests introduced, but additional selected roles may require normal individual verification within existing budgets. No history, date, novelty, geography or provider-access changes.",
+    "coverage_snapshot": {
+      "checked_at_utc": "2026-12-10T02:30:12+00:00",
+      "configured": 335,
+      "verified": 276,
+      "non_workday_configured": 278,
+      "workday_direct_polling_enabled": false,
+      "workday_access_review_required": true,
+      "workday_sources": 57,
+      "distinct_workday_hosts": 56,
+      "other_unverified": [
+        {
+          "id": "payabl",
+          "reason": "no_live_source_evidence"
+        },
+        {
+          "id": "bigbank",
+          "reason": "partial_or_failed_listing"
+        }
+      ],
+      "note": "Workday direct polling suspended due to repeated 429; no rotation currently allowed. Do not equate deferred with verified. Payabl is reserved for its daily slot."
+    }
   }
 }
