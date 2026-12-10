@@ -1,0 +1,218 @@
+{
+  "schema": "aml339_primary_wave5_review_v1",
+  "reviewed_on": "2026-12-10",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-ganado",
+      "name": "Ganado Advocates",
+      "careers_url": "https://ganado.com/careers/",
+      "route": [
+        "site_jobs",
+        "ganado.com",
+        "^/vacancy/[a-z0-9-]+/?$"
+      ],
+      "aliases": [
+        "ganado advocates",
+        "ganado"
+      ],
+      "hiring_reference": "https://ganado.com/vacancy/aml-screening-support-officer/",
+      "reason": "First-party Malta AML Screening Support Officer directly covers sanctions, PEP and adverse media. Official careers page advertises 9 current openings, all linked. Qualify exact same-origin listing, enforce advertised count and normal application/date/eligibility gates.",
+      "decision": "audit"
+    },
+    {
+      "id": "external-immense",
+      "name": "Immense Group / Videoslots",
+      "careers_url": "https://www.immensegroup.com/careers/positions/",
+      "route": [
+        "site_jobs",
+        "www.immensegroup.com",
+        "^/careers/positions/[0-9]+-[a-z0-9-]+/?$"
+      ],
+      "aliases": [
+        "immense group",
+        "videoslots"
+      ],
+      "hiring_reference": "https://www.immensegroup.com/careers/positions/906-payments-and-risk-analyst/",
+      "reason": "New evidence: single first-party categorized vacancies page exposes 11 distinct listings including Malta Payments and Risk Analyst (KYC, SoF/SoW). Audit exact same-origin inventory, no external application trust change; hold if detail/apply contract fails.",
+      "decision": "audit"
+    },
+    {
+      "id": "external-super",
+      "name": "Super Technologies / Superbet",
+      "careers_url": "https://job-boards.eu.greenhouse.io/super",
+      "route": [
+        "greenhouse",
+        "boards-api.eu.greenhouse.io",
+        "super"
+      ],
+      "aliases": [
+        "super technologies",
+        "superbet",
+        "lucky7"
+      ],
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/antifraud-payments-and-risk-analyst-lucky7-at-superbet-4339812992",
+      "employer_reference": "https://super.xyz/careers",
+      "reason": "Official EU Greenhouse board confirms Malta and Spain offices; prior Malta antifraud/payments/risk role references KYC/AML. Current visible junior risk role Greece only. Check complete inventory; no claim of current suitable job.",
+      "decision": "audit"
+    },
+    {
+      "id": "external-patrianna",
+      "name": "Patrianna",
+      "careers_url": "https://jobs.ashbyhq.com/patrianna",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "patrianna"
+      ],
+      "aliases": [
+        "patrianna",
+        "patrianna limited"
+      ],
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/payment-fraud-data-analyst-at-patrianna-4376757955",
+      "employer_reference": "https://www.patrianna.com/",
+      "reason": "Malta fraud/payments analytics recruitment; current reported role is SQL/BI oriented, less direct AML relevance. Official Ashby board identified; use exact allowlist and independent public listed identity equality. Hold if original/catalog alias collision.",
+      "decision": "audit"
+    },
+    {
+      "id": "external-kambi",
+      "name": "Kambi",
+      "careers_url": "https://job-boards.eu.greenhouse.io/kambi",
+      "route": [
+        "greenhouse",
+        "boards-api.eu.greenhouse.io",
+        "kambi"
+      ],
+      "aliases": [
+        "kambi",
+        "kambi group"
+      ],
+      "hiring_reference": "https://job-boards.eu.greenhouse.io/kambi/jobs/4972685101",
+      "reason": "Official Malta Compliance Manager and Malta HQ. Lower priority regulatory compliance rather than AML operations; official board indexed but browser extraction unavailable. Single guarded qualification only; stop on access failure.",
+      "decision": "audit"
+    },
+    {
+      "id": "external-sms-group",
+      "name": "SMS Group Malta",
+      "careers_url": "https://sms.com.mt/careers/",
+      "hiring_reference": "https://sms.com.mt/careers/compliance-executive/",
+      "reason": "Official Compliance Executive covers CDD/KYC, risk and monitoring; mixed root-level and careers URLs make precise complete route contract unproven. Hold.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-payfuture",
+      "name": "Payfuture FS MT Ltd",
+      "careers_url": "https://www.payfuture.net/careers/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-analyst-at-payfuture-4488155332",
+      "reason": "Malta junior AML, onboarding and payments roles evidenced via Jobsplus/EURES and employer LinkedIn; official careers page exists, complete individual inventory contract not yet established.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-phoenix-payments",
+      "name": "Phoenix Payments UAB",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/anti-money-laundering-specialist-at-phoenix-payments-4496453020",
+      "reason": "Lithuania AML Specialist with live alert investigations, KYC reviews; official complete employer route not established. Strong priority, hold.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-gig",
+      "name": "Gaming Innovation Group",
+      "careers_url": "https://gig.pinpointhq.com/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/compliance-manager-at-gaming-innovation-group-4495007444",
+      "reason": "Official Pinpoint careers and Malta/Spain presence; operational AML/KYC/sanctions compliance evidence. Page currently lacks complete individual links; Pinpoint adapter not qualified. Older Workable route stays suspended.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-altenar",
+      "name": "Altenar",
+      "careers_url": "https://altenar.com/career/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-compliance-assistant-at-altenar-4242443027",
+      "reason": "Malta AML Compliance Assistant historical; current BambooHR inventory requires dedicated adapter and independent completeness proof.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-comeon",
+      "name": "ComeOn Group",
+      "careers_url": "https://apply.workable.com/comeon-group/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-analyst-at-comeon-group-4426344115",
+      "reason": "Malta AML analyst and junior controls hiring; Workable suspension preserved, no polling.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-coolbet",
+      "name": "Coolbet",
+      "careers_url": "https://careers.coolbet.ee/jobs",
+      "hiring_reference": "https://ee.linkedin.com/jobs/view/spanish-speaking-aml-coordinator-at-coolbet-4340533715",
+      "reason": "Prior Spanish-speaking AML coordinator in Tallinn particularly relevant. Official board currently empty; reported Estonia downsizing. No positive inventory, hold.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-dingli",
+      "name": "Dingli & Dingli",
+      "careers_url": "https://www.dingli.com.mt/careers",
+      "reason": "First-party July 2026 Compliance Executive covers CDD, risk and STR. Inline email-only vacancy without unique job detail URL; no recent claim, hold.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-rizzo-farrugia",
+      "name": "Rizzo Farrugia",
+      "careers_url": "https://rizzofarrugia.com/job-opportunities/",
+      "hiring_reference": "https://rizzofarrugia.com/job-opportunities/compliance-and-aml-executive/",
+      "reason": "Malta regulated stockbroker, official AML Executive; inventory landing inaccessible in discovery. Hold rather than assume complete.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-fiau",
+      "name": "Financial Intelligence Analysis Unit Malta",
+      "careers_url": "https://fiaumalta.org/about-us/careers/vacancies/",
+      "reason": "Official supervision and intelligence roles; PeopleHR links and permit numbers do not prove original publication dates. Separate adapter and eligibility review needed.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-skillonnet",
+      "name": "SkillOnNet",
+      "careers_url": "https://skillonnet-1744715103.teamtailor.com/jobs",
+      "hiring_reference": "https://skillonnet-1744715103.teamtailor.com/jobs/8789332-associate-policy-governance-officer-gaming-compliance",
+      "reason": "Official policy/governance role Cyprus, Madrid marketing evidence only; visible inventory paginated 45 jobs. Hold pending target AML hiring and complete extraction.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-pressenter",
+      "name": "PressEnter Group",
+      "careers_url": "https://pressenter.group/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-rg-analyst-at-pressenter-group-3972383247",
+      "reason": "Historical Malta AML/RG and risk/fraud roles; no verified complete official inventory.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-twilio",
+      "name": "Twilio",
+      "careers_url": "https://job-boards.greenhouse.io/twilio",
+      "hiring_reference": "https://job-boards.greenhouse.io/twilio/jobs/8132266",
+      "reason": "Historical Estonia fraud operations; telecom policy enforcement not directly AML, official global board paginated. Lower priority; hold.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-connectpay",
+      "name": "ConnectPay",
+      "careers_url": "https://connectpay.com/career/",
+      "reason": "Lithuanian EMI, external MLRO hiring evidence, current complete source and original catalog status need review; no enrollment.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-paysend",
+      "name": "Paysend",
+      "careers_url": "https://paysend.teamtailor.com/jobs",
+      "hiring_reference": "https://paysend.teamtailor.com/jobs/8676383-fraud-fincrime-data-analyst",
+      "reason": "Current compliance jobs Canada/UK, FinCrime data role Belgrade/Europe not confirmed target jurisdiction; no target AML evidence. Hold.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-olybet",
+      "name": "OlyBet",
+      "hiring_reference": "https://ee.linkedin.com/jobs/view/senior-risk-analyst-at-olybet-group-4495091945",
+      "reason": "Estonia senior risk hiring, no verified dedicated AML function posting/complete route. Hold.",
+      "decision": "hold"
+    }
+  ]
+}
