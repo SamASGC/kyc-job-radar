@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-10T00:45:10+00:00",
-  "sources_expected": 319,
-  "sources_complete": 260,
-  "roles_evaluated": 1002,
+  "checked_at_utc": "2026-12-10T01:59:53+00:00",
+  "sources_expected": 322,
+  "sources_complete": 264,
+  "roles_evaluated": 1008,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -135,8 +135,8 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 522,
-      "relevant": 54
+      "listed": 523,
+      "relevant": 55
     },
     {
       "id": "mollie",
@@ -215,7 +215,7 @@
       "name": "convera",
       "status": "verified",
       "reason": null,
-      "listed": 54,
+      "listed": 55,
       "relevant": 7
     },
     {
@@ -637,10 +637,10 @@
     {
       "id": "bigbank",
       "name": "bigbank",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 10,
+      "relevant": 2
     },
     {
       "id": "lightspark",
@@ -2039,7 +2039,7 @@
       "name": "coinbase",
       "status": "verified",
       "reason": null,
-      "listed": 255,
+      "listed": 253,
       "relevant": 32
     },
     {
@@ -2119,7 +2119,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 412,
+      "listed": 413,
       "relevant": 8
     },
     {
@@ -2279,8 +2279,8 @@
       "name": "okx",
       "status": "verified",
       "reason": null,
-      "listed": 403,
-      "relevant": 45
+      "listed": 404,
+      "relevant": 46
     },
     {
       "id": "paddle",
@@ -2561,6 +2561,30 @@
       "reason": null,
       "listed": 19,
       "relevant": 4
+    },
+    {
+      "id": "finary",
+      "name": "finary",
+      "status": "verified",
+      "reason": null,
+      "listed": 6,
+      "relevant": 1
+    },
+    {
+      "id": "dourolabs",
+      "name": "dourolabs",
+      "status": "verified",
+      "reason": null,
+      "listed": 3,
+      "relevant": 0
+    },
+    {
+      "id": "rushstreetinteractive",
+      "name": "rushstreetinteractive",
+      "status": "verified",
+      "reason": null,
+      "listed": 20,
+      "relevant": 1
     }
   ],
   "jobs": [
@@ -2686,7 +2710,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T00:37:49.560836+00:00",
+    "created_at": "2026-12-10T01:52:09.984661+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",

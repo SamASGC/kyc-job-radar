@@ -1,6 +1,6 @@
 {
   "schema": "aml339_manual_review_v1",
-  "generated_at_utc": "2026-12-10T00:45:11.025801+00:00",
+  "generated_at_utc": "2026-12-10T01:59:54.308939+00:00",
   "refresh_mode": "daily_official_listing",
   "source_status": {
     "PAYSTRAX": {
@@ -14,6 +14,59 @@
       "state": "listing_observed",
       "listed": 4,
       "leads": 1
+    },
+    "CoinGate": {
+      "attempted_at": "2026-12-10T01:03:32.440957+00:00",
+      "state": "listing_observed",
+      "listed": 10,
+      "leads": 0
+    },
+    "Paymont": {
+      "attempted_at": "2026-12-10T01:03:32.440957+00:00",
+      "state": "access_review_required",
+      "reason": "HTTP 410"
+    },
+    "VCFC": {
+      "attempted_at": "2026-12-10T01:08:43.785372+00:00",
+      "state": "listing_observed",
+      "listed": 6,
+      "leads": 1
+    },
+    "May Business Consulting": {
+      "attempted_at": "2026-12-10T01:22:13+00:00",
+      "state": "listing_observed",
+      "listed": 9,
+      "leads": 0
+    },
+    "Nordplay": {
+      "attempted_at": "2026-12-10T01:22:13+00:00",
+      "state": "listing_observed",
+      "listed": 7,
+      "leads": 0
+    },
+    "HHHub (agencia)": {
+      "attempted_at": "2026-12-10T01:22:13+00:00",
+      "state": "listing_observed",
+      "listed": 34,
+      "leads": 0
+    },
+    "iTalent PLUS (agencia)": {
+      "attempted_at": "2026-12-10T01:22:13+00:00",
+      "state": "listing_observed",
+      "listed": 15,
+      "leads": 1
+    },
+    "Iute Group": {
+      "attempted_at": "2026-12-10T01:40:23.548435+00:00",
+      "state": "listing_observed",
+      "listed": 2,
+      "leads": 0
+    },
+    "JobMatchingPartner (agencia)": {
+      "attempted_at": "2026-12-10T01:40:25.873108+00:00",
+      "state": "listing_observed",
+      "listed": 80,
+      "leads": 0
     }
   },
   "status": "ok",
@@ -77,6 +130,36 @@
       "application_verified": false,
       "original_date": null,
       "expires_at": "2026-12-12T19:40:44.732879+00:00"
+    },
+    {
+      "id": "vcfc-transaction-monitoring-payments-analyst-3",
+      "employer": "VCFC",
+      "title": "Transaction Monitoring & Payments Analyst",
+      "location": "Birkirkara, Malta",
+      "source_url": "https://vcfc.recruitee.com/",
+      "review_url": "https://vcfc.recruitee.com/o/transaction-monitoring-payments-analyst-3",
+      "observed_at": "2026-12-10T01:08:43.785372+00:00",
+      "requirements_status": "reviewed_with_gaps",
+      "reason": "Ficha del portal empresarial observada; revisar experiencia exigida, especialmente herramientas de TM, fecha original y candidatura.",
+      "status": "manual_verification_required",
+      "application_verified": false,
+      "original_date": null,
+      "expires_at": "2026-12-13T01:08:43.785372+00:00"
+    },
+    {
+      "id": "italentplusagencia-8794677",
+      "employer": "iTalent PLUS (agencia)",
+      "title": "Compliance Analyst",
+      "location": "Malta",
+      "source_url": "https://italentplus.teamtailor.com/jobs",
+      "review_url": "https://italentplus.teamtailor.com/jobs/8794677-compliance-analyst",
+      "observed_at": "2026-12-10T01:22:13+00:00",
+      "requirements_status": "reviewed_with_gaps",
+      "reason": "Anuncio de agencia; empleador final no identificado. Funciones de TM, CDD y adverse media; revisar conocimiento de normativa maltesa y candidatura.",
+      "status": "manual_verification_required",
+      "application_verified": false,
+      "original_date": null,
+      "expires_at": "2026-12-13T01:22:13+00:00"
     }
   ]
 }
