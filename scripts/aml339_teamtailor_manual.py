@@ -15,10 +15,10 @@ LANGS=r"(?:Lithuanian|Estonian|Maltese|German|Italian|Swedish|Norwegian|Danish|F
 LANG_TITLE=re.compile(r"\b"+LANGS+r"\s*[- ]?\s*speaking\b",re.I)
 LANG_REQ=re.compile(r"\b(?:fluen\w*|native|proficien\w*|command|spoken|written|required|mandatory|professional|dominio|fluidez|nivel alto|nivel avanzado)\b[^.;\n]{0,80}\b"+LANGS+r"\b|\b"+LANGS+r"\b[^.;\n]{0,45}\b(?:fluen\w*|native|proficien\w*|language skills|spoken|written|required|mandatory|obligatorio)\b",re.I)
 YEARS=re.compile(r"\b(?:[4-9]|[1-9][0-9])\+?\s*(?:years|yrs|a[nñ]os)\b",re.I)
-DEGREE=re.compile(r"\b(?:titulaci[oó]n universitaria|formaci[oó]n universitaria|bachelor.s degree|bachelor(?:\s*\(MQF Level\s*\d+\)|\s+in)|university degree|advanced compliance certifications|degree in (?:banking|finance|law|criminology))\b",re.I)
+DEGREE=re.compile(r"\b(?:titulaci[oó]n universitaria|formaci[oó]n universitaria|bachelor.s degree|bachelor(?:\s*\(MQF Level\s*\d+\)\s+in|\s+in)|university degree|advanced compliance certifications|degree in (?:banking|finance|law|criminology))\b",re.I)
 LOCAL_EXPERIENCE=re.compile(r"\b(?:experience|experiencia)\b[^.;\n]{0,80}\b(?:in Malta|in Lithuania|in Estonia|en Malta|en Lituania|en Estonia)\b|\b(?:iGaming industry experience|experience (?:of |in )?working with (?:both )?MGA)\b",re.I)
 SPECIFIC_SCREENING=re.compile(r"\bexperiencia (?:espec[ií]fica )?en AML Screening\b",re.I)
-REQ=re.compile(r"^(?:(?:your |job |key |minimum )?(?:requirements|qualifications)|what you (?:bring|need)|what we expect|education\s*,\s*skills\s*(?:&|and)\s*experience|skills\s*(?:&|and)\s*experience|about you|requisitos|qu[eé] buscamos|perfil requerido)\s*[:：]?$",re.I)
+REQ=re.compile(r"^(?:(?:your |job |key |minimum )?(?:requirements|qualifications)|what you (?:bring|need)|what we expect|education\s*,\s*skills\s*(?:&|and)\s*(?:experience|requirements)|skills\s*(?:&|and)\s*(?:experience|requirements)|about you|requisitos|qu[eé] buscamos|perfil requerido)\s*[:：]?$",re.I)
 END=re.compile(r"^(?:nice to have|desirable|preferred qualifications|mejor si tienes|se valorar[aá]|what we offer|ofrecemos|about (?:the|this) role|benefits|about (?:us|the company)|key competencies|the employer offers|location|department|salary)\b",re.I)
 BLOCKS=("p","li","div","section","h1","h2","h3","h4","h5","h6","br")
 
