@@ -1,0 +1,69 @@
+{
+  "schema": "aml339_primary_wave4_review_v1",
+  "reviewed_on": "2026-12-10",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-fyorin",
+      "name": "Fyorin",
+      "route": [
+        "smart_external",
+        "jobs.smartrecruiters.com",
+        "Fyorin"
+      ],
+      "careers_url": "https://jobs.smartrecruiters.com/Fyorin",
+      "aliases": [
+        "fyorin",
+        "porterpays",
+        "porterpays limited"
+      ],
+      "employer_reference": "https://fyorin.com/careers",
+      "hiring_reference": "https://www.earlystagestartups.com/jobs/finance-legal-fyorin-eebfd90c",
+      "reason": "Employer website explicitly links SmartRecruiters and identifies its Maltese regulated legal entity PorterPays Limited. Historical Compliance Analyst evidence is secondary; current official Client Relations vacancy is support, not AML; no current suitable vacancy claim. Verify full live inventory and identity before enrollment.",
+      "decision": "audit"
+    },
+    {
+      "id": "external-immense",
+      "name": "Immense Group / Videoslots",
+      "aliases": [
+        "immense group",
+        "videoslots"
+      ],
+      "careers_url": "https://www.immensegroup.com/careers/positions/",
+      "hiring_reference": "https://www.immensegroup.com/careers/positions/906-payments-and-risk-analyst/",
+      "reason": "Official Malta Payments and Risk Analyst has EDD, KYC, SoF/SoW, suspicious activity reporting; gaming-specific experience requested. Apply redirects to videoslots.bamboohr.com; complete inventory and safe external application contract not qualified.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-kaizen",
+      "name": "Kaizen Gaming / Betano",
+      "aliases": [
+        "kaizen gaming",
+        "betano"
+      ],
+      "careers_url": "https://careers.kaizengaming.com/apply-now/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/junior-aml-operations-analyst-at-kaizen-gaming-4498199557",
+      "reason": "Malta junior AML role reported on LinkedIn; official careers page now JS-rendered; Greenhouse board redirects to corporate portal and public API not verified. No enrollment until supported complete official inventory.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-truevo",
+      "name": "Truevo Payments",
+      "aliases": [
+        "truevo",
+        "truevo payments"
+      ],
+      "careers_url": "https://truevo.com/careers/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/trisk-monitoring-analyst-at-truevo-4119721911",
+      "reason": "Historical Malta risk monitoring role includes ML/FT; old SmartRecruiters legal vacancy not sufficient evidence that current BambooHR inventory is complete. Hold until first-party current route qualified.",
+      "decision": "hold"
+    },
+    {
+      "id": "external-rhino-entertainment",
+      "name": "Rhino Entertainment",
+      "careers_url": "https://www.unirecruit.mt/jobs/2078392",
+      "reason": "Historical AML/RG and KYC hiring; currently reported Workable route. Existing provider suspension preserved; do not poll.",
+      "decision": "hold"
+    }
+  ]
+}
