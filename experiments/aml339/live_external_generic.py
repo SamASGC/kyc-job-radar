@@ -148,8 +148,8 @@ def ashby_job_key(url,slug):
 
 def audit_ashby(row):
     # Explicit employer board, not arbitrary tenant discovery.
-    slug="smarkets"
-    if (row["id"]!="external-smarkets" or row["careers_url"]!="https://jobs.ashbyhq.com/smarkets"
+    slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent"}.get(row["id"])
+    if (not slug or row["careers_url"]!="https://jobs.ashbyhq.com/"+slug
         or row["route"]!=["ashby","api.ashbyhq.com",slug]):
         raise ValueError("Unreviewed external Ashby route")
     expected=ashby_public_keys(json.loads(read_page("https://api.ashbyhq.com/posting-api/job-board/"+slug)),slug)
@@ -246,7 +246,37 @@ def audit_exact_direct(row):
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
 
+
+def audit_lever_external(row):
+    slug={"external-certik":"certik"}.get(row["id"])
+    if not slug or row["route"]!=["lever","api.lever.co",slug] or row["careers_url"]!="https://jobs.lever.co/"+slug:
+        raise ValueError("Unreviewed Lever route")
+    url=row["careers_url"]
+    rx=re.compile(r"/"+re.escape(slug)+r"/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})/?$",re.I)
+    def key(href):
+        u=urlsplit(urljoin(url,href));m=rx.fullmatch(u.path)
+        return m[1].lower() if u.scheme=="https" and u.netloc=="jobs.lever.co" and m else None
+    page=Anchors();page.feed(read_page(url))
+    expected={key(h):title for h,title in page.links.items() if key(h) and title}
+    if not expected:raise ValueError("No independent positive job-link evidence")
+    original=Board.listing;previous=audit.candidate
+    def checked(board):
+        jobs=original(board);keys=[key(str(j.get("url") or "")) for j in jobs]
+        if None in keys or len(keys)!=len(set(keys)) or set(keys)!=set(expected):
+            raise ValueError("Public Lever and extractor job identities disagree")
+        for j,k in zip(jobs,keys):
+            if candidate({"title":expected[k]}) and not candidate(j):j["title"]=expected[k]
+        return jobs
+    Board.listing=checked;audit.candidate=candidate
+    try:result=audit_one(row,minutes=4)
+    finally:Board.listing=original;audit.candidate=previous
+    ok=positive_inventory(result,expected)
+    if not ok:result.update(state="listing_failed",list_complete=False)
+    return result,ok
+
+
 def audit_config(row):
+    if row.get('route',[None])[0]=='lever':return audit_lever_external(row)
     if row.get("id") in SCALE_DIRECT:
         return audit_exact_direct(row)
     if row.get("route",[None])[0]=="ashby":
