@@ -74,7 +74,8 @@ def incompatible(title,req):
 
 def rss_rows(raw,origin,stamp):
     if re.search(r"<!\s*(?:DOCTYPE|ENTITY)",raw,re.I):raise ValueError("DTD/entity rejected")
-    root=ET.fromstring(raw)
+    try:root=ET.fromstring(raw)
+    except ET.ParseError as exc:raise ValueError("Invalid RSS XML") from exc
     if root.tag!="rss":raise ValueError("Not RSS")
     rows={};guids=set()
     for item in root.findall("./channel/item"):
