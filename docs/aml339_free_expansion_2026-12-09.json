@@ -307,5 +307,81 @@
       "leads": 1,
       "offline_tests": 194
     }
+  },
+  "followup_teamtailor_2026_12_10": {
+    "status": "ISOLATED_QUALIFICATION_PASSED_NO_ENROLLMENT",
+    "budget_eur": 0,
+    "provider_documentation": "https://support.teamtailor.com/en/articles/11171756-rss-feed-how-to-guide",
+    "notes": "Official provider documents public RSS metadata for distribution to other systems, default 100 items and offset/per_page. No blanket right to republish descriptions. Public API requires employer key; no attempt to use or bypass authenticated API. Validate original publication semantics, geography, relevance, detail identity, application route and complete listing before enrollment.",
+    "published_snapshot": {
+      "checked_at_utc": "2026-12-10T00:45:10+00:00",
+      "configured": 319,
+      "verified": 260,
+      "roles_evaluated": 1002,
+      "current_qualifying": 7
+    },
+    "iute": {
+      "official_board": "https://careers.iute.com/jobs",
+      "documented_rss": "https://careers.iute.com/jobs.rss",
+      "branch": "aml339/teamtailor-rss-iute-qualification",
+      "commit": "a6c6f40319243c724f06484a355740d5ef8c7d0c",
+      "run": 48446673852,
+      "job": 148812009889,
+      "conclusion": "success",
+      "checked_at_utc": "2026-12-10T01:14:24Z",
+      "board_count": 2,
+      "rss_count": 2,
+      "exact_identity_agreement": true,
+      "unique_ids_and_dates": true,
+      "relevant_aml_roles": 0,
+      "production_enabled": false,
+      "blocker": "No relevant AML role in this snapshot; original date semantics, application route and employer alias reconciliation not audited. One-shot isolated branch workflow uses shared cooldowns, robots, same-origin HTTPS, bounded response and no production writes."
+    },
+    "other_candidates": [
+      {
+        "id": "nexpay",
+        "status": "ALREADY_VERIFIED_NO_DUPLICATE",
+        "production_source_id": "nexpay",
+        "listed": 4,
+        "relevant": 2
+      },
+      {
+        "id": "paysera",
+        "status": "EXISTING_GENERAL_INVENTORY_NOT_FULL_AML339_ENROLLMENT",
+        "url": "https://www.paysera.com/v2/en/career",
+        "note": "Exists in config/extra_companies.json and regulator50 research; full list not established from rendered page."
+      },
+      {
+        "id": "monavate",
+        "status": "OFFICIAL_ZERO_OPEN_ROLES",
+        "url": "https://www.monavate.com/careers",
+        "note": "Existing general catalog and regulatory research; no new enrollment."
+      },
+      {
+        "id": "pax2pay",
+        "status": "WORKABLE_BLOCKED",
+        "url": "https://pax2pay.com/careers/",
+        "note": "Official careers page links to Workable; no automated requests."
+      },
+      {
+        "id": "luminor",
+        "status": "ALREADY_VERIFIED_NO_DUPLICATE",
+        "listed": 60,
+        "relevant": 8
+      },
+      {
+        "id": "ipf-digital",
+        "status": "ALREADY_VERIFIED_NO_DUPLICATE",
+        "listed": 7,
+        "relevant": 3
+      },
+      {
+        "id": "sisugroup",
+        "status": "ALREADY_VERIFIED_NO_DUPLICATE",
+        "listed": 6,
+        "relevant": 1
+      }
+    ],
+    "next_gate": "Identify unregistered direct employers using documented Teamtailor RSS and evidence of AML hiring; compare immutable original 339 and every enrolled/queued alias before source assignment; run isolated complete listing and relevant detail/application audit; no production changes until all gates pass."
   }
 }
