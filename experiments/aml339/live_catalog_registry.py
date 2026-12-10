@@ -98,8 +98,9 @@ def audit_banque(row):
 # This preserves the immutable catalog identity and adds independent ATS
 # inventory checks for each new enrollment.
 PUBLIC_BATCH_IDS=frozenset(("finary","dourolabs","rushstreetinteractive"))
+WAVE2_PUBLIC_IDS=frozenset(("nubank",))
 def audit_public_batch(row):
-    if row["id"] not in PUBLIC_BATCH_IDS:raise ValueError("Unreviewed source")
+    if row["id"] not in PUBLIC_BATCH_IDS|WAVE2_PUBLIC_IDS:raise ValueError("Unreviewed source")
     route=row.get("route",[])
     if len(route)!=3:raise ValueError("Invalid source route")
     if route[0]=="greenhouse":
@@ -183,7 +184,7 @@ def main():
     if len(rows)!=339 or len(by)!=339 or not set(ids(catalog=True)).issubset(by):raise ValueError("Original catalog identity mismatch")
     row=by[a.source]
     if "workable" in str(row.get("route",[])).lower():raise ValueError("Blocked provider not enrolled")
-    r=audit_banque(row) if a.source=="banque-de-luxembourg" else audit_public_batch(row) if a.source in PUBLIC_BATCH_IDS else audit_scale_catalog(row) if a.source in SCALE_CATALOG_IDS else audit_one(row,minutes=4)
+    r=audit_banque(row) if a.source=="banque-de-luxembourg" else audit_public_batch(row) if a.source in PUBLIC_BATCH_IDS|WAVE2_PUBLIC_IDS else audit_scale_catalog(row) if a.source in SCALE_CATALOG_IDS else audit_one(row,minutes=4)
     if catalog.read_bytes()!=original:raise ValueError("Catalog mutated during audit")
     ok=(r.get("state")=="listing_extracted" and r.get("list_complete") is True
         and type(r.get("total_listed")) is int and r["total_listed"]>0

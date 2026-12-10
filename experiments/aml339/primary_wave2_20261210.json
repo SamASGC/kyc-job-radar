@@ -1,0 +1,235 @@
+{
+  "schema": "aml339_primary_wave2_review_v1",
+  "reviewed_on": "2026-12-10",
+  "scope": "20 remaining slots; no duplicate, no Workday/Workable, no repeat complementary audit within 24h",
+  "catalog": [
+    {
+      "id": "nubank",
+      "decision": "audit",
+      "reason": "Original Ashby board; actual Swiss Deputy MLRO posting, historical qualification",
+      "reference": "https://jobs.ashbyhq.com/nubank/0c9eb4e0-aa11-427a-97e4-160a98bb24d3"
+    }
+  ],
+  "external": [
+    {
+      "id": "external-embat",
+      "name": "Embat",
+      "decision": "audit",
+      "careers_url": "https://embat.factorial.com/",
+      "route": [
+        "site_jobs",
+        "embat.factorial.com",
+        "^/job_posting/[a-z0-9-]+-[0-9]+/?$"
+      ],
+      "aliases": [
+        "embat"
+      ],
+      "hiring_reference": "https://embat.factorial.com/job_posting/head-of-compliance-333889",
+      "reason": "Official Madrid payments compliance buildout; no claim of current licence or suitable role"
+    },
+    {
+      "id": "external-bitfinex",
+      "name": "Bitfinex",
+      "decision": "audit",
+      "careers_url": "https://careers.bitfinex.com/",
+      "route": [
+        "site_jobs",
+        "careers.bitfinex.com",
+        "^/o/[a-z0-9-]+/?$"
+      ],
+      "aliases": [
+        "bitfinex",
+        "ifinex"
+      ],
+      "hiring_reference": "https://careers.bitfinex.com/o/aml-investigator-100-remote-worldwide-latam",
+      "reason": "Direct AML/TM hiring; current listings have region/timezone restrictions, not a suitable vacancy claim"
+    },
+    {
+      "id": "external-bdo-malta",
+      "name": "BDO Malta",
+      "decision": "audit",
+      "careers_url": "https://bdo-malta.pinpointhq.com/jobs",
+      "route": [
+        "site_jobs",
+        "bdo-malta.pinpointhq.com",
+        "^/en/postings/[0-9a-f-]{36}/?$"
+      ],
+      "aliases": [
+        "bdo malta"
+      ],
+      "hiring_reference": "https://bdo-malta.pinpointhq.com/en/postings/31926237-10c3-4155-b5d4-d432a44016ec",
+      "employer_reference": "https://www.bdo.com.mt/en-gb/careers/careers-at-bdo-malta/senior-compliance-analyst",
+      "reason": "Official Malta compliance advisory hiring; public listing may not expose complete links"
+    },
+    {
+      "id": "external-talan",
+      "name": "Talan",
+      "decision": "audit",
+      "careers_url": "https://jobs.smartrecruiters.com/Talan",
+      "route": [
+        "smart_external",
+        "jobs.smartrecruiters.com",
+        "Talan"
+      ],
+      "aliases": [
+        "talan"
+      ],
+      "hiring_reference": "https://jobs.smartrecruiters.com/Talan/744000030181436-technical-business-analyst-banque-industrie-des-fonds-iard-assurance-vie-efront-fia",
+      "reason": "Official Luxembourg consulting practice includes AML/KYC; do not infer suitable AML operations from generic BA"
+    },
+    {
+      "id": "external-bertelsmann-riverty",
+      "name": "Bertelsmann / Riverty",
+      "decision": "audit",
+      "careers_url": "https://jobs.smartrecruiters.com/Bertelsmann-Jobs",
+      "route": [
+        "smart_external",
+        "jobs.smartrecruiters.com",
+        "Bertelsmann-Jobs"
+      ],
+      "aliases": [
+        "bertelsmann",
+        "bertelsmann jobs",
+        "riverty",
+        "arvato financial solutions"
+      ],
+      "hiring_reference": "https://jobs.smartrecruiters.com/Bertelsmann-Jobs/744000162448229-compliance-expert-m-f-d-",
+      "reason": "Official Luxembourg compliance and financial crime controls; broad group board may exceed budget"
+    },
+    {
+      "id": "external-citco",
+      "name": "Citco",
+      "decision": "oracle_review",
+      "careers_url": "https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+      "hiring_reference": "https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/21004",
+      "reason": "Previously named Oracle host; read-only browser qualification needed"
+    },
+    {
+      "id": "external-csc",
+      "name": "CSC",
+      "decision": "oracle_review",
+      "careers_url": "https://hczw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs",
+      "reason": "Previously named Oracle host; requalification only if previous access status allows"
+    },
+    {
+      "id": "external-amex",
+      "name": "American Express",
+      "decision": "oracle_review",
+      "careers_url": "https://careers.americanexpress.com/en/sites/CX_1/jobs",
+      "hiring_reference": "https://careers.americanexpress.com/en/sites/CX_1/job/26016192",
+      "reason": "Official Madrid AML hiring, custom Oracle host needs separate evidence"
+    },
+    {
+      "id": "external-fiau",
+      "name": "FIAU",
+      "decision": "hold",
+      "careers_url": "https://fiaumalta.org/about-us/careers/vacancies/",
+      "hiring_reference": "https://fiau.peoplehr.net/Pages/JobBoard/Opening.aspx?v=574fa4b5-f436-43f7-b3ec-825d55342175",
+      "reason": "Eight vacancies on public employer board; links cross-host with query identity; distinct adapter required; degree requirements"
+    },
+    {
+      "id": "nexo",
+      "decision": "hold",
+      "careers_url": "https://ats.rippling.com/nexo/jobs",
+      "hiring_reference": "https://ats.rippling.com/es-ES/nexo/jobs/9ea334b8-1125-4fc2-926d-1a37dbe98f10",
+      "reason": "Original Breezy route appears migrated; official help still links Breezy, independent migration proof needed"
+    },
+    {
+      "id": "external-fcm-bank",
+      "decision": "hold",
+      "careers_url": "https://www.fcmbank.com.mt/Vacancies/",
+      "reason": "Inline/PDF vacancies and shared email/form; not individual verified job IDs"
+    },
+    {
+      "id": "external-bank-di-mare",
+      "decision": "hold",
+      "careers_url": "https://www.bankdimare.com/career",
+      "reason": "Inline roles and shared form; no distinct job route"
+    },
+    {
+      "id": "external-hsbc-malta",
+      "decision": "hold",
+      "careers_url": "https://www.hsbc.com.mt/careers/hbmt/",
+      "reason": "Inline vacancies with email application; not verified individual routes"
+    },
+    {
+      "id": "external-platin-gaming",
+      "decision": "hold",
+      "careers_url": "https://platingaming.com/careers/jobs",
+      "reason": "Contradiction between over 100 old-dated direct postings and one SmartRecruiters posting; no complete live inventory"
+    },
+    {
+      "id": "external-yellow-social",
+      "decision": "hold",
+      "careers_url": "https://www.yellowsocialinteractive.com/",
+      "reason": "AML role observed on LinkedIn, no current employer listing route established"
+    },
+    {
+      "id": "external-hostinger",
+      "decision": "review_only",
+      "careers_url": "https://jobs.ashbyhq.com/hostinger",
+      "hiring_reference": "https://jobs.ashbyhq.com/hostinger/3ab1b1b5-7fec-433c-8d10-7c7c6a5a91d9",
+      "reason": "IT abuse/identity fraud, not financial crime; no expansion of professional scope"
+    },
+    {
+      "id": "external-qivalis",
+      "decision": "review_only",
+      "careers_url": "https://qivalis-eu.jobs.personio.com/",
+      "hiring_reference": "https://qivalis-eu.jobs.personio.com/job/2894756",
+      "reason": "Current AFC role explicitly Netherlands remote; not target geography"
+    },
+    {
+      "id": "external-monex",
+      "decision": "hold",
+      "careers_url": "https://monex.wd3.myworkdayjobs.com/Careers",
+      "hiring_reference": "https://monex.wd3.myworkdayjobs.com/Careers/job/Madrid/Compliance-Analyst_JR100830",
+      "reason": "Workday scheduled budget; no unplanned request"
+    },
+    {
+      "id": "external-trident-trust",
+      "decision": "hold",
+      "careers_url": "https://www.tridenttrust.com/about-us/careers",
+      "reason": "Actual Malta AML hiring, complete current direct board not established"
+    },
+    {
+      "id": "external-wittix",
+      "decision": "hold",
+      "reason": "Actual Lithuania AML hiring on employer-posted LinkedIn; no complete official board established"
+    },
+    {
+      "id": "external-bnext",
+      "decision": "hold",
+      "reason": "Third-party Madrid junior AML lead, no verified employer posting"
+    },
+    {
+      "id": "external-malta-meridian",
+      "decision": "hold",
+      "reason": "Unverified employer identity; require individual MFSA register evidence before relying on portal"
+    },
+    {
+      "id": "external-may-business-consulting",
+      "decision": "hold",
+      "reason": "Complementary source audited recently; retain 24h minimum, no duplicate parallel scan"
+    },
+    {
+      "id": "external-nordplay",
+      "decision": "hold",
+      "reason": "Complementary source audited recently; retain 24h minimum"
+    },
+    {
+      "id": "external-iute-group",
+      "decision": "hold",
+      "reason": "Complementary source audited recently; retain 24h minimum"
+    },
+    {
+      "id": "external-kaizen-gaming",
+      "decision": "hold",
+      "reason": "Prior official JS portal hold; no newly verified provider route"
+    },
+    {
+      "id": "external-evoke",
+      "decision": "hold",
+      "reason": "Prior pagination hold, no new evidence; no blind retry"
+    }
+  ]
+}
