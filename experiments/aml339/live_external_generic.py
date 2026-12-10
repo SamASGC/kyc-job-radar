@@ -171,7 +171,85 @@ def audit_ashby(row):
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
 
+
+# Explicit direct employer boards reviewed in the December scale wave.
+# Exact same-origin inventory, not merely a subset of visible links.
+SCALE_DIRECT={
+    "external-high-roller":("https://highroller-careers.com/",r"^/o/[a-z0-9-]+/?$","open positions"),
+    "external-immense-group":("https://www.immensegroup.com/careers/positions/",r"^/careers/positions/[0-9]+-[a-z0-9-]+/?$","payments and risk"),
+    "external-greentube":("https://careers.greentube.com/",r"^/[^/]+-eng-j[0-9]+\.html$","job offers"),
+    "external-sms-group-mt":("https://sms.com.mt/careers/",r"^/careers/[a-z0-9-]+/?$","job opportunities"),
+    "external-baker-tilly-malta":("https://www.bakertilly.mt/careers/vacancies/",r"^/careers/vacancies/[a-z0-9-]+/?$","vacancies"),
+}
+def positive_inventory(result,expected):
+    n=result.get("total_listed")
+    return (result.get("state")=="listing_extracted" and result.get("list_complete") is True
+        and type(n) is int and n>0 and n==len(expected)
+        and len(result.get("listing_role_keys",[]))==n
+        and result.get("relevant_leads")==len(result.get("audited",[]))
+        and result.get("unverified_in_scope")==0 and result.get("listing_untrackable_count")==0)
+def audit_exact_direct(row):
+    from urllib.robotparser import RobotFileParser
+    from html.parser import HTMLParser
+    sid=row["id"]
+    url,pattern,marker=SCALE_DIRECT[sid]
+    host=urlsplit(url).netloc
+    if row["careers_url"]!=url or row["route"]!=["site_jobs",host,pattern] or row.get("job_pattern")!=pattern:
+        raise ValueError("Unreviewed direct board")
+    class Inventory(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True);self.links=[];self.visible=[];self.hidden=0;self.pagination=False
+        def handle_starttag(self,t,attrs):
+            a=dict(attrs)
+            if t in ("script","style","template"):self.hidden+=1
+            if self.hidden:return
+            if t=="a" and a.get("href"):
+                self.links.append(a["href"])
+                link=urlsplit(urljoin(url,a["href"]))
+                if "next" in a.get("rel","").split() or re.search(r"(?:[?&](?:page|offset|start|paged)=|/page/\d)",link.geturl(),re.I):
+                    self.pagination=True
+        def handle_endtag(self,t):
+            if t in ("script","style","template"):self.hidden=max(0,self.hidden-1)
+        def handle_data(self,d):
+            if not self.hidden:self.visible.append(d)
+    robots=read_page("https://"+host+"/robots.txt")
+    if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
+    rp=RobotFileParser();rp.parse(robots.splitlines());ua="AML339-source-audit/1.0"
+    # This original Board driver cannot promise a board-specific robots pace;
+    # refuse if provider publishes a stricter crawl or request rate.
+    if not rp.can_fetch(ua,url) or rp.crawl_delay(ua) or rp.request_rate(ua):
+        raise PermissionError("Robots policy requires separate review")
+    def key(href):
+        u=urlsplit(urljoin(url,str(href or "")))
+        return u.path.rstrip("/") if u.scheme=="https" and u.netloc==host and re.fullmatch(pattern,u.path) and not u.query and not u.fragment else None
+    p=Inventory();p.feed(read_page(url));visible=" ".join(" ".join(p.visible).split()).casefold()
+    expected={key(h) for h in p.links if key(h)}
+    if marker not in visible or not 0<len(expected)<=25 or p.pagination or re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible):
+        raise ValueError("Single complete public listing not established")
+    if any(not rp.can_fetch(ua,"https://"+host+k) for k in expected):raise PermissionError("Job detail disallowed by robots")
+    original=Board.listing;previous=audit.candidate
+    def checked(board):
+        jobs=original(board)
+        keys=[key(j.get("url")) for j in jobs]
+        if None in keys or len(keys)!=len(set(keys)) or set(keys)!=expected:
+            raise ValueError("Direct public listing IDs disagree")
+        # Small boards: don't lose AML roles behind generic Learn More links.
+        # Use the actual path as an additional candidate signal, not as an
+        # eligibility decision or fabricated job title.
+        return jobs
+    def select(job):
+        k=key(job.get("url")) or ""
+        return candidate(job) or candidate({"title":re.sub(r"[-_/]+"," ",k)})
+    Board.listing=checked;audit.candidate=select
+    try:result=audit_one(row,minutes=4)
+    finally:Board.listing=original;audit.candidate=previous
+    ok=positive_inventory(result,expected)
+    if not ok:result.update(state="listing_failed",list_complete=False)
+    return result,ok
+
 def audit_config(row):
+    if row.get("id") in SCALE_DIRECT:
+        return audit_exact_direct(row)
     if row.get("route",[None])[0]=="ashby":
         return audit_ashby(row)
     if row.get("route", [None])[0]=="smart_external":
