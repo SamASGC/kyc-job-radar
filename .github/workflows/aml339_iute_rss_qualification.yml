@@ -1,0 +1,106 @@
+name: AML339 Iute Teamtailor RSS qualification
+on:
+  push:
+    branches: [aml339/teamtailor-rss-iute-qualification]
+    paths: ['.github/workflows/aml339_iute_rss_qualification.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare documented RSS against public employer listing
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import datetime as dt, json, re, sys, time
+          from email.utils import parsedate_to_datetime
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit
+          from urllib.request import Request, build_opener
+          from urllib.robotparser import RobotFileParser
+          from xml.etree import ElementTree as ET
+          from scripts.aml339_manual_discovery import CareerLinks, SameOrigin
+          from hourly_http_guard import Guard, load, save
+
+          origin="https://careers.iute.com"
+          host="careers.iute.com"
+          ua="AML339-source-audit/1.0"
+          prior=Path("data/aml339_http_cooldowns.json")
+          assert prior.is_file(), "Missing shared cooldown ledger"
+          receipt=Path("evidence/http_pause_iute.json")
+          save(receipt,{})
+          guard=Guard(load(prior),receipt,set())
+          opener=build_opener(SameOrigin())
+          last=None
+          delay=1
+          rules=None
+          def fetch(path):
+              global last
+              url=origin+path
+              assert urlsplit(url).netloc==host
+              if path!="/robots.txt" and not rules.can_fetch(ua,url):
+                  raise PermissionError("robots disallows request")
+              if last is not None:
+                  time.sleep(max(0,delay-(time.monotonic()-last)))
+              last=time.monotonic()
+              req=Request(url,headers={"User-Agent":ua,"Accept":"application/rss+xml, application/xml, text/xml, text/html, text/plain"})
+              with guard.request(opener.open,req,timeout=15) as response:
+                  raw=response.read(2_000_001)
+              if len(raw)>2_000_000:raise ValueError("Bounded response exceeded")
+              return raw
+          robots=fetch("/robots.txt").decode("utf-8")
+          if not re.search(r"(?im)^\s*user-agent\s*:",robots):
+              raise ValueError("No readable robots directives")
+          rules=RobotFileParser();rules.parse(robots.splitlines())
+          delay=max(1,rules.crawl_delay(ua) or 1)
+          rr=rules.request_rate(ua)
+          if rr:delay=max(delay,rr.seconds/rr.requests)
+          if delay>10:raise ValueError("Crawl delay exceeds audit budget")
+          def identity(url):
+              u=urlsplit(urljoin(origin+"/",url))
+              m=re.fullmatch(r"/jobs/([0-9]+)-[a-zA-Z0-9-]+/?",u.path)
+              return m[1] if u.scheme=="https" and u.netloc==host and m else None
+          parser=CareerLinks();parser.feed(fetch("/jobs").decode("utf-8","replace"))
+          counts=set(map(int,re.findall(r"\b(\d+)\s+jobs?\b"," ".join(parser.visible),re.I)))
+          keys={identity(h) for h,t in parser.links if identity(h)}
+          if len(counts)!=1 or counts!={len(keys)} or not 0<len(keys)<100:
+              raise ValueError("Public board count not proven or exceeds single-page budget")
+          raw=fetch("/jobs.rss")
+          if re.search(br"<!\s*(?:DOCTYPE|ENTITY)",raw,re.I):
+              raise ValueError("DTD or entity declaration rejected")
+          root=ET.fromstring(raw)
+          if root.tag!="rss":raise ValueError("Not an RSS document")
+          items=root.findall("./channel/item")
+          seen=set();guids=set();rows=[]
+          for item in items:
+              ident=identity(item.findtext("link",""))
+              guid=item.findtext("guid","").strip()
+              title=item.findtext("title","").strip()
+              date=item.findtext("pubDate","").strip()
+              desc=item.findtext("description","").strip()
+              if not ident or ident in seen or not guid or guid in guids or not title or not desc or not date:
+                  raise ValueError("Missing or repeated RSS evidence")
+              stamp=parsedate_to_datetime(date)
+              if stamp.tzinfo is None or stamp>dt.datetime.now(dt.timezone.utc):
+                  raise ValueError("Invalid publication timestamp")
+              seen.add(ident);guids.add(guid)
+              rows.append({"id":ident,"title":title,"published_rss":stamp.isoformat(),"url":item.findtext("link")})
+          summary={"source":"Iute Group","mode":"READ_ONLY_NO_PRODUCTION_WRITES","board_count":len(keys),"rss_count":len(items),"exact_identity_agreement":seen==keys,"items":rows,"limitations":"Publication semantics and application route not independently audited; no enrollment."}
+          Path("evidence/summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+          print("IUTE_RSS_QUALIFICATION",json.dumps(summary,ensure_ascii=False))
+          assert seen==keys,"RSS/HTML identity mismatch"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-iute-rss-evidence
+          path: evidence/
+          retention-days: 7
