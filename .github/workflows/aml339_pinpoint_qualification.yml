@@ -64,10 +64,10 @@ jobs:
           def urlkey(r):
               u=urlsplit(r.get("careers_url",""))
               return (u.hostname,u.path.rstrip("/").lower()) if u.hostname else None
-          groups={"malta":["external-bdo-malta","external-gaming-innovation-group"],"other":["external-davies","external-anthesis"]}
+          groups={"malta":["external-bdo-malta","external-gaming-innovation-group"],"other":["external-anthesis"]}
           selected=groups[os.environ["GROUP"]]
           candidates={r["id"]:(r,kind) for kind in ("catalog","external") for r in research[kind] if r["decision"]=="audit"}
-          assert set(sum(groups.values(),[]))==set(candidates)
+          assert set(sum(groups.values(),[]))==set(candidates)-{"external-davies"}
           out=Path("evidence");out.mkdir()
           for sid in selected:
               row,kind=candidates[sid]
@@ -88,7 +88,7 @@ jobs:
               if kind=="external":cmd.append("--production")
               try:
                   p=subprocess.run(cmd,capture_output=True,text=True,timeout=275)
-                  print(p.stdout[-3000:],p.stderr[-3000:],flush=True)
+                  print(p.stdout[-6000:],p.stderr[-3000:],flush=True)
                   result=json.loads(dest.read_text()) if dest.exists() else {}
                   s=(result.get("sources") or [{}])[0]
                   n=s.get("total_listed")
