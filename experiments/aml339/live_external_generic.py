@@ -148,7 +148,7 @@ def ashby_job_key(url,slug):
 
 def audit_ashby(row):
     # Explicit employer board, not arbitrary tenant discovery.
-    slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent"}.get(row["id"])
+    slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent","external-patrianna":"patrianna"}.get(row["id"])
     if (not slug or row["careers_url"]!="https://jobs.ashbyhq.com/"+slug
         or row["route"]!=["ashby","api.ashbyhq.com",slug]):
         raise ValueError("Unreviewed external Ashby route")
@@ -179,6 +179,7 @@ SCALE_DIRECT={
     "external-bitfinex":("https://careers.bitfinex.com/",r"^/o/[a-z0-9-]+/?$","jobs"),
     "external-high-roller":("https://highroller-careers.com/",r"^/o/[a-z0-9-]+/?$","open positions"),
     "external-greentube":("https://careers.greentube.com/",r"^/[^/]+-eng-j[0-9]+\.html$","job offers"),
+    "external-ganado":("https://ganado.com/careers/",r"^/vacancy/[a-z0-9-]+/?$","current openings"),
 }
 def positive_inventory(result,expected):
     n=result.get("total_listed")
@@ -225,6 +226,9 @@ def audit_exact_direct(row):
     expected={key(h) for h in p.links if key(h)}
     if marker not in visible or not 0<len(expected)<=25 or p.pagination or re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible):
         raise ValueError("Single complete public listing not established")
+    if sid=="external-ganado":
+        counts={int(m) for m in re.findall(r"\b([0-9]+)\s+current openings\b",visible)}
+        if counts!={len(expected)}:raise ValueError("Ganado advertised inventory count disagrees with visible job links")
     if any(not rp.can_fetch(ua,"https://"+host+k) for k in expected):raise PermissionError("Job detail disallowed by robots")
     original=Board.listing;previous=audit.candidate
     def checked(board):
@@ -238,6 +242,10 @@ def audit_exact_direct(row):
         return jobs
     def select(job):
         k=key(job.get("url")) or ""
+        # This small explicitly reviewed board uses generic link labels and
+        # some neutral titles hide AML duties. Audit all listed details, within
+        # the existing hard 25-role bound; the evaluator still decides fit.
+        if sid=="external-ganado":return True
         return candidate(job) or candidate({"title":re.sub(r"[-_/]+"," ",k)})
     Board.listing=checked;audit.candidate=select
     try:result=audit_one(row,minutes=4)

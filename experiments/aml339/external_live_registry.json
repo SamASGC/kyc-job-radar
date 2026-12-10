@@ -1946,6 +1946,70 @@
       "audit_run": 48579747993,
       "audit_artifact": 16420254074,
       "review_note": "Live qualified 1675/1675 listed, 16 selected for evaluation before filtering, unique inventory and zero unverified in-scope details. Existing eligibility, date, novelty and access gates unchanged. Public job facts and links only; no claim of currently suitable vacancy."
+    },
+    {
+      "id": "external-fyorin",
+      "name": "Fyorin",
+      "route": [
+        "smart_external",
+        "jobs.smartrecruiters.com",
+        "Fyorin"
+      ],
+      "careers_url": "https://jobs.smartrecruiters.com/Fyorin",
+      "aliases": [
+        "fyorin",
+        "porterpays",
+        "porterpays limited"
+      ],
+      "employer_reference": "https://fyorin.com/careers",
+      "hiring_reference": "https://www.earlystagestartups.com/jobs/finance-legal-fyorin-eebfd90c",
+      "driver": "generic",
+      "audit_run": 48584214976,
+      "audit_artifact": 16423817185,
+      "review_note": "Qualified 6/6 unique inventory, zero selected before eligibility, zero unverified in-scope details. No current suitable vacancy claim. All production gates unchanged.",
+      "audit_manifest": "experiments/aml339/primary_wave4_20261210.json"
+    },
+    {
+      "id": "external-ganado",
+      "name": "Ganado Advocates",
+      "careers_url": "https://ganado.com/careers/",
+      "route": [
+        "site_jobs",
+        "ganado.com",
+        "^/vacancy/[a-z0-9-]+/?$"
+      ],
+      "aliases": [
+        "ganado advocates",
+        "ganado"
+      ],
+      "hiring_reference": "https://ganado.com/vacancy/aml-screening-support-officer/",
+      "job_pattern": "^/vacancy/[a-z0-9-]+/?$",
+      "driver": "generic",
+      "audit_run": 48596253460,
+      "audit_artifact": 16429706855,
+      "review_note": "Live qualified 9/9 unique inventory; 9 selected for evaluation before eligibility; zero unverified in-scope details. Existing eligibility, date, novelty and access gates unchanged. No current suitable vacancy claim.",
+      "audit_manifest": "experiments/aml339/primary_wave5_20261210.json"
+    },
+    {
+      "id": "external-patrianna",
+      "name": "Patrianna",
+      "careers_url": "https://jobs.ashbyhq.com/patrianna",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "patrianna"
+      ],
+      "aliases": [
+        "patrianna",
+        "patrianna limited"
+      ],
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/payment-fraud-data-analyst-at-patrianna-4376757955",
+      "employer_reference": "https://www.patrianna.com/",
+      "driver": "generic",
+      "audit_run": 48596253460,
+      "audit_artifact": 16427798968,
+      "review_note": "Live qualified 27/27 unique inventory; 0 selected for evaluation before eligibility; zero unverified in-scope details. Existing eligibility, date, novelty and access gates unchanged. No current suitable vacancy claim.",
+      "audit_manifest": "experiments/aml339/primary_wave5_20261210.json"
     }
   ]
 }
