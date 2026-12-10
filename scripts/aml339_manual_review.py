@@ -14,6 +14,8 @@ TTL=dt.timedelta(hours=72)  # age of observation, NOT age of publication
 SOURCE_URLS={
     "PAYSTRAX":"https://paystrax.com/career/",
     "CAML":"https://www.caml.lt/career",
+    "CoinGate":"https://coingate.com/career",
+    "Paymont":"https://www.paymont.eu/career/",
 }
 REQUIRED={"id","employer","title","location","source_url","review_url",
           "observed_at","requirements_status","reason"}
@@ -35,6 +37,8 @@ def employer_key(value):
     key=normalize(value)
     if key in ("ltpaystraxofficialexternal","paystrax","externalpaystrax"):return "paystrax"
     if key in ("caml","externalcaml","camluab"):return "caml"
+    if key in ("coingate","externalcoingate","uabdecentralized"):return "coingate"
+    if key in ("paymont","externalpaymont","paymontuab"):return "paymont"
     return key
 
 def validate(entry):
@@ -50,6 +54,9 @@ def validate(entry):
     if entry["review_url"]!=entry["source_url"] and not (
         entry["employer"]=="PAYSTRAX" and link.scheme=="https"
         and link.netloc=="www.linkedin.com" and LINKEDIN.fullmatch(link.path)
+        and not link.query and not link.fragment) and not (
+        entry["employer"]=="CoinGate" and link.scheme=="https"
+        and link.netloc=="coingate.com" and re.fullmatch(r"/career/[a-z0-9-]+/?",link.path)
         and not link.query and not link.fragment):
         raise ValueError("Unreviewed manual link")
     location=entry["location"].casefold()

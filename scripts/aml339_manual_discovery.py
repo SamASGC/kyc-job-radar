@@ -47,7 +47,7 @@ class Headings(HTMLParser):
         if self.heading==tag:
             title=clean(" ".join(self.parts));self.heading=None
             if title and title not in ("+","−","-"):
-                self.row={"title":title,"text":[],"links":[]}
+                self.row={"title":title,"level":tag,"text":[],"links":[]}
                 self.rows.append(self.row)
     def handle_data(self,data):
         if self.hidden:return
@@ -117,11 +117,97 @@ def caml(page,stamp):
     if not listed:raise ValueError("No positive role-card evidence")
     return out,listed
 
+# Explicitly conservative: a known incompatible requirement cannot be promoted
+# even to the complementary list. Unclear mandatory language is held for review.
+MORE_EXCLUDE=re.compile(r"\b(?:board member|chief|CEO|CFO|CTO|DMLRO|deputy head)\b",re.I)
+LANGUAGE_BARRIER=re.compile(r"\b(?:fluen\w*|native|proficien\w*|command|spoken|written|required|mandatory)\b[^.;\n]{0,80}\b(?:Lithuanian|Estonian|Maltese|German)\b|\b(?:Lithuanian|Estonian|Maltese|German)\b[^.;\n]{0,60}\b(?:fluen\w*|native|proficien\w*|language|spoken|written|required|mandatory)\b",re.I)
+YEARS_BARRIER=re.compile(r"\b(?:at least |minimum(?: of)? |over |more than )?([4-9]|[1-9][0-9])\+?\s*(?:years|yrs)\b",re.I)
+
+def incompatible(title,requirements):
+    return bool(EXCLUDE.search(title) or MORE_EXCLUDE.search(title)
+                or LANGUAGE_BARRIER.search(requirements) or YEARS_BARRIER.search(requirements))
+
+class CareerLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links=[];self.href=None;self.parts=[];self.visible=[];self.hidden=0
+    def handle_starttag(self,tag,attrs):
+        if tag in ("script","style","template"):self.hidden+=1
+        if not self.hidden and tag=="a":
+            self.href=dict(attrs).get("href");self.parts=[]
+    def handle_endtag(self,tag):
+        if tag in ("script","style","template"):self.hidden=max(0,self.hidden-1)
+        if not self.hidden and tag=="a" and self.href is not None:
+            self.links.append((self.href,clean(" ".join(self.parts))))
+            self.href=None;self.parts=[]
+    def handle_data(self,data):
+        if self.hidden:return
+        self.visible.append(data)
+        if self.href is not None:self.parts.append(data)
+
+def coingate(page,stamp,detail):
+    p=CareerLinks();p.feed(page)
+    visible=clean(" ".join(p.visible))
+    declared=set(int(x) for x in re.findall(r"\bAll teams\s+(\d+)\b",visible,re.I))
+    if len(declared)!=1:raise ValueError("CoinGate declared count missing")
+    by={}
+    for href,label in p.links:
+        u=urlsplit(urljoin(manual.SOURCE_URLS["CoinGate"],href))
+        if u.scheme!="https" or u.netloc!="coingate.com" or not re.fullmatch(r"/career/[a-z0-9-]+/?",u.path):continue
+        if u.query or u.fragment:continue
+        url="https://coingate.com"+u.path.rstrip("/")
+        if not label:continue
+        if url in by and by[url]!=label:raise ValueError("Conflicting CoinGate listing")
+        by[url]=label
+    if not by or len(by)!=next(iter(declared)):raise ValueError("CoinGate declared count differs from unique links")
+    candidates=[url for url,label in by.items() if RELEVANT.search(label) and not incompatible(label,"")]
+    if len(candidates)>6:raise ValueError("CoinGate detail budget exceeded")
+    out=[]
+    for url in candidates:
+        parser=Headings();parser.feed(detail(url))
+        titles={r["title"] for r in parser.rows if r["level"]=="h1"}
+        req=[r for r in parser.rows if r["title"].casefold()=="requirements"]
+        if len(titles)!=1 or len(req)!=1 or not req[0]["text"]:raise ValueError("CoinGate role requirements not established")
+        title=next(iter(titles));requirements="\n".join(req[0]["text"])
+        if not RELEVANT.search(title) or incompatible(title,requirements):continue
+        # The board explicitly locates its vacancies in Vilnius. Require the detail
+        # to confirm that location too rather than assuming it from the employer.
+        if not re.search(r"\bVilnius\b"," ".join(" ".join(r["text"]) for r in parser.rows),re.I):
+            raise ValueError("CoinGate role location missing")
+        slug=url.rsplit("/",1)[1]
+        item=entry("CoinGate","coingate-"+slug,title,"Vilnius, Lithuania",url,stamp)
+        item["requirements_status"]="reviewed_with_gaps"
+        out.append(item)
+    return out,len(by)
+
+def paymont(page,stamp):
+    p=Headings();p.feed(page)
+    visible=" ".join(r["title"]+" "+" ".join(r["text"]) for r in p.rows)
+    count=set(int(x) for x in re.findall(r"\bHiring now\s+(\d+)\s+open positions\b",visible,re.I))
+    if len(count)!=1 or not re.search(r"All positions are based in Vilnius, Lithuania",visible,re.I):
+        raise ValueError("Paymont listing count or location missing")
+    roles=section(page,"open positions",{"what we offer"})
+    grouped=[]
+    for r in roles:
+        if r["level"]=="h3":grouped.append([r["title"],[]])
+        elif grouped:grouped[-1][1].append(r)
+    if not grouped or len(grouped)!=next(iter(count)):raise ValueError("Paymont declared count differs from role headings")
+    out=[]
+    for title,details in grouped:
+        if not (RELEVANT.search(title) or re.search(r"\bFCP\b",title,re.I)) or incompatible(title,""):continue
+        req=[r for r in details if r["title"].casefold()=="requirements"]
+        if len(req)!=1 or not req[0]["text"]:raise ValueError("Paymont role requirements not established")
+        if incompatible(title,"\n".join(req[0]["text"])):continue
+        item=entry("Paymont","paymont-"+manual.normalize(title),title,"Vilnius, Lithuania",manual.SOURCE_URLS["Paymont"],stamp)
+        item["requirements_status"]="reviewed_with_gaps"
+        out.append(item)
+    return out,len(grouped)
+
 class SameOrigin(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         raise ValueError("Redirect requires review")
 
-def fetch_board(employer,prior,receipt):
+def fetch_board(employer,prior,receipt,parser=None,stamp=None):
     url=manual.SOURCE_URLS[employer];origin=urlsplit(url).netloc
     guard=Guard(prior,receipt,set())
     opener=build_opener(SameOrigin())
@@ -131,7 +217,7 @@ def fetch_board(employer,prior,receipt):
         u=urlsplit(target)
         if u.scheme!="https" or u.netloc!=origin:raise ValueError("Outside reviewed origin")
         if u.path!="/robots.txt" and (rules is None or not rules.can_fetch(UA,target)):
-            raise ValueError("Robots permission not established")
+            raise PermissionError("Robots permission not established")
         if last is not None:time.sleep(max(0,1.0-(time.monotonic()-last)))
         last=time.monotonic()
         req=Request(target,headers={"User-Agent":UA,"Accept":"text/html,text/plain"})
@@ -142,17 +228,20 @@ def fetch_board(employer,prior,receipt):
     robots=fetch("https://"+origin+"/robots.txt")
     if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
     rules=RobotFileParser();rules.parse(robots.splitlines())
-    if not rules.can_fetch(UA,url):raise ValueError("Robots disallows career page")
+    if not rules.can_fetch(UA,url):raise PermissionError("Robots disallows career page")
     # Honor any explicit crawl delay before the listing request.
     delay=rules.crawl_delay(UA)
     if delay and delay>10:raise ValueError("Crawl delay exceeds audit budget")
     if delay:time.sleep(delay)
-    return fetch(url)
+    page=fetch(url)
+    return parser(page,stamp,fetch) if parser is not None else page
 
 def atomic_json(path,doc):
     temp=path.with_suffix(".tmp")
     temp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(path)
+
+PARSERS=(("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont))
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):
     doc=json.loads(input_file.read_text(encoding="utf-8"))
@@ -162,7 +251,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
     old=doc.get("source_status",{})
     prior=merge_pauses(load_pauses(shared_pauses),[load_pauses(local_pauses)],stamp)
     entries=[];statuses={}
-    for employer,parser in (("PAYSTRAX",paystrax),("CAML",caml)):
+    for employer,parser in PARSERS:
         prev=old.get(employer,{})
         last=prev.get("attempted_at")
         if prev.get("state")=="access_review_required" or (
@@ -174,17 +263,22 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
         save_pauses(receipt,{})
         state={"attempted_at":stamp.isoformat()}
         try:
-            page=fetch_board(employer,prior,receipt)
-            found,listed=parser(page,stamp)
+            if employer=="CoinGate":
+                found,listed=fetch_board(employer,prior,receipt,parser,stamp)
+            else:
+                page=fetch_board(employer,prior,receipt)
+                found,listed=parser(page,stamp)
             # Validate entire batch before making it available.
             manual.select({"schema":"aml339_manual_review_input_v1","entries":found},now=stamp)
             entries.extend(found)
             state.update(state="listing_observed",listed=listed,leads=len(found))
         except HTTPError as exc:
-            state.update(state="access_review_required" if exc.code in (401,403) else "unavailable",
+            state.update(state="access_review_required" if exc.code in (401,403,410) else "unavailable",
                          reason="HTTP "+str(exc.code))
         except PausedHost:
             state.update(state="unavailable",reason="provider cooldown")
+        except PermissionError:
+            state.update(state="access_review_required",reason="robots policy")
         except (ValueError,OSError) as exc:
             state.update(state="unavailable",reason=type(exc).__name__)
         finally:
