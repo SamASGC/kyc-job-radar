@@ -459,5 +459,68 @@
       }
     ],
     "notes": "Artea, NEO Finance, Crossmint, ESTO, Mintos already verified. SkillOnNet inspected: current relevant governance role located Cyprus, not Malta or Spain. No production alert or feed history changes. Latest public summary remains 319 configured and 260 verified; seed not yet published."
+  },
+  "teamtailor_recovery_2026_12_10": {
+    "budget_eur": 0,
+    "initial_run": 48449872575,
+    "revised_run": 48450266542,
+    "revised_job": 148824397295,
+    "enrollment_pr": 175,
+    "merge": "e6561282dcdc9b1d35a7ecc0ca75aca7c63996f5",
+    "regression_run": 48450462153,
+    "quality_run": 48450462109,
+    "tests": 201,
+    "complementary_sources_added": 2,
+    "verified_sources_added": 0,
+    "results": [
+      {
+        "id": "jobmatchingpartner",
+        "official": "https://www.jobmatchingpartner.com/jobs",
+        "status": "ENROLLED_COMPLEMENTARY_AGENCY",
+        "html_unique": 80,
+        "rss_count": 80,
+        "relevant_prefilter": 10,
+        "eligible": 0,
+        "checked_at": "2026-12-10T01:40:25.873108+00:00",
+        "notes": "Actual RSS requirements headings now recognized; all ten candidate titles/requirements excluded by conservative profile checks. Earlier strict detail title mismatch remains a fail-closed gate; no new application verification or final-employer claim."
+      },
+      {
+        "id": "iute-group",
+        "official": "https://careers.iute.com/jobs",
+        "status": "ENROLLED_COMPLEMENTARY",
+        "html_unique": 2,
+        "rss_count": 2,
+        "eligible": 0,
+        "checked_at": "2026-12-10T01:40:23.548435+00:00",
+        "notes": "Exact production-parser audit; no relevant current role. Explicit legal/compliance function on official site."
+      },
+      {
+        "id": "market-pay",
+        "official": "https://careers.market-pay.com/jobs",
+        "status": "HOLD_INCOMPLETE_INVENTORY",
+        "declared": 13,
+        "html_unique": 10,
+        "rss_count": 13,
+        "rss_only": [
+          "8638431",
+          "8749722",
+          "8852747"
+        ],
+        "notes": "No public pagination anchors in returned HTML; no extra retries. Web view displayed different count (12), not valid same-snapshot comparison. Direct Customer Operations Specialist role 8707707 contains KYC/KYB and screening; not promoted to automatic coverage."
+      },
+      {
+        "id": "genome",
+        "status": "ALREADY_VERIFIED_NO_DUPLICATE",
+        "listed": 10,
+        "relevant": 4
+      },
+      {
+        "id": "valyuz",
+        "official": "https://www.valyuz.com/careers",
+        "status": "RESEARCH_ONLY_NO_CURRENT_OFFICIAL_LISTINGS"
+      }
+    ],
+    "changes": "Recognize Education, Skills & Experience/Requirements and About You; mandatory MQF degrees, legal-profession titles, local experience and iGaming requirements; optional criteria retained; separate RSS and detail requirement checks; strict title match unchanged. First test run failed on MQF regex boundary and no live requests occurred; corrected before passing canary.",
+    "limitations": "No new primary sources or alert history changes. First periodic execution and public publishing of new complementary sources not yet observed."
   }
 }
