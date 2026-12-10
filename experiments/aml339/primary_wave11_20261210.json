@@ -1,0 +1,207 @@
+{
+  "schema": "aml339_primary_wave11_review_v1",
+  "reviewed_on": "2026-12-10",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-bank-dimare",
+      "name": "Bank DiMare (formerly Novum Bank)",
+      "aliases": [
+        "bank dimare",
+        "bank dimare limited",
+        "novum bank",
+        "novumbank",
+        "novum bank group"
+      ],
+      "careers_url": "https://www.bankdimare.com/career",
+      "route": [
+        "site_jobs",
+        "www.bankdimare.com",
+        "^/career/[a-z0-9-]+/?$"
+      ],
+      "decision": "audit",
+      "hiring_reference": "https://www.bankdimare.com/career/compliance-officer-senior-compliance-officer",
+      "employer_reference": "https://www.bankdimare.com/career/banking-operations-officer",
+      "reason": "First-party complete public Jobs section followed by Why Bank DiMare Limited; individual same-host career detail links, historical direct compliance analyst evidence. Corporate site detail links to Novum BambooHR, which is not an independent employer. No claim current suitable vacancy; compliance role requires degree/equivalent and three years."
+    },
+    {
+      "id": "external-bit2me",
+      "name": "Bit2Me",
+      "aliases": [
+        "bit2me",
+        "bitcoinforme",
+        "bitcoinforme sl"
+      ],
+      "careers_url": "https://empleo.bit2me.com/jobs",
+      "route": [
+        "site_jobs",
+        "empleo.bit2me.com",
+        "^/jobs/[a-z0-9-]+/?$"
+      ],
+      "decision": "audit",
+      "hiring_reference": "https://empleo.bit2me.com/jobs/analista-kyc",
+      "employer_reference": "https://empleo.bit2me.com/jobs",
+      "reason": "First-party Bizneo board declares four offers and four vacancies with four job links. Previous AML/fraud hiring, old fraud detail explicitly closed. Require advertised offers count and exact listing identity equality; no guess about date year, no current suitable vacancy claim."
+    },
+    {
+      "id": "external-finora-bank",
+      "name": "Finora Bank",
+      "careers_url": "https://finorabank.eu/careers/",
+      "hiring_reference": "https://finoragroup.bamboohr.com/careers/130",
+      "decision": "hold_linked_ats",
+      "reason": "Official all-positions page has three unique individual ATS links, repeated under filters. Individual BambooHR details rendered with no readable text; no authoritative inventory contract or application evidence. No direct API use."
+    },
+    {
+      "id": "external-alt21",
+      "name": "ALT21",
+      "careers_url": "https://www.alt21.com/about/",
+      "hiring_reference": "https://alt21.bamboohr.com/careers",
+      "decision": "hold_bamboohr",
+      "reason": "Official company page explicitly links BambooHR and identifies Malta regulated subsidiary. Public listing completeness not independently established."
+    },
+    {
+      "id": "external-atlas-insurance",
+      "name": "Atlas Insurance Malta",
+      "careers_url": "https://www.atlas.com.mt/work/work-at-atlas/",
+      "hiring_reference": "https://www.atlas.com.mt/vacancies/",
+      "decision": "hold_bamboohr",
+      "reason": "Official archive shows two insurance listings, while secondary BambooHR inventory reports ten. No completeness equality; risk/compliance hiring evidence from secondary source only."
+    },
+    {
+      "id": "external-altenar",
+      "name": "Altenar",
+      "careers_url": "https://altenar.com/career/",
+      "hiring_reference": "https://altenar.com/en-us/career/",
+      "decision": "hold_bamboohr",
+      "reason": "Official careers landing but no verified complete individual listing, secondary sources disagree on counts (11 vs 37)."
+    },
+    {
+      "id": "external-play-north",
+      "name": "Play North",
+      "careers_url": "https://playnorth.com/",
+      "hiring_reference": "https://www.unirecruit.mt/jobs/2077348",
+      "decision": "hold_bamboohr",
+      "reason": "Secondary sources disagree on date and current count; first-party domain not accessible in research. No new polling."
+    },
+    {
+      "id": "external-immense",
+      "name": "Immense / Videoslots",
+      "careers_url": "https://www.immensegroup.com/careers/",
+      "hiring_reference": "https://www.immensegroup.com/careers/",
+      "decision": "hold_prior_access_failure",
+      "reason": "Previous official listing returned 404; no retry or alternate host bypass. Secondary BambooHR manager hiring evidence not inventory proof."
+    },
+    {
+      "id": "external-zerafa",
+      "name": "Zerafa Advocates / Zerafa Trustees",
+      "careers_url": "https://www.zerafa.com.mt/careers/",
+      "hiring_reference": "https://zerafatrustees.com/careers/",
+      "decision": "complementary_qualified",
+      "reason": "Same Client Services Executive on related firm pages; one complementary source only, qualified run 48657864793. No primary count."
+    },
+    {
+      "id": "external-gvzh",
+      "name": "GVZH",
+      "careers_url": "https://gvzh.mt/careers-malta-legal-jobs/",
+      "hiring_reference": "https://gvzh.mt/careers-malta-legal-jobs/",
+      "decision": "complementary_qualified",
+      "reason": "Scoped inline Compliance Administrator observation qualified run 48657864793; no original date or full employer inventory."
+    },
+    {
+      "id": "external-yapily",
+      "name": "Yapily",
+      "careers_url": "https://www.yapily.com/company/careers",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/aml-analyst-at-yapily-4472163063",
+      "decision": "hold_workable",
+      "reason": "Official employer page links Workable, hold preserved."
+    },
+    {
+      "id": "external-finco",
+      "name": "Finco Trust",
+      "careers_url": "https://fincotrust.com/careers/",
+      "hiring_reference": "https://fincotrust.com/careers/",
+      "decision": "hold_expired",
+      "reason": "Official three listed positions show deadline 30 November 2026, already passed. Do not equate public visibility with active recruitment."
+    },
+    {
+      "id": "external-universepay",
+      "name": "UniversePAY",
+      "careers_url": "https://universepay.eu/careers/",
+      "hiring_reference": "https://universepay.eu/careers/",
+      "decision": "hold_requirements",
+      "reason": "AML Compliance Officer requires Russian C1, master's and certifications; Latvia employment context. Not an eligible role."
+    },
+    {
+      "id": "external-bitnovo",
+      "name": "Bitnovo / Pressbrokers",
+      "careers_url": "https://www.bitnovo.com/en/careers",
+      "hiring_reference": "https://www.bitnovo.com/en/careers",
+      "decision": "hold_no_specific_vacancy",
+      "reason": "Official career page provides general candidate form, no complete inventory of individual jobs."
+    },
+    {
+      "id": "external-everest",
+      "name": "Everest",
+      "careers_url": "https://everest.org/careers/qa",
+      "hiring_reference": "https://everest.org/careers/qa",
+      "decision": "hold_role_relevance",
+      "reason": "Malta QA role mentions AML system testing, not operational financial crime role. No full inventory contract."
+    },
+    {
+      "id": "external-gcs-malta",
+      "name": "GCS Malta",
+      "careers_url": "https://maltacareers.com/job/2116",
+      "hiring_reference": "https://maltacareers.com/job/1922",
+      "decision": "complementary_research",
+      "reason": "Recruiter adverts for AML screening and EDD; final employer unidentified, never count as direct source."
+    },
+    {
+      "id": "external-heroix",
+      "name": "Heroix",
+      "careers_url": "https://mt.linkedin.com/company/heroix-rise-to-new-heights",
+      "hiring_reference": "https://mt.linkedin.com/company/heroix-rise-to-new-heights",
+      "decision": "complementary_research",
+      "reason": "Recruiter, senior MLRO evidence, no employer identity or complete primary inventory."
+    },
+    {
+      "id": "external-evotym",
+      "name": "Evotym",
+      "careers_url": "https://careers.evotym.com/",
+      "hiring_reference": "https://careers.evotym.com/",
+      "decision": "complementary_research",
+      "reason": "Recruiter marketplace for fintech risk/fraud positions, distinct complementary candidate only."
+    },
+    {
+      "id": "external-ahoracrypto",
+      "name": "AhoraCrypto",
+      "careers_url": null,
+      "hiring_reference": "https://es.linkedin.com/jobs/view/head-of-compliance-at-ahoracrypto-4477939647",
+      "decision": "hold_inventory_requirements",
+      "reason": "Madrid Head of Compliance role requires 5 years, no complete official careers board established."
+    },
+    {
+      "id": "external-globant",
+      "name": "Globant",
+      "careers_url": "https://career.globant.com/job/technical-business-analyst-risk-compliance/78310",
+      "hiring_reference": "https://career.globant.com/job/technical-business-analyst-risk-compliance/78310",
+      "decision": "hold_role_relevance",
+      "reason": "Technical business analyst, banking architecture and integrations rather than operational AML; employer catalogue not qualified."
+    },
+    {
+      "id": "external-amadeus",
+      "name": "Amadeus",
+      "careers_url": null,
+      "hiring_reference": "https://es.linkedin.com/jobs/view/fincrime-specialist-at-amadeus-4497537688",
+      "decision": "existing_primary_review",
+      "reason": "Existing amadeus-fincrime source; relevant third-party indexed FinCrime Specialist. No new identity; verify actual current production evidence before claiming missed alert."
+    },
+    {
+      "id": "external-eurotrust",
+      "name": "EuroTrust",
+      "careers_url": "https://eurotrust-tech.com/careers",
+      "hiring_reference": "https://eurotrust-tech.com/careers",
+      "decision": "quarantine_identity",
+      "reason": "Search result claims AML compliance role in Estonia, but independent legal employer identity/licence not established. Do not poll or recommend applying."
+    }
+  ]
+}
