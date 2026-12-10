@@ -127,6 +127,54 @@ def audit_public_batch(row):
     if r.get("total_listed")!=len(expected):r.update(state="listing_failed",list_complete=False)
     return r
 
+
+SCALE_CATALOG_IDS=frozenset(("binance","yassir","primexbt","booming-games"))
+def audit_scale_catalog(row):
+    from live_external_generic import positive_inventory
+    from live_external50_wave02 import Anchors
+    sid=row["id"]
+    if sid not in SCALE_CATALOG_IDS:raise ValueError("Unreviewed catalog scale candidate")
+    route=row.get("route",[])
+    url=row["careers_url"];u=urlsplit(url)
+    if sid=="primexbt":
+        if route!=["greenhouse","boards-api.greenhouse.io","primexbt"]:raise ValueError("Unreviewed PrimeXBT route")
+        result,ok=audit_greenhouse(row)
+        if not ok:result.update(state="listing_failed",list_complete=False)
+        return result
+    if sid=="yassir":
+        if route!=["smartrecruiters","api.smartrecruiters.com","YassirGmbh"] or url!="https://jobs.smartrecruiters.com/YassirGmbh":raise ValueError("Unreviewed Yassir route")
+        previous=audit.candidate;audit.candidate=external_candidate
+        try:result=audit_one(row,minutes=4)
+        finally:audit.candidate=previous
+        n=result.get("total_listed")
+        if type(n) is not int or n<=0 or len(result.get("listing_role_keys",[]))!=n:result.update(state="listing_failed",list_complete=False)
+        return result
+    if sid=="binance":
+        if route!=["lever","api.lever.co","binance"] or url!="https://jobs.lever.co/binance":raise ValueError("Unreviewed Binance route")
+        rx=re.compile(r"^/binance/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})/?$",re.I)
+    elif sid=="booming-games":
+        if route!=["personio","booming-games.jobs.personio.com",""] or url!="https://booming-games.jobs.personio.com/":raise ValueError("Unreviewed Booming Games route")
+        rx=re.compile(r"^/job/(\d+)/?$")
+    else:raise ValueError("Unreviewed catalog source")
+    def key(href):
+        p=urlsplit(urljoin(url,str(href or "")));m=rx.fullmatch(p.path)
+        return m[1].casefold() if p.scheme=="https" and p.netloc==u.netloc and m else None
+    page=Anchors();page.feed(read_page(url));expected={key(h):title for h,title in page.links.items() if key(h) and title}
+    if not expected:raise ValueError("No independent positive listing evidence")
+    original=Board.listing;previous=audit.candidate
+    def checked(board):
+        jobs=original(board);keys=[key(j.get("url")) for j in jobs]
+        if None in keys or len(keys)!=len(set(keys)) or set(keys)!=set(expected):
+            raise ValueError("Public board/extractor identity mismatch")
+        for j,k in zip(jobs,keys):
+            if external_candidate({"title":expected[k]}) and not external_candidate(j):j["title"]=expected[k]
+        return jobs
+    Board.listing=checked;audit.candidate=external_candidate
+    try:result=audit_one(row,minutes=4)
+    finally:Board.listing=original;audit.candidate=previous
+    if not positive_inventory(result,expected):result.update(state="listing_failed",list_complete=False)
+    return result
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--source",required=True,choices=ids(catalog=True));p.add_argument("--out",required=True);a=p.parse_args()
     catalog=Path("fuentes.json")
@@ -135,7 +183,7 @@ def main():
     if len(rows)!=339 or len(by)!=339 or not set(ids(catalog=True)).issubset(by):raise ValueError("Original catalog identity mismatch")
     row=by[a.source]
     if "workable" in str(row.get("route",[])).lower():raise ValueError("Blocked provider not enrolled")
-    r=audit_banque(row) if a.source=="banque-de-luxembourg" else audit_public_batch(row) if a.source in PUBLIC_BATCH_IDS else audit_one(row,minutes=4)
+    r=audit_banque(row) if a.source=="banque-de-luxembourg" else audit_public_batch(row) if a.source in PUBLIC_BATCH_IDS else audit_scale_catalog(row) if a.source in SCALE_CATALOG_IDS else audit_one(row,minutes=4)
     if catalog.read_bytes()!=original:raise ValueError("Catalog mutated during audit")
     ok=(r.get("state")=="listing_extracted" and r.get("list_complete") is True
         and type(r.get("total_listed")) is int and r["total_listed"]>0

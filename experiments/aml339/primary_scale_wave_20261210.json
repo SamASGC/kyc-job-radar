@@ -1,0 +1,307 @@
+{
+  "schema": "aml339_primary_scale_review_v1",
+  "reviewed_on": "2026-12-10",
+  "scope": "28 remaining slots; research not enrollment; target markets and relevant hiring first",
+  "catalog": [
+    {
+      "id": "binance",
+      "decision": "audit",
+      "reason": "Original Lever board; Spain/European postings, compliance and sanctions hiring; require exact visible IDs and no truncation"
+    },
+    {
+      "id": "yassir",
+      "decision": "audit",
+      "reason": "Original SmartRecruiters board; employer-posted Lithuanian MLRO/compliance role",
+      "reference": "https://jobs.smartrecruiters.com/YassirGmbh/744000055579539-mlro-compliance-officer"
+    },
+    {
+      "id": "primexbt",
+      "decision": "audit",
+      "reason": "Original Greenhouse board; previously 21 jobs, current board may be empty; positive live evidence mandatory"
+    },
+    {
+      "id": "booming-games",
+      "decision": "audit",
+      "reason": "Original Personio board; gaming operator recruitment in Malta/Spain; original employer identity retained",
+      "reference": "https://booming-games.jobs.personio.com/"
+    },
+    {
+      "id": "augustus",
+      "decision": "review_only",
+      "reason": "Current CDD/financial crimes hiring, location of analyst positions not verified in target geography",
+      "reference": "https://jobs.ashbyhq.com/Augustus/5ce7afce-2a92-42dc-adf5-26baa4e8b904/"
+    },
+    {
+      "id": "bjak",
+      "decision": "hold",
+      "reason": "Earlier large-board/size budget concerns; do not bypass; Doit uses distinct public career route"
+    },
+    {
+      "id": "21shares",
+      "decision": "hold",
+      "reason": "Previously zero listing, now FalconX subsidiary; verify entity and duplicate coverage before separate enrollment",
+      "reference": "https://job-boards.greenhouse.io/21shares"
+    },
+    {
+      "id": "onhires",
+      "decision": "hold",
+      "reason": "Agency, keep separate from verified direct employers"
+    },
+    {
+      "id": "hhhub",
+      "decision": "hold",
+      "reason": "Already in independent complementary review"
+    },
+    {
+      "id": "lendable",
+      "decision": "review_only",
+      "reason": "FinCrime jobs observed but UK/US markets; no target-location evidence",
+      "reference": "https://jobs.ashbyhq.com/lendable/6dea2f5b-c664-4262-8a94-646e83ebfd4c"
+    },
+    {
+      "id": "fundingcircle",
+      "decision": "review_only",
+      "reason": "UK loan operations/KYC hiring; no target-location evidence",
+      "reference": "https://jobs.ashbyhq.com/fundingcircle/e027074e-970c-475f-8341-23f4fbc00e1b/"
+    },
+    {
+      "id": "gohenry",
+      "decision": "hold",
+      "reason": "Prior zero-job board; no new positive route evidence"
+    },
+    {
+      "id": "melio",
+      "decision": "hold",
+      "reason": "Prior zero-job board; no new target-country hiring evidence"
+    },
+    {
+      "id": "sportygroup",
+      "decision": "hold",
+      "reason": "Earlier exact mismatch and EU DNS failure; no retry"
+    },
+    {
+      "id": "capimoney",
+      "decision": "hold",
+      "reason": "Earlier HTTP 404; no retry"
+    }
+  ],
+  "external": [
+    {
+      "id": "external-entain",
+      "name": "Entain",
+      "decision": "audit",
+      "route": [
+        "smart_external",
+        "jobs.smartrecruiters.com",
+        "Entain"
+      ],
+      "careers_url": "https://jobs.smartrecruiters.com/Entain",
+      "aliases": [
+        "entain",
+        "gvc holdings",
+        "ladbrokes coral"
+      ],
+      "hiring_reference": "https://jobs.smartrecruiters.com/Entain/744000165759420-customer-due-diligence-analyst",
+      "employer_reference": "https://entaincareers.com/locations/malta/",
+      "reason": "CDD hiring and official Malta office; current cited CDD role is in Bulgaria, no claim of current suitable role"
+    },
+    {
+      "id": "external-evolution",
+      "name": "Evolution",
+      "decision": "audit",
+      "route": [
+        "smart_external",
+        "jobs.smartrecruiters.com",
+        "Evolution"
+      ],
+      "careers_url": "https://jobs.smartrecruiters.com/Evolution",
+      "aliases": [
+        "evolution gaming",
+        "evolution"
+      ],
+      "hiring_reference": "https://jobs.smartrecruiters.com/Evolution/744000138367549-treasury-specialist",
+      "reason": "Malta treasury KYC documentation and local compliance team; not dedicated AML analyst evidence"
+    },
+    {
+      "id": "external-high-roller",
+      "name": "High Roller",
+      "decision": "audit",
+      "route": [
+        "site_jobs",
+        "highroller-careers.com",
+        "^/o/[a-z0-9-]+/?$"
+      ],
+      "careers_url": "https://highroller-careers.com/",
+      "aliases": [
+        "high roller",
+        "highroller",
+        "rolr"
+      ],
+      "hiring_reference": "https://highroller-careers.com/o/risk-fraud-analyst",
+      "reason": "Public complete open positions section; Malta AML/KYC and risk duties; current advert requires iGaming/fraud"
+    },
+    {
+      "id": "external-immense-group",
+      "name": "Immense Group / Videoslots",
+      "decision": "audit",
+      "route": [
+        "site_jobs",
+        "www.immensegroup.com",
+        "^/careers/positions/[0-9]+-[a-z0-9-]+/?$"
+      ],
+      "careers_url": "https://www.immensegroup.com/careers/positions/",
+      "aliases": [
+        "immense group",
+        "videoslots",
+        "mr vegas"
+      ],
+      "hiring_reference": "https://www.immensegroup.com/careers/positions/906-payments-and-risk-analyst/",
+      "reason": "Official list includes payments/risk with KYC, SoF/SoW"
+    },
+    {
+      "id": "external-greentube",
+      "name": "Greentube",
+      "decision": "audit",
+      "route": [
+        "site_jobs",
+        "careers.greentube.com",
+        "^/[^/]+-eng-j[0-9]+\\.html$"
+      ],
+      "careers_url": "https://careers.greentube.com/",
+      "aliases": [
+        "greentube",
+        "greentube malta"
+      ],
+      "hiring_reference": "https://careers.greentube.com/AML-Analyst-German-Market-eng-j764.html",
+      "reason": "Official list and Malta AML hiring, current post German market"
+    },
+    {
+      "id": "external-sms-group-mt",
+      "name": "SMS Group Malta",
+      "decision": "audit",
+      "route": [
+        "site_jobs",
+        "sms.com.mt",
+        "^/careers/[a-z0-9-]+/?$"
+      ],
+      "careers_url": "https://sms.com.mt/careers/",
+      "aliases": [
+        "sms group malta",
+        "sms corporate services"
+      ],
+      "hiring_reference": "https://sms.com.mt/careers/compliance-executive/",
+      "reason": "Official full list and CDD/KYC compliance vacancy; direct application may require mail/form"
+    },
+    {
+      "id": "external-baker-tilly-malta",
+      "name": "Baker Tilly Malta",
+      "decision": "audit",
+      "route": [
+        "site_jobs",
+        "www.bakertilly.mt",
+        "^/careers/vacancies/[a-z0-9-]+/?$"
+      ],
+      "careers_url": "https://www.bakertilly.mt/careers/vacancies/",
+      "aliases": [
+        "baker tilly malta",
+        "bakertilly malta",
+        "baker tilly"
+      ],
+      "hiring_reference": "https://www.bakertilly.mt/careers/vacancies/customer-due-diligence-cdd-executive/",
+      "reason": "Official complete list; two CDD openings; applications via email may not satisfy primary verification"
+    },
+    {
+      "id": "external-kaizen-gaming",
+      "name": "Kaizen Gaming",
+      "decision": "hold",
+      "careers_url": "https://careers.kaizengaming.com/apply-now/",
+      "aliases": [
+        "kaizen gaming",
+        "betano"
+      ],
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/junior-aml-operations-analyst-at-kaizen-gaming-4498199557",
+      "reason": "High priority but employer page now JS-rendered; no exact first-party ATS route independently established"
+    },
+    {
+      "id": "external-evoke",
+      "name": "Evoke / William Hill / 888",
+      "decision": "hold",
+      "careers_url": "https://careers.evokeplc.com/en/jobs/",
+      "aliases": [
+        "evoke",
+        "william hill",
+        "888 holdings",
+        "mr green"
+      ],
+      "hiring_reference": "https://careers.evokeplc.com/en/jobs/42052/cdd-officer/",
+      "reason": "Excellent local CDD hiring; 94 jobs, 8 pages; public pagination controls require separate qualification"
+    },
+    {
+      "id": "external-truevo-payments",
+      "name": "Truevo Payments",
+      "decision": "hold",
+      "careers_url": "https://jobs.smartrecruiters.com/truevopayments",
+      "hiring_reference": "https://jobs.smartrecruiters.com/truevopayments/743999660846472",
+      "reason": "Old role and public list not established; no speculative API access"
+    },
+    {
+      "id": "external-jeeves",
+      "name": "Jeeves",
+      "decision": "review_only",
+      "careers_url": "https://jobs.lever.co/tryjeeves",
+      "hiring_reference": "https://jobs.lever.co/tryjeeves/fa02486c-09dd-40d0-a37a-22e59c25b6bc",
+      "reason": "Spain sales/product and LATAM KYC hiring; no direct AML hiring in target market currently established"
+    },
+    {
+      "id": "external-aduna-global",
+      "name": "Aduna Global",
+      "decision": "review_only",
+      "careers_url": "https://jobs.lever.co/adunaglobal",
+      "hiring_reference": "https://jobs.lever.co/adunaglobal/8a40bde2-d7e1-41af-ac98-fce330280e7c",
+      "reason": "Madrid KYC product use-case role, not financial-crime operations"
+    },
+    {
+      "id": "external-arq",
+      "name": "ARQ",
+      "decision": "hold",
+      "careers_url": "https://jobs.ashbyhq.com/ARQ",
+      "hiring_reference": "https://jobs.ashbyhq.com/ARQ/d9b380e2-ae07-4ed4-a26d-77f3e9e816d4",
+      "reason": "Existing arq registry identity; no duplicate"
+    },
+    {
+      "id": "external-nextstep-solutions",
+      "name": "NextStep Solutions",
+      "decision": "hold",
+      "careers_url": "https://nextstepsolutions.com.mt/careers/",
+      "reason": "Official page contradicts itself: AML role and no open vacancies; not verified"
+    },
+    {
+      "id": "external-paysera",
+      "name": "Paysera",
+      "decision": "hold",
+      "careers_url": "https://www.paysera.com/v2/en/career",
+      "reason": "Existing regulator research, visible mixed geography and incomplete listing evidence from prior rounds"
+    },
+    {
+      "id": "external-connectpay",
+      "name": "ConnectPay",
+      "decision": "hold",
+      "careers_url": "https://connectpay.com/career/",
+      "reason": "Official site explicitly no available positions; no positive complete inventory"
+    },
+    {
+      "id": "external-spectrocoin",
+      "name": "SpectroCoin / Pervesk",
+      "decision": "hold",
+      "careers_url": "https://careers.spectrocoin.com/",
+      "reason": "Bankera ecosystem already enrolled; group/board overlap must be reconciled"
+    },
+    {
+      "id": "external-valyuz",
+      "name": "Valyuz",
+      "decision": "hold",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/kyc-specialist-odd-onboarding-at-valyuz-4495482741",
+      "reason": "Prior official board zero; LinkedIn not automated"
+    }
+  ]
+}
