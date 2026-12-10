@@ -1,0 +1,37 @@
+name: AML339 VCFC complementary qualification
+on:
+  push:
+    branches: [aml339/manual-vcfc]
+    paths: ['.github/workflows/aml339_manual_vcfc_canary.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py' -v
+      - name: One guarded public employer listing check
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts import aml339_manual_discovery as d
+          p=Path("evidence/input.json")
+          p.write_text(json.dumps({"schema":"aml339_manual_review_input_v1","entries":[]}))
+          d.PARSERS=(("VCFC",d.vcfc),)
+          doc=d.refresh(p,Path("data/aml339_http_cooldowns.json"),Path("evidence/pauses.json"))
+          print("VCFC_SUMMARY",json.dumps(doc,ensure_ascii=False),flush=True)
+          assert doc["source_status"]["VCFC"]["state"]=="listing_observed"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vcfc-manual-review-evidence
+          path: evidence/
+          retention-days: 7
