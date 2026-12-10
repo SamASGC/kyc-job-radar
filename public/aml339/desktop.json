@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-10T23:13:48+00:00",
+  "checked_at_utc": "2026-12-10T23:22:20+00:00",
   "sources_expected": 346,
-  "sources_complete": 288,
-  "roles_evaluated": 1130,
+  "sources_complete": 287,
+  "roles_evaluated": 1117,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -1669,10 +1669,10 @@
     {
       "id": "external-market-pay",
       "name": "external-market-pay",
-      "status": "verified",
-      "reason": null,
-      "listed": 13,
-      "relevant": 13
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-fair-play",
@@ -2920,7 +2920,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T23:05:15.285557+00:00",
+    "created_at": "2026-12-10T23:14:20.926360+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
