@@ -32,6 +32,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual([x["title"] for x in rows],["KYC / CDD Analyst"])
         self.assertEqual(rows[0]["location"],"Vilnius, Lithuania")
 
+    @patch.object(discovery,"PARSERS",(("PAYSTRAX",discovery.paystrax),("CAML",discovery.caml)))
     def test_daily_bound_and_failure_not_vacancy_closure(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);source=root/"input.json";shared=root/"shared.json";local=root/"local.json"
@@ -60,3 +61,35 @@ class DiscoveryTests(unittest.TestCase):
         self.assertNotIn('aml339_main18_state.json',workflow)
         self.assertNotIn('public/aml339/',workflow)
         self.assertNotIn('deploy-pages',workflow)
+
+    def test_coingate_requires_complete_listing_and_filters_languages(self):
+        page='<h2>Open positions</h2><p>All teams 3</p><a href="/career/fincrime-kyb">Fincrime KYB Specialist</a><a href="/career/fincrime-tm">Transaction Monitoring Analyst</a><a href="/career/deputy-head">Deputy Head of Fincrime</a>'
+        def detail(url):
+            title="Fincrime KYB Specialist" if url.endswith("kyb") else "Transaction Monitoring Analyst"
+            req="Fluent English and Lithuanian" if url.endswith("kyb") else "Fluent in Lithuanian and English"
+            return f'<h1>{title}</h1><p>Vilnius</p><h2>Requirements</h2><ul><li>{req}</li></ul><h2>What we offer</h2>'
+        with patch.object(discovery,"now",return_value=NOW):
+            self.assertEqual(discovery.coingate(page,NOW,detail),([],3))
+            good=lambda url:detail(url).replace("Fluent English and Lithuanian","Fluent English").replace("Fluent in Lithuanian and English","Fluent English")
+            rows,total=discovery.coingate(page,NOW,good)
+            self.assertEqual(total,3)
+            self.assertEqual(len(rows),2)
+            self.assertEqual(len(manual.select({"schema":"aml339_manual_review_input_v1","entries":rows},now=NOW)["entries"]),2)
+            with self.assertRaises(ValueError):discovery.coingate(page.replace("All teams 3","All teams 4"),NOW,detail)
+            with self.assertRaises(ValueError):discovery.coingate(page,NOW,lambda url:"<h1>AML Analyst</h1>")
+
+    def test_paymont_managerial_posts_not_leads(self):
+        page='<h2>Join Paymont</h2><p>Hiring now 3 open positions</p><h2>Open positions</h2><p>All positions are based in Vilnius, Lithuania.</p><h3>CEO</h3><h4>Requirements</h4><p>Senior management</p><h3>Head of FCP</h3><h4>Requirements</h4><p>Team leadership</p><h3>Board member responsible for Compliance and AML</h3><h4>Requirements</h4><p>Senior experience</p><h2>What we offer</h2>'
+        self.assertEqual(discovery.paymont(page,NOW),([],3))
+        good=page.replace("Head of FCP","FCP Quality Assurance Officer").replace("Team leadership","2 years of AML experience; fluent English")
+        rows,total=discovery.paymont(good,NOW)
+        self.assertEqual(total,3)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["employer"],"Paymont")
+        with self.assertRaises(ValueError):discovery.paymont(page.replace("3 open positions","4 open positions"),NOW)
+
+    def test_coingate_link_must_stay_on_official_origin(self):
+        row=discovery.entry("CoinGate","coingate-test","KYC Analyst","Vilnius, Lithuania","https://coingate.com/career/kyc-analyst",NOW)
+        self.assertEqual(manual.validate(row),NOW)
+        for link in ("https://coingate.com.example/career/kyc-analyst","https://coingate.com/career/kyc-analyst?next=1","https://www.linkedin.com/jobs/view/123/"):
+            with self.assertRaises(ValueError):manual.validate(dict(row,review_url=link))
