@@ -58,7 +58,7 @@ if len(CORE+OPTIONAL)-len(DYNAMIC_LIVE)+MAX_DYNAMIC_SOURCES!=MAX_CONFIGURED_SOUR
     raise ValueError("Fixed inventory and dynamic source ceiling disagree")
 
 
-def collect(core_dir: Path, optional_dir: Path, workday_plan=None):
+def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_scheduled_deferred=False):
     # Isolate the two known intermittent core providers; other core evidence
     # remains mandatory. Malformed or mismatched artifacts still fail closed.
     raw_core_paths = sorted(core_dir.rglob("source_*.json"))
@@ -76,6 +76,8 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None):
         if sid not in CORE or path.name != f"source_{sid}.json" or sid in core_by_id:
             raise ValueError("Wrong or duplicate original core source identity")
         core_by_id[sid]=path
+    if payabl_scheduled_deferred and "payabl" in core_by_id:
+        raise ValueError("Scheduled-deferred Payabl unexpectedly supplied live evidence")
     missing_required=set(STRICT_CORE)-set(core_by_id)
     if missing_required:
         raise ValueError("Missing mandatory core evidence: "+repr(sorted(missing_required)))
@@ -88,7 +90,7 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None):
             # Never invent a listing or reuse a previous snapshot in place of
             # fresh source evidence; this source contributes zero roles today.
             if sid in QUARANTINABLE_CORE:
-                excluded_core[sid]="no_live_source_evidence"
+                excluded_core[sid]=("payabl_scheduled_deferred" if sid=="payabl" and payabl_scheduled_deferred else "no_live_source_evidence")
                 continue
             raise ValueError("Missing mandatory core evidence: "+sid)
         try:
@@ -241,9 +243,10 @@ def main():
     p.add_argument("--ids-out", required=True)
     p.add_argument("--manifest-out", required=True)
     p.add_argument("--workday-plan",type=Path)
+    p.add_argument("--payabl-scheduled-deferred",action="store_true")
     a = p.parse_args()
     plan=json.loads(a.workday_plan.read_text()) if a.workday_plan else None
-    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan)
+    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan,payabl_scheduled_deferred=a.payabl_scheduled_deferred)
     Path(a.paths_out).write_text("\n".join(map(str, paths)) + "\n", encoding="utf-8")
     Path(a.ids_out).write_text(",".join(ids) + "\n", encoding="utf-8")
     Path(a.manifest_out).write_text(

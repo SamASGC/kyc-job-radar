@@ -731,13 +731,19 @@ jobs:
           path: source-plan
       - name: Verify core 18 and accept only fully audited optional sources
         shell: bash
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
           mkdir -p extras
+          payabl_schedule_args=()
+          if [[ "$EVENT_SCHEDULE" != "23 7 * * *" ]]; then
+            payabl_schedule_args+=(--payabl-scheduled-deferred)
+          fi
           python3 scripts/aml339_source_manifest.py \
             --core-dir sources --expansion-dir extras \
             --paths-out source_paths.txt --ids-out source_ids.txt \
-            --manifest-out coverage_manifest.json --workday-plan source-plan/workday_plan.json
+            --manifest-out coverage_manifest.json --workday-plan source-plan/workday_plan.json "${payabl_schedule_args[@]}"
       - name: Reject a silent history reset when main state is unexpectedly absent
         if: ${{ hashFiles('data/aml339_main18_state.json') == '' }}
         shell: bash

@@ -85,6 +85,18 @@ class CoreQuarantineTests(unittest.TestCase):
         self.assertEqual(len(paths),17)
         self.assertEqual(m["missing_or_failed_core"],{"payabl":"no_live_source_evidence"})
 
+    def test_payabl_planned_skip_is_distinct_from_missing_evidence(self):
+        (self.core/"source_payabl.json").unlink()
+        paths,ids,m=collect(self.core,self.extra,payabl_scheduled_deferred=True)
+        self.assertEqual(len(paths),17)
+        self.assertNotIn("payabl",ids)
+        self.assertEqual(m["missing_or_failed_core"],{"payabl":"payabl_scheduled_deferred"})
+        self.assertEqual(m["strict_core_verified"],16)
+
+    def test_deferred_payabl_cannot_supply_evidence(self):
+        with self.assertRaisesRegex(ValueError,"Scheduled-deferred Payabl"):
+            collect(self.core,self.extra,payabl_scheduled_deferred=True)
+
     def test_corpay_unverified_details_are_quarantined(self):
         d=source("corpay")
         d["sources"][0]["unverified_in_scope"]=1
