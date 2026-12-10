@@ -175,6 +175,9 @@ def audit_ashby(row):
 # Explicit direct employer boards reviewed in the December scale wave.
 # Exact same-origin inventory, not merely a subset of visible links.
 SCALE_DIRECT={
+    "external-embat":("https://embat.factorial.com/",r"^/job_posting/[a-z0-9-]+-[0-9]+/?$","open positions"),
+    "external-bitfinex":("https://careers.bitfinex.com/",r"^/o/[a-z0-9-]+/?$","jobs"),
+    "external-bdo-malta":("https://bdo-malta.pinpointhq.com/jobs",r"^/en/postings/[0-9a-f-]{36}/?$","jobs"),
     "external-high-roller":("https://highroller-careers.com/",r"^/o/[a-z0-9-]+/?$","open positions"),
     "external-greentube":("https://careers.greentube.com/",r"^/[^/]+-eng-j[0-9]+\.html$","job offers"),
 }
