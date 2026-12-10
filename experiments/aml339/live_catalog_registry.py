@@ -97,16 +97,10 @@ def audit_banque(row):
 # Exact original-catalog candidates, reviewed against public provider routes.
 # This preserves the immutable catalog identity and adds independent ATS
 # inventory checks for each new enrollment.
-PUBLIC_BATCH_IDS=frozenset(("finary","dourolabs","sportygroup","rushstreetinteractive"))
+PUBLIC_BATCH_IDS=frozenset(("finary","dourolabs","rushstreetinteractive"))
 def audit_public_batch(row):
     if row["id"] not in PUBLIC_BATCH_IDS:raise ValueError("Unreviewed source")
     route=row.get("route",[])
-    if row["id"]=="sportygroup":
-        # Explicit employer board migration; no provider fallback or ID change.
-        if route!=["greenhouse","boards-api.greenhouse.io","sportygroup"]:raise ValueError("Unexpected original Sporty route")
-        if urlsplit(row["careers_url"]).netloc!="job-boards.greenhouse.io" or urlsplit(row["careers_url"]).path.strip("/")!="sportygroup":raise ValueError("Unexpected original Sporty board")
-        row={**row,"route":["greenhouse","boards-api.eu.greenhouse.io","sportygroup"],"careers_url":"https://job-boards.eu.greenhouse.io/sportygroup"}
-        route=row["route"]
     if len(route)!=3:raise ValueError("Invalid source route")
     if route[0]=="greenhouse":
         r,ok=audit_greenhouse(row)
