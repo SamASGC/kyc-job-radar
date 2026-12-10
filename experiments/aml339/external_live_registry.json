@@ -1763,6 +1763,92 @@
       "audit_artifact": 16358223283,
       "review_note": "Live qualified 14/14 listed, unique inventory and zero unverified in-scope details. Existing eligibility, date, novelty and access gates unchanged. Public job facts and links only; no claim of currently suitable vacancy.",
       "job_pattern": "^/[^/]+-eng-j[0-9]+\\.html$"
+    },
+    {
+      "id": "nubank",
+      "name": "Nubank",
+      "driver": "catalog",
+      "audit_run": 48455577038,
+      "audit_artifact": 16359306141,
+      "review_note": "Live qualified 99/99 listed, unique inventory and zero unverified in-scope details. Existing eligibility, date, novelty and access gates unchanged. Public job facts and links only; no claim of currently suitable vacancy."
+    },
+    {
+      "id": "external-embat",
+      "name": "Embat",
+      "careers_url": "https://embat.factorial.com/",
+      "route": [
+        "site_jobs",
+        "embat.factorial.com",
+        "^/job_posting/[a-z0-9-]+-[0-9]+/?$"
+      ],
+      "aliases": [
+        "embat"
+      ],
+      "hiring_reference": "https://embat.factorial.com/job_posting/head-of-compliance-333889",
+      "driver": "generic",
+      "audit_run": 48455577038,
+      "audit_artifact": 16358771561,
+      "review_note": "Live qualified 16/16 listed, unique inventory and zero unverified in-scope details. Existing eligibility, date, novelty and access gates unchanged. Public job facts and links only; no claim of currently suitable vacancy.",
+      "job_pattern": "^/job_posting/[a-z0-9-]+-[0-9]+/?$"
+    },
+    {
+      "id": "external-bitfinex",
+      "name": "Bitfinex",
+      "careers_url": "https://careers.bitfinex.com/",
+      "route": [
+        "site_jobs",
+        "careers.bitfinex.com",
+        "^/o/[a-z0-9-]+/?$"
+      ],
+      "aliases": [
+        "bitfinex",
+        "ifinex"
+      ],
+      "hiring_reference": "https://careers.bitfinex.com/o/aml-investigator-100-remote-worldwide-latam",
+      "driver": "generic",
+      "audit_run": 48455577038,
+      "audit_artifact": 16358771561,
+      "review_note": "Live qualified 3/3 listed, unique inventory and zero unverified in-scope details. Existing eligibility, date, novelty and access gates unchanged. Public job facts and links only; no claim of currently suitable vacancy.",
+      "job_pattern": "^/o/[a-z0-9-]+/?$"
+    },
+    {
+      "id": "external-talan",
+      "name": "Talan",
+      "careers_url": "https://jobs.smartrecruiters.com/Talan",
+      "route": [
+        "smart_external",
+        "jobs.smartrecruiters.com",
+        "Talan"
+      ],
+      "aliases": [
+        "talan"
+      ],
+      "hiring_reference": "https://jobs.smartrecruiters.com/Talan/744000030181436-technical-business-analyst-banque-industrie-des-fonds-iard-assurance-vie-efront-fia",
+      "driver": "generic",
+      "audit_run": 48455577038,
+      "audit_artifact": 16357973751,
+      "review_note": "Live qualified 449/449 listed, unique inventory and zero unverified in-scope details. Existing eligibility, date, novelty and access gates unchanged. Public job facts and links only; no claim of currently suitable vacancy."
+    },
+    {
+      "id": "external-bertelsmann-riverty",
+      "name": "Bertelsmann / Riverty",
+      "careers_url": "https://jobs.smartrecruiters.com/Bertelsmann-Jobs",
+      "route": [
+        "smart_external",
+        "jobs.smartrecruiters.com",
+        "Bertelsmann-Jobs"
+      ],
+      "aliases": [
+        "bertelsmann",
+        "bertelsmann jobs",
+        "riverty",
+        "arvato financial solutions"
+      ],
+      "hiring_reference": "https://jobs.smartrecruiters.com/Bertelsmann-Jobs/744000162448229-compliance-expert-m-f-d-",
+      "driver": "generic",
+      "audit_run": 48455577038,
+      "audit_artifact": 16357973751,
+      "review_note": "Live qualified 1006/1006 listed, unique inventory and zero unverified in-scope details. Existing eligibility, date, novelty and access gates unchanged. Public job facts and links only; no claim of currently suitable vacancy."
     }
   ]
 }
