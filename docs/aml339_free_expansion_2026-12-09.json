@@ -717,5 +717,41 @@
       ],
       "note": "Workday direct polling suspended due to repeated 429; no rotation currently allowed. Do not equate deferred with verified. Payabl is reserved for its daily slot."
     }
+  },
+  "quality_observability_2026_12_10": {
+    "pr": 180,
+    "merge": "e20d9e540b810970c4ae0a9d3b9c2d789ed94f46",
+    "regression_run": 48541278067,
+    "quality_run": 48541278203,
+    "validation_run": 48541278173,
+    "aml339_tests": 219,
+    "all_tests": 510,
+    "source_snapshot": {
+      "run": 48532209714,
+      "checked_at_utc": "2026-12-10T11:16:19+00:00",
+      "configured": 335,
+      "verified": 277,
+      "roles_evaluated": 1080,
+      "qualifying": 8,
+      "new_counts": {
+        "confirmed_recent": 0,
+        "promising_date_unconfirmed": 0
+      },
+      "workday_suspended": 57,
+      "other_unverified": [
+        "payabl"
+      ]
+    },
+    "changes": [
+      "Fresh compatible roles with unapproved date provenance route exclusively to date-unconfirmed review, not confirmed lane",
+      "Separate row-level quality rejection counters from history/deduplication",
+      "Expose aggregate diagnostics in summary JSON and dashboard and clearly label Workday suspension"
+    ],
+    "historical_replay": {
+      "run": 48540863692,
+      "status": "STOPPED_GITHUB_SECONDARY_RATE_LIMIT",
+      "note": "Bulk existing artifact download stopped before replay; no new employer requests, no retry. Future diagnostics computed in ordinary production scan from existing evaluation records."
+    },
+    "limitations": "No new primary sources. Five offline tests and all checks passed; no actual additional vacancies attributed to correction until new publication. Existing date-age, verified application, geographic, requirements and novelty gates preserved; no Workday reactivation or history reset. No added paid services."
   }
 }
