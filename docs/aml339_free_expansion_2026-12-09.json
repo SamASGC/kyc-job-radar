@@ -383,5 +383,81 @@
       }
     ],
     "next_gate": "Identify unregistered direct employers using documented Teamtailor RSS and evidence of AML hiring; compare immutable original 339 and every enrolled/queued alias before source assignment; run isolated complete listing and relevant detail/application audit; no production changes until all gates pass."
+  },
+  "teamtailor_batch_2026_12_10": {
+    "budget_eur": 0,
+    "run": 48447702700,
+    "job": 148815595816,
+    "branch": "aml339/teamtailor-batch-qualification",
+    "qualification_commit": "72a78b2c4a296caffb998cc761d0f408dedfe587",
+    "listed_total": 158,
+    "exact_inventory_agreements": 5,
+    "checked_at_utc": "2026-12-10T01:22:13Z",
+    "enrollment_pr": 174,
+    "enrollment_merge": "b535cd93789bc1026de91cb4c1576e4379454c2e",
+    "regression_run": 48448570661,
+    "quality_run": 48448570709,
+    "regression_tests": 199,
+    "main_verified_sources_added": 0,
+    "complementary_sources_added": 4,
+    "scope": "Complementary, never promotes original dates, verified applications or final employers from agency listings. Seed derived from isolated batch and manual review; recurring parser tested offline, first scheduled production refresh not yet observed.",
+    "results": [
+      {
+        "id": "may-business-consulting",
+        "origin": "https://jobs.mayconsulting.es/jobs",
+        "listed": 9,
+        "html_unique": 9,
+        "aml_candidates": 5,
+        "status": "ENROLLED_COMPLEMENTARY",
+        "seed_leads": 0,
+        "limitation": "One candidate lacked apply-control evidence in batch; current roles have specific experience, degree or technical constraints."
+      },
+      {
+        "id": "market-pay",
+        "origin": "https://careers.market-pay.com/jobs",
+        "listed": 13,
+        "html_unique": 10,
+        "status": "HOLD_INCOMPLETE_INVENTORY",
+        "limitation": "Do not count or enroll; investigate official pagination or another documented independent listing."
+      },
+      {
+        "id": "nordplay",
+        "origin": "https://careers.nordplay.com/jobs",
+        "listed": 7,
+        "html_unique": 7,
+        "status": "ENROLLED_COMPLEMENTARY",
+        "seed_leads": 0,
+        "limitation": "Only current AML role is head-level."
+      },
+      {
+        "id": "hhhub",
+        "origin": "https://careers.hhhub.eu/jobs",
+        "listed": 34,
+        "html_unique": 34,
+        "status": "ENROLLED_COMPLEMENTARY_AGENCY",
+        "original_catalog_id": "hhhub",
+        "seed_leads": 0,
+        "limitation": "Current Vilnius TM role mandates Lithuanian; preserve agency identity."
+      },
+      {
+        "id": "italent-plus",
+        "origin": "https://italentplus.teamtailor.com/jobs",
+        "listed": 15,
+        "html_unique": 15,
+        "status": "ENROLLED_COMPLEMENTARY_AGENCY",
+        "seed_leads": 1,
+        "limitation": "Final employer unknown; verify Maltese regulatory knowledge and application."
+      },
+      {
+        "id": "jobmatchingpartner",
+        "origin": "https://www.jobmatchingpartner.com/jobs",
+        "listed": 80,
+        "html_unique": 80,
+        "status": "HOLD_DETAIL_BUDGET",
+        "aml_candidates": 14,
+        "limitation": "Narrow candidate details using explicit scope and mandatory language before qualification; do not raise request caps blindly."
+      }
+    ],
+    "notes": "Artea, NEO Finance, Crossmint, ESTO, Mintos already verified. SkillOnNet inspected: current relevant governance role located Cyprus, not Malta or Spain. No production alert or feed history changes. Latest public summary remains 319 configured and 260 verified; seed not yet published."
   }
 }
