@@ -13,7 +13,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from two_lane_alert_preview import triage, read_evidence, role_template, listing_identity
+from two_lane_alert_preview import triage, read_evidence, role_template, listing_identity, KNOWN_FIRST_POSTING
 
 STATE_VERSION=1
 LANES=("confirmed_recent","promising_date_unconfirmed")
@@ -134,6 +134,10 @@ def select_and_merge(records,history,run_id=None,configured_sources=None,
     new_items={lane:[] for lane in LANES}
     observations={}
     reasons=Counter()
+    quality_rejected=Counter()
+    quality_lanes=Counter()
+    date_provenance_review=0
+    fresh_known_date_uncertain=0
     previous_sources=set()
     old_listed=set()
     source_id_set=set(configured_sources or [])
@@ -153,9 +157,18 @@ def select_and_merge(records,history,run_id=None,configured_sources=None,
         old_listed=set(tracker.get("observed_listing_keys",[]))
     for source_id,role in records:
         item,error=triage(source_id,role)
+        e=role.get("evaluation") or {}
         if item is None:
             reasons[error or "unspecified"]+=1
+            quality_rejected[error or "unspecified"]+=1
+            if (error=="not_eligible_for_either_lane" and e.get("publication_status")=="fresh"
+                and e.get("date_field") in KNOWN_FIRST_POSTING and e.get("class")=="manual_review"):
+                fresh_known_date_uncertain+=1
             continue
+        quality_lanes[item["lane"]]+=1
+        if (item["lane"]=="promising_date_unconfirmed" and e.get("publication_status")=="fresh"
+            and e.get("date_field") not in KNOWN_FIRST_POSTING):
+            date_provenance_review+=1
         fingerprint=item["role_key"]
         # Prefer the fully confirmed date if two representations occur in one scan.
         prev=observations.get(fingerprint)
@@ -227,6 +240,13 @@ def select_and_merge(records,history,run_id=None,configured_sources=None,
         "new_counts":{lane:len(new_items[lane]) for lane in LANES},
         "new_alert_previews":new_items,
         "suppressed_reasons":dict(reasons),
+        # Row-level quality outcomes, before deduplication or novelty checks.
+        # These aggregate counts contain no job text or candidate details.
+        "quality_diagnostics":{"schema":"aml339_quality_diagnostics_v1",
+            "evaluated_rows":len(records),"qualified_rows_by_lane":dict(quality_lanes),
+            "rejected_rows_by_reason":dict(quality_rejected),
+            "fresh_untrusted_date_review_rows":date_provenance_review,
+            "fresh_known_date_uncertain_rejected_rows":fresh_known_date_uncertain},
         "warnings":[
           "No real notifications sent, applications submitted or production files modified.",
           "The date-unconfirmed lane is NOT a list of newly posted jobs.",
