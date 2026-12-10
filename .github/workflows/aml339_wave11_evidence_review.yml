@@ -1,0 +1,33 @@
+name: AML339 wave 11 evidence review
+on:
+  push:
+    branches: [aml339/wave11-evidence-review-20261210]
+    paths: [.github/workflows/aml339_wave11_evidence_review.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48658941436
+          name: wave11-evidence-crypto
+          path: evidence
+      - run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=next(Path("evidence").rglob("external-bit2me.json"))
+          d=json.loads(p.read_text())
+          assert len(d["sources"])==1
+          s=d["sources"][0]
+          assert s["source_id"]=="external-bit2me"
+          print("INVENTORY",json.dumps({k:s.get(k) for k in ("state","total_listed","list_complete","relevant_leads","unverified_in_scope","listing_untrackable_count","errors")}))
+          for r in s.get("audited",[]):
+              e=r.get("evaluation") or {}
+              print("DETAIL",json.dumps({"title":r.get("title"),"url":r.get("url"),"verification_error":r.get("verification_error"),"class":e.get("class"),"uncertainties":e.get("uncertainties")},ensure_ascii=False))
+          PY
