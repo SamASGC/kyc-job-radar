@@ -8,21 +8,23 @@ from alert_history import blank_history,check_history,select_and_merge,MAX_BASEL
 
 class FinalInventoryCeilingTests(unittest.TestCase):
     def test_inventory_and_boundary(self):
-        self.assertEqual(MAX_CONFIGURED_SOURCES,350)
+        self.assertEqual(MAX_CONFIGURED_SOURCES,400)
         self.assertEqual(len(CORE+OPTIONAL)-len(DYNAMIC_LIVE),147)
-        self.assertEqual(MAX_DYNAMIC_SOURCES,203)
+        self.assertEqual(MAX_DYNAMIC_SOURCES,253)
+        self.assertLessEqual(MAX_DYNAMIC_SOURCES,256)
+        self.assertGreaterEqual(MAX_BASELINED_SOURCES,MAX_CONFIGURED_SOURCES)
         self.assertEqual(len(CORE+OPTIONAL),len(set(CORE+OPTIONAL)))
-        self.assertLessEqual(len(CORE+OPTIONAL),350)
-        rows=[{"id":f"test-{i:03d}","driver":"generic","audit_run":1} for i in range(204)]
+        self.assertLessEqual(len(CORE+OPTIONAL),400)
+        rows=[{"id":f"test-{i:03d}","driver":"generic","audit_run":1} for i in range(254)]
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"registry.json"
-            for n in (203,204):
+            for n in (253,254):
                 p.write_text(json.dumps({"schema":"aml339_external_live_registry_v1","sources":rows[:n]}))
-                if n==203:self.assertEqual(len(load_registry(p)),203)
+                if n==253:self.assertEqual(len(load_registry(p)),253)
                 else:
                     with self.assertRaises(ValueError):load_registry(p)
     def test_history_grows_without_reset(self):
-        sources=[f"source-{i:03d}" for i in range(350)]
+        sources=[f"source-{i:03d}" for i in range(400)]
         old=blank_history()
         old["novelty"]={"baselined_sources":sources[:339],"observed_listing_keys":["a"*24]}
         keys={s:[] for s in sources}

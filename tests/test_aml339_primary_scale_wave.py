@@ -16,7 +16,7 @@ class PrimaryScaleWaveTests(unittest.TestCase):
         self.assertTrue(catalog<=set(CATALOG_LIVE))
         self.assertFalse(failed&set(CORE+OPTIONAL))
         self.assertEqual(len(CORE+OPTIONAL),len(set(CORE+OPTIONAL)))
-        self.assertLessEqual(len(CORE+OPTIONAL),350)
+        self.assertLessEqual(len(CORE+OPTIONAL),400)
         with ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
             original={r["id"]:r for r in json.loads(z.read("fuentes.json"))["sources"]}
         for sid in catalog:

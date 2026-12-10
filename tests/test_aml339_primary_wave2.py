@@ -15,7 +15,7 @@ class PrimaryWave2Tests(unittest.TestCase):
         self.assertTrue(all(r["audit_artifact"]>0 for r in rows.values()))
         self.assertFalse({"external-bdo-malta","external-citco","external-csc","external-amex"}&set(CORE+OPTIONAL))
         self.assertEqual(len(CORE+OPTIONAL),len(set(CORE+OPTIONAL)))
-        self.assertLessEqual(len(CORE+OPTIONAL),350)
+        self.assertLessEqual(len(CORE+OPTIONAL),400)
 
     def test_existing_controls(self):
         p=Path("experiments/aml339/live_external_generic.py").read_text()

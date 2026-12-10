@@ -32,7 +32,7 @@ class PrimaryWave3Tests(unittest.TestCase):
         self.assertEqual(set(self.rows),expected)
         self.assertTrue(expected<=set(OPTIONAL))
         self.assertEqual(len(CORE+OPTIONAL),len(set(CORE+OPTIONAL)))
-        self.assertLessEqual(len(CORE+OPTIONAL),350)
+        self.assertLessEqual(len(CORE+OPTIONAL),400)
         research=json.loads(Path("experiments/aml339/primary_wave3_20261210.json").read_text())
         self.assertFalse({x["id"] for x in research["external"] if x["decision"]=="hold" and x["id"] not in ("external-amex",)}&expected)
         for row in self.rows.values():

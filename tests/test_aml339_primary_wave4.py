@@ -16,7 +16,7 @@ class PrimaryWave4Tests(unittest.TestCase):
         self.assertEqual(row["audit_artifact"],16423817185)
         self.assertEqual(row["driver"],"generic")
         self.assertIn("external-fyorin",OPTIONAL)
-        self.assertLessEqual(len(CORE+OPTIONAL),350)
+        self.assertLessEqual(len(CORE+OPTIONAL),400)
         self.assertEqual(len(set(CORE+OPTIONAL)),len(CORE+OPTIONAL))
         research=json.loads(Path("experiments/aml339/primary_wave4_20261210.json").read_text())
         self.assertFalse({x["id"] for x in research["external"] if x["decision"]=="hold"} & set(OPTIONAL))

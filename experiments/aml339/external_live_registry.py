@@ -5,8 +5,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 REGISTRY=ROOT/"external_live_registry.json"
 DRIVERS={"wave02","next","generic","catalog","oracle"}
-# 147 fixed configured sources + at most 203 dynamic sources = 350.
-MAX_DYNAMIC_SOURCES=203
+# 147 fixed configured sources + at most 253 dynamic sources = 400.
+# GitHub Actions allows 256 jobs per individual matrix; retain 3 slots of headroom.
+MAX_DYNAMIC_SOURCES=253
 def load_registry(path=REGISTRY):
     d=json.loads(Path(path).read_text(encoding="utf-8"))
     if d.get("schema")!="aml339_external_live_registry_v1":raise ValueError("Unexpected external registry schema")
