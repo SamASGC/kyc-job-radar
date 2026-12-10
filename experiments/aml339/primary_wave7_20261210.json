@@ -1,0 +1,181 @@
+{
+  "schema": "aml339_primary_wave7_review_v1",
+  "reviewed_on": "2026-12-10",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-market-pay",
+      "name": "Market Pay",
+      "aliases": [
+        "market pay",
+        "marketpay",
+        "market pay nordic baltics",
+        "market pay gateway"
+      ],
+      "careers_url": "https://careers.market-pay.com/jobs",
+      "route": [
+        "site_jobs",
+        "careers.market-pay.com",
+        "^/jobs/[0-9]+-[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://careers.market-pay.com/jobs/8707707-customer-operations-specialist",
+      "reason": "First-party Vilnius Customer Operations role explicitly performs screening, end-to-end KYC/KYB and suspicious activity detection. English required, other languages plus; 12 advertised listings at research snapshot. Audit all details within 25-role bound; exact visible count and identities required.",
+      "decision": "audit"
+    },
+    {
+      "id": "external-multisafepay",
+      "name": "MultiSafepay",
+      "aliases": [
+        "multisafepay",
+        "multi safepay"
+      ],
+      "careers_url": "https://careers.multisafepay.com/",
+      "route": [
+        "site_jobs",
+        "careers.multisafepay.com",
+        "^/o/[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://www.eurojobs.com/jobs/38033236/job-38033236?lang=ga",
+      "reason": "Official first-party Recruitee page shows distinct current jobs including Malaga, Estepona and Madrid. Prior Risk Analyst description from external source includes KYB, TM and reviews; current board has no visible AML vacancy. Exact bounded listing and robots checks; not current role claim.",
+      "decision": "audit"
+    },
+    {
+      "id": "external-guru-pay",
+      "name": "Guru Pay",
+      "careers_url": "https://apply.workable.com/guru-pay/",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/senior-kyc-specialist-at-guru-pay-4496876353",
+      "decision": "hold",
+      "reason": "Recent Lithuania KYC hiring. Workable suspension preserved."
+    },
+    {
+      "id": "external-wittix",
+      "name": "Wittix",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/aml-ctf-compliance-officer-at-wittix-4492149869",
+      "decision": "hold",
+      "reason": "Lithuania EMI AML officer and onboarding team lead; complete official board not established."
+    },
+    {
+      "id": "external-erevna",
+      "name": "Erevna Group Limited",
+      "hiring_reference": "https://www.unirecruit.mt/jobs/2076592?apply=1",
+      "decision": "hold",
+      "reason": "Malta junior AML analyst via EURES mirror; original employer publication and inventory not established."
+    },
+    {
+      "id": "external-qaracter",
+      "name": "Qaracter",
+      "careers_url": "https://www.qaracter.com/es/unete-a-nuestro-equipo",
+      "hiring_reference": "https://es.linkedin.com/jobs/view/junior-kyc-analyst-at-qaracter-beyond-your-challenge-4493872926",
+      "decision": "hold",
+      "reason": "Madrid junior KYC hiring; official site offers general CV submission, not stable listing."
+    },
+    {
+      "id": "external-sotec",
+      "name": "SOTEC Consulting / Astek",
+      "hiring_reference": "https://es.linkedin.com/jobs/view/analista-de-kyc-y-diligencia-debida-de-clientes-cdd-at-sotec-consulting-4490130581",
+      "decision": "hold",
+      "reason": "Madrid CDD hiring; official complete employer inventory not established."
+    },
+    {
+      "id": "external-cla-malta",
+      "name": "CLA Malta",
+      "careers_url": "https://clamalta.com/vacancies/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/analyst-aml-compliance-at-cla-malta-4349839215",
+      "decision": "hold",
+      "reason": "Named AML analyst history, official inline/email recruitment without stable vacancy detail identities."
+    },
+    {
+      "id": "external-central-bank-malta",
+      "name": "Central Bank of Malta",
+      "careers_url": "https://www.centralbankmalta.org/en/current_opportunities_vacancies",
+      "hiring_reference": "https://www.centralbankmalta.org/en/current_opportunities_vacancies",
+      "decision": "hold",
+      "reason": "Official KYC and TM function described; need verify distinct current vacancy contracts and requirements."
+    },
+    {
+      "id": "external-finora-bank",
+      "name": "Finora Bank",
+      "careers_url": "https://finorabank.eu/careers/",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/deputy-money-laundering-reporting-officer-dmlro-at-finora-bank-4453414990",
+      "decision": "hold",
+      "reason": "Vilnius/Tallinn bank with historical AML, DMLRO hiring. Official board now points to BambooHR; no qualified adapter."
+    },
+    {
+      "id": "external-sme-bank",
+      "name": "SME Bank",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/anti-money-laundering-officer-at-sme-bank-4493831343",
+      "decision": "hold",
+      "reason": "Lithuania AML Officer and ODD hiring; current employer-owned board not verified."
+    },
+    {
+      "id": "external-nordea",
+      "name": "Nordea",
+      "careers_url": "https://www.nordea.com/en/careers/estonia",
+      "hiring_reference": "https://ee.linkedin.com/jobs/view/anti-money-laundering-aml-and-sanctions-processing-specialist-at-nordea-3986503967",
+      "decision": "hold",
+      "reason": "Tallinn sanctions/AML hiring evidence; no qualified direct source, check original catalog and provider access before any request."
+    },
+    {
+      "id": "external-novibet",
+      "name": "Novibet",
+      "careers_url": "https://corporate.novibet.com/careers/",
+      "hiring_reference": "https://apply.workable.com/novibet/?lng=en",
+      "decision": "hold",
+      "reason": "Malta gaming employer, no dedicated target AML vacancy verified. Workable suspension preserved."
+    },
+    {
+      "id": "external-shift4",
+      "name": "Shift4",
+      "careers_url": "https://www.linkedin.com/company/shift4/jobs",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/fraud-data-analyst-at-shift4-payments-lithuania-4210661153",
+      "decision": "hold",
+      "reason": "Lithuania fraud data role closed; official inventory and operational AML duties unproven."
+    },
+    {
+      "id": "external-banking-circle",
+      "name": "Banking Circle",
+      "careers_url": "https://www.bankingcircle.com/careers/",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/compliance-analyst-at-b4b-payments-%F0%9F%92%B3-2818825986",
+      "decision": "already_covered",
+      "reason": "Lithuania evidence is B4B subsidiary, already monitored as lt-b4b-employmenthero; no duplicate source based on this evidence."
+    },
+    {
+      "id": "external-verified-payments",
+      "name": "Verified Payments / Verifo",
+      "hiring_reference": "https://companies.evolc.com/company/verified-payments",
+      "decision": "already_covered",
+      "reason": "Alias of existing verifo-lithuania; no duplicate polling."
+    },
+    {
+      "id": "external-vcfc",
+      "name": "Valletta Credit Finance",
+      "careers_url": "https://vcfc.recruitee.com/",
+      "hiring_reference": "https://vcfc.recruitee.com/o/transaction-monitoring-payments-analyst-3",
+      "decision": "already_complementary",
+      "reason": "Complementary source already monitored; no parallel duplicate polling. Vacancy date not newly established."
+    },
+    {
+      "id": "external-phoenix-payments",
+      "name": "Phoenix Payments",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/anti-money-laundering-specialist-at-phoenix-payments-4496453020",
+      "decision": "hold",
+      "reason": "New corroboration of target TM duties; previously held, original official inventory still unproven."
+    },
+    {
+      "id": "external-rizzo-farrugia",
+      "name": "Rizzo Farrugia",
+      "careers_url": "https://rizzofarrugia.com/job-opportunities/",
+      "hiring_reference": "https://rizzofarrugia.com/job-opportunities/compliance-and-aml-executive/",
+      "decision": "hold",
+      "reason": "Official job closing date 31 Dec 2026 not publication date; earlier hold unchanged, no complete inventory proof."
+    },
+    {
+      "id": "external-payfuture",
+      "name": "Payfuture",
+      "careers_url": "https://www.payfuture.net/careers/",
+      "hiring_reference": "https://www.unirecruit.mt/jobs/2076795",
+      "decision": "hold",
+      "reason": "Malta junior AML vacancy via EURES mirror; previously held, no current first-party inventory proof."
+    }
+  ]
+}
