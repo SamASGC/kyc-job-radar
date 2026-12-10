@@ -217,7 +217,7 @@ def fetch_board(employer,prior,receipt,parser=None,stamp=None):
         u=urlsplit(target)
         if u.scheme!="https" or u.netloc!=origin:raise ValueError("Outside reviewed origin")
         if u.path!="/robots.txt" and (rules is None or not rules.can_fetch(UA,target)):
-            raise ValueError("Robots permission not established")
+            raise PermissionError("Robots permission not established")
         if last is not None:time.sleep(max(0,1.0-(time.monotonic()-last)))
         last=time.monotonic()
         req=Request(target,headers={"User-Agent":UA,"Accept":"text/html,text/plain"})
@@ -228,7 +228,7 @@ def fetch_board(employer,prior,receipt,parser=None,stamp=None):
     robots=fetch("https://"+origin+"/robots.txt")
     if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
     rules=RobotFileParser();rules.parse(robots.splitlines())
-    if not rules.can_fetch(UA,url):raise ValueError("Robots disallows career page")
+    if not rules.can_fetch(UA,url):raise PermissionError("Robots disallows career page")
     # Honor any explicit crawl delay before the listing request.
     delay=rules.crawl_delay(UA)
     if delay and delay>10:raise ValueError("Crawl delay exceeds audit budget")
@@ -241,6 +241,8 @@ def atomic_json(path,doc):
     temp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(path)
 
+PARSERS=(("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont))
+
 def refresh(input_file,shared_pauses,local_pauses,force=False):
     doc=json.loads(input_file.read_text(encoding="utf-8"))
     stamp=now()
@@ -249,7 +251,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
     old=doc.get("source_status",{})
     prior=merge_pauses(load_pauses(shared_pauses),[load_pauses(local_pauses)],stamp)
     entries=[];statuses={}
-    for employer,parser in (("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont)):
+    for employer,parser in PARSERS:
         prev=old.get(employer,{})
         last=prev.get("attempted_at")
         if prev.get("state")=="access_review_required" or (
@@ -275,6 +277,8 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
                          reason="HTTP "+str(exc.code))
         except PausedHost:
             state.update(state="unavailable",reason="provider cooldown")
+        except PermissionError:
+            state.update(state="access_review_required",reason="robots policy")
         except (ValueError,OSError) as exc:
             state.update(state="unavailable",reason=type(exc).__name__)
         finally:
