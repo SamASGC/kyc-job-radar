@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-10T21:46:47+00:00",
-  "sources_expected": 345,
-  "sources_complete": 286,
-  "roles_evaluated": 1120,
+  "checked_at_utc": "2026-12-10T22:57:27+00:00",
+  "sources_expected": 346,
+  "sources_complete": 287,
+  "roles_evaluated": 1104,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -55,8 +55,8 @@
       "name": "luminor",
       "status": "verified",
       "reason": null,
-      "listed": 61,
-      "relevant": 9
+      "listed": 59,
+      "relevant": 8
     },
     {
       "id": "n26",
@@ -71,8 +71,8 @@
       "name": "wise",
       "status": "verified",
       "reason": null,
-      "listed": 380,
-      "relevant": 99
+      "listed": 379,
+      "relevant": 98
     },
     {
       "id": "corpay",
@@ -126,7 +126,7 @@
       "id": "payabl",
       "name": "payabl",
       "status": "failed",
-      "reason": "no_live_source_evidence",
+      "reason": "payabl_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 527,
+      "listed": 528,
       "relevant": 56
     },
     {
@@ -175,7 +175,7 @@
       "name": "ebury",
       "status": "verified",
       "reason": null,
-      "listed": 179,
+      "listed": 180,
       "relevant": 14
     },
     {
@@ -823,7 +823,7 @@
       "name": "artea",
       "status": "verified",
       "reason": null,
-      "listed": 77,
+      "listed": 76,
       "relevant": 13
     },
     {
@@ -837,10 +837,10 @@
     {
       "id": "alter-domus",
       "name": "alter-domus",
-      "status": "verified",
-      "reason": null,
-      "listed": 224,
-      "relevant": 28
+      "status": "failed",
+      "reason": "unverified_in_scope_details",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "aps-bank",
@@ -887,7 +887,7 @@
       "name": "adyen",
       "status": "verified",
       "reason": null,
-      "listed": 235,
+      "listed": 234,
       "relevant": 27
     },
     {
@@ -1125,10 +1125,10 @@
     {
       "id": "emi-zen-lt",
       "name": "emi-zen-lt",
-      "status": "failed",
-      "reason": "unverified_in_scope_details",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 19,
+      "relevant": 10
     },
     {
       "id": "emi-andaria-mt",
@@ -1543,7 +1543,7 @@
       "name": "external-evolution",
       "status": "verified",
       "reason": null,
-      "listed": 283,
+      "listed": 282,
       "relevant": 5
     },
     {
@@ -1673,6 +1673,14 @@
       "reason": null,
       "listed": 13,
       "relevant": 13
+    },
+    {
+      "id": "external-fair-play",
+      "name": "external-fair-play",
+      "status": "verified",
+      "reason": null,
+      "listed": 5,
+      "relevant": 5
     },
     {
       "id": "allica-bank",
@@ -1983,7 +1991,7 @@
       "name": "trm-labs",
       "status": "verified",
       "reason": null,
-      "listed": 109,
+      "listed": 110,
       "relevant": 3
     },
     {
@@ -2263,7 +2271,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 420,
+      "listed": 419,
       "relevant": 9
     },
     {
@@ -2423,7 +2431,7 @@
       "name": "okx",
       "status": "verified",
       "reason": null,
-      "listed": 404,
+      "listed": 405,
       "relevant": 46
     },
     {
@@ -2471,8 +2479,8 @@
       "name": "ramp",
       "status": "verified",
       "reason": null,
-      "listed": 186,
-      "relevant": 9
+      "listed": 185,
+      "relevant": 8
     },
     {
       "id": "santander",
@@ -2487,7 +2495,7 @@
       "name": "stripe",
       "status": "verified",
       "reason": null,
-      "listed": 728,
+      "listed": 727,
       "relevant": 27
     },
     {
@@ -2607,7 +2615,7 @@
       "name": "robinhood",
       "status": "verified",
       "reason": null,
-      "listed": 186,
+      "listed": 187,
       "relevant": 16
     },
     {
@@ -2773,41 +2781,6 @@
   ],
   "jobs": [
     {
-      "role_key": "5f0f6b7cb796e71731b2e1e9",
-      "employer_id": "alter-domus",
-      "title": "AML/KYC Officer - Investor Services Officer",
-      "url": "https://careers.alterdomus.com/en/job/luxembourg/aml-kyc-officer-investor-services-officer/38735/47578533120",
-      "location": "Luxembourg",
-      "lane": "promising_date_unconfirmed",
-      "original_date": "2026-12-07",
-      "confirmed_job_duties": [
-        "Adverse media",
-        "CDD/EDD/KYB",
-        "PEP",
-        "Sanctions screening",
-        "SoF",
-        "SoW"
-      ],
-      "geography": "target",
-      "first_seen": "2026-12-07T22:15:58+00:00",
-      "new_in_scan": false
-    },
-    {
-      "role_key": "d5af26dfde2c16a26f97f6cf",
-      "employer_id": "alter-domus",
-      "title": "AML/KYC Ongoing Due Diligence Officer",
-      "url": "https://careers.alterdomus.com/en/job/vilnius/aml-kyc-ongoing-due-diligence-officer/38735/47578526336",
-      "location": "Vilnius, Lithuania",
-      "lane": "promising_date_unconfirmed",
-      "original_date": "2026-12-07",
-      "confirmed_job_duties": [
-        "CDD/EDD/KYB"
-      ],
-      "geography": "target",
-      "first_seen": "2026-12-09T16:38:37+00:00",
-      "new_in_scan": false
-    },
-    {
       "role_key": "02b707830ed19c0ee02f59a4",
       "employer_id": "aps-bank",
       "title": "APS.106.26 - Account Activity Analyst\n \n \n \n Birkirkara\n \n \n \n \n\n \n \n \n \n Dec. 24, 2026\n \n \n \n \n\n\n\n \n \n \n Transaction Monitoring\n \n \n \n \n Full-time\n \n | \n Hybrid\n \n \n \n \n \n \n\n \n \n \n \n Dec. 24, 2026",
@@ -2912,7 +2885,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T21:37:52.792120+00:00",
+    "created_at": "2026-12-10T22:49:24.903115+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
