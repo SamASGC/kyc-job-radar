@@ -123,6 +123,26 @@ def render_html(roles, history, report, manifest=None, manual_review=None):
         "cierre de vacantes ni ausencia de contrataciones.</p>"
         if excluded_core else ""
     )
+    plan=(manifest or {}).get("workday_schedule") or {}
+    deferred=plan.get("deferred_sources") or {}
+    wd_count=len(deferred)
+    coverage_note=""
+    if wd_count:
+        status=("consulta directa suspendida; revisión de acceso necesaria" if plan.get("direct_polling_enabled") is False
+                else "consultas aplazadas por el calendario o la pausa del proveedor")
+        coverage_note=(f"<p><strong>Workday: {wd_count} fuentes no verificadas en este escaneo.</strong> "
+                       f"{esc(status)}. No representan ausencia de vacantes.</p>")
+    quality=report.get("quality_diagnostics") or {}
+    quality_note=""
+    if quality.get("schema")=="aml339_quality_diagnostics_v1":
+        rejected=quality.get("rejected_rows_by_reason",{})
+        qualified=quality.get("qualified_rows_by_lane",{})
+        quality_note=("<details><summary>Diagnóstico de selección (antes de deduplicar)</summary>"
+                      f"<p>{sum(qualified.values())} fichas pasan los filtros de contenido; "
+                      f"{sum(rejected.values())} no los superan.</p>"
+                      "<ul>"+"".join(f"<li>{esc(k)}: {v}</li>" for k,v in sorted(rejected.items()))+"</ul>"
+                      "<p>Una ficha compatible no es necesariamente nueva. "
+                      "Los contadores no son una medida de todas las vacantes que podrían existir.</p></details>")
     # The audited count is derived from complete evidence, never from the 339-source archive.
     return (
         "<!doctype html><html lang='es'><head><meta charset='utf-8'>"
@@ -142,7 +162,7 @@ def render_html(roles, history, report, manifest=None, manual_review=None):
         f"</head><body><h1>Radar AML339 · {report['source_count']} fuentes verificadas</h1>"
         f"<p>Última auditoría completa: {esc(checked)} UTC · "
         f"{report['source_count']}/{len(CORE+OPTIONAL)} fuentes configuradas · {report['roles_evaluated']} fichas evaluadas.</p>"
-        + core_warning
+        + core_warning + coverage_note + quality_note
         + f"<section id='novedades'><h2>Nuevas en este seguimiento: {len(truly_new)}</h2>"
         f"<p>{esc(novelty_text)}</p>{newest_html}</section>"
         "<div class='notice'><strong>Monitor independiente y conservador.</strong> "
@@ -310,6 +330,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
         "missing_or_failed_expansion": (manifest or {}).get("missing_or_failed_expansion", {}),
         "roles_evaluated": report["roles_evaluated"],
         "current_qualifying": len(roles),
+        "quality_diagnostics": report.get("quality_diagnostics"),
         "current_lanes": {lane: sum(x["lane"] == lane for x in roles) for lane in LANES},
         "new_counts": report["new_counts"],
         "novelty_guard_enabled": bool(report.get("strict_novelty")),
