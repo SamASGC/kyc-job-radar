@@ -1,0 +1,87 @@
+name: AML339 wave38 Personio family canary
+on:
+  push:
+    branches: [aml339/wave38-personio-20261211]
+    paths: [.github/workflows/aml339_wave38_personio.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Deduplicate and validate production regression
+        env:
+          AML339_WORKDAY_PLAN_REQUIRED: "1"
+          AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+        run: |
+          mkdir -p evidence
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 -m scripts.aml339_research_preflight --candidates docs/aml339/wave38_personio_candidates.json --out evidence/preflight.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for r in json.loads(Path("evidence/preflight.json").read_text())["results"]:
+              print("WAVE38_ID",json.dumps({"id":r["candidate"]["id"],"status":r["status"],"matches":r["matches"]},ensure_ascii=False))
+          PY
+      - name: Extract immutable source and test adapters offline
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/aml339"
+          python3 - <<'PY'
+          import os,zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              assert sum(f.file_size for f in z.infolist())<800000
+              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
+          PY
+          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,live_external50_wave02.py,live_external50_next.py,live_external_generic.py,external_live_registry.py,external_live_registry.json,live_catalog_registry.py,hourly_http_guard.py,test_reusable_ats_families.py,test_personio_inventory.py} "$RUNNER_TEMP/aml339/"
+          cp data/aml339_http_cooldowns.json "$RUNNER_TEMP/aml339/prior.json"
+          cp docs/aml339/wave38_personio_candidates.json "$RUNNER_TEMP/aml339/candidates.json"
+          cd "$RUNNER_TEMP/aml339"
+          python3 repair_sources_20261121.py
+          python3 quality_audit.py --self-test
+          python3 -m unittest -v test_reusable_ats_families test_personio_inventory
+      - name: Qualify distinct new employer boards once
+        run: |
+          cd "$RUNNER_TEMP/aml339"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          from hourly_http_guard import load,merge,save,now
+          out=Path(os.environ["GITHUB_WORKSPACE"])/"evidence"
+          pre=json.loads((out/"preflight.json").read_text())
+          results=[]
+          for r in pre["results"]:
+              row=r["candidate"];sid=row["id"]
+              if row["decision"]!="audit":continue
+              if r["status"]!="new_identity_requires_qualification":
+                  print("WAVE38_HOLD",sid,r["status"],flush=True)
+                  results.append({"id":sid,"verified":False,"reason":r["status"]});continue
+              receipt=out/(sid+".cooldown.json")
+              dest=out/(sid+".json")
+              cmd=["python3","hourly_http_guard.py","run","--prior","prior.json","--receipt",str(receipt),"live_external_generic.py","--source",sid,"--out",str(dest),"--candidates","candidates.json"]
+              try:
+                  p=subprocess.run(cmd,capture_output=True,text=True,timeout=275)
+                  print(p.stdout[-3000:],p.stderr[-3000:],flush=True)
+                  d=json.loads(dest.read_text()) if dest.exists() else {}
+                  s=(d.get("sources") or [{}])[0]
+                  x={"id":sid,"verified":p.returncode==0 and d.get("verified") is True,"listed":s.get("total_listed"),"unverified":s.get("unverified_in_scope"),"errors":s.get("errors"),"detail_errors":[a.get("verification_error") for a in s.get("audited",[]) if a.get("verification_error")],"reason":p.stderr[-600:] if p.returncode else None}
+              except subprocess.TimeoutExpired:
+                  x={"id":sid,"verified":False,"reason":"bounded timeout"}
+              finally:
+                  save(Path("prior.json"),merge(load(Path("prior.json")),[load(receipt)],now()))
+              print("WAVE38_RESULT",json.dumps(x,ensure_ascii=False),flush=True)
+              results.append(x)
+          (out/"results.json").write_text(json.dumps(results,indent=2))
+          print("WAVE38_SUMMARY",json.dumps(results),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave38-personio
+          path: evidence/
