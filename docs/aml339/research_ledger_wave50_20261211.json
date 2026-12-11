@@ -1,0 +1,145 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Convert regulated leads into genuinely monitored sources; separate production and early-watch. Preserve exact prior failures, avoid unchanged retries.",
+  "production": {
+    "published": 357,
+    "verified": 231,
+    "checked_at": "2026-12-11T20:16:28+00:00",
+    "new_admissions": 0
+  },
+  "daily_watch": {
+    "automation": "Automation_7629cba4f440819190b4a54d21ce0402",
+    "status": "updated_active_first_run_pending",
+    "entities": [
+      "Miqa",
+      "Depa",
+      "Walletic Finance",
+      "MacroPay",
+      "Pyvio",
+      "Criptan",
+      "Credybl",
+      "Fast Shift",
+      "Alunafi",
+      "TPF Malta"
+    ],
+    "discovery_sources": [
+      "https://fima.mt/members",
+      "https://fima.mt/careers"
+    ],
+    "note": "ChatGPT independent daily watch, not production coverage. No proven automatic scanning of these entities yet."
+  },
+  "reviews": [
+    {
+      "id": "reg-mt-fast-shift",
+      "name": "Fast Shift Limited",
+      "aliases": [
+        "Fast Shift",
+        "Fastshift"
+      ],
+      "country": "MT",
+      "company_number": "C91591",
+      "lei": "98450015D8SF0DA77E52",
+      "website": "https://www.fastshift.com/about/",
+      "regulatory_status": "corporate_emi_disclosure_home_record_pending",
+      "licence_date_reported": "2026-06",
+      "hiring_references": [
+        "https://mt.linkedin.com/jobs/view/money-laundering-reporting-officer-mlro-at-fast-shift-4487163568",
+        "https://mt.linkedin.com/jobs/view/head-of-compliance-at-fast-shift-4466647960"
+      ],
+      "decision": "watch_prelaunch_compliance_hiring",
+      "next_gate": "Verify exact MFSA record and official recruitment inventory; current roles too senior. Do not equate hiring plans with analyst vacancies."
+    },
+    {
+      "id": "reg-mt-alunafi",
+      "name": "Alunafi Ltd",
+      "aliases": [
+        "Alunafi"
+      ],
+      "country": "MT",
+      "company_number": "C105474",
+      "careers_url": "https://alunafi.com/careers.html",
+      "regulator_reference": "https://www.lb.lt/lt/finansu-rinku-dalyviai/alunafi-ltd",
+      "hiring_references": [
+        "https://www.linkedin.com/posts/alunafi-ltd_fintech-hiring-compliance-activity-7485223304094523392-dfrE",
+        "https://mt.linkedin.com/jobs/view/onboarding-qa-officer-at-alunafi-worldwide-digital-payments-4487487822",
+        "https://mt.linkedin.com/jobs/view/financial-crime-compliance-office-deputy-mlro-at-alunafi-worldwide-digital-payments-4496184955"
+      ],
+      "decision": "hold_dynamic_inventory",
+      "next_gate": "Corporate FI disclosure and Lithuanian passport PI record corroborate identity; no new home licence date asserted. Public careers HTML has empty job template; no inventory or private endpoint assumption. Seek official stable recruitment links."
+    },
+    {
+      "id": "reg-mt-tpf",
+      "name": "TPF Malta Ltd",
+      "aliases": [
+        "The Payments Factory",
+        "TPF",
+        "Global Star Finance Ltd"
+      ],
+      "country": "MT",
+      "company_number": "C105673",
+      "careers_url": "https://www.thepaymentsfactory.com/careers/",
+      "regulator_reference": "https://www.thepaymentsfactory.com/about-us/",
+      "licence_date_reported": "2026-07-13",
+      "decision": "hold_dynamic_inventory_and_operational_hiring",
+      "next_gate": "Official corporate MFSA person ID TMAL, PI not EMI; reported date not independently confirmed. Careers views disagree (three role labels vs no roles), no exact job links. UK EMI group entity distinct; verify Malta scope."
+    },
+    {
+      "id": "reg-lv-nodu-digital",
+      "name": "Nodu Digital SIA",
+      "aliases": [
+        "Nodu",
+        "Nodu Digital"
+      ],
+      "country": "LV",
+      "website": "https://nodu.fi/",
+      "regulator_reference": "https://www.bank.lv/en/news-and-events/news-and-articles/news/17744-latvijas-banka-is-issuing-two-licences-to-nodu-digital-sia",
+      "licence_date": "2026-07-08",
+      "licence_types": [
+        "PI",
+        "CASP"
+      ],
+      "decision": "hold_geography_and_careers",
+      "next_gate": "National authorisations confirmed, no verified suitable hiring in priority markets. Do not infer job location from passport."
+    },
+    {
+      "id": "reg-lv-depa",
+      "name": "Depa Latvia SIA",
+      "aliases": [
+        "Depa",
+        "Depa Finance",
+        "Hodl the Lab Holding SL"
+      ],
+      "country": "LV",
+      "careers_url": "https://depa.finance/careers",
+      "regulator_reference": "https://www.bank.lv/en/news-and-events/news-and-articles/news/17877-latvijas-banka-is-issuing-two-licences-to-depa-latvia-sia",
+      "decision": "watch_official_listing",
+      "next_gate": "Five labelled positions, four Notion links and general contact for HR. No AML vacancy visible and no complete role/application identity; monitor official listing changes, no primary admission."
+    },
+    {
+      "id": "external-syspay",
+      "name": "SysPay Limited",
+      "aliases": [
+        "SysPay"
+      ],
+      "country": "MT",
+      "careers_url": "https://syspay.com/careers/",
+      "decision": "hold_prior_robots_unreadable",
+      "prior_run": 48784343394,
+      "prior_artifact": 16520774208,
+      "next_gate": "Archived qualification explicitly failed before inventory at unreadable robots directives. No unchanged retry. Recent Fraud Analyst requires three years TM/chargebacks, Regulatory Analyst has April 11 deadline."
+    },
+    {
+      "id": "external-bit2me",
+      "name": "Bitcoinforme SL / Bit2Me",
+      "aliases": [
+        "Bit2Me",
+        "Bitcoinforme"
+      ],
+      "country": "ES",
+      "decision": "hold_prior_application_verification",
+      "prior_run": 48658941436,
+      "next_gate": "Existing research found 4 listings but all 4 application checks failed. Corporate PI registration code 6947 and MiCA disclosure; investigate exact official application route only if evidence changes."
+    }
+  ]
+}
