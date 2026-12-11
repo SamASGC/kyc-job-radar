@@ -1,0 +1,68 @@
+name: AML339 wave42 offline publication diagnosis
+on:
+  push:
+    branches: [aml339/wave42-hibob-dojo-20261211]
+    paths: [.github/workflows/aml339_wave42_publication.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Review recent production run metadata and failed job names
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=8" > evidence/runs.json
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          runs=json.load(open("evidence/runs.json"))["workflow_runs"]
+          out=[]
+          for r in runs:
+              row={k:r[k] for k in ("id","head_sha","event","status","conclusion","created_at","updated_at","html_url")}
+              if r["status"]=="completed" and r["conclusion"]!="success":
+                  jobs=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{r['id']}/jobs?per_page=100"],timeout=30))
+                  row["failed_jobs"]=[{"id":j["id"],"name":j["name"],"conclusion":j["conclusion"],"failed_steps":[s["name"] for s in j.get("steps",[]) if s.get("conclusion")=="failure"]} for j in jobs["jobs"] if j.get("conclusion")=="failure"]
+                  row["total_jobs"]=jobs["total_count"]
+              out.append(row)
+              print("PRODUCTION_RUN",json.dumps(row),flush=True)
+          Path("evidence/production_runs_summary.json").write_text(json.dumps(out,indent=2))
+          PY
+      - name: Simulate current Greenhouse pause and recovery without network
+        run: |
+          PYTHONPATH=experiments/aml339 python3 - <<'PY'
+          import json,datetime as dt
+          from scripts.aml339_greenhouse_schedule import inventory,make_plan
+          from hourly_http_guard import load
+          from pathlib import Path
+          root=Path(".")
+          inv=inventory()
+          state=json.loads(Path("data/aml339_greenhouse_schedule.json").read_text())
+          pauses=load(Path("data/aml339_http_cooldowns.json"))
+          paused_at=dt.datetime.fromisoformat("2026-12-11T18:50:00+00:00")
+          p,_=make_plan(inv,state,pauses,paused_at)
+          assert "dojo" in inv and not p["allowed_sources"] and p["deferred_sources"]["dojo"]=="greenhouse_provider_cooldown"
+          stamp=dt.datetime.fromisoformat("2026-12-12T00:50:00+00:00")
+          order=[]
+          for i in range(120):
+              plan,state=make_plan(inv,state,pauses,stamp+dt.timedelta(hours=i))
+              assert len(plan["allowed_sources"])<=1
+              order.extend(plan["allowed_sources"])
+              if set(inv)<=set(order):break
+          assert set(inv)<=set(order)
+          result={"sources":len(inv),"during_pause":p["deferred_sources"]["dojo"],"first_after_expiry":order[0],"dojo_reservation_slot":order.index("dojo")+1,"slots_for_all":len(order),"simulation_only":True}
+          print("GREENHOUSE_RECOVERY_SIMULATION",json.dumps(result))
+          Path("evidence/greenhouse_recovery_simulation.json").write_text(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave42-publication
+          path: evidence/
