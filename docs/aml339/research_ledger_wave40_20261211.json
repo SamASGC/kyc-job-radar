@@ -1,0 +1,40 @@
+{
+  "schema": "aml339_family_research_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Recover reviewed insurance employers without weakening inventory, date or application gates.",
+  "reviews": [
+    {
+      "id": "external-monument-re",
+      "name": "Monument Re Group",
+      "decision": "hold_empty_live_html_and_conflicting_index",
+      "careers_url": "https://monument-re-insurance.jobs.personio.de/?language=en",
+      "diagnostic_run": 48848772974,
+      "reason": "Direct guarded HTTP listing showed NoJobsFound/jobs-empty marker. Indexed snapshots show differing positive inventories. No confirmed complete positive inventory, no closure inference, no admission."
+    },
+    {
+      "id": "external-foyer",
+      "name": "Foyer Group",
+      "aliases": [
+        "Foyer Vie",
+        "Wealins",
+        "CapitalatWork"
+      ],
+      "decision": "hold_incomplete_paginated_board",
+      "careers_url": "https://groupe.foyer.lu/en/jobs/vacant-positions",
+      "hiring_reference": "https://groupe.foyer.lu/fr/jobs/postes-vacants/6aa7d8e42e36201484375980",
+      "reason": "66 advertised positions and only 10 visible job cards. Official KYC officer detail requires completed Bac+3. Group identity and complete pagination remain to be verified."
+    },
+    {
+      "id": "external-onelife",
+      "name": "The OneLife Company S.A.",
+      "aliases": [
+        "OneLife"
+      ],
+      "decision": "qualified_for_admission",
+      "careers_url": "https://www.onelife.com/en/join-us",
+      "qualification_run": 48849148429,
+      "qualification_artifact": 16556929961,
+      "reason": "Exact bounded card inventory and same-role official email application instruction verified. One listed role, no errors or unverified in-scope details. No email sent, no recency or eligibility claim."
+    }
+  ]
+}
