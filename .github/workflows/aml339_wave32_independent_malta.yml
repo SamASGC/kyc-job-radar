@@ -1,4 +1,4 @@
-name: AML339 wave32 Malta independent qualification
+name: AML339 wave32 Finco isolated qualification
 on:
   push:
     branches: [aml339/wave32-independent-malta-20261211]
@@ -13,11 +13,12 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        group: [fexserv, finco]
+        group: [finco]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Extract and validate pinned original
         shell: bash
         run: |
@@ -32,6 +33,8 @@ jobs:
               z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
           PY
           cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,live_external50_wave02.py,live_external50_next.py,live_external_generic.py,external_live_registry.py,external_live_registry.json,live_catalog_registry.py,hourly_http_guard.py,primary_wave32_independent_malta_20261211.json} "$RUNNER_TEMP/aml339/"
+          # Test against the immutable pre-admission registry, not the proposal.
+          git show 0b04cb2127868c4745fbf9e96a02890904995db5:experiments/aml339/external_live_registry.json > "$RUNNER_TEMP/aml339/external_live_registry.json"
           cp data/aml339_http_cooldowns.json "$RUNNER_TEMP/aml339/prior.json"
           cd "$RUNNER_TEMP/aml339"
           python3 repair_sources_20261121.py
@@ -64,7 +67,7 @@ jobs:
           def urlkey(r):
               u=urlsplit(r.get("careers_url",""))
               return (u.hostname,u.path.rstrip("/").lower()) if u.hostname else None
-          groups={"fexserv":["external-fexserv-funds"],"finco":["external-finco-trust"]}
+          groups={"finco":["external-finco-trust"]}
           selected=groups[os.environ["GROUP"]]
           candidates={r["id"]:(r,kind) for kind in ("catalog","external") for r in research[kind] if r["decision"]=="audit"}
           assert set(sum(groups.values(),[]))==set(candidates)
