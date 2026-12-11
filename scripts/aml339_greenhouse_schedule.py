@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Conservative Greenhouse reservation, no HTTP requests.
 One employer per >=60-minute window across AML339 production workers.
-Core and other employers alternate; oldest reservation wins within each pool.
+One core reservation per four turns; other turns cover the remaining employers.
+Oldest reservation wins; reviewed priority only breaks ties.
 """
 import argparse, datetime as dt, hashlib, json, sys
 from pathlib import Path
@@ -15,6 +16,9 @@ SCHEMA="aml339_greenhouse_schedule_v1"
 PLAN="aml339_greenhouse_plan_v1"
 WINDOW=dt.timedelta(minutes=60)
 EARLIEST=dt.datetime.min.replace(tzinfo=dt.timezone.utc)
+# No priority starvation: this ordering only breaks equal/never-reserved timestamps.
+PRIORITY=("n26","bvnk","transfergo","emi-trumia-mt","fourthline","ebury","payhawk","modulr","adyen","gocardless","sumup","stripe","inbank","lhv-ee","bitpanda","coinbase","monzo","xapo-bank")
+PRIORITY_RANK={sid:i for i,sid in enumerate(PRIORITY)}
 def inventory(root=ROOT):
     archive=root/"experiments/aml339/full_original_339_sources.zip"
     if hashlib.sha256(archive.read_bytes()).hexdigest()!="e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02":
@@ -46,23 +50,23 @@ def make_plan(sources, history, pauses, stamp):
     last=history["last_reserved"]
     times={sid:parse_time(t) for sid,t in last.items()}
     if any(t>stamp for t in times.values()):raise ValueError("Future Greenhouse reservation")
-    turn=history.get("next_pool")
-    if turn not in ("core","other"):raise ValueError("Invalid rotation pool")
+    slot=history.get("next_slot")
+    if type(slot) is not int or not 0<=slot<4:raise ValueError("Invalid rotation slot")
     family=greenhouse_pause_until(pauses,stamp)
     available=not family and all(t<=stamp-WINDOW for t in times.values())
     pools={"core":set(sources)&set(GREENHOUSE_CORE),"other":set(sources)-set(GREENHOUSE_CORE)}
     chosen=None
     if available:
-        pool=pools[turn] or pools["core"]
-        chosen=min(pool,key=lambda sid:(times.get(sid,EARLIEST),sid))
-        turn="other" if chosen in GREENHOUSE_CORE else "core"
+        pool=pools["core" if slot==0 else "other"] or pools["core"]
+        chosen=min(pool,key=lambda sid:(times.get(sid,EARLIEST),PRIORITY_RANK.get(sid,len(PRIORITY)),sid))
+        slot=(slot+1)%4
     selected=[chosen] if chosen else []
     reason="greenhouse_provider_cooldown" if family else "greenhouse_scheduled_deferred"
     plan={"schema":PLAN,"created_at":stamp.isoformat(),"source_hosts":sources,
           "allowed_sources":selected,"deferred_sources":{sid:reason for sid in sources if sid!=chosen},
           "provider_pause_until":family.isoformat() if family else None,
           "max_employers_per_window":1,"window_minutes":60,"minimum_request_spacing_seconds":2}
-    return plan,{"schema":SCHEMA,"last_reserved":dict(last,**({chosen:stamp.isoformat()} if chosen else {})),"next_pool":turn}
+    return plan,{"schema":SCHEMA,"last_reserved":dict(last,**({chosen:stamp.isoformat()} if chosen else {})),"next_slot":slot}
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--prior",type=Path,required=True)
