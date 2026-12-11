@@ -2,7 +2,7 @@ name: AML339 wave23 Lithuanian regulator preflight
 on:
   push:
     branches: [aml339/wave23-lithuania-regulatory-20261211]
-    paths: [.github/workflows/aml339_wave23_lithuania.yml]
+    paths: [.github/workflows/aml339_wave23_lithuania.yml, docs/aml339/wave23_lithuania_candidates.json]
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,13 @@ jobs:
           prior = ROOT / "docs/aml339/wave21_regulatory_candidates.json"
           for row in read(prior)["candidates"]:
               index.add(row, "research", str(prior.relative_to(ROOT)))
-          candidates = read(ROOT / "docs/aml339/wave23_lithuania_candidates.json")["candidates"]
+          plan = ROOT / "docs/aml339/regulatory_discovery_plan.json"
+          for row in read(plan)["initial_leads"]:
+              index.add(row, "research", str(plan.relative_to(ROOT)))
+          batch = read(ROOT / "docs/aml339/wave23_lithuania_candidates.json")
+          for row in batch["prior_research_evidence"]:
+              index.add(row, "research", row["source_url"])
+          candidates = batch["candidates"]
           assert len(candidates) == 41 and len({r["id"] for r in candidates}) == 41
           assert len({(r["licence_type"], r["licence_number"]) for r in candidates}) == 41
           pauses = read(ROOT / "data/aml339_http_cooldowns.json")["hosts"]
