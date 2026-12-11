@@ -1,0 +1,94 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Qualification and holds, no admissions",
+  "reviews": [
+    {
+      "id": "external-syspay",
+      "name": "SysPay Limited",
+      "aliases": [
+        "SysPay"
+      ],
+      "careers_url": "https://syspay.com/careers/",
+      "decision": "hold_robots_unreadable",
+      "reason": "Run 48784343394 stopped before employer inventory fetch due to no readable robots directives. No alternate host retries. Five visible manual web cards, regulatory deadline expired and fraud role incompatible.",
+      "audit_run": 48784343394
+    },
+    {
+      "id": "external-sparkasse-malta",
+      "name": "Sparkasse Bank Malta plc",
+      "aliases": [
+        "Sparkasse Malta",
+        "Sparkasse Bank Malta"
+      ],
+      "careers_url": "https://sbm.bank/Career",
+      "decision": "hold_incomplete_qualification",
+      "reason": "Run 48784665623 extracted two listed roles, relevant detail selection included both, but verified=false. Inspect archived evidence without new fetch.",
+      "audit_run": 48784665623
+    },
+    {
+      "id": "valyuz",
+      "name": "Valyuz UAB",
+      "aliases": [
+        "Valyuz"
+      ],
+      "careers_url": "https://www.valyuz.com/careers",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/kyc-specialist-odd-onboarding-at-valyuz-4495482741",
+      "regulator_reference": "https://www.lb.lt/en/sfi-financial-market-participants//valyuz-uab",
+      "decision": "hold_board_does_not_cover_external_hiring",
+      "reason": "Official employer careers page explicitly says No items found; LinkedIn role seen one week ago, screening, high-risk KYB, 2+ years and degree or equivalent experience; no SoF/SoW explicit. Cannot claim fresh or complete employer coverage."
+    },
+    {
+      "id": "guru-pay",
+      "name": "UAB Guru Pay",
+      "aliases": [
+        "Guru Pay",
+        "Gurupay"
+      ],
+      "careers_url": "https://apply.workable.com/guru-pay/",
+      "route": [
+        "workable",
+        "apply.workable.com",
+        "guru-pay"
+      ],
+      "regulator_reference": "https://www.lb.lt/en/sfi-financial-market-participants/uab-guru-pay",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/senior-kyc-specialist-at-guru-pay-4496876353",
+      "decision": "hold_provider_suspended",
+      "reason": "Workable remains suspended. No automated requests or alternative paths to bypass pause. Public search result for Senior KYC Specialist not fully verified."
+    },
+    {
+      "id": "wittix",
+      "name": "Wittix UAB",
+      "aliases": [
+        "Wittix"
+      ],
+      "careers_url": "https://wittix.com/about-us",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/ongoing-due-diligence-odd-specialist-at-wittix-4309769394",
+      "decision": "hold_linkedin_only",
+      "reason": "Corporate careers section links company LinkedIn rather than job-specific first-party listing. Historical ODD/KYC and active senior postings show hiring. No automated LinkedIn requests."
+    },
+    {
+      "id": "moneybase",
+      "name": "Calamatta Cuschieri Moneybase plc",
+      "aliases": [
+        "Moneybase",
+        "Calamatta Cuschieri"
+      ],
+      "careers_url": "https://moneybase.com/careers",
+      "hiring_reference": "https://fima.mt/careers/senior-aml-compliance-officer-moneybase",
+      "ats_reference": "https://ccgroupcareers.com/o/senior-aml-compliance-official",
+      "decision": "hold_board_unavailable",
+      "reason": "FIMA member board links directly to group careers advert; group careers URL and people-jobs company URL inaccessible via browser. Not a complete first-party inventory."
+    },
+    {
+      "id": "genome",
+      "name": "Genome",
+      "aliases": [
+        "Genome"
+      ],
+      "careers_url": "https://genome.eu/careers/",
+      "decision": "already_primary",
+      "reason": "Published inventory contains genome, 10 listings and 4 relevant. Official web listing corroborates multiple AML roles. No duplicate admission."
+    }
+  ]
+}

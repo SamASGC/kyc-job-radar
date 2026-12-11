@@ -1,0 +1,33 @@
+name: AML339 wave26 archived Sparkasse diagnosis
+on:
+  push:
+    branches: [aml339/wave26-sparkasse-20261211]
+    paths: [.github/workflows/aml339_wave26_sparkasse_diagnosis.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wave26-sparkasse-evidence-direct
+          run-id: 48784665623
+          github-token: ${{ github.token }}
+          path: archived
+      - name: Inspect archived gate evidence without employer requests
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("archived/external-sparkasse-malta.json")
+          doc=json.loads(p.read_text())
+          assert doc["verified"] is False
+          s=doc["sources"][0]
+          fields=("state","total_listed","list_complete","listing_role_keys","relevant_leads","unverified_in_scope","listing_untrackable_count","errors")
+          print("SPARKASSE_DIAGNOSIS",json.dumps({k:s.get(k) for k in fields}))
+          for row in s.get("audited",[]):
+              print("SPARKASSE_DETAIL",json.dumps({k:v for k,v in row.items() if k in ("title","url","status","state","reason","reasons","detail_verified","application_verified","in_scope","location","original_date")}))
+          PY
