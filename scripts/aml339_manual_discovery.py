@@ -450,7 +450,65 @@ def dipocket(page,stamp):
 def regulated_parser(employer):
     return lambda page,stamp:regulated.parse_listing(employer,page,stamp)
 
-PARSERS=tuple((employer,regulated_parser(employer)) for employer in manual.LISTING_ONLY_PATTERNS)+(("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
+
+def talexio_parser(employer):
+    """Observe only linked first-page roles; never infer complete coverage of a paginated board."""
+    base=manual.TALEXIO_SOURCES[employer]
+    host=urlsplit(base).netloc
+    def parse(page,stamp,detail):
+        p=CareerLinks();p.feed(page)
+        visible=clean(" ".join(p.visible))
+        if not re.search(r"\bSort by Relevance\b",visible,re.I) or "careers site powered by" not in visible.casefold():
+            raise ValueError("Talexio listing boundary not established")
+        by={}
+        for href,label in p.links:
+            u=urlsplit(urljoin(base,href))
+            m=re.fullmatch(r"/jobs/([0-9]+)/[a-z0-9-]+/?",u.path)
+            if not (u.scheme=="https" and u.netloc==host and m and not u.query and not u.fragment):continue
+            if not label or label.casefold()=="read more":continue
+            item=(u.path.rstrip("/"),label)
+            if m[1] in by and by[m[1]]!=item:raise ValueError("Conflicting Talexio role identity")
+            by[m[1]]=item
+        if not 0<len(by)<=10:raise ValueError("Positive bounded first-page inventory absent")
+        counts=set(tuple(map(int,m)) for m in re.findall(r"\b([0-9]+)\s*[-–—]\s*([0-9]+)\s+of\s+([0-9]+)\b",visible,re.I))
+        if counts and (len(counts)!=1 or next(iter(counts))[0]!=1 or next(iter(counts))[1]!=len(by) or next(iter(counts))[2]<len(by)):
+            raise ValueError("First-page count mismatch")
+        if "rows per page" in visible.casefold() and not counts:
+            raise ValueError("Pagination range missing")
+        total=next(iter(counts))[2] if counts else None
+        candidates=[(ident,path,title) for ident,(path,title) in by.items()
+                    if (RELEVANT.search(title) or re.search(r"\b(?:client|customer) onboarding\b",title,re.I))
+                    and not incompatible(title,"")]
+        if len(candidates)>4:raise ValueError("Scoped Talexio detail budget exceeded")
+        out=[]
+        for ident,path,title in candidates:
+            url="https://"+host+path
+            h=Headings();h.feed(detail(url))
+            starts=[i for i,row in enumerate(h.rows) if row["title"]==title]
+            if len(starts)!=1:raise ValueError("Talexio detail title mismatch")
+            start=starts[0]
+            hdr=h.rows[start]["text"]
+            if not any(x.casefold()=="malta" for x in hdr):raise ValueError("Talexio role geography not established")
+            if not re.search(r"\bPublished on [0-9]{2}/[0-9]{2}/[0-9]{4}\b",clean(" ".join(hdr))):raise ValueError("Talexio publication header absent")
+            deadline=re.search(r"\bClosing date ([0-9]{2}/[0-9]{2}/[0-9]{4})\b",clean(" ".join(hdr)),re.I)
+            if deadline and dt.datetime.strptime(deadline[1],"%d/%m/%Y").date()<stamp.date():continue
+            desc=[i for i,row in enumerate(h.rows) if row["title"].casefold()=="job description"]
+            if len(desc)!=1 or desc[0]<=start:raise ValueError("Talexio description boundary missing")
+            body=clean(" ".join(row["title"]+" "+" ".join(row["text"]) for row in h.rows[desc[0]:]))
+            if not RELEVANT.search(body):continue
+            if re.search(r"\b(?:no longer accepting|position filled|applications closed|vacancy closed)\b",body,re.I):continue
+            # Explicit preference is not a mandatory language requirement.
+            cleaned=re.sub(r"\bideally Maltese\b","",body,flags=re.I)
+            if LANGUAGE_BARRIER.search(cleaned) or YEARS_BARRIER.search(cleaned):continue
+            e=entry(employer,manual.normalize(employer)+"-"+ident,title,"Malta",url,stamp)
+            e["requirements_status"]="reviewed_with_gaps"
+            scope=f"Primera página ({len(by)} de {total} anuncios declarados)." if total is not None else f"Página observada ({len(by)} enlaces)."
+            e["reason"]=scope+" Ficha y ubicación comprobadas; revisar titulación, experiencia, idioma y candidatura. No es cobertura completa ni alerta reciente."
+            out.append(e)
+        return out,len(by)
+    return parse
+
+PARSERS=tuple((employer,talexio_parser(employer)) for employer in manual.TALEXIO_SOURCES)+tuple((employer,regulated_parser(employer)) for employer in manual.LISTING_ONLY_PATTERNS)+(("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
     (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):
@@ -473,7 +531,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
         save_pauses(receipt,{})
         state={"attempted_at":stamp.isoformat()}
         try:
-            if employer in ("CoinGate","VCFC","Baker Tilly Malta","Hub88") or employer in manual.TEAMTAILOR_SOURCES:
+            if employer in ("CoinGate","VCFC","Baker Tilly Malta","Hub88") or employer in manual.TEAMTAILOR_SOURCES or employer in manual.TALEXIO_SOURCES:
                 found,listed=fetch_board(employer,prior,receipt,parser,stamp)
             else:
                 page=fetch_board(employer,prior,receipt)
