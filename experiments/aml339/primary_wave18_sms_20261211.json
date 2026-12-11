@@ -1,0 +1,26 @@
+{
+  "schema": "aml339_primary_wave18_review_v1",
+  "reviewed_on": "2026-12-11",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-sms-group",
+      "name": "SMS Group Malta / SMS Corporate Services",
+      "aliases": [
+        "SMS Group Malta",
+        "SMS Corporate Services",
+        "SMS Group Limited"
+      ],
+      "careers_url": "https://sms.com.mt/careers/",
+      "route": [
+        "site_jobs",
+        "sms.com.mt",
+        "^/(?:careers/)?[a-z0-9]+(?:-[a-z0-9]+)+/?$"
+      ],
+      "decision": "audit",
+      "reason": "First-party six role cards with Learn More links, mixed root and careers paths. Prior wave5 hold is not superseded unless exact independent card identities agree with Board and all details verify. Compliance Executive advertisement appears historically in employer social post; current suitable vacancy and original date not asserted.",
+      "hiring_reference": "https://sms.com.mt/careers/compliance-executive/",
+      "employer_reference": "https://smscorporate.com.mt/"
+    }
+  ]
+}

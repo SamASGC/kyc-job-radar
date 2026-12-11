@@ -175,6 +175,7 @@ def audit_ashby(row):
 # Explicit direct employer boards reviewed in the December scale wave.
 # Exact same-origin inventory, not merely a subset of visible links.
 SCALE_DIRECT={
+    "external-sms-group":("https://sms.com.mt/careers/",r"^/(?:careers/)?[a-z0-9]+(?:-[a-z0-9]+)+/?$","job opportunities"),
     "external-rizzo-farrugia":("https://rizzofarrugia.com/about-us/work-with-us/",r"^/job-opportunities/[a-z0-9-]+/?$","job opportunities"),
     "external-betclic":("https://betclic-group.breezy.hr/",r"^/p/[a-f0-9]{14}-[a-z0-9-]+/?$","our openings"),
     "external-fair-play":("https://werkenbijfairplay.nl/",r"^/o/[a-z0-9-]+/?$","vacatures"),
@@ -193,6 +194,58 @@ def positive_inventory(result,expected):
         and len(result.get("listing_role_keys",[]))==n
         and result.get("relevant_leads")==len(result.get("audited",[]))
         and result.get("unverified_in_scope")==0 and result.get("listing_untrackable_count")==0)
+def sms_visible_inventory(html,url,pattern):
+    """Reconcile the visible role-card links on the single reviewed SMS board."""
+    from html.parser import HTMLParser
+    class Cards(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.hidden=0;self.heading=None;self.anchor=None
+            self.inside=False;self.finished=False;self.started=False
+            self.roles=[];self.current=None
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if tag in ("script","style","template"):self.hidden+=1
+            if self.hidden:return
+            if re.fullmatch(r"h[1-6]",tag):self.heading=(tag,[])
+            if tag=="a":self.anchor=(a.get("href",""),[])
+        def handle_endtag(self,tag):
+            if tag in ("script","style","template"):
+                self.hidden=max(0,self.hidden-1);return
+            if self.hidden:return
+            if self.heading and tag==self.heading[0]:
+                title=" ".join(" ".join(self.heading[1]).split())
+                self.heading=None
+                if title.casefold()=="job opportunities":
+                    if self.started:raise ValueError("Repeated SMS job section")
+                    self.started=True;self.inside=True
+                elif self.inside and title.casefold()=="why work with us":
+                    self.finished=True;self.inside=False
+                elif self.inside and tag in ("h1","h2","h3"):
+                    self.current={"title":title,"links":[]}
+                    self.roles.append(self.current)
+            if tag=="a" and self.anchor:
+                href,parts=self.anchor;self.anchor=None
+                if self.inside and " ".join(" ".join(parts).split()).casefold()=="learn more":
+                    if self.current is None:raise ValueError("SMS link lacks role heading")
+                    u=urlsplit(urljoin(url,href))
+                    if u.scheme!="https" or u.netloc!="sms.com.mt" or u.query or u.fragment or not re.fullmatch(pattern,u.path):
+                        raise ValueError("Unreviewed SMS detail link")
+                    self.current["links"].append(u.path.rstrip("/"))
+        def handle_data(self,data):
+            if self.hidden:return
+            if self.heading:self.heading[1].append(data)
+            if self.anchor:self.anchor[1].append(data)
+    p=Cards();p.feed(html)
+    if not p.started or not p.finished or not 0<len(p.roles)<=25:
+        raise ValueError("Complete SMS role section not established")
+    if any(not x["title"] or len(set(x["links"]))!=1 for x in p.roles):
+        raise ValueError("Missing or ambiguous SMS role-card link")
+    paths=[x["links"][0] for x in p.roles]
+    if len(paths)!=len(set(paths)):raise ValueError("Duplicate SMS role identity")
+    return set(paths)
+
+
 def audit_exact_direct(row):
     from urllib.robotparser import RobotFileParser
     from html.parser import HTMLParser
@@ -227,8 +280,8 @@ def audit_exact_direct(row):
     def key(href):
         u=urlsplit(urljoin(url,str(href or "")))
         return u.path.rstrip("/") if u.scheme=="https" and u.netloc==host and re.fullmatch(pattern,u.path) and not u.query and not u.fragment else None
-    p=Inventory();p.feed(read_page(url));visible=" ".join(" ".join(p.visible).split()).casefold()
-    expected={key(h) for h in p.links if key(h)}
+    html=read_page(url);p=Inventory();p.feed(html);visible=" ".join(" ".join(p.visible).split()).casefold()
+    expected=sms_visible_inventory(html,url,pattern) if sid=="external-sms-group" else {key(h) for h in p.links if key(h)}
     if marker not in visible or not 0<len(expected)<=(100 if sid=="external-betclic" else 25) or p.pagination or re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible):
         raise ValueError("Single complete public listing not established")
     if sid=="external-betclic":
@@ -262,7 +315,7 @@ def audit_exact_direct(row):
         # This small explicitly reviewed board uses generic link labels and
         # some neutral titles hide AML duties. Audit all listed details, within
         # the existing hard 25-role bound; the evaluator still decides fit.
-        if sid in ("external-ganado","external-market-pay","external-fair-play","external-rizzo-farrugia"):return True
+        if sid in ("external-ganado","external-market-pay","external-fair-play","external-rizzo-farrugia","external-sms-group"):return True
         return candidate(job) or candidate({"title":re.sub(r"[-_/]+"," ",k)})
     Board.listing=checked;audit.candidate=select
     try:result=audit_one(row,minutes=4)
