@@ -1,0 +1,25 @@
+{
+  "schema": "aml339_primary_wave20_review_v1",
+  "reviewed_on": "2026-12-11",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-izola-bank",
+      "name": "Izola Bank plc",
+      "aliases": [
+        "Izola Bank",
+        "Izola Bank plc"
+      ],
+      "careers_url": "https://www.izolabank.com/mt-en/who-we-are/join-our-team",
+      "route": [
+        "site_jobs",
+        "www.izolabank.com",
+        "^/mt-en/jobs/details/[0-9]+/?$"
+      ],
+      "decision": "audit",
+      "reason": "First-party Malta board displays nine distinct cards including one Open Application, not a vacancy; eight actual advertised job titles. CDD Officer description expressly includes adjudication of sanctions, PEP and adverse media hits and SoF/SoW transactional analysis, but requires Maltese and three years in a local bank. Current vacancy not eligible. Direct public listing only; no Talexio hidden or alternate endpoint, no submissions.",
+      "hiring_reference": "https://www.izolabank.com/mt-en/jobs/details/89307/",
+      "employer_reference": "https://www.izolabank.com/mt-en/who-we-are/join-our-team"
+    }
+  ]
+}
