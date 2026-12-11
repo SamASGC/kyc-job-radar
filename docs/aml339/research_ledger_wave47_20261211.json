@@ -1,0 +1,58 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Compare national ordinary Estonian PI and EMI categories with wave22. All 13 names match, no new record from this comparison. Register metadata is not the licence date.",
+  "baseline": "docs/aml339/regulatory_snapshots/ee_pi_emi_20261211.json",
+  "reviews": [
+    {
+      "id": "monemon",
+      "name": "Monemon AS",
+      "country": "EE",
+      "licence_type": "EMI",
+      "licence_date": "2023-10-09",
+      "regulator_url": "https://subjektid.fi.ee/view/14120/ESTONIAN_E_MONEY_INSTITUTIONS?lang=en",
+      "hiring_reference": "https://www.cv.ee/et/vacancy/1683210/monemon-as/aml-i-customer-operations-lead",
+      "decision": "hold_language_and_direct_tm_experience",
+      "reason": "Named employer hiring on third-party job board for hands-on AML & Customer Operations Lead; requires Estonian, hands-on AML and TM analysis. No first-party complete inventory established."
+    },
+    {
+      "id": "external-payhound",
+      "name": "Payhound",
+      "country": "MT",
+      "hiring_reference": "https://freehire.me/jobs/compliance-analyst-payhound-italentplus-v3o4hnz4",
+      "decision": "hold_prior_inventory",
+      "reason": "Third-party attribution only, original recruiter page anonymised. Prior board failure remains; do not treat agency attribution as official employer vacancy."
+    },
+    {
+      "id": "paymentology",
+      "name": "Paymentology",
+      "decision": "already_primary"
+    },
+    {
+      "id": "arq",
+      "name": "ARQ",
+      "decision": "already_primary"
+    },
+    {
+      "id": "verifo-lithuania",
+      "name": "Verifo",
+      "decision": "already_primary"
+    },
+    {
+      "id": "lt-neo-finance",
+      "name": "NEO Finance",
+      "decision": "already_primary"
+    },
+    {
+      "id": "bnf-bank-malta",
+      "name": "BNF Bank",
+      "decision": "already_primary"
+    },
+    {
+      "id": "external-market-pay",
+      "name": "Market Pay",
+      "decision": "already_primary"
+    }
+  ],
+  "admissions": 0
+}
