@@ -86,3 +86,51 @@ class GreenhouseBudget(unittest.TestCase):
             with self.assertRaises(ValueError):collect(core,extra,prior_pauses={},greenhouse_plan=p)
             (core/"source_n26.json").unlink()
             with self.assertRaises(ValueError):collect(core,extra,prior_pauses=PAUSE,greenhouse_plan=p)
+
+    def test_selected_new_429_requires_matching_worker_receipt(self):
+        inv=inventory();plan,_=make_plan(inv,initial(),{},STAMP)
+        self.assertEqual(plan["allowed_sources"],["n26"])
+        end="2026-12-12T13:35:00+00:00"
+        with tempfile.TemporaryDirectory() as tmp:
+            core=Path(tmp)/"core";core.mkdir()
+            extra=Path(tmp)/"extra";extra.mkdir()
+            for sid in CORE:
+                doc=source(sid)
+                doc["checked_at_utc"]=STAMP.isoformat()
+                doc["sources_requested"]=[sid]
+                if sid in plan["deferred_sources"]:
+                    doc["sources"]=[{"source_id":sid,"state":"scheduled_deferred","list_complete":False,"total_listed":None,"relevant_leads":None,"audited":[],"unverified_in_scope":0,"errors":[],"greenhouse_deferral":plan["deferred_sources"][sid],"plan_created_at":plan["created_at"]}]
+                elif sid=="n26":
+                    doc["sources"][0].update(state="listing_failed",list_complete=False,total_listed=None,relevant_leads=None,errors=["PausedHost: HTTP 429; provider paused until "+end])
+                (core/f"source_{sid}.json").write_text(json.dumps(doc))
+            with self.assertRaises(ValueError):collect(core,extra,prior_pauses={},greenhouse_plan=plan)
+            receipt=core/"http_pause_n26.json"
+            receipt.write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":{HOST:{"status":429,"until":end}}}))
+            _,ids,m=collect(core,extra,prior_pauses={},greenhouse_plan=plan)
+            self.assertTrue(core_manifest_valid(m))
+            self.assertEqual(m["provider_deferred_core"]["n26"]["kind"],"observed_http_limit")
+            self.assertNotIn("n26",ids)
+            doc=json.loads((core/"source_n26.json").read_text())
+            doc["sources"][0].update(state="listing_extracted",list_complete=True,total_listed=1,relevant_leads=1,errors=[],unverified_in_scope=1,audited=[{"evaluation":{},"verification_error":"PausedHost: HTTP 429; provider paused until "+end}])
+            (core/"source_n26.json").write_text(json.dumps(doc))
+            _,ids,m=collect(core,extra,prior_pauses={},greenhouse_plan=plan)
+            self.assertNotIn("n26",ids)
+            self.assertEqual(m["provider_deferred_core"]["n26"]["kind"],"observed_http_limit")
+            receipt.unlink()
+            with self.assertRaises(ValueError):collect(core,extra,prior_pauses={},greenhouse_plan=plan)
+    def test_guard_cli_deferred_core_has_no_network_or_script_execution(self):
+        import subprocess,sys
+        from scripts.aml339_greenhouse_schedule import ROOT
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            (folder/"prior.json").write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":PAUSE}))
+            p,_=make_plan(inventory(),initial(),PAUSE,STAMP)
+            (folder/"greenhouse_plan.json").write_text(json.dumps(p))
+            (folder/"never.py").write_text("raise RuntimeError('Must never run')\n")
+            output=folder/"source_n26.json";receipt=folder/"receipt.json"
+            env=dict(os.environ,AML339_GREENHOUSE_PLAN_REQUIRED="1")
+            env.pop("AML339_WORKDAY_PLAN_REQUIRED",None)
+            result=subprocess.run([sys.executable,str(ROOT/"experiments/aml339/hourly_http_guard.py"),"run","--prior",str(folder/"prior.json"),"--receipt",str(receipt),str(folder/"never.py"),"--source","n26","--out",str(output)],env=env,capture_output=True,text=True,check=True)
+            self.assertIn("GREENHOUSE_RESERVATION_DEFERRED",result.stdout)
+            self.assertEqual(json.loads(output.read_text())["sources"][0]["state"],"scheduled_deferred")
+            self.assertEqual(json.loads(receipt.read_text())["hosts"],{})
