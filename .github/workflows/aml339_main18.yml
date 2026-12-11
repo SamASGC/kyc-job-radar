@@ -2,36 +2,8 @@ name: AML339 V1 regulated source radar (original core and audited optional sourc
 
 on:
   workflow_dispatch:
-  push:
-    branches: ["main"]
-    paths:
-      - ".github/workflows/aml339_main18.yml"
-      - "experiments/aml339/**"
-      - "scripts/aml339_site.py"
-      - "tests/test_aml339_publication.py"
-      - "tests/test_aml339_expansion_manifest.py"
-      - "tests/test_aml339_26_end_to_end.py"
-      - "tests/test_aml339_bridge_duties.py"
-      - "tests/test_aml339_true_novelty.py"
-      - "scripts/aml339_source_manifest.py"
-      - "experiments/aml339/live_regulated_sidecar.py"
-      - "tests/test_aml339_regulated_sidecars.py"
-      - "tests/test_aml339_bulk50.py"
-      - "experiments/aml339/probe_malta_three_new.py"
-      - "tests/test_aml339_extra_malta.py"
-      - "experiments/aml339/batch50_sources.py"
-      - "experiments/aml339/live_batch50_probe.py"
-      - "experiments/aml339/regulator50_external_candidates.json"
-      - "experiments/aml339/live_regulator50_canary.py"
-      - "tests/test_aml339_regulator50.py"
-      - "experiments/aml339/live_reg100_pilot.py"
-      - "experiments/aml339/live_reg100_active.py"
-      - "tests/test_aml339_reg100_live.py"
-      - "experiments/aml339/growth_wave50_sources.py"
-      - "experiments/aml339/live_growth50_probe.py"
-      - "tests/test_aml339_growth50.py"
-      - "scripts/aml339_pages_ready.py"
-      - "scripts/aml339_publication_revision.py"
+  # Qualification commits do not launch an extra full provider scan.
+  # The hourly schedule and guarded manual recovery remain available.
   schedule:
     # Hourly production scans, with a separate daily slot for Workable/Payabl.
     - cron: "23 0-6,8-23 * * *"

@@ -148,7 +148,7 @@ def ashby_job_key(url,slug):
 
 def audit_ashby(row):
     # Explicit employer board, not arbitrary tenant discovery.
-    slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent","external-patrianna":"patrianna","external-polar-software":"polar"}.get(row["id"])
+    slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent","external-patrianna":"patrianna","external-polar-software":"polar","external-bitstack":"bitstack"}.get(row["id"])
     if (not slug or row["careers_url"]!="https://jobs.ashbyhq.com/"+slug
         or row["route"]!=["ashby","api.ashbyhq.com",slug]):
         raise ValueError("Unreviewed external Ashby route")

@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/aml339_pages_recovery.yml"
       - "public/aml339/progress.html"
+      - "scripts/aml339_recovery_preflight.py"
 permissions:
   contents: read
   actions: read
@@ -32,36 +33,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import json,datetime as dt,xml.etree.ElementTree as ET
-          from pathlib import Path
-          summary=json.loads(Path("public/aml339/summary.json").read_text(encoding="utf-8"))
-          state=json.loads(Path("data/aml339_main18_state.json").read_text(encoding="utf-8"))
-          core=summary.get("core_sources_complete")
-          excluded=summary.get("missing_or_failed_core",{})
-          if (core not in (17,18)
-                  or not isinstance(excluded,dict)
-                  or set(excluded)!=({"payabl"} if core==17 else set())
-                  or summary.get("strict_core_sources_complete")!=17
-                  or not 17<=summary.get("sources_complete",0)<=summary.get("sources_expected",0)<=339+200):
-              raise RuntimeError("Main AML339 strict core is incomplete or untruthfully reported")
-          if state.get("schema")!=1 or not isinstance(state.get("records"),dict) or len(state["records"])<3:
-              raise RuntimeError("Persistent AML339 history missing or invalid")
-          checked=dt.datetime.fromisoformat(summary["checked_at_utc"].replace("Z","+00:00"))
-          age=dt.datetime.now(dt.timezone.utc)-checked
-          if age.total_seconds()<0 or age>dt.timedelta(hours=36):
-              raise RuntimeError("Refusing recovery deployment of stale AML339 dataset")
-          for name in ("public/index.html","public/aml339/index.html",
-                       "public/aml339/summary.json"):
-              if not Path(name).is_file() or Path(name).stat().st_size==0:
-                  raise RuntimeError("Missing published dashboard: "+name)
-          for name in ("public/feed.xml","public/aml339/confirmed.xml","public/aml339/review.xml"):
-              root=ET.parse(name).getroot()
-              if root.tag!="rss":raise RuntimeError("Invalid existing RSS: "+name)
-          print("AML339_PAGES_RECOVERY_PREFLIGHT_PASSED",json.dumps({
-            "core":18, "sources":summary["sources_complete"],"records":len(state["records"]),
-            "age_minutes":round(age.total_seconds()/60,1),"network_job_checks":0}),flush=True)
-          PY
+          python3 scripts/aml339_recovery_preflight.py
       - name: Upload existing verified full public site (no scan, no state modification)
         uses: actions/upload-pages-artifact@v5
         with:
