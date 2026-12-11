@@ -42,6 +42,59 @@ REG100_LIVE = ("reg100-be-paynovate", "reg100-lu-pingpong-europe-s-a")
 # Both still scan under the existing schedule; quarantine only failed evidence.
 QUARANTINABLE_CORE = ("payabl", "corpay")
 STRICT_CORE = tuple(sid for sid in CORE if sid not in QUARANTINABLE_CORE)
+
+# Only these original core sources have an evidenced Greenhouse API route.
+# An arbitrary parser failure or missing artifact is never a provider deferral.
+GREENHOUSE_CORE = ("n26", "bvnk", "transfergo")
+GREENHOUSE_HOST = "boards-api.greenhouse.io"
+GREENHOUSE_REASON = "greenhouse_provider_cooldown"
+def _stamp(value):
+    stamp=dt.datetime.fromisoformat(value)
+    if stamp.tzinfo is None:raise ValueError("Timezone required")
+    return stamp
+
+def greenhouse_deferral(envelope, sid, prior):
+    if sid not in GREENHOUSE_CORE or not isinstance(prior,dict):return None
+    record=prior.get(GREENHOUSE_HOST)
+    if not isinstance(record,dict) or record.get("status") not in (429,503):return None
+    obj=envelope["sources"][0]
+    if (obj.get("state")!="listing_failed" or obj.get("list_complete") is not False
+        or obj.get("errors")!=["PausedHost: Provider cooldown active: "+GREENHOUSE_HOST]
+        or obj.get("audited")!=[] or obj.get("total_listed") is not None
+        or obj.get("unverified_in_scope")!=0):return None
+    checked=_stamp(envelope["checked_at_utc"])
+    until=_stamp(record["until"])
+    if not checked<until or checked>dt.datetime.now(dt.timezone.utc):return None
+    return {"host":GREENHOUSE_HOST,"status":record["status"],"until":record["until"],
+            "checked_at_utc":envelope["checked_at_utc"]}
+
+def validate_core_deferrals(excluded, proof):
+    if not isinstance(excluded,dict) or not isinstance(proof,dict):
+        raise ValueError("Invalid core deferral metadata")
+    if set(excluded)!=set(excluded)&(set(QUARANTINABLE_CORE)|set(GREENHOUSE_CORE)):
+        raise ValueError("Unexpected quarantined core")
+    expected=set(excluded)&set(GREENHOUSE_CORE)
+    if expected!=set(proof):raise ValueError("Missing or unexpected Greenhouse pause proof")
+    for sid,record in proof.items():
+        if (excluded[sid]!=GREENHOUSE_REASON or not isinstance(record,dict)
+            or set(record)!={"host","status","until","checked_at_utc"}
+            or record["host"]!=GREENHOUSE_HOST or record["status"] not in (429,503)
+            or not _stamp(record["checked_at_utc"])<_stamp(record["until"])
+            or _stamp(record["checked_at_utc"])>dt.datetime.now(dt.timezone.utc)):
+            raise ValueError("Invalid Greenhouse pause proof")
+    return len(STRICT_CORE)-len(expected)
+
+def core_manifest_valid(manifest):
+    try:
+        excluded=manifest.get("missing_or_failed_core",{})
+        required=validate_core_deferrals(excluded,manifest.get("provider_deferred_core",{}))
+        return (manifest.get("core_expected")==len(CORE)
+                and manifest.get("strict_core_expected")==len(STRICT_CORE)
+                and manifest.get("strict_core_verified")==required
+                and manifest.get("core_verified")==len(CORE)-len(excluded)
+                and set(CORE)&set(manifest.get("verified_source_ids",[]))==set(CORE)-set(excluded))
+    except (ValueError,TypeError,KeyError):return False
+
 from external_live_registry import ids as external_live_ids, MAX_DYNAMIC_SOURCES
 MAX_CONFIGURED_SOURCES = 400
 EXTERNAL50_LIVE = external_live_ids(catalog=False)
@@ -58,7 +111,7 @@ if len(CORE+OPTIONAL)-len(DYNAMIC_LIVE)+MAX_DYNAMIC_SOURCES!=MAX_CONFIGURED_SOUR
     raise ValueError("Fixed inventory and dynamic source ceiling disagree")
 
 
-def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_scheduled_deferred=False):
+def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_scheduled_deferred=False, prior_pauses=None):
     # Isolate the two known intermittent core providers; other core evidence
     # remains mandatory. Malformed or mismatched artifacts still fail closed.
     raw_core_paths = sorted(core_dir.rglob("source_*.json"))
@@ -84,6 +137,7 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
     core_paths=[]
     core_ids=[]
     excluded_core={}
+    provider_deferred_core={}
     for sid in CORE:
         path=core_by_id.get(sid)
         if path is None:
@@ -93,6 +147,13 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
                 excluded_core[sid]=("payabl_scheduled_deferred" if sid=="payabl" and payabl_scheduled_deferred else "no_live_source_evidence")
                 continue
             raise ValueError("Missing mandatory core evidence: "+sid)
+        # Only a precise guard refusal backed by the scan-start pause ledger
+        # can exempt an otherwise mandatory Greenhouse source.
+        proof=greenhouse_deferral(json.loads(path.read_text(encoding="utf-8")),sid,prior_pauses)
+        if proof is not None:
+            excluded_core[sid]=GREENHOUSE_REASON
+            provider_deferred_core[sid]=proof
+            continue
         try:
             source = verify_input_coverage([path],[sid],require_complete=True)[sid]
             if sid in QUARANTINABLE_CORE and source.get("unverified_in_scope", 0) != 0:
@@ -104,7 +165,7 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
             continue
         core_paths.append(path)
         core_ids.append(sid)
-    if set(STRICT_CORE)-set(core_ids):
+    if set(STRICT_CORE)-set(core_ids)-set(provider_deferred_core):
         raise ValueError("Incomplete hard mandatory core: refuse publication")
     extras = sorted(optional_dir.rglob("candidate_*.json")) if optional_dir.exists() else []
     if len(extras) > len(OPTIONAL):
@@ -195,6 +256,7 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
         "core_verified": len(core_ids),
         "strict_core_expected":len(STRICT_CORE),
         "strict_core_verified":len(set(STRICT_CORE) & set(core_ids)),
+        "provider_deferred_core":provider_deferred_core,
         "missing_or_failed_core":excluded_core,
         "expansion_expected": len(OPTIONAL),
         "expansion_verified": len(accepted),
@@ -232,6 +294,7 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
         "quarantined_provider_role_count":0,
         "workday_schedule":workday_plan,
     }
+    if not core_manifest_valid(manifest):raise ValueError("Invalid core deferral contract")
     return paths, ids, manifest
 
 
@@ -244,9 +307,14 @@ def main():
     p.add_argument("--manifest-out", required=True)
     p.add_argument("--workday-plan",type=Path)
     p.add_argument("--payabl-scheduled-deferred",action="store_true")
+    p.add_argument("--prior-pauses",type=Path)
     a = p.parse_args()
     plan=json.loads(a.workday_plan.read_text()) if a.workday_plan else None
-    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan,payabl_scheduled_deferred=a.payabl_scheduled_deferred)
+    pauses=None
+    if a.prior_pauses:
+        from hourly_http_guard import load
+        pauses=load(a.prior_pauses)
+    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan,payabl_scheduled_deferred=a.payabl_scheduled_deferred,prior_pauses=pauses)
     Path(a.paths_out).write_text("\n".join(map(str, paths)) + "\n", encoding="utf-8")
     Path(a.ids_out).write_text(",".join(ids) + "\n", encoding="utf-8")
     Path(a.manifest_out).write_text(
