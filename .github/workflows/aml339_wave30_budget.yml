@@ -2,7 +2,7 @@ name: AML339 wave30 Greenhouse budget qualification
 on:
   push:
     branches: [aml339/wave30-greenhouse-budget-20261211]
-    paths: [.github/workflows/aml339_wave30_budget.yml]
+    paths: [.github/workflows/aml339_wave30_budget.yml, scripts/aml339_site.py, scripts/aml339_greenhouse_schedule.py, scripts/aml339_source_manifest.py, experiments/aml339/hourly_http_guard.py, tests/test_aml339_greenhouse_budget.py]
 permissions:
   contents: read
 jobs:
