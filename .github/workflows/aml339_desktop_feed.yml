@@ -12,11 +12,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, fetch-depth: 0}
       - name: Validate desktop snapshot against existing public audited summary and exact source manifest
         run: |
           python3 - <<'PY'
-          import json
+          import json, subprocess, sys, tempfile
           from scripts.aml339_source_manifest import CORE, OPTIONAL
           from pathlib import Path
           p=Path("public/aml339")
@@ -25,13 +25,36 @@ jobs:
           assert d["schema"]=="aml339_desktop_v1" and d["novelty_guard_enabled"] is True
           assert d["checked_at_utc"]==s["checked_at_utc"]
           assert len(d["sources"])==d["sources_expected"]==s["sources_expected"]
-          assert {r["id"] for r in d["sources"]}==set(CORE+OPTIONAL)
+          ids=[r["id"] for r in d["sources"]]
+          assert len(ids)==len(set(ids))
+          configured=set(CORE+OPTIONAL)
+          # A previously published seed is validated against its own immutable
+          # publishing revision. Never label it as current coverage. If a PR
+          # changes either public snapshot, require the current manifest.
+          base=subprocess.check_output(["git","rev-parse","HEAD^1"],text=True).strip()
+          changed=subprocess.check_output(["git","diff","--name-only",base,"HEAD","--","public/aml339/desktop.json","public/aml339/summary.json"],text=True).strip()
+          if set(ids)!=configured:
+              assert not changed,"Changed public snapshot must match current configuration"
+              revision=subprocess.check_output(["git","log","-1","--format=%H","--","public/aml339/desktop.json"],text=True).strip()
+              assert revision
+              with tempfile.TemporaryDirectory() as temp:
+                  checkout=Path(temp)/"published"
+                  subprocess.run(["git","worktree","add","--detach",str(checkout),revision],check=True)
+                  try:
+                      historical=json.loads(subprocess.check_output([sys.executable,"-c","import json;from scripts.aml339_source_manifest import CORE,OPTIONAL;print(json.dumps(CORE+OPTIONAL))"],cwd=checkout,text=True))
+                      assert len(historical)==len(set(historical))
+                      assert set(ids)==set(historical),"Historical publication manifest mismatch"
+                  finally:
+                      subprocess.run(["git","worktree","remove","--force",str(checkout)],check=True)
+              print("DESKTOP_HISTORICAL_ONLY",revision,"published",len(ids),"configured",len(configured))
+          else:
+              assert set(ids)==configured
           assert sum(r["status"]=="verified" for r in d["sources"])==d["sources_complete"]==s["sources_complete"]
           assert len(d["jobs"])==s["current_qualifying"]
           assert d["new_counts"]==s["new_counts"]
           for lane in d["new_counts"]:
               assert sum(j["new_in_scan"] and j["lane"]==lane for j in d["jobs"])==d["new_counts"][lane]
-          print("DESKTOP_SEED_VERIFIED",len(d["sources"]),len(d["jobs"]))
+          print("DESKTOP_SEED_INTEGRITY_VERIFIED",len(d["sources"]),len(d["jobs"]))
           PY
       - name: Verify existing AML339 publication tests
         run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'

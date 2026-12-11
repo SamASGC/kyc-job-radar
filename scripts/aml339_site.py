@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "am
 from two_lane_alert_preview import triage, read_evidence
 from alert_history import check_history
 from scripts import aml339_manual_review
-from scripts.aml339_source_manifest import CORE, OPTIONAL, EXTERNAL50_LIVE, CATALOG_LIVE, STRICT_CORE, QUARANTINABLE_CORE
+from scripts.aml339_source_manifest import CORE, OPTIONAL, EXTERNAL50_LIVE, CATALOG_LIVE, STRICT_CORE, QUARANTINABLE_CORE, GREENHOUSE_CORE, core_manifest_valid
 
 ROOT = "https://samasgc.github.io/kyc-job-radar/aml339/"
 LANES = ("confirmed_recent", "promising_date_unconfirmed")
@@ -227,17 +227,12 @@ def render_rss(items, history, lane, checked, source_count=18):
 
 def build(evidence_paths, state, report, output, manifest=None, manual_review_file=None):
     count = report.get("source_count")
-    if not isinstance(count, int) or not len(STRICT_CORE) <= count <= len(CORE+OPTIONAL):
+    if not isinstance(count, int) or not len(STRICT_CORE)-len(GREENHOUSE_CORE) <= count <= len(CORE+OPTIONAL):
         raise ValueError("Refuse to publish a partial core pilot scan or unexpected source count")
     if count != 18 and manifest is None:
         raise ValueError("Refuse partial or expanded source publication without a verified manifest")
     if manifest is not None and (
-        manifest.get("core_expected") != 18
-        or manifest.get("strict_core_expected") != len(STRICT_CORE)
-        or manifest.get("strict_core_verified") != len(STRICT_CORE)
-        or not set(manifest.get("missing_or_failed_core",{})) <= set(QUARANTINABLE_CORE)
-        or manifest.get("core_verified") != len(CORE) - len(manifest.get("missing_or_failed_core",{}))
-        or set(CORE) & set(manifest.get("verified_source_ids",[])) != set(CORE) - set(manifest.get("missing_or_failed_core",{}))
+        not core_manifest_valid(manifest)
         or manifest.get("total_verified") != count
         or manifest.get("expansion_verified") != count - manifest.get("core_verified")
         or manifest.get("expansion_expected") != len(OPTIONAL)
@@ -325,6 +320,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
         "strict_core_sources_complete":(manifest or {}).get("strict_core_verified",len(STRICT_CORE)),
         "strict_core_sources_expected":len(STRICT_CORE),
         "missing_or_failed_core":(manifest or {}).get("missing_or_failed_core",{}),
+        "provider_deferred_core":(manifest or {}).get("provider_deferred_core",{}),
         "workday_schedule":(manifest or {}).get("workday_schedule"),
         "expanded_sources_complete": count - (manifest or {}).get("core_verified",18),
         "missing_or_failed_expansion": (manifest or {}).get("missing_or_failed_expansion", {}),
@@ -342,7 +338,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
             "Date-unconfirmed roles are not claimed newly published",
             "New optional employer baseline and parser changes never generate false novelty alerts",
             "First-seen listing hashes indicate tracking coverage, NOT verified publication dates",
-            "18 core sources (two quarantinable on failure), 20 previously audited optional catalog providers, 50 additional original-catalog fintech boards and 5 newly sourced regulated EMI sidecar providers; original catalog remains 339",
+            "18 core sources (two quarantinable on failure; three Greenhouse sources only on documented provider cooldown), 20 previously audited optional catalog providers, 50 additional original-catalog fintech boards and 5 newly sourced regulated EMI sidecar providers; original catalog remains 339",
             "Swiss roles require independent verification of work eligibility and permits",
         ],
     }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -382,7 +378,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
             "sources_expected":len(configured), "sources_complete":count,
             "roles_evaluated":report["roles_evaluated"], "novelty_guard_enabled":True,
             "new_counts":report["new_counts"], "sources":desktop_sources,"jobs":desktop_jobs,
-            "workday_schedule":manifest.get("workday_schedule")}
+            "workday_schedule":manifest.get("workday_schedule"),"provider_deferred_core":manifest.get("provider_deferred_core",{})}
         (output / "desktop.json").write_text(json.dumps(desktop, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
     print("AML339_PUBLIC_SITE_BUILT", json.dumps({
         "current": len(roles), "new": report["new_counts"]
@@ -399,11 +395,15 @@ def main():
     p.add_argument("--manual-review-file",default=str(Path(__file__).resolve().parents[1]/"data"/"aml339_manual_review.json"))
     a = p.parse_args()
     paths = [Path(line.strip()) for line in Path(a.sources_file).read_text().splitlines() if line.strip()]
-    if not len(STRICT_CORE) <= len(paths) <= len(CORE+OPTIONAL):
+    manifest = json.loads(Path(a.manifest_file).read_text(encoding="utf-8")) if a.manifest_file else None
+    scoped_degraded=(manifest is not None and core_manifest_valid(manifest)
+                     and manifest.get("total_verified")==len(paths)
+                     and bool(manifest.get("provider_deferred_core")))
+    lower=len(STRICT_CORE)-len(manifest["provider_deferred_core"]) if scoped_degraded else len(STRICT_CORE)
+    if not lower <= len(paths) <= len(CORE+OPTIONAL):
         raise ValueError("Expected complete strict core and verified remaining configured source snapshots")
     state = json.loads(Path(a.state_file).read_text(encoding="utf-8"))
     report = json.loads(Path(a.report_file).read_text(encoding="utf-8"))
-    manifest = json.loads(Path(a.manifest_file).read_text(encoding="utf-8")) if a.manifest_file else None
     build(paths, state, report, Path(a.dest), manifest, a.manual_review_file)
 
 

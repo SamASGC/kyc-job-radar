@@ -1,0 +1,70 @@
+name: AML339 wave29 Greenhouse continuity qualification
+on:
+  push:
+    branches: [aml339/wave29-greenhouse-continuity-20261211]
+    paths: [.github/workflows/aml339_wave29_continuity.yml, scripts/aml339_site.py, scripts/aml339_source_manifest.py, tests/test_aml339_greenhouse_continuity.py]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Run AML339 complete offline regression
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py' -v
+          python3 experiments/aml339/alert_history.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: aml339-http-cooldown-prior
+          run-id: 48779632152
+          github-token: ${{ github.token }}
+          path: archived/prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: aml339-main18-source-n26
+          run-id: 48779632152
+          github-token: ${{ github.token }}
+          path: archived/n26
+      - uses: actions/download-artifact@v4
+        with:
+          name: aml339-main18-source-transfergo
+          run-id: 48779632152
+          github-token: ${{ github.token }}
+          path: archived/transfergo
+      - name: Replay actual incident evidence without any employer requests
+        run: |
+          python3 - <<'PY'
+          import json, tempfile
+          from pathlib import Path
+          from scripts.aml339_source_manifest import CORE,collect,core_manifest_valid,GREENHOUSE_REASON
+          import sys
+          sys.path.insert(0,"tests")
+          from test_aml339_payabl_quarantine import source
+          from hourly_http_guard import load
+          from alert_history import blank_history,read_evidence,select_and_merge
+          from scripts.aml339_site import build
+          pauses=load(Path("archived/prior/prior.json"))
+          root=Path(tempfile.mkdtemp())
+          core=root/"core";core.mkdir()
+          extra=root/"extra";extra.mkdir()
+          for sid in CORE:
+              p=core/f"source_{sid}.json"
+              if sid in ("n26","transfergo"):
+                  p.write_bytes(next((Path("archived")/sid).rglob(p.name)).read_bytes())
+              else:
+                  p.write_text(json.dumps(source(sid)))
+          paths,ids,m=collect(core,extra,prior_pauses=pauses)
+          assert core_manifest_valid(m)
+          assert m["missing_or_failed_core"]=={"n26":GREENHOUSE_REASON,"transfergo":GREENHOUSE_REASON}
+          assert len(ids)==16 and m["strict_core_verified"]==14
+          state,report=select_and_merge(read_evidence(paths),blank_history(),configured_sources=ids,strict_novelty=True,listing_keys={sid:[] for sid in ids})
+          build(paths,state,report,root/"site",m)
+          desk=json.loads((root/"site/desktop.json").read_text())
+          assert desk["sources_complete"]==16 and desk["sources_expected"]>=18
+          assert all(x["status"]=="failed" and x["reason"]==GREENHOUSE_REASON for x in desk["sources"] if x["id"] in ("n26","transfergo"))
+          print("REAL_INCIDENT_REPLAY",json.dumps({"real_failed_artifacts":2,"synthetic_other_core":16,"verified_core":m["core_verified"],"strict_core_verified":m["strict_core_verified"],"paused_sources":m["provider_deferred_core"],"new_counts":desk["new_counts"],"employer_requests":0}))
+          PY

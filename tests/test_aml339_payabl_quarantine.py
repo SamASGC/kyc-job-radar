@@ -132,8 +132,8 @@ class CoreQuarantineTests(unittest.TestCase):
 
     def test_workflow_retains_original_strict_core_and_marks_optional_failures_nonfatal(self):
         yaml=Path(".github/workflows/aml339_main18.yml").read_text()
-        self.assertIn("continue-on-error: ${{ matrix.source == 'payabl' || matrix.source == 'corpay' }}",yaml)
-        self.assertIn("strict_core_verified",yaml)
+        self.assertIn("continue-on-error: ${{ matrix.source == 'payabl' || matrix.source == 'corpay' || matrix.source == 'n26' || matrix.source == 'bvnk' || matrix.source == 'transfergo' }}",yaml)
+        self.assertIn("core_manifest_valid(coverage)",yaml)
         self.assertIn("needs.scan.result == 'success'",yaml)
         self.assertGreaterEqual(yaml.count("continue-on-error: true"),6)
 
