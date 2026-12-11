@@ -1,0 +1,30 @@
+name: AML339 wave47 regulatory roster comparison
+on:
+  push:
+    branches: [aml339/wave47-regulatory-snapshots-20261211]
+    paths: [.github/workflows/aml339_wave47_roster.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline roster and research checks
+        run: |
+          python3 -m unittest discover -s tests -p test_aml339_regulatory_roster_diff.py -v
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py
+          python3 scripts/aml339_regulatory_roster_diff.py --previous docs/aml339/regulatory_snapshots/ee_pi_emi_20261211.json --current docs/aml339/regulatory_snapshots/ee_pi_emi_20261211.json --out roster_diff.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("roster_diff.json"))
+          assert r["unchanged_records"]==13 and not r["added_record_candidates"] and not r["missing_record_candidates"] and not r["changed_records"]
+          print("WAVE47_BASELINE_VALIDATED",r["unchanged_records"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave47-roster
+          path: roster_diff.json
