@@ -175,6 +175,7 @@ def audit_ashby(row):
 # Explicit direct employer boards reviewed in the December scale wave.
 # Exact same-origin inventory, not merely a subset of visible links.
 SCALE_DIRECT={
+    "external-onelife":("https://www.onelife.com/en/join-us",r"^/en/join-us/[a-z0-9]+(?:-[a-z0-9]+)*/?$","current career opportunities with onelife"),
     "external-finco-trust":("https://fincotrust.com/careers/",r"^/careers/[a-z0-9]+(?:-[a-z0-9]+)*/?$","open roles"),
     "external-izola-bank":("https://www.izolabank.com/mt-en/who-we-are/join-our-team",r"^/mt-en/jobs/details/[0-9]+/?$","join the izola bank team"),
     "external-sms-group":("https://sms.com.mt/careers/",r"^/(?:careers/)?[a-z0-9]+(?:-[a-z0-9]+)+/?$","job opportunities"),
@@ -248,6 +249,75 @@ def sms_visible_inventory(html,url,pattern):
     return set(paths)
 
 
+
+def onelife_cards(html,url,pattern):
+    from html.parser import HTMLParser
+    class Cards(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True);self.hidden=0;self.heading=None;self.anchor=None
+            self.started=False;self.rows=[];self.visible=[]
+        def handle_starttag(self,t,attrs):
+            d=dict(attrs)
+            if t in ("script","style","template"):self.hidden+=1
+            if self.hidden:return
+            if t in ("h1","h2","h3","h4"):self.heading=(t,[])
+            if t=="a":self.anchor=(d.get("href",""),[])
+        def handle_endtag(self,t):
+            if t in ("script","style","template"):self.hidden=max(0,self.hidden-1);return
+            if self.hidden:return
+            if self.heading and t==self.heading[0]:
+                title=" ".join(" ".join(self.heading[1]).split())
+                self.heading=None
+                if title.casefold()=="current career opportunities with onelife":
+                    if self.started:raise ValueError("Repeated career section")
+                    self.started=True
+                elif self.started and t=="h3":
+                    if not title:raise ValueError("Missing card title")
+                    self.rows.append([title,[]])
+            if t=="a" and self.anchor:
+                href,parts=self.anchor;self.anchor=None
+                if self.started and " ".join(" ".join(parts).split()).casefold()=="see the offer":
+                    u=urlsplit(urljoin(url,href))
+                    if not self.rows or u.scheme!="https" or u.netloc!="www.onelife.com" or u.query or u.fragment or not re.fullmatch(pattern,u.path):
+                        raise ValueError("Unreviewed OneLife card link")
+                    self.rows[-1][1].append(u.path.rstrip("/"))
+        def handle_data(self,d):
+            if self.hidden:return
+            if self.heading:self.heading[1].append(d)
+            if self.anchor:self.anchor[1].append(d)
+    p=Cards();p.feed(html)
+    if not p.started or not 0<len(p.rows)<=25 or any(len(set(links))!=1 for _,links in p.rows):
+        raise ValueError("Complete OneLife card inventory not established")
+    rows={links[0]:title for title,links in p.rows}
+    if len(rows)!=len(p.rows):raise ValueError("Duplicate OneLife role identity")
+    return rows
+
+def onelife_verify_email(j,expected):
+    from amlradar.model import clean,plain
+    from amlradar.sources import expired
+    p=j.get("_parser");page=j.get("_page",{})
+    u=urlsplit(str(j.get("url","")));final=urlsplit(str(page.get("final_url","")))
+    key=u.path.rstrip("/")
+    if (u.scheme!="https" or u.netloc!="www.onelife.com" or u.query or u.fragment
+        or final.scheme!="https" or final.netloc!=u.netloc or final.path.rstrip("/")!=key
+        or final.query or final.fragment or key not in expected or p is None):
+        raise ValueError("OneLife detail identity mismatch")
+    norm=lambda x:clean(x).casefold()
+    if {norm(x) for x in p.h1 if norm(x)}!={norm(expected[key])} or norm(j.get("title"))!=norm(expected[key]):
+        raise ValueError("OneLife detail title mismatch")
+    visible=" ".join(p.visible().split())
+    if (j.get("can_apply") is False or expired(j.get("valid_through"))
+        or re.search(r"no longer accepting applications|job (?:not found|no longer available)|position has been filled|this (?:job|position) (?:is no longer|has expired)",visible,re.I)):
+        raise ValueError("OneLife role closed")
+    if len(plain(j.get("description")))<120:
+        raise ValueError("OneLife description insufficient")
+    if not re.search(r"Interested candidates should submit their application,\s*only your CV,\s*to the following email address:\s*hr@onelife\.com\b",visible,re.I):
+        raise ValueError("Exact explicit OneLife application instruction missing")
+    j["apply_url"]=j["url"]
+    j["application_evidence"]="Official same-role page explicitly directs applications to HR email; no delivery tested."
+    j["active_checked_at"]=dt.datetime.now(dt.timezone.utc).isoformat()
+    return j
+
 def audit_exact_direct(row):
     from urllib.robotparser import RobotFileParser
     from html.parser import HTMLParser
@@ -286,6 +356,8 @@ def audit_exact_direct(row):
     expected=sms_visible_inventory(html,url,pattern) if sid=="external-sms-group" else {key(h) for h in p.links if key(h)}
     if marker not in visible or not 0<len(expected)<=(100 if sid=="external-betclic" else 25) or p.pagination or re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible):
         raise ValueError("Single complete public listing not established")
+    card_titles=onelife_cards(html,url,pattern) if sid=="external-onelife" else None
+    if card_titles is not None and set(card_titles)!=expected:raise ValueError("OneLife card/link inventory mismatch")
     if sid=="external-betclic":
         # Same requisition can appear under multiple locations; distinct URL aliases cannot count twice.
         ids={k.split("/")[2].split("-")[0] for k in expected}
@@ -302,7 +374,7 @@ def audit_exact_direct(row):
         counts={int(m) for m in re.findall(r"\b([0-9]+)\s+vacatures\b",visible)}
         if counts!={len(expected)}:raise ValueError("Fair Play advertised inventory count disagrees")
     if any(not rp.can_fetch(ua,"https://"+host+k) for k in expected):raise PermissionError("Job detail disallowed by robots")
-    original=Board.listing;previous=audit.candidate
+    original=Board.listing;previous=audit.candidate;original_verify=Board.verify
     def checked(board):
         jobs=original(board)
         keys=[key(j.get("url")) for j in jobs]
@@ -311,17 +383,22 @@ def audit_exact_direct(row):
         # Small boards: don't lose AML roles behind generic Learn More links.
         # Use the actual path as an additional candidate signal, not as an
         # eligibility decision or fabricated job title.
+        if card_titles is not None:
+            for j,k in zip(jobs,keys):j["title"]=card_titles[k]
         return jobs
     def select(job):
         k=key(job.get("url")) or ""
         # This small explicitly reviewed board uses generic link labels and
         # some neutral titles hide AML duties. Audit all listed details, within
         # the existing hard 25-role bound; the evaluator still decides fit.
-        if sid in ("external-ganado","external-market-pay","external-fair-play","external-rizzo-farrugia","external-sms-group","external-izola-bank","external-finco-trust"):return True
+        if sid in ("external-ganado","external-market-pay","external-fair-play","external-rizzo-farrugia","external-sms-group","external-izola-bank","external-finco-trust","external-onelife"):return True
         return candidate(job) or candidate({"title":re.sub(r"[-_/]+"," ",k)})
     Board.listing=checked;audit.candidate=select
+    if card_titles is not None:
+        def verify_email(board,j):return onelife_verify_email(j,card_titles)
+        Board.verify=verify_email
     try:result=audit_one(row,minutes=4)
-    finally:Board.listing=original;audit.candidate=previous
+    finally:Board.listing=original;audit.candidate=previous;Board.verify=original_verify
     ok=positive_inventory(result,expected)
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok

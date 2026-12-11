@@ -1,0 +1,71 @@
+name: AML339 wave40 Monument public HTML diagnosis
+on:
+  push:
+    branches: [aml339/wave40-monument-20261211]
+    paths: [.github/workflows/aml339_wave40_diagnose.yml]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect bounded public careers listing only
+        run: |
+          mkdir -p "$RUNNER_TEMP/monument"
+          cp experiments/aml339/hourly_http_guard.py "$RUNNER_TEMP/monument/"
+          cp data/aml339_http_cooldowns.json "$RUNNER_TEMP/monument/prior.json"
+          cd "$RUNNER_TEMP/monument"
+          cat > probe.py <<'PY'
+          import json,re
+          from urllib.request import urlopen,Request
+          from urllib.parse import urlsplit
+          from urllib.robotparser import RobotFileParser
+          from html.parser import HTMLParser
+          base="https://monument-re-insurance.jobs.personio.de/"
+          ua="AML339-source-audit/1.0"
+          def get(url):
+              with urlopen(Request(url,headers={"User-Agent":ua}),timeout=15) as r:
+                  if urlsplit(r.url).netloc!=urlsplit(base).netloc:raise ValueError("Unexpected redirect")
+                  b=r.read(1500001)
+                  if len(b)>1500000:raise ValueError("Oversized response")
+                  return b.decode("utf-8","replace")
+          rp=RobotFileParser();robots=get(base+"robots.txt")
+          if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
+          rp.parse(robots.splitlines())
+          if not rp.can_fetch(ua,base+"?language=en") or rp.crawl_delay(ua) or rp.request_rate(ua):raise PermissionError("robots requires review")
+          page=get(base+"?language=en")
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.stack=[];self.hidden=0
+              def handle_starttag(self,t,a):
+                  d=dict(a)
+                  if t in ("script","style","template"):self.hidden+=1
+                  if self.hidden:return
+                  if t in ("h1","h2","h3","h4","a"):
+                      self.stack.append((t,d,[]))
+                  if t in ("a","div","section","li","span","button","h1","h2","h3","h4") and re.search(r"job|position|location|count|paginat",d.get("class",""),re.I):
+                      print("MARKUP",t,{k:v for k,v in d.items() if k in ("class","href","id","aria-label","rel")},flush=True)
+              def handle_endtag(self,t):
+                  if t in ("script","style","template"):self.hidden=max(0,self.hidden-1);return
+                  if self.hidden:return
+                  if self.stack and self.stack[-1][0]==t:
+                      tag,d,parts=self.stack.pop()
+                      if tag!="a" or re.search(r"/job/",d.get("href","")):
+                          print("NODE",tag,d.get("href","")," ".join(" ".join(parts).split())[:300],flush=True)
+              def handle_data(self,d):
+                  if not self.hidden:
+                      for _,_,p in self.stack:p.append(d)
+          P().feed(page)
+          print("PUBLIC_HTML_LENGTH",len(page))
+          PY
+          python3 hourly_http_guard.py run --prior prior.json --receipt receipt.json probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monument-http-receipt
+          path: ${{ runner.temp }}/monument/receipt.json
+          if-no-files-found: warn
