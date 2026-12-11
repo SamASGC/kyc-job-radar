@@ -1,0 +1,68 @@
+name: AML339 wave36 insurance cohort preflight and OneLife canary
+on:
+  push:
+    branches: [aml339/wave36-life-insurance-20261211]
+    paths: [.github/workflows/aml339_wave36_insurance.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline exact deduplication
+        run: |
+          mkdir -p evidence
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py
+          python3 -m scripts.aml339_research_preflight --candidates docs/aml339/wave36_insurance_candidates.json --out evidence/preflight.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("evidence/preflight.json").read_text())
+          for r in d["results"]:
+              print("WAVE36_ID",json.dumps({"id":r["candidate"]["id"],"status":r["status"],"matches":r["matches"]},ensure_ascii=False))
+          PY
+      - name: Extract immutable source adapter and guard
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/aml339"
+          python3 - <<'PY'
+          import os,zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              assert sum(f.file_size for f in z.infolist())<800000
+              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
+          PY
+          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,live_external50_wave02.py,live_external50_next.py,live_external_generic.py,external_live_registry.py,external_live_registry.json,live_catalog_registry.py,hourly_http_guard.py} "$RUNNER_TEMP/aml339/"
+          cp data/aml339_http_cooldowns.json "$RUNNER_TEMP/aml339/prior.json"
+          cp docs/aml339/wave36_insurance_candidates.json "$RUNNER_TEMP/aml339/candidates.json"
+          cd "$RUNNER_TEMP/aml339"
+          python3 repair_sources_20261121.py
+          python3 quality_audit.py --self-test
+      - name: Bounded independently deduplicated OneLife canary
+        run: |
+          cd "$RUNNER_TEMP/aml339"
+          python3 - <<'PY'
+          import os,json,subprocess
+          from pathlib import Path
+          dest=Path(os.environ["GITHUB_WORKSPACE"])/"evidence"
+          pre=json.loads((dest/"preflight.json").read_text())
+          row=next(x for x in pre["results"] if x["candidate"]["id"]=="external-onelife")
+          if row["status"]!="new_identity_requires_qualification":
+              print("WAVE36_ONELIFE_HOLD",row["status"],flush=True)
+              raise SystemExit(0)
+          cmd=["python3","hourly_http_guard.py","run","--prior","prior.json","--receipt",str(dest/"onelife.cooldown.json"),"live_external_generic.py","--source","external-onelife","--out",str(dest/"onelife.json"),"--candidates","candidates.json"]
+          p=subprocess.run(cmd,capture_output=True,text=True,timeout=275)
+          print(p.stdout[-4000:],p.stderr[-4000:],flush=True)
+          print("WAVE36_ONELIFE_EXIT",p.returncode,flush=True)
+          raise SystemExit(p.returncode)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave36-insurance
+          path: evidence/
