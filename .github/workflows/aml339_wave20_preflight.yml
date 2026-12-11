@@ -1,0 +1,28 @@
+name: AML339 wave20 offline research preflight
+on:
+  push:
+    branches: [aml339/wave20-offline-preflight-20261211]
+    paths: [.github/workflows/aml339_wave20_preflight.yml]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Verify offline research contract
+        run: |
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py -v
+          python3 -m scripts.aml339_research_preflight --candidates docs/aml339/wave20_candidates.json --out wave20_preflight.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("wave20_preflight.json"))
+          for x in r["results"]:
+              print("PREFLIGHT_RESULT",json.dumps({"name":x["candidate"]["name"],"status":x["status"],"matched_records":len(x["matches"])}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave20-offline-preflight
+          path: wave20_preflight.json
