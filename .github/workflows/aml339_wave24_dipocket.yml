@@ -1,0 +1,44 @@
+name: AML339 wave24 DiPocket complementary qualification
+on:
+  push:
+    branches: [aml339/wave24-dipocket-manual-20261211]
+    paths: [.github/workflows/aml339_wave24_dipocket.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Manual discovery regression
+        run: python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
+      - name: Observe only official employer board under existing guard
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts import aml339_manual_discovery as d
+          from scripts import aml339_manual_review as m
+          prior=d.merge_pauses(d.load_pauses(Path("data/aml339_http_cooldowns.json")),[d.load_pauses(Path("data/aml339_manual_review_pauses.json"))],d.now())
+          receipt=Path("evidence/http_pause_dipocket.json")
+          d.save_pauses(receipt,{})
+          try:
+              stamp=d.now()
+              page=d.fetch_board("DiPocket",prior,receipt)
+              rows,n=d.dipocket(page,stamp)
+              m.select({"schema":"aml339_manual_review_input_v1","entries":rows},now=stamp)
+              result={"observed":True,"listed_links":n,"entries":rows,"primary_admissions":0,"linkedin_requests":0}
+          except Exception as exc:
+              result={"observed":False,"error":type(exc).__name__+": "+str(exc)[:240]}
+          Path("evidence/dipocket.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print("DIPOCKET_QUALIFICATION",json.dumps(result,ensure_ascii=False),flush=True)
+          assert result["observed"] and result["listed_links"]>0 and result["entries"],"Positive scoped evidence not qualified"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave24-dipocket-evidence
+          path: evidence/

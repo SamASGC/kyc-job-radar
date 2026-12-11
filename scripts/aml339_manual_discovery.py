@@ -412,7 +412,41 @@ def hub88(page,stamp,detail):
     item["reason"]="Ficha oficial con KYC/KYB y screening directo de sanciones, PEP y adverse media. Comprobar formación, fecha original y candidatura por correo; no es una alerta reciente confirmada."
     return [item],1
 
-PARSERS=(("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
+def dipocket(page,stamp):
+    """Observe employer-hosted public job links; never fetch LinkedIn."""
+    parser=CareerLinks();parser.feed(page)
+    visible=clean(" ".join(parser.visible))
+    if not re.search(r"\bOpen roles\b",visible,re.I):
+        raise ValueError("Employer listing section missing")
+    if not re.search(r"\bDiPocket\b",visible,re.I) or not re.search(r"\bRain\b",visible,re.I):
+        raise ValueError("Employer group identity missing")
+    if re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible,re.I):
+        raise ValueError("Unreviewed pagination")
+    links={}
+    for href,label in parser.links:
+        u=urlsplit(href)
+        if u.scheme!="https" or u.hostname not in ("www.linkedin.com","linkedin.com","lt.linkedin.com") or u.username or u.password:continue
+        m=LI.fullmatch(u.path)
+        if not m:continue
+        if not label:raise ValueError("Empty job label")
+        if m[1] in links and links[m[1]]!=label:raise ValueError("Conflicting job label")
+        links[m[1]]=label
+    if not links:
+        if re.search(r"\b(?:no open roles|no current vacancies)\b",visible,re.I):return [],0
+        raise ValueError("No positive job link evidence")
+    if len(links)>50:raise ValueError("Unreviewed listing size")
+    out=[]
+    for ident,label in sorted(links.items()):
+        m=re.fullmatch(r"(.+?)\s+Compliance\s+(Vilnius, Lithuania|Tallinn, Estonia|Madrid, Spain|Birkirkara, Malta|Valletta, Malta)\s+Full[- ]time",label,re.I)
+        if not m:continue
+        title,loc=m.groups()
+        if not RELEVANT.search(title) or incompatible(title,""):continue
+        item=entry("DiPocket","dipocket-"+ident,title,loc,"https://www.linkedin.com/jobs/view/"+ident+"/",stamp)
+        item["reason"]="Enlace publicado por DiPocket (grupo Rain) en su portal oficial. Revisar funciones, idioma, experiencia, fecha y candidatura; sin consulta automática de LinkedIn."
+        out.append(item)
+    return out,len(links)
+
+PARSERS=(("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
     (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):
