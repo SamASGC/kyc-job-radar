@@ -84,5 +84,13 @@
       "country": "LV",
       "criteria": "Explicit hiring presence in priority markets or verified remote-from-Spain opportunity; record group expansion separately from new employer identities."
     }
-  ]
+  ],
+  "snapshot_tools": {
+    "status": "offline_comparator_and_reviewed_baseline",
+    "country": "EE",
+    "scope": "ordinary national PI/EMI only",
+    "baseline": "docs/aml339/regulatory_snapshots/ee_pi_emi_20261211.json",
+    "comparison_script": "scripts/aml339_regulatory_roster_diff.py",
+    "limitations": "Input snapshots must be independently reviewed. Comparator uses regulator record URLs, not legal IDs; changes and missing entries require confirmation from actual national decisions. No scheduled GitHub fetch or new licence assertion."
+  }
 }
