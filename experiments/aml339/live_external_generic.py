@@ -514,7 +514,97 @@ def audit_recruitee(row):
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
 
+
+# Documented public Personio XML, enabled by the employer. Never use private
+# recruiting API credentials or substitute another tenant/domain on failure.
+PERSONIO_REVIEWED={
+    "external-novicap":("novicap.jobs.personio.com","es"),
+    "external-monument-re":("monument-re-insurance.jobs.personio.de","en"),
+}
+
+def personio_key(url,host):
+    u=urlsplit(str(url or ""))
+    m=re.fullmatch(r"/job/([1-9][0-9]*)/?",u.path)
+    if u.scheme!="https" or u.netloc!=host or u.fragment or not m:return None
+    if u.query and not re.fullmatch(r"language=(?:en|es|de|fr)",u.query):return None
+    return m[1]
+
+def personio_xml_inventory(raw):
+    from xml.etree import ElementTree as ET
+    if re.search(r"<!\s*(?:DOCTYPE|ENTITY)",raw,re.I):raise ValueError("Unsafe Personio XML")
+    root=ET.fromstring(raw)
+    if root.tag!="workzag-jobs" or any(c.tag!="position" for c in root):
+        raise ValueError("Unexpected Personio feed structure")
+    rows={}
+    for p in root:
+        ids=p.findall("id");titles=p.findall("name")
+        if len(ids)!=1 or len(titles)!=1:raise ValueError("Ambiguous Personio fields")
+        key=(ids[0].text or "").strip();title=(titles[0].text or "").strip()
+        if not re.fullmatch(r"[1-9][0-9]*",key) or not title or key in rows:
+            raise ValueError("Missing or duplicate Personio requisition")
+        rows[key]=title
+    if not 0<len(rows)<=100:raise ValueError("Empty or oversized Personio feed")
+    return rows
+
+def personio_html_keys(page,host):
+    from html.parser import HTMLParser
+    class Visible(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True);self.hidden=0;self.keys=set()
+        def handle_starttag(self,tag,attrs):
+            if tag in ("script","style","template"):self.hidden+=1
+            if self.hidden:return
+            if tag=="a":
+                k=personio_key(urljoin("https://"+host+"/",dict(attrs).get("href","")),host)
+                if k:self.keys.add(k)
+        def handle_endtag(self,tag):
+            if tag in ("script","style","template"):self.hidden=max(0,self.hidden-1)
+    p=Visible();p.feed(page);return p.keys
+
+def personio_reconcile(jobs,expected,host):
+    keys=[personio_key(j.get("url"),host) for j in jobs]
+    if None in keys or len(keys)!=len(set(keys)) or set(keys)!=set(expected):
+        raise ValueError("Personio extractor and XML identities differ")
+    for j,k in zip(jobs,keys):
+        # Do not populate date, requirements, geography or application status
+        # from this independent identity reconciliation.
+        if candidate({"title":expected[k]}) or not str(j.get("title","")).strip():
+            j["title"]=expected[k]
+    return jobs
+
+def audit_personio(row):
+    from urllib.robotparser import RobotFileParser
+    approved=PERSONIO_REVIEWED.get(row["id"])
+    if approved is None:raise ValueError("Unreviewed Personio employer")
+    host,language=approved;base="https://"+host+"/"
+    if row["careers_url"]!=base or row["route"]!=["personio",host,""]:
+        raise ValueError("Unreviewed Personio route")
+    page=base+"?language="+language;feed=base+"xml?language="+language
+    robots=read_page(base+"robots.txt")
+    if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
+    rp=RobotFileParser();rp.parse(robots.splitlines());ua="AML339-source-audit/1.0"
+    if not all(rp.can_fetch(ua,u) for u in (base,page,feed,base+"xml",base+"xml?language=en")) or rp.crawl_delay(ua) or rp.request_rate(ua):
+        raise PermissionError("Personio robots policy requires separate review")
+    expected=personio_xml_inventory(read_page(feed))
+    if personio_html_keys(read_page(page),host)!=set(expected):
+        raise ValueError("Personio HTML and XML inventories differ")
+    if any(not rp.can_fetch(ua,base+"job/"+k) or not rp.can_fetch(ua,base+"job/"+k+"?apply") for k in expected):
+        raise PermissionError("Personio job/application access disallowed")
+    original=Board.listing;previous=audit.candidate
+    def checked(board):
+        return personio_reconcile(original(board),expected,host)
+    Board.listing=checked
+    # Small boards can contain operational AML duties under generic titles.
+    # Inspect all in-scope details through the unchanged evaluator.
+    audit.candidate=(lambda j:True) if len(expected)<=25 else candidate
+    try:result=audit_one(row,minutes=4)
+    finally:Board.listing=original;audit.candidate=previous
+    ok=positive_inventory(result,expected)
+    if not ok:result.update(state="listing_failed",list_complete=False)
+    return result,ok
+
 def audit_config(row):
+    if row.get('route',[None])[0]=='personio':return audit_personio(row)
     if row.get('route',[None])[0]=='recruitee':return audit_recruitee(row)
     if row["id"] in TEAMTAILOR_REVIEWED:return audit_teamtailor_reviewed(row)
     if row.get('route',[None])[0]=='lever':return audit_lever_external(row)
