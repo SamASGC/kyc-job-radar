@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """One-shot discovery of official regulator payload shape. No admission or production writes."""
+import argparse
 import csv
 import hashlib
 import io
@@ -70,7 +71,38 @@ def probe(key, url, limit):
                   "content_type": resp.headers.get("Content-Type"),
                   "last_modified": resp.headers.get("Last-Modified")}
         if key == "esma_casp":
-            result.update(describe_csv(raw))
+            try:
+                result.update(describe_csv(raw))
+            except (ValueError, UnicodeError, csv.Error, StopIteration) as exc:
+                result.update({"status": "unvalidated_csv_shape", "error_type": type(exc).__name__})
+                # Preserve transfer evidence even when parsing fails. No row contents logged.
+                if isinstance(exc, ValueError) and str(exc) in (
+                    "HTML returned instead of CSV", "Invalid or ambiguous header",
+                    "Nonrectangular CSV", "Empty inventory"
+                ):
+                    result["shape_error"] = str(exc)
+                try:
+                    decoded = raw.decode("utf-8-sig")
+                    result["diagnostic"] = {}
+                    for delim in (",", ";", "\t"):
+                        try:
+                            reader = csv.reader(io.StringIO(decoded, newline=""), delimiter=delim, strict=True)
+                            header = next(reader)
+                            widths = {}
+                            for row in reader:
+                                if not row or not any(cell.strip() for cell in row):
+                                    continue
+                                widths[str(len(row))] = widths.get(str(len(row)), 0) + 1
+                            result["diagnostic"][repr(delim)] = {
+                                "header_width": len(header),
+                                "blank_header_fields": sum(not h.strip() for h in header),
+                                "duplicate_header_fields": len(header) - len(set(header)),
+                                "row_width_histogram": widths,
+                            }
+                        except (csv.Error, StopIteration):
+                            result["diagnostic"][repr(delim)] = {"status": "cannot_parse"}
+                except UnicodeError:
+                    result["diagnostic"] = {"status": "utf8_decode_failed"}
         else:
             parser = Links()
             parser.feed(raw.decode("utf-8", errors="replace"))
@@ -80,8 +112,13 @@ def probe(key, url, limit):
         return result
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--only', choices=tuple(SOURCES))
+    args = parser.parse_args()
     report = {}
     for key, (url, limit) in SOURCES.items():
+        if args.only and key != args.only:
+            continue
         try:
             report[key] = probe(key, url, limit)
         except HTTPError as exc:
