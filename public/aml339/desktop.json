@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-11T00:41:21+00:00",
-  "sources_expected": 347,
-  "sources_complete": 289,
-  "roles_evaluated": 1129,
+  "checked_at_utc": "2026-12-11T00:57:43+00:00",
+  "sources_expected": 349,
+  "sources_complete": 290,
+  "roles_evaluated": 1131,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -757,10 +757,10 @@
     {
       "id": "dojo",
       "name": "dojo",
-      "status": "verified",
-      "reason": null,
-      "listed": 3,
-      "relevant": 0
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "xtb",
@@ -1671,8 +1671,8 @@
       "name": "external-market-pay",
       "status": "verified",
       "reason": null,
-      "listed": 12,
-      "relevant": 12
+      "listed": 13,
+      "relevant": 13
     },
     {
       "id": "external-fair-play",
@@ -1688,6 +1688,22 @@
       "status": "verified",
       "reason": null,
       "listed": 64,
+      "relevant": 1
+    },
+    {
+      "id": "external-polar-software",
+      "name": "external-polar-software",
+      "status": "verified",
+      "reason": null,
+      "listed": 3,
+      "relevant": 0
+    },
+    {
+      "id": "external-source-ai",
+      "name": "external-source-ai",
+      "status": "verified",
+      "reason": null,
+      "listed": 68,
       "relevant": 1
     },
     {
@@ -1719,7 +1735,7 @@
       "name": "bitgo",
       "status": "verified",
       "reason": null,
-      "listed": 56,
+      "listed": 53,
       "relevant": 1
     },
     {
@@ -2503,7 +2519,7 @@
       "name": "stripe",
       "status": "verified",
       "reason": null,
-      "listed": 726,
+      "listed": 725,
       "relevant": 27
     },
     {
@@ -2928,7 +2944,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-11T00:33:01.695061+00:00",
+    "created_at": "2026-12-11T00:49:09.682767+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
