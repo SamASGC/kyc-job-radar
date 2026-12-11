@@ -1,0 +1,417 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Eleven reviewed identities. Track national authorisations separately from secondary data leads, group expansion and licence surrender. No source admissions. Depa priority due to Valencia/remote evidence; Adepa partial public inventory held.",
+  "qualification_run": 48891222403,
+  "qualification_artifact": 16578845218,
+  "counts": {
+    "already_primary": 3,
+    "prior_research_review_required": 2,
+    "new_identity_requires_qualification": 1,
+    "new_identity_missing_board_proof": 5
+  },
+  "reviews": [
+    {
+      "id": "reg-mt-walletic",
+      "name": "Walletic Finance Ltd",
+      "aliases": [
+        "Walletic Finance Limited",
+        "Walletic"
+      ],
+      "country": "MT",
+      "company_number": "C 111008",
+      "regulatory_status": "reported_eba_derived_pending_national_confirmation",
+      "licences": [
+        {
+          "type": "PI",
+          "date": "2026-12-04",
+          "reference": "MT_MFSA!29148",
+          "url": "https://euclid.eba.europa.eu/register/pir/view/PSD_PI/MT_MFSA!29148",
+          "secondary": "https://www.gpayhub.com/licence-radar/2026-week-50/"
+        }
+      ],
+      "decision": "hold_national_confirmation_and_employer_website",
+      "reason": "EBA record link opened but no readable details. No MFSA entity detail, corporate careers or hiring verified; do not infer an EMI or send personal data.",
+      "preflight": {
+        "id": "reg-mt-walletic",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-lv-depa",
+      "name": "Depa Latvia SIA",
+      "aliases": [
+        "Depa LV SIA",
+        "Depa Finance",
+        "Hodl the Lab Holding SL",
+        "Depa"
+      ],
+      "country": "LV",
+      "company_number": "40203770954",
+      "careers_url": "https://depa.finance/careers",
+      "licences": [
+        {
+          "type": "PI",
+          "date": "2026-12-02",
+          "reference": "27-55/2026/30",
+          "url": "https://www.bank.lv/en/news-and-events/news-and-articles/news/17877-latvijas-banka-is-issuing-two-licences-to-depa-latvia-sia"
+        },
+        {
+          "type": "CASP",
+          "date": "2026-12-02",
+          "reference": "27-55/2026/29",
+          "url": "https://www.bank.lv/en/news-and-events/news-and-articles/news/17877-latvijas-banka-is-issuing-two-licences-to-depa-latvia-sia"
+        }
+      ],
+      "hiring_reference": "https://lv.linkedin.com/jobs/view/money-laundering-reporting-officer-mlro-%E2%80%93-latvia-at-depa-finance-4473799063",
+      "decision": "priority_watch_no_full_inventory",
+      "reason": "National licences confirmed; Valencia or remote roles and compliance team on official careers. Four third-party Notion detail links, HR card links to general contact, no current operational AML role; not verified complete inventory or application flow. Group hiring in Spain is relevant despite Latvia licence.",
+      "preflight": {
+        "id": "reg-lv-depa",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "payset",
+      "name": "Payset SIA",
+      "aliases": [
+        "Payset",
+        "Pay Set Limited"
+      ],
+      "country": "LV",
+      "careers_url": "https://careers.payset.io/jobs",
+      "licences": [
+        {
+          "type": "EMI",
+          "date": "2026-12-09",
+          "url": "https://www.bank.lv/en/news-and-events/news-and-articles/news/17893-latvijas-banka-is-issuing-two-licences-to-payset-sia"
+        },
+        {
+          "type": "CASP",
+          "date": "2026-12-09",
+          "url": "https://www.bank.lv/en/news-and-events/news-and-articles/news/17893-latvijas-banka-is-issuing-two-licences-to-payset-sia"
+        }
+      ],
+      "decision": "already_primary_group_expansion",
+      "reason": "Existing verified source payset; two licences are not new employer sources.",
+      "preflight": {
+        "id": "payset",
+        "status": "already_primary",
+        "matches": [
+          {
+            "category": "active",
+            "origin": "current manifest",
+            "id": "payset",
+            "name": "payset",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "last published roster",
+            "id": "payset",
+            "name": "payset",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "pinned original configured",
+            "id": "payset",
+            "name": "Payset",
+            "decision": null
+          },
+          {
+            "category": "original",
+            "origin": "pinned original",
+            "id": "payset",
+            "name": "Payset",
+            "decision": null
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "verto",
+      "name": "Verto Malta Ltd",
+      "aliases": [
+        "Verto",
+        "VertoFX",
+        "VertoFX Ltd"
+      ],
+      "country": "MT",
+      "careers_url": "https://jobs.ashbyhq.com/verto",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "verto"
+      ],
+      "licences": [
+        {
+          "type": "PI",
+          "date": "2026-11-17",
+          "date_evidence": "EBA-derived; national date not independently confirmed",
+          "url": "https://verto.co/about-us/company/licences/",
+          "secondary": "https://www.citiumtech.com/resources/psd2-register/institutions/mt-mfsa-29097-mt"
+        }
+      ],
+      "decision": "already_primary_group_expansion",
+      "reason": "Existing verified source; corporate legal disclosure confirms Maltese PI not EMI; no new suitable AML posting asserted.",
+      "preflight": {
+        "id": "verto",
+        "status": "already_primary",
+        "matches": [
+          {
+            "category": "active",
+            "origin": "current manifest",
+            "id": "verto",
+            "name": "verto",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "last published roster",
+            "id": "verto",
+            "name": "verto",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "pinned original configured",
+            "id": "verto",
+            "name": "Verto",
+            "decision": null
+          },
+          {
+            "category": "original",
+            "origin": "pinned original",
+            "id": "verto",
+            "name": "Verto",
+            "decision": null
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-es-venga",
+      "name": "Venga Europe S.L.",
+      "aliases": [
+        "Venga",
+        "Venga Europe"
+      ],
+      "country": "ES",
+      "company_number": "B56395585",
+      "careers_url": "https://venga.com/en/careers/",
+      "licences": [
+        {
+          "type": "CASP",
+          "date": "2026-11-20",
+          "date_evidence": "corporate legal terms and ESMA-derived snapshot; national confirmation pending",
+          "url": "https://venga.com/en/legal/terms-of-service/",
+          "secondary": "https://finray.tech/registers/"
+        }
+      ],
+      "decision": "hold_exact_inventory_and_remote_role",
+      "reason": "Barcelona corporate HQ, explicit general remote policy for those outside Barcelona, compliance team. Verify individual role remote from Spain and national register before admission.",
+      "preflight": {
+        "id": "reg-es-venga",
+        "status": "prior_research_review_required",
+        "matches": [
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave28_20261211.json",
+            "id": "venga",
+            "name": "Venga Europe S.L.",
+            "decision": "hold_excluded_geography"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-es-bitbase",
+      "name": "BIT BASE S.L.",
+      "aliases": [
+        "BitBase",
+        "Bit Base"
+      ],
+      "country": "ES",
+      "website": "https://www.bitbase.es/quienes-somos",
+      "licences": [
+        {
+          "type": "CASP",
+          "date": "2026-11-27",
+          "date_evidence": "ESMA-derived, national detail pending",
+          "url": "https://finray.tech/registers/mica-casps/bit-base-s-l/"
+        }
+      ],
+      "hiring_reference": "https://es.linkedin.com/posts/alex-fernandez-comprar-bitcoin_en-bitbase-buscamos-una-aml-coordinator-activity-7534586503491026944-1YUR",
+      "decision": "hold_official_inventory_and_geography",
+      "reason": "Company announced authorisation; AML hiring evidence but no employer-owned complete board or acceptable location proved.",
+      "preflight": {
+        "id": "reg-es-bitbase",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-mt-vfx-financial",
+      "name": "VFX Financial Europe Limited",
+      "aliases": [
+        "VFX Financial",
+        "VFX Financial PLC"
+      ],
+      "country": "MT",
+      "careers_url": "https://vfxfinancial.teamtailor.com/jobs",
+      "route": [
+        "teamtailor",
+        "vfxfinancial.teamtailor.com",
+        ""
+      ],
+      "licences": [
+        {
+          "type": "PI",
+          "date": "2026-10-06",
+          "date_evidence": "EBA-derived; national detail pending",
+          "url": "https://vfxfinancial.com/",
+          "secondary": "https://finray.tech/registers/malta/"
+        }
+      ],
+      "hiring_reference": "https://vfxfinancial.teamtailor.com/jobs/8547852-onboarding-analyst",
+      "decision": "hold_geography_and_provider_qualification",
+      "reason": "Corporate disclosure confirms Malta FI and investment firm plus Madrid office. Onboarding role is London hybrid; TM detail not accessible during review. Potential group source if suitable geography and full inventory verified.",
+      "preflight": {
+        "id": "reg-mt-vfx-financial",
+        "status": "new_identity_requires_qualification",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-ie-armadillopay",
+      "name": "ArmadilloPay Ireland Limited",
+      "aliases": [
+        "ArmadilloPay"
+      ],
+      "country": "IE",
+      "careers_url": "https://www.armadillopay.com/company?tab=careers",
+      "licences": [
+        {
+          "type": "EMI",
+          "date": "2026-10-08",
+          "date_evidence": "EBA-derived, corporate licence disclosure",
+          "reference": "C511576",
+          "url": "https://www.armadillopay.com/legal/regulatory",
+          "secondary": "https://finray.tech/registers/"
+        }
+      ],
+      "hiring_reference": "https://ie.linkedin.com/jobs/view/operations-compliance-associate-at-armadillopay-4427543871",
+      "decision": "hold_geography_seniority_and_board",
+      "reason": "Historical graduate role across AML, ops and reconciliation; Ireland secondary geography, no salary or suitable experienced role established.",
+      "preflight": {
+        "id": "reg-ie-armadillopay",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-adepa",
+      "name": "Adepa Global Services",
+      "aliases": [
+        "Adepa",
+        "Fidupar"
+      ],
+      "country": "LU",
+      "careers_url": "https://adepa.com/careers/",
+      "route": [
+        "site_jobs",
+        "adepa.com",
+        "^/join-us/[a-z0-9-]+/?$"
+      ],
+      "decision": "hold_partial_corporate_inventory_and_general_apply",
+      "reason": "Four distinct official role links, repeated regional cards; official detail lacks role-specific application entrypoint; general careers form asks position/location. Other employer-attributed recent job references not visible in corporate roster. Do not equate public roster with full global hiring inventory or submit form. Retain possible complementary qualification.",
+      "preflight": {
+        "id": "external-adepa",
+        "status": "prior_research_review_required",
+        "matches": [
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave45_20261211.json",
+            "id": "external-adepa",
+            "name": "Adepa Global Services",
+            "decision": "hold_group_and_inventory_qualification"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-mt-bp23pay",
+      "name": "BP23 PAY Limited",
+      "aliases": [
+        "BP23 PAY"
+      ],
+      "country": "MT",
+      "decision": "licence_surrender_not_new_lead",
+      "regulator_url": "https://www.mfsa.mt/publication/notice-of-voluntary-surrender-of-financial-institution-licence-by-bp23-pay-limited/",
+      "reason": "MFSA notice 2026-12-10 confirms voluntary surrender effective 2026-11-30; no enforcement inference. Exclude from new licensed employer watch pending any separate valid authorisation.",
+      "preflight": {
+        "id": "reg-mt-bp23pay",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external50b-lv-neverless",
+      "name": "Neverless SIA",
+      "aliases": [
+        "Neverless"
+      ],
+      "country": "LV",
+      "licences": [
+        {
+          "type": "PI",
+          "date": "2026-09-30",
+          "url": "https://www.bank.lv/en/financial-market-participant-register/market-participants/neverless-sia"
+        }
+      ],
+      "decision": "already_primary_historical_licence",
+      "reason": "Verified existing primary; authorisation outside recent window.",
+      "preflight": {
+        "id": "external50b-lv-neverless",
+        "status": "already_primary",
+        "matches": [
+          {
+            "category": "active",
+            "origin": "current manifest",
+            "id": "external50b-lv-neverless",
+            "name": "external50b-lv-neverless",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "last published roster",
+            "id": "external50b-lv-neverless",
+            "name": "external50b-lv-neverless",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "live registry",
+            "id": "external50b-lv-neverless",
+            "name": "external50b-lv-neverless",
+            "decision": null
+          }
+        ],
+        "provider_hold": null
+      }
+    }
+  ]
+}
