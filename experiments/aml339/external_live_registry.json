@@ -2078,6 +2078,26 @@
       "audit_artifact": 16459719300,
       "audit_manifest": "experiments/aml339/primary_wave10_20261210.json",
       "review_note": "5/5 unique official listings, all five selected for detail assessment before eligibility, zero unverified in-scope details or extraction errors. No current suitable vacancy claim."
+    },
+    {
+      "id": "external-betclic",
+      "name": "Betclic Group",
+      "aliases": [
+        "Betclic",
+        "Betclic Group"
+      ],
+      "careers_url": "https://betclic-group.breezy.hr/",
+      "route": [
+        "site_jobs",
+        "betclic-group.breezy.hr",
+        "^/p/[a-f0-9]{14}-[a-z0-9-]+/?$"
+      ],
+      "job_pattern": "^/p/[a-f0-9]{14}-[a-z0-9-]+/?$",
+      "driver": "generic",
+      "audit_run": 48682127298,
+      "audit_artifact": 16472555745,
+      "audit_manifest": "experiments/aml339/primary_wave15_20261211.json",
+      "review_note": "Independent successful full run: 64 unique public listing IDs reconciled; one matched detail covered, zero unverified and zero extraction errors. No eligible current vacancy asserted."
     }
   ]
 }
