@@ -1,5 +1,6 @@
 """Limited first-party listing observations; no detail fetches or eligibility claims."""
 import re
+import datetime as dt
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 from scripts import aml339_manual_review as manual
@@ -51,6 +52,7 @@ class Scope(HTMLParser):
         if self.active:self.visible.append(data)
 
 def parse_listing(employer,page,stamp):
+    if employer=="Amicorp":return parse_amicorp(page,stamp)
     base=manual.SOURCE_URLS[employer]
     host,pattern=manual.LISTING_ONLY_PATTERNS[employer]
     p=Scope(employer);p.feed(page)
@@ -81,4 +83,72 @@ def parse_listing(employer,page,stamp):
                     "location":"Malta","source_url":base,"review_url":"https://"+host+path,
                     "observed_at":stamp.isoformat(),"requirements_status":"not_available",
                     "reason":"Enlace en el listado oficial; revisar ubicación exacta, funciones AML, requisitos, fecha y candidatura. No se ha consultado la ficha de destino."})
+    return out,len(by)
+
+def parse_amicorp(page,stamp):
+    """Observe explicitly geographically labelled Europe & Middle East links only.
+    No assertion of global completeness; no third-party requests.
+    """
+    base=manual.SOURCE_URLS["Amicorp"]
+    class Region(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.hidden=0;self.heading=None;self.anchor=None
+            self.started=False;self.finished=False;self.rows=[];self.visible=[]
+            self.region=False
+        def handle_starttag(self,tag,attrs):
+            if tag in ("script","style","template"):self.hidden+=1
+            if self.hidden:return
+            if re.fullmatch(r"h[1-6]",tag):self.heading=(tag,[])
+            if tag=="a" and self.region:self.anchor=(dict(attrs).get("href",""),[])
+        def handle_endtag(self,tag):
+            if tag in ("script","style","template"):
+                self.hidden=max(0,self.hidden-1);return
+            if self.hidden:return
+            if self.heading and tag==self.heading[0]:
+                title=clean(" ".join(self.heading[1]));self.heading=None
+                if title.casefold()=="europe & middle east":
+                    if self.started:raise ValueError("Repeated region")
+                    self.started=self.region=True
+                elif self.region:
+                    self.region=False;self.finished=True
+            if tag=="a" and self.anchor:
+                href,parts=self.anchor;self.anchor=None
+                self.rows.append((href,clean(" ".join(parts))))
+        def handle_data(self,data):
+            if self.hidden:return
+            if self.heading:self.heading[1].append(data)
+            if self.anchor:self.anchor[1].append(data)
+            if self.region:
+                if "wherever you are" in data.casefold():
+                    self.region=False;self.finished=True
+                else:self.visible.append(data)
+    p=Region();p.feed(page)
+    if not p.started or not p.finished or re.search(r"\b(?:load more|show more|next page|more vacancies)\b",clean(" ".join(p.visible)),re.I):
+        raise ValueError("Bounded Amicorp region missing")
+    by={}
+    for href,label in p.rows:
+        u=urlsplit(urljoin(base,href))
+        m=re.fullmatch(r"/(?:ami-news/)?careers/[a-z0-9-]+-jd([0-9]+)/?",u.path)
+        if not (u.scheme=="https" and u.netloc=="amicorp.com" and m and not u.query and not u.fragment):
+            raise ValueError("Unreviewed region link")
+        match=re.search(r"(?P<title>.+?)\s+JD\s*(?P<id>[0-9]+)\s*-\s*(?P<loc>.+?)\s*-\s*(?P<date>[0-9]{1,2}\s+[A-Za-z]{3}\s+[0-9]{4})$",label)
+        if not match or m[1]!=match["id"]:raise ValueError("Region role identity not established")
+        title=match["title"].lstrip("\uf14b\uf14c\uf00a\uf00c ")
+        title=re.sub(r"^[\uE000-\uF8FF\s]+","",title)
+        date=dt.datetime.strptime(match["date"],"%d %b %Y").date()
+        if date>stamp.date():raise ValueError("Future listed date")
+        item=(u.path.rstrip("/"),title,match["loc"],date)
+        if m[1] in by and by[m[1]]!=item:raise ValueError("Conflicting region role")
+        by[m[1]]=item
+    if not 0<len(by)<=30:raise ValueError("No bounded regional job links")
+    out=[]
+    for ident,(path,title,loc,date) in by.items():
+        if not RELEVANT.search(title) or EXCLUDE.search(title):continue
+        if not re.search(r"\bMalta\b",loc,re.I):continue
+        if not re.fullmatch(r"[A-Za-zÀ-ž .'\-]+(?:,\s*|\s*\()Malta\)?",loc,re.I):continue
+        out.append({"id":"amicorp-"+ident,"employer":"Amicorp","title":title,"location":"Malta",
+                    "source_url":base,"review_url":"https://amicorp.com"+path,
+                    "observed_at":stamp.isoformat(),"requirements_status":"not_available",
+                    "reason":"Listado regional oficial de Europa y Oriente Medio, no inventario global. Comprobar requisitos, fecha original y disponibilidad; ficha de destino no consultada."})
     return out,len(by)
