@@ -1,0 +1,358 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Preserve all 27 regulator-led identities in recognized historical ledger. Qualification: Amicorp regional complementary only.",
+  "reviews": [
+    {
+      "id": "kawe",
+      "name": "Aktsiaselts KAWE KAPITAL",
+      "aliases": [
+        "Kawe Kapital"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/investment-firms-0/investment-market/licenced-investment-firms-estonia",
+      "category": "investment_firm",
+      "decision": "hold_no_hiring_inventory",
+      "reason": "Licensed entity; no relevant hiring inventory established."
+    },
+    {
+      "id": "redgate",
+      "name": "AS Redgate Capital",
+      "aliases": [
+        "Redgate Capital"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/investment-firms-0/investment-market/licenced-investment-firms-estonia",
+      "category": "investment_firm",
+      "decision": "hold_no_stable_aml_job_inventory",
+      "reason": "Corporate careers page and compliance function observed; no current relevant stable role established.",
+      "careers_url": "https://redgatecapital.eu/en/about-us/career-opportunities/"
+    },
+    {
+      "id": "lightyear",
+      "name": "Lightyear Europe AS",
+      "aliases": [
+        "Lightyear"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/investment-firms-0/investment-market/licenced-investment-firms-estonia",
+      "category": "investment_firm",
+      "decision": "already_primary_group_review",
+      "reason": "Parent/brand already monitored; no independent admission. Group coverage is not assumed to be complete."
+    },
+    {
+      "id": "plus500",
+      "name": "Plus500EE AS",
+      "aliases": [
+        "Plus500"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/investment-firms-0/investment-market/licenced-investment-firms-estonia",
+      "category": "investment_firm",
+      "decision": "hold_client_rendered_board",
+      "reason": "Historical Tallinn AML Compliance Specialist hiring, degree requirement. Current public careers page shows no inspectable complete inventory.",
+      "careers_url": "https://careers.plus500.com/",
+      "hiring_reference": "https://ee.linkedin.com/jobs/view/aml-compliance-specialist-at-plus500%E2%84%A2-4426830037"
+    },
+    {
+      "id": "venturebeam",
+      "name": "Venturebeam Markets AS",
+      "aliases": [
+        "Venturebeam",
+        "Funderbeam"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/investment-firms-0/investment-market/licenced-investment-firms-estonia",
+      "category": "investment_firm",
+      "decision": "hold_geography_hiring_unverified",
+      "reason": "Funderbeam/Venturebeam regulated Estonia entity; Singapore MLRO hiring only, no target operational board proven.",
+      "careers_url": "https://www.venturebeam.com/disclaimer/",
+      "hiring_reference": "https://sg.linkedin.com/jobs/view/compliance-officer-sg-at-venturebeam-4278312062"
+    },
+    {
+      "id": "wise-assets",
+      "name": "Wise Assets Europe AS",
+      "aliases": [
+        "Wise"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/investment-firms-0/investment-market/licenced-investment-firms-estonia",
+      "category": "investment_firm",
+      "decision": "already_primary_group_review",
+      "reason": "Parent/brand already monitored; no independent admission. Group coverage is not assumed to be complete."
+    },
+    {
+      "id": "lhv-funds",
+      "name": "Aktsiaselts LHV Varahaldus",
+      "aliases": [
+        "LHV",
+        "lhv-ee"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "already_primary_group_review",
+      "reason": "Parent/brand already monitored; no independent admission. Group coverage is not assumed to be complete."
+    },
+    {
+      "id": "avaron",
+      "name": "AS Avaron Asset Management",
+      "aliases": [
+        "Avaron"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "hold_weak_aml_hiring_evidence",
+      "reason": "Careers page and datedness-unconfirmed Analyst and Sales Specialist detail pages; compliance team observed, no operational AML hiring proof.",
+      "careers_url": "https://avaron.com/careers/"
+    },
+    {
+      "id": "birdeye",
+      "name": "AS Birdeye Capital",
+      "aliases": [
+        "Birdeye Capital"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "research_only_no_board_proof",
+      "reason": "Regulator entry captured; no hiring inventory established in this batch."
+    },
+    {
+      "id": "plural",
+      "name": "AS Plural Estonia",
+      "aliases": [
+        "Plural Estonia",
+        "Plural"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "research_only_no_board_proof",
+      "reason": "Regulator entry captured; no hiring inventory established in this batch."
+    },
+    {
+      "id": "seb-funds",
+      "name": "AS SEB Varahaldus",
+      "aliases": [
+        "SEB"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "already_primary_group_review",
+      "reason": "Parent/brand already monitored; no independent admission. Group coverage is not assumed to be complete."
+    },
+    {
+      "id": "trigon",
+      "name": "AS Trigon Asset Management",
+      "aliases": [
+        "Trigon Asset Management"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "research_only_no_board_proof",
+      "reason": "Regulator entry captured; no hiring inventory established in this batch."
+    },
+    {
+      "id": "baltic-horizon",
+      "name": "Baltic Horizon Capital AS",
+      "aliases": [
+        "Baltic Horizon Capital",
+        "Baltic Horizon Fund"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "hold_no_aml_job_inventory",
+      "reason": "Corporate team includes Risk Control and Compliance Manager; no relevant public vacancies verified.",
+      "careers_url": "https://www.baltichorizon.com/about-us/meet-our-team/"
+    },
+    {
+      "id": "eften",
+      "name": "EfTEN Capital AS",
+      "aliases": [
+        "EfTEN Capital"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "hold_no_aml_job_inventory",
+      "reason": "Licensed real estate fund manager, operations in Lithuania and Estonia; no suitable hiring inventory verified.",
+      "careers_url": "https://eften.ee/en/about-eften/"
+    },
+    {
+      "id": "limestone",
+      "name": "Limestone Platform AS",
+      "aliases": [
+        "Limestone Platform"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "research_only_no_board_proof",
+      "reason": "Regulator entry captured; no hiring inventory established in this batch."
+    },
+    {
+      "id": "luminor-pensions",
+      "name": "Luminor Pensions Estonia AS",
+      "aliases": [
+        "Luminor"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "already_primary_group_review",
+      "reason": "Parent/brand already monitored; no independent admission. Group coverage is not assumed to be complete."
+    },
+    {
+      "id": "swedbank-funds",
+      "name": "Swedbank Investeerimisfondid AS",
+      "aliases": [
+        "Swedbank"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "already_primary_group_review",
+      "reason": "Parent/brand already monitored; no independent admission. Group coverage is not assumed to be complete."
+    },
+    {
+      "id": "tuleva",
+      "name": "Tuleva Fondid AS",
+      "aliases": [
+        "Tuleva"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "research_only_no_board_proof",
+      "reason": "Regulator entry captured; no hiring inventory established in this batch."
+    },
+    {
+      "id": "vela",
+      "name": "VELA Asset Management AS",
+      "aliases": [
+        "VELA Asset Management"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_fund_manager",
+      "decision": "hold_new_licence_no_hiring",
+      "reason": "Supervisor confirms recent fund management licence in November 2026; no suitable recruitment evidence.",
+      "careers_url": "https://www.fi.ee/et/uudised/vela-asset-management-sai-fondivalitseja-tegevusloa"
+    },
+    {
+      "id": "smartcap",
+      "name": "AS SmartCap",
+      "aliases": [
+        "SmartCap"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_small_fund_manager",
+      "decision": "hold_senior_only_evidence",
+      "reason": "Historical Compliance and Risk Manager and Legal Counsel hiring; no operational AML hiring inventory established.",
+      "careers_url": "https://smartcap.ee/",
+      "hiring_reference": "https://ee.linkedin.com/jobs/view/compliance-and-risk-manager-at-smartcap-3629190155"
+    },
+    {
+      "id": "united-asset",
+      "name": "AS United Asset Management",
+      "aliases": [
+        "United Asset Management"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_small_fund_manager",
+      "decision": "research_only_no_board_proof",
+      "reason": "Regulator entry captured; no hiring inventory established in this batch."
+    },
+    {
+      "id": "astronaut",
+      "name": "Astronaut Asset Management AS",
+      "aliases": [
+        "Astronaut Asset Management"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_small_fund_manager",
+      "decision": "research_only_no_board_proof",
+      "reason": "Regulator entry captured; no hiring inventory established in this batch."
+    },
+    {
+      "id": "krr",
+      "name": "KRR Partners AS",
+      "aliases": [
+        "KRR Partners"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_small_fund_manager",
+      "decision": "research_only_no_board_proof",
+      "reason": "Regulator entry captured; no hiring inventory established in this batch."
+    },
+    {
+      "id": "mobilus",
+      "name": "Mobilus Fund Management OÜ",
+      "aliases": [
+        "Mobilus Fund Management"
+      ],
+      "country": "EE",
+      "regulator_url": "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/fund-management-companies",
+      "category": "licensed_small_fund_manager",
+      "decision": "research_only_no_board_proof",
+      "reason": "Regulator entry captured; no hiring inventory established in this batch."
+    },
+    {
+      "id": "axiology",
+      "name": "UAB Axiology DLT",
+      "aliases": [
+        "Axiology"
+      ],
+      "country": "LT",
+      "regulator_url": "https://www.lb.lt/en/sfi-financial-market-participants/uab-axiology-dlt",
+      "category": "investment_firm",
+      "careers_url": "https://www.axiologyfinance.com/careers",
+      "decision": "hold_client_rendered_ats",
+      "reason": "Category B licence valid from July 9 2025; people-jobs.com tenant not inspectable; prior CCO only.",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/chief-compliance-officer-at-axiology-4030578355"
+    },
+    {
+      "id": "amicorp",
+      "name": "Amicorp Malta Limited",
+      "aliases": [
+        "Amicorp",
+        "Amicorp Group"
+      ],
+      "country": "MT",
+      "careers_url": "https://amicorp.com/ami-news/careers/",
+      "category": "corporate_services",
+      "employer_reference": "https://amicorp.com/offices/malta/",
+      "decision": "qualified_complementary_region_only",
+      "reason": "Run 48818148356: 5 regional listing links, zero Malta AML observations. No complete global inventory, date or application verification. Historical local regulated CSP compliance hiring.",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/compliance-officer-at-amicorp-group-4375566692"
+    },
+    {
+      "id": "citco",
+      "name": "The Citco Group Limited",
+      "aliases": [
+        "Citco",
+        "Citco Group"
+      ],
+      "country": "ES",
+      "careers_url": "https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1",
+      "route": [
+        "oracle",
+        "fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com",
+        "CX_1"
+      ],
+      "hiring_reference": "https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/21251",
+      "category": "fund_services",
+      "decision": "hold_prior_oracle",
+      "reason": "Prior Oracle hold; Madrid senior AML/CoSec listing three weeks old, not a new employer or verified suitable."
+    }
+  ]
+}
