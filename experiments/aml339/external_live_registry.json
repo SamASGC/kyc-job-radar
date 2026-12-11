@@ -2208,6 +2208,28 @@
       "audit_artifact": 16475023509,
       "audit_manifest": "experiments/aml339/primary_wave19_bitstack_20261211.json",
       "review_note": "Independent public Ashby inventory 3/3 reconciled; both matched roles outside production geography, zero in-scope unverified details. Exceptional AML training evidence does not establish eligible employment or publication recency."
+    },
+    {
+      "id": "external-izola-bank",
+      "name": "Izola Bank plc",
+      "aliases": [
+        "Izola Bank",
+        "Izola Bank plc"
+      ],
+      "careers_url": "https://www.izolabank.com/mt-en/who-we-are/join-our-team",
+      "route": [
+        "site_jobs",
+        "www.izolabank.com",
+        "^/mt-en/jobs/details/[0-9]+/?$"
+      ],
+      "hiring_reference": "https://www.izolabank.com/mt-en/jobs/details/89307/",
+      "employer_reference": "https://www.izolabank.com/mt-en/who-we-are/join-our-team",
+      "job_pattern": "^/mt-en/jobs/details/[0-9]+/?$",
+      "driver": "generic",
+      "audit_run": 48691191599,
+      "audit_artifact": 16476890719,
+      "audit_manifest": "experiments/aml339/primary_wave20_izola_20261211.json",
+      "review_note": "Independent full audit: 9 distinct listing cards, including one open application; all 9 details evaluated, zero errors and zero unverified in-scope details. Not nine actual vacancies. CDD role contains local-bank/Maltese barriers; no suitable current vacancy asserted."
     }
   ]
 }
