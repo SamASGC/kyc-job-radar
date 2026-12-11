@@ -175,6 +175,7 @@ def audit_ashby(row):
 # Explicit direct employer boards reviewed in the December scale wave.
 # Exact same-origin inventory, not merely a subset of visible links.
 SCALE_DIRECT={
+    "external-rizzo-farrugia":("https://rizzofarrugia.com/about-us/work-with-us/",r"^/job-opportunities/[a-z0-9-]+/?$","job opportunities"),
     "external-betclic":("https://betclic-group.breezy.hr/",r"^/p/[a-f0-9]{14}-[a-z0-9-]+/?$","our openings"),
     "external-fair-play":("https://werkenbijfairplay.nl/",r"^/o/[a-z0-9-]+/?$","vacatures"),
     "external-market-pay":("https://careers.market-pay.com/jobs",r"^/(?:fr/)?jobs/[0-9]+-[a-z0-9-]+/?$","jobs"),
@@ -261,7 +262,7 @@ def audit_exact_direct(row):
         # This small explicitly reviewed board uses generic link labels and
         # some neutral titles hide AML duties. Audit all listed details, within
         # the existing hard 25-role bound; the evaluator still decides fit.
-        if sid in ("external-ganado","external-market-pay","external-fair-play"):return True
+        if sid in ("external-ganado","external-market-pay","external-fair-play","external-rizzo-farrugia"):return True
         return candidate(job) or candidate({"title":re.sub(r"[-_/]+"," ",k)})
     Board.listing=checked;audit.candidate=select
     try:result=audit_one(row,minutes=4)
