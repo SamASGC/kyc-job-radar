@@ -1,13 +1,13 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-11T00:57:43+00:00",
-  "sources_expected": 349,
-  "sources_complete": 290,
-  "roles_evaluated": 1131,
+  "checked_at_utc": "2026-12-11T20:16:28+00:00",
+  "sources_expected": 357,
+  "sources_complete": 231,
+  "roles_evaluated": 783,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
-    "promising_date_unconfirmed": 0
+    "promising_date_unconfirmed": 1
   },
   "sources": [
     {
@@ -15,8 +15,8 @@
       "name": "vinted",
       "status": "verified",
       "reason": null,
-      "listed": 111,
-      "relevant": 5
+      "listed": 106,
+      "relevant": 4
     },
     {
       "id": "verifo-lithuania",
@@ -47,7 +47,7 @@
       "name": "swedbank",
       "status": "verified",
       "reason": null,
-      "listed": 64,
+      "listed": 68,
       "relevant": 3
     },
     {
@@ -55,24 +55,24 @@
       "name": "luminor",
       "status": "verified",
       "reason": null,
-      "listed": 59,
+      "listed": 65,
       "relevant": 8
     },
     {
       "id": "n26",
       "name": "n26",
-      "status": "verified",
-      "reason": null,
-      "listed": 27,
-      "relevant": 7
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "wise",
       "name": "wise",
       "status": "verified",
       "reason": null,
-      "listed": 379,
-      "relevant": 98
+      "listed": 373,
+      "relevant": 97
     },
     {
       "id": "corpay",
@@ -93,18 +93,18 @@
     {
       "id": "transfergo",
       "name": "transfergo",
-      "status": "verified",
-      "reason": null,
-      "listed": 16,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bvnk",
       "name": "bvnk",
-      "status": "verified",
-      "reason": null,
-      "listed": 46,
-      "relevant": 8
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bnf-bank-malta",
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 527,
+      "listed": 528,
       "relevant": 56
     },
     {
@@ -143,7 +143,7 @@
       "name": "mollie",
       "status": "verified",
       "reason": null,
-      "listed": 46,
+      "listed": 49,
       "relevant": 7
     },
     {
@@ -159,8 +159,8 @@
       "name": "iq-eq",
       "status": "verified",
       "reason": null,
-      "listed": 104,
-      "relevant": 11
+      "listed": 102,
+      "relevant": 9
     },
     {
       "id": "aztec-group",
@@ -173,10 +173,10 @@
     {
       "id": "ebury",
       "name": "ebury",
-      "status": "verified",
-      "reason": null,
-      "listed": 180,
-      "relevant": 14
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "nexpay",
@@ -213,18 +213,18 @@
     {
       "id": "convera",
       "name": "convera",
-      "status": "verified",
-      "reason": null,
-      "listed": 55,
-      "relevant": 6
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "complyadvantage",
       "name": "complyadvantage",
-      "status": "verified",
-      "reason": null,
-      "listed": 22,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "hawk",
@@ -245,17 +245,17 @@
     {
       "id": "modulr",
       "name": "modulr",
-      "status": "verified",
-      "reason": null,
-      "listed": 23,
-      "relevant": 4
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "lemonway",
       "name": "lemonway",
       "status": "verified",
       "reason": null,
-      "listed": 11,
+      "listed": 10,
       "relevant": 1
     },
     {
@@ -271,8 +271,8 @@
       "name": "crossmint",
       "status": "verified",
       "reason": null,
-      "listed": 5,
-      "relevant": 1
+      "listed": 6,
+      "relevant": 2
     },
     {
       "id": "moonpay",
@@ -280,7 +280,7 @@
       "status": "verified",
       "reason": null,
       "listed": 22,
-      "relevant": 5
+      "relevant": 4
     },
     {
       "id": "genome",
@@ -301,10 +301,10 @@
     {
       "id": "bybit",
       "name": "bybit",
-      "status": "verified",
-      "reason": null,
-      "listed": 158,
-      "relevant": 18
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "zilch",
@@ -317,10 +317,10 @@
     {
       "id": "bondora",
       "name": "bondora",
-      "status": "verified",
-      "reason": null,
-      "listed": 0,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "brite",
@@ -365,18 +365,18 @@
     {
       "id": "gocardless",
       "name": "gocardless",
-      "status": "verified",
-      "reason": null,
-      "listed": 23,
-      "relevant": 3
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "inbank",
       "name": "inbank",
-      "status": "verified",
-      "reason": null,
-      "listed": 11,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "juni",
@@ -399,7 +399,7 @@
       "name": "lunar",
       "status": "verified",
       "reason": null,
-      "listed": 23,
+      "listed": 22,
       "relevant": 6
     },
     {
@@ -431,7 +431,7 @@
       "name": "mypos",
       "status": "verified",
       "reason": null,
-      "listed": 35,
+      "listed": 34,
       "relevant": 0
     },
     {
@@ -447,7 +447,7 @@
       "name": "paymentology",
       "status": "verified",
       "reason": null,
-      "listed": 6,
+      "listed": 7,
       "relevant": 0
     },
     {
@@ -464,7 +464,7 @@
       "status": "verified",
       "reason": null,
       "listed": 23,
-      "relevant": 7
+      "relevant": 5
     },
     {
       "id": "pliant",
@@ -487,7 +487,7 @@
       "name": "sardine",
       "status": "verified",
       "reason": null,
-      "listed": 32,
+      "listed": 33,
       "relevant": 1
     },
     {
@@ -495,16 +495,16 @@
       "name": "satispay",
       "status": "verified",
       "reason": null,
-      "listed": 80,
+      "listed": 81,
       "relevant": 10
     },
     {
       "id": "scalapay",
       "name": "scalapay",
-      "status": "verified",
-      "reason": null,
-      "listed": 9,
-      "relevant": 2
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "spendesk",
@@ -519,7 +519,7 @@
       "name": "sumsub",
       "status": "verified",
       "reason": null,
-      "listed": 32,
+      "listed": 33,
       "relevant": 3
     },
     {
@@ -527,31 +527,31 @@
       "name": "swan",
       "status": "verified",
       "reason": null,
-      "listed": 32,
-      "relevant": 10
+      "listed": 30,
+      "relevant": 9
     },
     {
       "id": "teya",
       "name": "teya",
       "status": "verified",
       "reason": null,
-      "listed": 108,
+      "listed": 107,
       "relevant": 3
     },
     {
       "id": "thunes",
       "name": "thunes",
-      "status": "verified",
-      "reason": null,
-      "listed": 41,
-      "relevant": 5
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "trustly",
       "name": "trustly",
       "status": "verified",
       "reason": null,
-      "listed": 44,
+      "listed": 45,
       "relevant": 3
     },
     {
@@ -575,7 +575,7 @@
       "name": "verto",
       "status": "verified",
       "reason": null,
-      "listed": 6,
+      "listed": 5,
       "relevant": 0
     },
     {
@@ -599,7 +599,7 @@
       "name": "zero-hash",
       "status": "verified",
       "reason": null,
-      "listed": 25,
+      "listed": 24,
       "relevant": 2
     },
     {
@@ -607,7 +607,7 @@
       "name": "esto",
       "status": "verified",
       "reason": null,
-      "listed": 9,
+      "listed": 10,
       "relevant": 1
     },
     {
@@ -615,8 +615,8 @@
       "name": "ipf-digital",
       "status": "verified",
       "reason": null,
-      "listed": 7,
-      "relevant": 3
+      "listed": 8,
+      "relevant": 4
     },
     {
       "id": "mintos",
@@ -639,8 +639,8 @@
       "name": "bigbank",
       "status": "verified",
       "reason": null,
-      "listed": 11,
-      "relevant": 2
+      "listed": 10,
+      "relevant": 1
     },
     {
       "id": "lightspark",
@@ -653,10 +653,10 @@
     {
       "id": "lhv-ee",
       "name": "lhv-ee",
-      "status": "verified",
-      "reason": null,
-      "listed": 1,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "walletto",
@@ -703,8 +703,8 @@
       "name": "ibanfirst",
       "status": "verified",
       "reason": null,
-      "listed": 13,
-      "relevant": 3
+      "listed": 14,
+      "relevant": 4
     },
     {
       "id": "finteqhub",
@@ -751,14 +751,14 @@
       "name": "qonto",
       "status": "verified",
       "reason": null,
-      "listed": 63,
-      "relevant": 9
+      "listed": 60,
+      "relevant": 8
     },
     {
       "id": "dojo",
       "name": "dojo",
       "status": "failed",
-      "reason": "partial_or_failed_listing",
+      "reason": "greenhouse_provider_cooldown",
       "listed": null,
       "relevant": null
     },
@@ -767,7 +767,7 @@
       "name": "xtb",
       "status": "verified",
       "reason": null,
-      "listed": 38,
+      "listed": 37,
       "relevant": 1
     },
     {
@@ -783,7 +783,7 @@
       "name": "lt-finci-inline-careers",
       "status": "verified",
       "reason": null,
-      "listed": 4,
+      "listed": 5,
       "relevant": 0
     },
     {
@@ -797,34 +797,34 @@
     {
       "id": "payoneer",
       "name": "payoneer",
-      "status": "verified",
-      "reason": null,
-      "listed": 95,
-      "relevant": 8
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "boku",
       "name": "boku",
-      "status": "verified",
-      "reason": null,
-      "listed": 13,
-      "relevant": 2
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "sumup",
       "name": "sumup",
-      "status": "verified",
-      "reason": null,
-      "listed": 344,
-      "relevant": 7
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "artea",
       "name": "artea",
       "status": "verified",
       "reason": null,
-      "listed": 76,
-      "relevant": 13
+      "listed": 80,
+      "relevant": 14
     },
     {
       "id": "mercuryo",
@@ -847,16 +847,16 @@
       "name": "aps-bank",
       "status": "verified",
       "reason": null,
-      "listed": 9,
-      "relevant": 3
+      "listed": 13,
+      "relevant": 5
     },
     {
       "id": "vivid-money",
       "name": "vivid-money",
       "status": "verified",
       "reason": null,
-      "listed": 18,
-      "relevant": 3
+      "listed": 19,
+      "relevant": 4
     },
     {
       "id": "upvest",
@@ -871,7 +871,7 @@
       "name": "trading212",
       "status": "verified",
       "reason": null,
-      "listed": 41,
+      "listed": 42,
       "relevant": 5
     },
     {
@@ -879,16 +879,16 @@
       "name": "seb",
       "status": "verified",
       "reason": null,
-      "listed": 140,
+      "listed": 139,
       "relevant": 14
     },
     {
       "id": "adyen",
       "name": "adyen",
-      "status": "verified",
-      "reason": null,
-      "listed": 234,
-      "relevant": 27
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "fimbank-malta",
@@ -911,7 +911,7 @@
       "name": "avega-luxembourg",
       "status": "verified",
       "reason": null,
-      "listed": 22,
+      "listed": 21,
       "relevant": 1
     },
     {
@@ -920,15 +920,15 @@
       "status": "verified",
       "reason": null,
       "listed": 51,
-      "relevant": 4
+      "relevant": 3
     },
     {
       "id": "etoroltd",
       "name": "etoroltd",
-      "status": "verified",
-      "reason": null,
-      "listed": 14,
-      "relevant": 3
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "remitly",
@@ -943,7 +943,7 @@
       "name": "avarda-bank",
       "status": "verified",
       "reason": null,
-      "listed": 23,
+      "listed": 21,
       "relevant": 5
     },
     {
@@ -957,26 +957,26 @@
     {
       "id": "raisin",
       "name": "raisin",
-      "status": "verified",
-      "reason": null,
-      "listed": 32,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "checkout-com",
       "name": "checkout-com",
       "status": "verified",
       "reason": null,
-      "listed": 158,
-      "relevant": 20
+      "listed": 161,
+      "relevant": 19
     },
     {
       "id": "ocorian",
       "name": "ocorian",
       "status": "verified",
       "reason": null,
-      "listed": 58,
-      "relevant": 5
+      "listed": 60,
+      "relevant": 6
     },
     {
       "id": "lt-paynt-direct-employer",
@@ -997,10 +997,10 @@
     {
       "id": "payhawk",
       "name": "payhawk",
-      "status": "verified",
-      "reason": null,
-      "listed": 77,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "dlocal",
@@ -1023,32 +1023,32 @@
       "name": "moss",
       "status": "verified",
       "reason": null,
-      "listed": 31,
-      "relevant": 1
+      "listed": 32,
+      "relevant": 2
     },
     {
       "id": "lhv-uk",
       "name": "lhv-uk",
-      "status": "verified",
-      "reason": null,
-      "listed": 9,
-      "relevant": 4
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "solarisbank",
       "name": "solarisbank",
-      "status": "verified",
-      "reason": null,
-      "listed": 14,
-      "relevant": 3
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "tide",
       "name": "tide",
-      "status": "verified",
-      "reason": null,
-      "listed": 90,
-      "relevant": 8
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "finoa",
@@ -1069,25 +1069,25 @@
     {
       "id": "lynxtech",
       "name": "lynxtech",
-      "status": "verified",
-      "reason": null,
-      "listed": 3,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "fireblocks",
       "name": "fireblocks",
-      "status": "verified",
-      "reason": null,
-      "listed": 36,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "chainalysis",
       "name": "chainalysis",
       "status": "verified",
       "reason": null,
-      "listed": 52,
+      "listed": 50,
       "relevant": 2
     },
     {
@@ -1095,7 +1095,7 @@
       "name": "flagright",
       "status": "verified",
       "reason": null,
-      "listed": 8,
+      "listed": 6,
       "relevant": 0
     },
     {
@@ -1109,18 +1109,18 @@
     {
       "id": "xapo-bank",
       "name": "xapo-bank",
-      "status": "verified",
-      "reason": null,
-      "listed": 2,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "emi-trumia-mt",
       "name": "emi-trumia-mt",
-      "status": "verified",
-      "reason": null,
-      "listed": 8,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "emi-zen-lt",
@@ -1167,7 +1167,7 @@
       "name": "reg50-mifinity-malta",
       "status": "verified",
       "reason": null,
-      "listed": 7,
+      "listed": 3,
       "relevant": 0
     },
     {
@@ -1405,10 +1405,10 @@
     {
       "id": "external-exante",
       "name": "external-exante",
-      "status": "verified",
-      "reason": null,
-      "listed": 18,
-      "relevant": 3
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-light-wonder",
@@ -1439,7 +1439,7 @@
       "name": "external-tipico",
       "status": "verified",
       "reason": null,
-      "listed": 191,
+      "listed": 189,
       "relevant": 1
     },
     {
@@ -1447,7 +1447,7 @@
       "name": "external-bet365",
       "status": "verified",
       "reason": null,
-      "listed": 68,
+      "listed": 69,
       "relevant": 4
     },
     {
@@ -1455,7 +1455,7 @@
       "name": "external-playtech",
       "status": "verified",
       "reason": null,
-      "listed": 94,
+      "listed": 95,
       "relevant": 2
     },
     {
@@ -1463,7 +1463,7 @@
       "name": "external-everymatrix",
       "status": "verified",
       "reason": null,
-      "listed": 35,
+      "listed": 37,
       "relevant": 0
     },
     {
@@ -1487,7 +1487,7 @@
       "name": "external-lcky",
       "status": "verified",
       "reason": null,
-      "listed": 7,
+      "listed": 6,
       "relevant": 3
     },
     {
@@ -1511,8 +1511,8 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 123,
-      "relevant": 20
+      "listed": 133,
+      "relevant": 21
     },
     {
       "id": "external-ssctech",
@@ -1535,7 +1535,7 @@
       "name": "external-entain",
       "status": "verified",
       "reason": null,
-      "listed": 257,
+      "listed": 253,
       "relevant": 6
     },
     {
@@ -1543,7 +1543,7 @@
       "name": "external-evolution",
       "status": "verified",
       "reason": null,
-      "listed": 282,
+      "listed": 281,
       "relevant": 5
     },
     {
@@ -1583,7 +1583,7 @@
       "name": "external-talan",
       "status": "verified",
       "reason": null,
-      "listed": 448,
+      "listed": 449,
       "relevant": 2
     },
     {
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1030,
+      "listed": 1039,
       "relevant": 37
     },
     {
@@ -1599,7 +1599,7 @@
       "name": "external-abound",
       "status": "verified",
       "reason": null,
-      "listed": 7,
+      "listed": 10,
       "relevant": 0
     },
     {
@@ -1623,15 +1623,15 @@
       "name": "external-met-group",
       "status": "verified",
       "reason": null,
-      "listed": 66,
-      "relevant": 4
+      "listed": 64,
+      "relevant": 3
     },
     {
       "id": "external-inetum",
       "name": "external-inetum",
       "status": "verified",
       "reason": null,
-      "listed": 1680,
+      "listed": 1688,
       "relevant": 16
     },
     {
@@ -1671,8 +1671,8 @@
       "name": "external-market-pay",
       "status": "verified",
       "reason": null,
-      "listed": 13,
-      "relevant": 13
+      "listed": 12,
+      "relevant": 12
     },
     {
       "id": "external-fair-play",
@@ -1687,7 +1687,7 @@
       "name": "external-betclic",
       "status": "verified",
       "reason": null,
-      "listed": 64,
+      "listed": 66,
       "relevant": 1
     },
     {
@@ -1703,7 +1703,71 @@
       "name": "external-source-ai",
       "status": "verified",
       "reason": null,
-      "listed": 68,
+      "listed": 65,
+      "relevant": 1
+    },
+    {
+      "id": "external-rizzo-farrugia",
+      "name": "external-rizzo-farrugia",
+      "status": "verified",
+      "reason": null,
+      "listed": 3,
+      "relevant": 3
+    },
+    {
+      "id": "external-sms-group",
+      "name": "external-sms-group",
+      "status": "verified",
+      "reason": null,
+      "listed": 6,
+      "relevant": 6
+    },
+    {
+      "id": "external-bitstack",
+      "name": "external-bitstack",
+      "status": "verified",
+      "reason": null,
+      "listed": 3,
+      "relevant": 2
+    },
+    {
+      "id": "external-izola-bank",
+      "name": "external-izola-bank",
+      "status": "verified",
+      "reason": null,
+      "listed": 9,
+      "relevant": 9
+    },
+    {
+      "id": "external-finco-trust",
+      "name": "external-finco-trust",
+      "status": "verified",
+      "reason": null,
+      "listed": 4,
+      "relevant": 4
+    },
+    {
+      "id": "external-shine",
+      "name": "external-shine",
+      "status": "verified",
+      "reason": null,
+      "listed": 28,
+      "relevant": 0
+    },
+    {
+      "id": "external-novicap",
+      "name": "external-novicap",
+      "status": "verified",
+      "reason": null,
+      "listed": 6,
+      "relevant": 5
+    },
+    {
+      "id": "external-onelife",
+      "name": "external-onelife",
+      "status": "verified",
+      "reason": null,
+      "listed": 1,
       "relevant": 1
     },
     {
@@ -1711,7 +1775,7 @@
       "name": "allica-bank",
       "status": "verified",
       "reason": null,
-      "listed": 30,
+      "listed": 31,
       "relevant": 2
     },
     {
@@ -1725,26 +1789,26 @@
     {
       "id": "b2c2",
       "name": "b2c2",
-      "status": "verified",
-      "reason": null,
-      "listed": 3,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bitgo",
       "name": "bitgo",
-      "status": "verified",
-      "reason": null,
-      "listed": 53,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bitpanda",
       "name": "bitpanda",
-      "status": "verified",
-      "reason": null,
-      "listed": 23,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bitvavo",
@@ -1765,25 +1829,25 @@
     {
       "id": "capitalontap",
       "name": "capitalontap",
-      "status": "verified",
-      "reason": null,
-      "listed": 36,
-      "relevant": 5
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "coinflow",
       "name": "coinflow",
       "status": "verified",
       "reason": null,
-      "listed": 17,
-      "relevant": 4
+      "listed": 16,
+      "relevant": 3
     },
     {
       "id": "coinspaid",
       "name": "coinspaid",
       "status": "verified",
       "reason": null,
-      "listed": 28,
+      "listed": 27,
       "relevant": 0
     },
     {
@@ -1791,16 +1855,16 @@
       "name": "creem",
       "status": "verified",
       "reason": null,
-      "listed": 2,
+      "listed": 1,
       "relevant": 0
     },
     {
       "id": "falconx",
       "name": "falconx",
-      "status": "verified",
-      "reason": null,
-      "listed": 19,
-      "relevant": 4
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "finvari",
@@ -1821,10 +1885,10 @@
     {
       "id": "fourthline",
       "name": "fourthline",
-      "status": "verified",
-      "reason": null,
-      "listed": 3,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "gnosis",
@@ -1861,10 +1925,10 @@
     {
       "id": "luno",
       "name": "luno",
-      "status": "verified",
-      "reason": null,
-      "listed": 9,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "marqeta-inc",
@@ -1893,18 +1957,18 @@
     {
       "id": "moniepoint",
       "name": "moniepoint",
-      "status": "verified",
-      "reason": null,
-      "listed": 72,
-      "relevant": 7
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "monzo",
       "name": "monzo",
-      "status": "verified",
-      "reason": null,
-      "listed": 69,
-      "relevant": 7
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "notabene",
@@ -1935,7 +1999,7 @@
       "name": "primer",
       "status": "verified",
       "reason": null,
-      "listed": 14,
+      "listed": 13,
       "relevant": 0
     },
     {
@@ -1973,10 +2037,10 @@
     {
       "id": "strike",
       "name": "strike",
-      "status": "verified",
-      "reason": null,
-      "listed": 4,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "taptapsend",
@@ -1989,18 +2053,18 @@
     {
       "id": "taxbit",
       "name": "taxbit",
-      "status": "verified",
-      "reason": null,
-      "listed": 3,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "telcoin",
       "name": "telcoin",
-      "status": "verified",
-      "reason": null,
-      "listed": 3,
-      "relevant": 2
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "transak",
@@ -2015,40 +2079,40 @@
       "name": "trm-labs",
       "status": "verified",
       "reason": null,
-      "listed": 111,
+      "listed": 112,
       "relevant": 3
     },
     {
       "id": "verifone",
       "name": "verifone",
-      "status": "verified",
-      "reason": null,
-      "listed": 31,
-      "relevant": 4
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "wetravel",
       "name": "wetravel",
       "status": "verified",
       "reason": null,
-      "listed": 18,
+      "listed": 17,
       "relevant": 2
     },
     {
       "id": "whitetech",
       "name": "whitetech",
-      "status": "verified",
-      "reason": null,
-      "listed": 5,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "xendit",
       "name": "xendit",
-      "status": "verified",
-      "reason": null,
-      "listed": 18,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "tsys-global-payments",
@@ -2077,18 +2141,18 @@
     {
       "id": "consensys",
       "name": "consensys",
-      "status": "verified",
-      "reason": null,
-      "listed": 10,
-      "relevant": 2
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "crypto-com",
       "name": "crypto-com",
       "status": "verified",
       "reason": null,
-      "listed": 101,
-      "relevant": 14
+      "listed": 99,
+      "relevant": 13
     },
     {
       "id": "deutsche-bank",
@@ -2119,7 +2183,7 @@
       "name": "pennylane",
       "status": "verified",
       "reason": null,
-      "listed": 203,
+      "listed": 206,
       "relevant": 1
     },
     {
@@ -2133,10 +2197,10 @@
     {
       "id": "riskified",
       "name": "riskified",
-      "status": "verified",
-      "reason": null,
-      "listed": 46,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "aavelabs",
@@ -2173,10 +2237,10 @@
     {
       "id": "blockchain-com",
       "name": "blockchain-com",
-      "status": "verified",
-      "reason": null,
-      "listed": 43,
-      "relevant": 8
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "brown-brothers-harriman",
@@ -2191,7 +2255,7 @@
       "name": "bunch",
       "status": "verified",
       "reason": null,
-      "listed": 30,
+      "listed": 28,
       "relevant": 1
     },
     {
@@ -2205,26 +2269,26 @@
     {
       "id": "carta",
       "name": "carta",
-      "status": "verified",
-      "reason": null,
-      "listed": 67,
-      "relevant": 6
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "coinbase",
       "name": "coinbase",
-      "status": "verified",
-      "reason": null,
-      "listed": 251,
-      "relevant": 31
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "infront",
       "name": "infront",
-      "status": "verified",
-      "reason": null,
-      "listed": 16,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "forvis-mazars",
@@ -2237,10 +2301,10 @@
     {
       "id": "alpaca",
       "name": "alpaca",
-      "status": "verified",
-      "reason": null,
-      "listed": 69,
-      "relevant": 2
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "amadeus-fincrime",
@@ -2279,7 +2343,7 @@
       "name": "eneba",
       "status": "verified",
       "reason": null,
-      "listed": 26,
+      "listed": 25,
       "relevant": 1
     },
     {
@@ -2317,18 +2381,18 @@
     {
       "id": "flowtraders",
       "name": "flowtraders",
-      "status": "verified",
-      "reason": null,
-      "listed": 41,
-      "relevant": 2
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "forter",
       "name": "forter",
-      "status": "verified",
-      "reason": null,
-      "listed": 18,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "gam",
@@ -2357,10 +2421,10 @@
     {
       "id": "imc",
       "name": "imc",
-      "status": "verified",
-      "reason": null,
-      "listed": 131,
-      "relevant": 6
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "ing",
@@ -2381,18 +2445,18 @@
     {
       "id": "jumio",
       "name": "jumio",
-      "status": "verified",
-      "reason": null,
-      "listed": 16,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "justmarkets",
       "name": "justmarkets",
-      "status": "verified",
-      "reason": null,
-      "listed": 133,
-      "relevant": 4
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "kraken",
@@ -2453,10 +2517,10 @@
     {
       "id": "okx",
       "name": "okx",
-      "status": "verified",
-      "reason": null,
-      "listed": 405,
-      "relevant": 46
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "paddle",
@@ -2464,7 +2528,7 @@
       "status": "verified",
       "reason": null,
       "listed": 12,
-      "relevant": 1
+      "relevant": 0
     },
     {
       "id": "persona",
@@ -2479,7 +2543,7 @@
       "name": "paytm",
       "status": "verified",
       "reason": null,
-      "listed": 189,
+      "listed": 190,
       "relevant": 14
     },
     {
@@ -2493,17 +2557,17 @@
     {
       "id": "sonata-one",
       "name": "sonata-one",
-      "status": "verified",
-      "reason": null,
-      "listed": 5,
-      "relevant": 3
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "ramp",
       "name": "ramp",
       "status": "verified",
       "reason": null,
-      "listed": 185,
+      "listed": 184,
       "relevant": 8
     },
     {
@@ -2517,10 +2581,10 @@
     {
       "id": "stripe",
       "name": "stripe",
-      "status": "verified",
-      "reason": null,
-      "listed": 725,
-      "relevant": 27
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "swissquote",
@@ -2533,34 +2597,34 @@
     {
       "id": "wolt",
       "name": "wolt",
-      "status": "verified",
-      "reason": null,
-      "listed": 208,
-      "relevant": 4
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "quantexa",
       "name": "quantexa",
       "status": "verified",
       "reason": null,
-      "listed": 57,
+      "listed": 58,
       "relevant": 3
     },
     {
       "id": "securitize",
       "name": "securitize",
-      "status": "verified",
-      "reason": null,
-      "listed": 10,
-      "relevant": 2
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "shifttechnology",
       "name": "shifttechnology",
-      "status": "verified",
-      "reason": null,
-      "listed": 15,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "sift",
@@ -2575,7 +2639,7 @@
       "name": "socure",
       "status": "verified",
       "reason": null,
-      "listed": 78,
+      "listed": 73,
       "relevant": 0
     },
     {
@@ -2591,7 +2655,7 @@
       "name": "taktile",
       "status": "verified",
       "reason": null,
-      "listed": 45,
+      "listed": 44,
       "relevant": 0
     },
     {
@@ -2637,10 +2701,10 @@
     {
       "id": "robinhood",
       "name": "robinhood",
-      "status": "verified",
-      "reason": null,
-      "listed": 188,
-      "relevant": 16
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "pwc-experienced",
@@ -2661,10 +2725,10 @@
     {
       "id": "capco",
       "name": "capco",
-      "status": "verified",
-      "reason": null,
-      "listed": 705,
-      "relevant": 39
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "loyens-loeff",
@@ -2679,23 +2743,23 @@
       "name": "dinotech",
       "status": "verified",
       "reason": null,
-      "listed": 2,
-      "relevant": 0
+      "listed": 3,
+      "relevant": 1
     },
     {
       "id": "betsson",
       "name": "betsson",
-      "status": "verified",
-      "reason": null,
-      "listed": 70,
-      "relevant": 3
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "leovegasgroup",
       "name": "leovegasgroup",
       "status": "verified",
       "reason": null,
-      "listed": 45,
+      "listed": 46,
       "relevant": 3
     },
     {
@@ -2735,7 +2799,7 @@
       "name": "b2spin",
       "status": "verified",
       "reason": null,
-      "listed": 18,
+      "listed": 17,
       "relevant": 4
     },
     {
@@ -2757,10 +2821,10 @@
     {
       "id": "rushstreetinteractive",
       "name": "rushstreetinteractive",
-      "status": "verified",
-      "reason": null,
-      "listed": 20,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "binance",
@@ -2781,10 +2845,10 @@
     {
       "id": "primexbt",
       "name": "primexbt",
-      "status": "verified",
-      "reason": null,
-      "listed": 23,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_provider_cooldown",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "booming-games",
@@ -2799,50 +2863,15 @@
       "name": "nubank",
       "status": "verified",
       "reason": null,
-      "listed": 97,
+      "listed": 98,
       "relevant": 6
     }
   ],
   "jobs": [
     {
-      "role_key": "5f0f6b7cb796e71731b2e1e9",
-      "employer_id": "alter-domus",
-      "title": "AML/KYC Officer - Investor Services Officer",
-      "url": "https://careers.alterdomus.com/en/job/luxembourg/aml-kyc-officer-investor-services-officer/38735/47578533120",
-      "location": "Luxembourg",
-      "lane": "promising_date_unconfirmed",
-      "original_date": "2026-12-07",
-      "confirmed_job_duties": [
-        "Adverse media",
-        "CDD/EDD/KYB",
-        "PEP",
-        "Sanctions screening",
-        "SoF",
-        "SoW"
-      ],
-      "geography": "target",
-      "first_seen": "2026-12-07T22:15:58+00:00",
-      "new_in_scan": false
-    },
-    {
-      "role_key": "d5af26dfde2c16a26f97f6cf",
-      "employer_id": "alter-domus",
-      "title": "AML/KYC Ongoing Due Diligence Officer",
-      "url": "https://careers.alterdomus.com/en/job/vilnius/aml-kyc-ongoing-due-diligence-officer/38735/47578526336",
-      "location": "Vilnius, Lithuania",
-      "lane": "promising_date_unconfirmed",
-      "original_date": "2026-12-07",
-      "confirmed_job_duties": [
-        "CDD/EDD/KYB"
-      ],
-      "geography": "target",
-      "first_seen": "2026-12-09T16:38:37+00:00",
-      "new_in_scan": false
-    },
-    {
-      "role_key": "02b707830ed19c0ee02f59a4",
+      "role_key": "50461feae57f728d65181791",
       "employer_id": "aps-bank",
-      "title": "APS.106.26 - Account Activity Analyst\n \n \n \n Birkirkara\n \n \n \n \n\n \n \n \n \n Dec. 24, 2026\n \n \n \n \n\n\n\n \n \n \n Transaction Monitoring\n \n \n \n \n Full-time\n \n | \n Hybrid\n \n \n \n \n \n \n\n \n \n \n \n Dec. 24, 2026",
+      "title": "APS.106.26 - Account Activity Analyst\n \n \n \n Birkirkara\n \n \n \n \n\n \n \n \n \n Dec. 31, 2026\n \n \n \n \n\n\n\n \n \n \n Transaction Monitoring\n \n \n \n \n Full-time\n \n | \n Hybrid\n \n \n \n \n \n \n\n \n \n \n \n Dec. 31, 2026",
       "url": "https://apsbank.hire.trakstar.com/jobs/fk0z4zz",
       "location": "Birkirkara, Malta",
       "lane": "promising_date_unconfirmed",
@@ -2854,8 +2883,27 @@
         "SoW"
       ],
       "geography": "target",
-      "first_seen": "2026-12-10T15:18:10+00:00",
+      "first_seen": "2026-12-11T20:16:28+00:00",
       "new_in_scan": false
+    },
+    {
+      "role_key": "747244d834e85c0414248231",
+      "employer_id": "aps-bank",
+      "title": "APS.107.26 - Senior Account Activity Analyst\n \n \n \n Birkirkara\n \n \n \n \n\n \n \n \n \n Dec. 31, 2026\n \n \n \n \n\n\n\n \n \n \n Transaction Monitoring\n \n \n \n \n Full-time\n \n | \n Hybrid\n \n \n \n \n \n \n\n \n \n \n \n Dec. 31, 2026",
+      "url": "https://apsbank.hire.trakstar.com/jobs/fk0z4z7",
+      "location": "Birkirkara, Malta",
+      "lane": "promising_date_unconfirmed",
+      "original_date": null,
+      "confirmed_job_duties": [
+        "CDD/EDD/KYB",
+        "SAR/STR",
+        "SoF",
+        "SoW",
+        "TM"
+      ],
+      "geography": "target",
+      "first_seen": "2026-12-11T20:16:28+00:00",
+      "new_in_scan": true
     },
     {
       "role_key": "1d72a92836c459efcfd222d5",
@@ -2944,7 +2992,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-11T00:49:09.682767+00:00",
+    "created_at": "2026-12-11T20:07:53.145646+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3068,5 +3116,180 @@
       "vontobel": "vontobel.wd3.myworkdayjobs.com",
       "western-union": "westernunion.wd5.myworkdayjobs.com"
     }
+  },
+  "provider_deferred_core": {
+    "n26": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_provider_cooldown",
+      "until": "2026-12-12T00:49:37.583208+00:00",
+      "plan_created_at": "2026-12-11T20:07:53.229468+00:00",
+      "checked_at_utc": "2026-12-11T20:08:30.709390+00:00"
+    },
+    "transfergo": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_provider_cooldown",
+      "until": "2026-12-12T00:49:37.583208+00:00",
+      "plan_created_at": "2026-12-11T20:07:53.229468+00:00",
+      "checked_at_utc": "2026-12-11T20:08:53.021376+00:00"
+    },
+    "bvnk": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_provider_cooldown",
+      "until": "2026-12-12T00:49:37.583208+00:00",
+      "plan_created_at": "2026-12-11T20:07:53.229468+00:00",
+      "checked_at_utc": "2026-12-11T20:08:57.156807+00:00"
+    }
+  },
+  "greenhouse_schedule": {
+    "allowed_sources": [],
+    "created_at": "2026-12-11T20:07:53.229468+00:00",
+    "deferred_sources": {
+      "adyen": "greenhouse_provider_cooldown",
+      "alpaca": "greenhouse_provider_cooldown",
+      "b2c2": "greenhouse_provider_cooldown",
+      "betsson": "greenhouse_provider_cooldown",
+      "bitgo": "greenhouse_provider_cooldown",
+      "bitpanda": "greenhouse_provider_cooldown",
+      "blockchain-com": "greenhouse_provider_cooldown",
+      "boku": "greenhouse_provider_cooldown",
+      "bondora": "greenhouse_provider_cooldown",
+      "bvnk": "greenhouse_provider_cooldown",
+      "bybit": "greenhouse_provider_cooldown",
+      "capco": "greenhouse_provider_cooldown",
+      "capitalontap": "greenhouse_provider_cooldown",
+      "carta": "greenhouse_provider_cooldown",
+      "coinbase": "greenhouse_provider_cooldown",
+      "complyadvantage": "greenhouse_provider_cooldown",
+      "consensys": "greenhouse_provider_cooldown",
+      "convera": "greenhouse_provider_cooldown",
+      "dojo": "greenhouse_provider_cooldown",
+      "ebury": "greenhouse_provider_cooldown",
+      "emi-trumia-mt": "greenhouse_provider_cooldown",
+      "etoroltd": "greenhouse_provider_cooldown",
+      "external-exante": "greenhouse_provider_cooldown",
+      "falconx": "greenhouse_provider_cooldown",
+      "fireblocks": "greenhouse_provider_cooldown",
+      "flowtraders": "greenhouse_provider_cooldown",
+      "forter": "greenhouse_provider_cooldown",
+      "fourthline": "greenhouse_provider_cooldown",
+      "gocardless": "greenhouse_provider_cooldown",
+      "imc": "greenhouse_provider_cooldown",
+      "inbank": "greenhouse_provider_cooldown",
+      "infront": "greenhouse_provider_cooldown",
+      "jumio": "greenhouse_provider_cooldown",
+      "justmarkets": "greenhouse_provider_cooldown",
+      "lhv-ee": "greenhouse_provider_cooldown",
+      "lhv-uk": "greenhouse_provider_cooldown",
+      "luno": "greenhouse_provider_cooldown",
+      "lynxtech": "greenhouse_provider_cooldown",
+      "modulr": "greenhouse_provider_cooldown",
+      "moniepoint": "greenhouse_provider_cooldown",
+      "monzo": "greenhouse_provider_cooldown",
+      "n26": "greenhouse_provider_cooldown",
+      "okx": "greenhouse_provider_cooldown",
+      "payhawk": "greenhouse_provider_cooldown",
+      "payoneer": "greenhouse_provider_cooldown",
+      "primexbt": "greenhouse_provider_cooldown",
+      "raisin": "greenhouse_provider_cooldown",
+      "riskified": "greenhouse_provider_cooldown",
+      "robinhood": "greenhouse_provider_cooldown",
+      "rushstreetinteractive": "greenhouse_provider_cooldown",
+      "scalapay": "greenhouse_provider_cooldown",
+      "securitize": "greenhouse_provider_cooldown",
+      "shifttechnology": "greenhouse_provider_cooldown",
+      "solarisbank": "greenhouse_provider_cooldown",
+      "sonata-one": "greenhouse_provider_cooldown",
+      "strike": "greenhouse_provider_cooldown",
+      "stripe": "greenhouse_provider_cooldown",
+      "sumup": "greenhouse_provider_cooldown",
+      "taxbit": "greenhouse_provider_cooldown",
+      "telcoin": "greenhouse_provider_cooldown",
+      "thunes": "greenhouse_provider_cooldown",
+      "tide": "greenhouse_provider_cooldown",
+      "transfergo": "greenhouse_provider_cooldown",
+      "verifone": "greenhouse_provider_cooldown",
+      "whitetech": "greenhouse_provider_cooldown",
+      "wolt": "greenhouse_provider_cooldown",
+      "xapo-bank": "greenhouse_provider_cooldown",
+      "xendit": "greenhouse_provider_cooldown"
+    },
+    "max_employers_per_window": 1,
+    "minimum_request_spacing_seconds": 2,
+    "provider_pause_until": "2026-12-12T00:49:37.583208+00:00",
+    "schema": "aml339_greenhouse_plan_v1",
+    "source_hosts": {
+      "adyen": "boards-api.greenhouse.io",
+      "alpaca": "boards-api.greenhouse.io",
+      "b2c2": "boards-api.greenhouse.io",
+      "betsson": "boards-api.greenhouse.io",
+      "bitgo": "boards-api.greenhouse.io",
+      "bitpanda": "boards-api.greenhouse.io",
+      "blockchain-com": "boards-api.greenhouse.io",
+      "boku": "boards-api.greenhouse.io",
+      "bondora": "boards-api.greenhouse.io",
+      "bvnk": "boards-api.greenhouse.io",
+      "bybit": "boards-api.greenhouse.io",
+      "capco": "boards-api.greenhouse.io",
+      "capitalontap": "boards-api.greenhouse.io",
+      "carta": "boards-api.greenhouse.io",
+      "coinbase": "boards-api.greenhouse.io",
+      "complyadvantage": "boards-api.greenhouse.io",
+      "consensys": "boards-api.greenhouse.io",
+      "convera": "boards-api.greenhouse.io",
+      "dojo": "boards-api.greenhouse.io",
+      "ebury": "boards-api.greenhouse.io",
+      "emi-trumia-mt": "boards-api.greenhouse.io",
+      "etoroltd": "boards-api.greenhouse.io",
+      "external-exante": "boards-api.greenhouse.io",
+      "falconx": "boards-api.greenhouse.io",
+      "fireblocks": "boards-api.greenhouse.io",
+      "flowtraders": "boards-api.greenhouse.io",
+      "forter": "boards-api.greenhouse.io",
+      "fourthline": "boards-api.greenhouse.io",
+      "gocardless": "boards-api.greenhouse.io",
+      "imc": "boards-api.greenhouse.io",
+      "inbank": "boards-api.greenhouse.io",
+      "infront": "boards-api.greenhouse.io",
+      "jumio": "boards-api.greenhouse.io",
+      "justmarkets": "boards-api.greenhouse.io",
+      "lhv-ee": "boards-api.greenhouse.io",
+      "lhv-uk": "boards-api.greenhouse.io",
+      "luno": "boards-api.greenhouse.io",
+      "lynxtech": "boards-api.greenhouse.io",
+      "modulr": "boards-api.greenhouse.io",
+      "moniepoint": "boards-api.greenhouse.io",
+      "monzo": "boards-api.greenhouse.io",
+      "n26": "boards-api.greenhouse.io",
+      "okx": "boards-api.greenhouse.io",
+      "payhawk": "boards-api.greenhouse.io",
+      "payoneer": "boards-api.greenhouse.io",
+      "primexbt": "boards-api.greenhouse.io",
+      "raisin": "boards-api.greenhouse.io",
+      "riskified": "boards-api.greenhouse.io",
+      "robinhood": "boards-api.greenhouse.io",
+      "rushstreetinteractive": "boards-api.greenhouse.io",
+      "scalapay": "boards-api.greenhouse.io",
+      "securitize": "boards-api.greenhouse.io",
+      "shifttechnology": "boards-api.greenhouse.io",
+      "solarisbank": "boards-api.greenhouse.io",
+      "sonata-one": "boards-api.greenhouse.io",
+      "strike": "boards-api.greenhouse.io",
+      "stripe": "boards-api.greenhouse.io",
+      "sumup": "boards-api.greenhouse.io",
+      "taxbit": "boards-api.greenhouse.io",
+      "telcoin": "boards-api.greenhouse.io",
+      "thunes": "boards-api.greenhouse.io",
+      "tide": "boards-api.greenhouse.io",
+      "transfergo": "boards-api.greenhouse.io",
+      "verifone": "boards-api.greenhouse.io",
+      "whitetech": "boards-api.greenhouse.io",
+      "wolt": "boards-api.greenhouse.io",
+      "xapo-bank": "boards-api.greenhouse.io",
+      "xendit": "boards-api.greenhouse.io"
+    },
+    "window_minutes": 60
   }
 }
