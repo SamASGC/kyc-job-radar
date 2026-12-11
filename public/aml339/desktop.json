@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-10T23:22:20+00:00",
+  "checked_at_utc": "2026-12-11T00:31:34+00:00",
   "sources_expected": 346,
-  "sources_complete": 287,
-  "roles_evaluated": 1117,
+  "sources_complete": 289,
+  "roles_evaluated": 1129,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -125,10 +125,10 @@
     {
       "id": "payabl",
       "name": "payabl",
-      "status": "failed",
-      "reason": "payabl_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 22,
+      "relevant": 2
     },
     {
       "id": "airwallex",
@@ -215,7 +215,7 @@
       "name": "convera",
       "status": "verified",
       "reason": null,
-      "listed": 54,
+      "listed": 55,
       "relevant": 6
     },
     {
@@ -447,7 +447,7 @@
       "name": "paymentology",
       "status": "verified",
       "reason": null,
-      "listed": 7,
+      "listed": 6,
       "relevant": 0
     },
     {
@@ -879,7 +879,7 @@
       "name": "seb",
       "status": "verified",
       "reason": null,
-      "listed": 150,
+      "listed": 140,
       "relevant": 14
     },
     {
@@ -1669,10 +1669,10 @@
     {
       "id": "external-market-pay",
       "name": "external-market-pay",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 12,
+      "relevant": 12
     },
     {
       "id": "external-fair-play",
@@ -1751,8 +1751,8 @@
       "name": "coinflow",
       "status": "verified",
       "reason": null,
-      "listed": 19,
-      "relevant": 5
+      "listed": 17,
+      "relevant": 4
     },
     {
       "id": "coinspaid",
@@ -1991,7 +1991,7 @@
       "name": "trm-labs",
       "status": "verified",
       "reason": null,
-      "listed": 110,
+      "listed": 111,
       "relevant": 3
     },
     {
@@ -2191,7 +2191,7 @@
       "name": "coinbase",
       "status": "verified",
       "reason": null,
-      "listed": 252,
+      "listed": 251,
       "relevant": 31
     },
     {
@@ -2495,8 +2495,8 @@
       "name": "stripe",
       "status": "verified",
       "reason": null,
-      "listed": 727,
-      "relevant": 27
+      "listed": 725,
+      "relevant": 26
     },
     {
       "id": "swissquote",
@@ -2615,7 +2615,7 @@
       "name": "robinhood",
       "status": "verified",
       "reason": null,
-      "listed": 187,
+      "listed": 188,
       "relevant": 16
     },
     {
@@ -2920,7 +2920,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T23:14:20.926360+00:00",
+    "created_at": "2026-12-11T00:23:28.694806+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",

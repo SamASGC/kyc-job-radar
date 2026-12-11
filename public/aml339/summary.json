@@ -1,13 +1,13 @@
 {
-  "checked_at_utc": "2026-12-10T23:22:20+00:00",
-  "sources_complete": 287,
-  "source_count": 287,
+  "checked_at_utc": "2026-12-11T00:31:34+00:00",
+  "sources_complete": 289,
+  "source_count": 289,
   "sources_expected": 346,
   "catalog_live_expected": 137,
   "catalog_live_verified": 105,
   "external50_research_leads": 50,
   "external50_live_expected": 62,
-  "external50_live_verified": 39,
+  "external50_live_verified": 40,
   "growth50_expected": 50,
   "growth50_verified": 49,
   "reg100_research_leads": 100,
@@ -27,19 +27,18 @@
     "emi-paydo-mt"
   ],
   "external_regulated_sources_verified": 5,
-  "core_sources_complete": 16,
+  "core_sources_complete": 17,
   "core_sources_expected": 18,
   "strict_core_sources_complete": 16,
   "strict_core_sources_expected": 16,
   "missing_or_failed_core": {
-    "corpay": "workday_scheduled_deferred",
-    "payabl": "payabl_scheduled_deferred"
+    "corpay": "workday_scheduled_deferred"
   },
   "workday_schedule": {
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-10T23:14:20.926360+00:00",
+    "created_at": "2026-12-11T00:23:28.694806+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -164,7 +163,7 @@
       "western-union": "westernunion.wd5.myworkdayjobs.com"
     }
   },
-  "expanded_sources_complete": 271,
+  "expanded_sources_complete": 272,
   "missing_or_failed_expansion": {
     "aztec-group": "workday_scheduled_deferred",
     "remitly": "workday_scheduled_deferred",
@@ -190,7 +189,6 @@
     "external-us-bank": "workday_scheduled_deferred",
     "external-betway": "workday_scheduled_deferred",
     "external-ssctech": "workday_scheduled_deferred",
-    "external-market-pay": "partial_or_failed_listing",
     "flywire": "workday_scheduled_deferred",
     "planet": "workday_scheduled_deferred",
     "tsys-global-payments": "workday_scheduled_deferred",
@@ -224,19 +222,19 @@
     "loyens-loeff": "workday_scheduled_deferred",
     "fdj-united": "workday_scheduled_deferred"
   },
-  "roles_evaluated": 1117,
+  "roles_evaluated": 1129,
   "current_qualifying": 8,
   "quality_diagnostics": {
     "schema": "aml339_quality_diagnostics_v1",
-    "evaluated_rows": 1117,
+    "evaluated_rows": 1129,
     "qualified_rows_by_lane": {
       "promising_date_unconfirmed": 8
     },
     "rejected_rows_by_reason": {
-      "explicit_barrier": 904,
-      "no_incremental_aml_content": 45,
+      "explicit_barrier": 913,
+      "no_incremental_aml_content": 47,
       "target_functions_not_in_job_duties": 41,
-      "not_eligible_for_either_lane": 14,
+      "not_eligible_for_either_lane": 15,
       "unconfirmed_or_outside_geography": 105
     },
     "fresh_untrusted_date_review_rows": 0,
@@ -251,7 +249,7 @@
     "promising_date_unconfirmed": 0
   },
   "novelty_guard_enabled": true,
-  "listing_ids_added_to_tracking_index_not_new_publications": 0,
+  "listing_ids_added_to_tracking_index_not_new_publications": 3,
   "sources_previously_baselined": 346,
   "limitations": [
     "Source discovery does not imply all 50 regulated companies have viable official job boards",
