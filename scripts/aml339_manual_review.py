@@ -31,6 +31,7 @@ SOURCE_URLS={
     "Baker Tilly Malta":"https://www.bakertilly.mt/careers/vacancies/",
     "Hub88":"https://hub88.io/careers/",
     "DiPocket":"https://dipocket.org/careers",
+    "Amicorp":"https://amicorp.com/ami-news/careers/",
     "FCM Bank":"https://www.fcmbank.com.mt/Vacancies/",
     "Zastrpay":"https://zastrpay.com/en/jobs/",
 }
@@ -66,9 +67,11 @@ def employer_key(value):
     if key in ("dipocket","dipocketuab","dipocketgroup","rain"):return "rain"
     if key in ("fcmbank","fcmbanklimited","externalfcmbank"):return "fcmbank"
     if key in ("zastrpay","c2dpaymentsolutionsltd","c2dpaymentsolutionslimited","externalzastrpay"):return "zastrpay"
+    if key in ("amicorp","amicorpmaltalimited","amicorpgroup","externalamicorp"):return "amicorp"
     return key
 
 LISTING_ONLY_PATTERNS={
+    "Amicorp":("amicorp.com",r"/(?:ami-news/)?careers/[a-z0-9-]+-jd[0-9]+/?"),
     "FCM Bank":("www.fcmbank.com.mt",r"/file/[0-9]+/?"),
     "Zastrpay":("zastrpay.com",r"/en/jobs/[a-z0-9]+(?:-[a-z0-9]+)+/?"),
 }
