@@ -1,0 +1,39 @@
+name: AML339 wave44 regulatory lead deduplication
+on:
+  push:
+    branches: [aml339/wave44-regulatory-leads-20261211]
+    paths: [.github/workflows/aml339_wave44_preflight.yml]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate regulatory identities against existing catalog without HTTP
+        run: |
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py
+          python3 - <<'PY'
+          import json,datetime as dt
+          from pathlib import Path
+          from scripts.aml339_research_preflight import build,assess,ROOT
+          p=Path("docs/aml339/research_ledger_wave44_20261211.json")
+          d=json.loads(p.read_text())
+          index,stats=build(ROOT)
+          print("WAVE44_STATS",json.dumps(stats))
+          now=dt.datetime.now(dt.timezone.utc)
+          pauses=json.loads(Path("data/aml339_http_cooldowns.json").read_text())["hosts"]
+          rows=[]
+          for r in d["reviews"]:
+              x=assess(r,index,pauses,now)
+              matches=[m for m in x["matches"] if m["origin"]!=str(p)]
+              status="existing_or_prior_review" if matches else "new_exact_identity_no_board_proof"
+              result={"id":r["id"],"status":status,"matches":matches,"licences":len(r["licences"])}
+              rows.append(result)
+              print("WAVE44_ID",json.dumps(result,ensure_ascii=False))
+          assert len(rows)==4 and sum(x["licences"] for x in rows)==5
+          print("WAVE44_NETWORK_REQUESTS 0")
+          PY

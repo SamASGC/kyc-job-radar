@@ -1,0 +1,134 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Official Lithuanian authorisations: three entities in the last 30 days and one older expansion lead. No admission or hiring assumption. Exact dedup results recorded below.",
+  "publication": {
+    "commit": "b756cd30a22e13131281d95fb7016e7e4072f7a1",
+    "run": 48865503258,
+    "checked_at": "2026-12-11T20:16:28+00:00",
+    "configured": 357,
+    "verified": 231,
+    "greenhouse_deferred": 68,
+    "workday_deferred": 57,
+    "payabl_deferred": 1,
+    "failed": 0
+  },
+  "reviews": [
+    {
+      "id": "reg-lt-miqa",
+      "name": "UAB Miqa",
+      "aliases": [
+        "Miqa"
+      ],
+      "country": "LT",
+      "company_number": "307628263",
+      "website": "https://www.miqa.lt",
+      "licences": [
+        {
+          "type": "PI",
+          "number": "63",
+          "date": "2026-12-03",
+          "url": "https://www.lb.lt/en/licences-1/view_license?id=2753"
+        },
+        {
+          "type": "CASP",
+          "number": "5",
+          "date": "2026-12-03",
+          "url": "https://www.lb.lt/en/licences-1/view_license?id=2754"
+        }
+      ],
+      "decision": "hold_careers_inventory",
+      "priority": "high_research",
+      "reason": "Two national authorisations, same company and decision 2026/03-138. Website linked by supervisor but not accessible in web research; no actual hiring established.",
+      "preflight": {
+        "id": "reg-lt-miqa",
+        "status": "new_exact_identity_no_board_proof",
+        "matches": [],
+        "licences": 2
+      },
+      "lei": "6488HYN2NH345I38G641"
+    },
+    {
+      "id": "reg-lt-zerosum",
+      "name": "UAB ZeroSum Asset Management",
+      "aliases": [
+        "ZeroSum Asset Management"
+      ],
+      "country": "LT",
+      "website": "https://zsam.lt/",
+      "licences": [
+        {
+          "type": "AIFM",
+          "number": "12",
+          "date": "2026-11-24",
+          "url": "https://www.lb.lt/en/licences-1/view_license?id=2752"
+        }
+      ],
+      "decision": "hold_careers_inventory",
+      "priority": "medium_research",
+      "reason": "New licence for an existing manager with older permission dated 2018-07-09; not a new company.",
+      "preflight": {
+        "id": "reg-lt-zerosum",
+        "status": "new_exact_identity_no_board_proof",
+        "matches": [],
+        "licences": 1
+      },
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/risk-officer-at-zerosum-asset-management-4408179252"
+    },
+    {
+      "id": "reg-lt-era-asset-management",
+      "name": "UAB ERA Asset Management",
+      "aliases": [
+        "ERA Asset Management"
+      ],
+      "country": "LT",
+      "licences": [
+        {
+          "type": "AIFM",
+          "number": "13",
+          "date": "2026-11-24",
+          "url": "https://www.lb.lt/en/licences-1/view_license?id=2751"
+        }
+      ],
+      "decision": "hold_corporate_and_careers_identity",
+      "priority": "medium_research",
+      "reason": "National manager licence confirmed. No corporate careers site or suitable hiring established.",
+      "preflight": {
+        "id": "reg-lt-era-asset-management",
+        "status": "new_exact_identity_no_board_proof",
+        "matches": [],
+        "licences": 1
+      }
+    },
+    {
+      "id": "reg-lt-savy",
+      "name": "UAB Bendras finansavimas",
+      "aliases": [
+        "Bendras finansavimas",
+        "SAVY",
+        "GoSavy"
+      ],
+      "country": "LT",
+      "company_number": "303259527",
+      "website": "https://gosavy.com/en/",
+      "licences": [
+        {
+          "type": "restricted_EMI",
+          "number": "12",
+          "date": "2026-10-27",
+          "url": "https://www.lb.lt/en/licences-1?page=1"
+        }
+      ],
+      "decision": "hold_careers_inventory",
+      "priority": "medium_research",
+      "reason": "Existing lending platform; national restricted EMI licence, not full EEA passport. Outside 30-day window, retained as historical lead. Official site confirms ongoing compliance function and client checks; no vacancies established.",
+      "preflight": {
+        "id": "reg-lt-savy",
+        "status": "new_exact_identity_no_board_proof",
+        "matches": [],
+        "licences": 1
+      }
+    }
+  ],
+  "preflight_run": 48870842735
+}
