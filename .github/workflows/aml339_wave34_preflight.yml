@@ -1,0 +1,38 @@
+name: AML339 wave34 employer preflight
+on:
+  push:
+    branches: [aml339/wave34-independent-batch-20261211]
+    paths: [.github/workflows/aml339_wave34_preflight.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Deduplicate and confirm current configured coverage
+        run: |
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py
+          python3 - <<'PY'
+          import json, datetime as dt
+          from pathlib import Path
+          from scripts.aml339_research_preflight import ROOT,build,assess
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          path=ROOT/"docs/aml339/research_ledger_wave34_20261211.json"
+          rows=json.loads(path.read_text())["reviews"]
+          i,stats=build(ROOT)
+          pauses=json.loads((ROOT/"data/aml339_http_cooldowns.json").read_text())["hosts"]
+          print("WAVE34_BASE",json.dumps(stats))
+          for row in rows:
+              r=assess(row,i,pauses,dt.datetime.now(dt.timezone.utc))
+              matches=[m for m in r["matches"] if m["origin"]!=str(path.relative_to(ROOT))]
+              print("WAVE34_REVIEW",json.dumps({"id":row["id"],"status":r["status"],"prior":matches}))
+          PY
+      - name: Confirm latest production status without employer requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=5" --jq '.workflow_runs[] | {id,status,conclusion,head_sha,created_at}'
