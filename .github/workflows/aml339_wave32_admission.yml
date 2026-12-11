@@ -1,0 +1,44 @@
+name: AML339 wave32 archived admission
+on:
+  push:
+    branches: [aml339/wave32-independent-malta-20261211]
+    paths: [.github/workflows/aml339_wave32_admission.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with:
+          name: wave32-malta-evidence-finco
+          run-id: 48805695379
+          github-token: ${{ github.token }}
+          path: archived
+      - name: Validate exact receipt, role eligibility and complete offline regressions
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 - <<'PY'
+          import json,sys
+          from pathlib import Path
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          from alert_history import verify_input_coverage
+          from two_lane_alert_preview import triage
+          p=next(Path("archived").rglob("external-finco-trust.json"))
+          d=json.loads(p.read_text())
+          assert d["verified"] is True
+          s=verify_input_coverage([p],["external-finco-trust"],require_complete=True)["external-finco-trust"]
+          assert s["total_listed"]==s["relevant_leads"]==len(s["audited"])==len(s["listing_role_keys"])==4
+          assert s["unverified_in_scope"]==s["listing_untrackable_count"]==0 and s["errors"]==[]
+          qualified=[]
+          for j in s["audited"]:
+              item,reason=triage("external-finco-trust",j)
+              print("FINCO_ROLE",json.dumps({"title":j.get("title"),"location":j.get("location"),"reason":reason,"lane":item["lane"] if item else None}))
+              if item:qualified.append(item)
+          assert not qualified,"Unexpected current qualifying role; review independently"
+          print("WAVE32_ADMISSION",json.dumps({"configured":len(CORE+OPTIONAL),"verified_listings":4,"qualified_roles":len(qualified),"network_requests":0}))
+          PY
