@@ -43,18 +43,27 @@ def describe_csv(raw):
     dialect = csv.Sniffer().sniff(text[:16384], delimiters=",;\t")
     rows = csv.reader(io.StringIO(text, newline=""), dialect, strict=True)
     header = next(rows)
-    if len(header) < 2 or any(not h.strip() for h in header) or len(set(header)) != len(header):
+    raw_width = len(header)
+    # Accept only one strictly trailing, entirely empty export-padding field.
+    # Never discard a populated or unnamed interior column.
+    trailing_padding = raw_width >= 3 and header[-1] == ""
+    columns = header[:-1] if trailing_padding else header
+    if len(columns) < 2 or any(not h.strip() for h in columns) or len(set(columns)) != len(columns):
         raise ValueError("Invalid or ambiguous header")
     count = 0
     for row in rows:
         if not row or all(not x.strip() for x in row):
             continue
-        if len(row) != len(header):
+        if len(row) != raw_width:
             raise ValueError("Nonrectangular CSV")
+        if trailing_padding and row[-1] != "":
+            raise ValueError("Unnamed trailing field contains data")
         count += 1
     if not count:
         raise ValueError("Empty inventory")
-    return {"columns": header, "rows": count, "delimiter": dialect.delimiter, "status": "shape_validated_not_semantic_inventory"}
+    return {"columns": columns, "rows": count, "delimiter": dialect.delimiter,
+            "raw_width": raw_width, "empty_trailing_padding_removed": trailing_padding,
+            "status": "shape_validated_not_semantic_inventory"}
 
 def probe(key, url, limit):
     if not allowed(url):
@@ -78,7 +87,7 @@ def probe(key, url, limit):
                 # Preserve transfer evidence even when parsing fails. No row contents logged.
                 if isinstance(exc, ValueError) and str(exc) in (
                     "HTML returned instead of CSV", "Invalid or ambiguous header",
-                    "Nonrectangular CSV", "Empty inventory"
+                    "Nonrectangular CSV", "Empty inventory", "Unnamed trailing field contains data"
                 ):
                     result["shape_error"] = str(exc)
                 try:
