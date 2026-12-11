@@ -134,7 +134,7 @@ def render_html(roles, history, report, manifest=None, manual_review=None):
                        f"{esc(status)}. No representan ausencia de vacantes.</p>")
     gh=(manifest or {}).get("greenhouse_schedule") or {}
     if gh.get("deferred_sources"):
-        coverage_note+=f"<p><strong>Greenhouse: {len(gh[\'deferred_sources\'])} fuentes aplazadas por presupuesto o pausa.</strong> No equivale a vacantes cerradas.</p>"
+        coverage_note+=f"<p><strong>Greenhouse: {len(gh['deferred_sources'])} fuentes aplazadas por presupuesto o pausa.</strong> No equivale a vacantes cerradas.</p>"
     quality=report.get("quality_diagnostics") or {}
     quality_note=""
     if quality.get("schema")=="aml339_quality_diagnostics_v1":
