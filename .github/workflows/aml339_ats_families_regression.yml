@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/aml339/live_external_generic.py'
       - 'experiments/aml339/test_reusable_ats_families.py'
+      - 'experiments/aml339/test_personio_inventory.py'
+      - 'docs/aml339/research_ledger_wave38_20261211.json'
       - 'docs/aml339/research_ledger_wave37_20261211.json'
       - '.github/workflows/aml339_ats_families_regression.yml'
   workflow_dispatch:
@@ -29,11 +31,11 @@ jobs:
               assert sum(f.file_size for f in z.infolist())<800000
               z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
           PY
-          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,live_external50_wave02.py,live_external50_next.py,live_external_generic.py,external_live_registry.py,external_live_registry.json,live_catalog_registry.py,hourly_http_guard.py,test_reusable_ats_families.py} "$RUNNER_TEMP/aml339/"
+          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,live_external50_wave02.py,live_external50_next.py,live_external_generic.py,external_live_registry.py,external_live_registry.json,live_catalog_registry.py,hourly_http_guard.py,test_reusable_ats_families.py,test_personio_inventory.py} "$RUNNER_TEMP/aml339/"
           cd "$RUNNER_TEMP/aml339"
           python3 repair_sources_20261121.py
           python3 quality_audit.py --self-test
-          python3 -m unittest -v test_reusable_ats_families
+          python3 -m unittest -v test_reusable_ats_families test_personio_inventory
       - name: Production environment regression
         env:
           AML339_WORKDAY_PLAN_REQUIRED: "1"
