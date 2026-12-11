@@ -53,4 +53,29 @@ class PersonioTests(unittest.TestCase):
         with patch.object(g,"read_page",side_effect=["User-agent: *\nAllow: /",FEED,PAGE]),patch.object(g,"audit_one",side_effect=verify):
             self.assertTrue(g.audit_personio(ROW)[1])
         self.assertIs(g.audit.candidate,previous)
+
+class PersonioLocalizationTests(unittest.TestCase):
+    def test_localized_description_preserves_identity_and_date(self):
+        value="Revisar documentación de clientes y realizar comprobaciones KYC. "*5
+        raw="<workzag-jobs><position><id>123</id><name>Operations Specialist</name><jobDescriptions><jobDescription><name>Tus tareas</name><value><![CDATA[<p>"+value+"</p>]]></value></jobDescription></jobDescriptions></position></workzag-jobs>"
+        desc=g.personio_xml_descriptions(raw)
+        jobs=[{"url":BASE+"job/123?language=en","title":"Operations Specialist","description":"","date":None}]
+        out=g.personio_localize_jobs(jobs,{"123":"Operations Specialist"},desc,HOST,"es","external-novicap")[0]
+        self.assertIn("Tus tareas",out["description"])
+        self.assertEqual(out["url"],BASE+"job/123?language=es")
+        self.assertIsNone(out["date"])
+    def test_general_interest_is_not_a_vacancy(self):
+        jobs=[{"url":BASE+"job/2516722?language=en","title":"Talent Pool","description":""}]
+        self.assertTrue(g.personio_localize_jobs(jobs,{"2516722":"Talent Pool"},{"2516722":""},HOST,"es","external-novicap")[0]["_general_interest_only"])
+        with self.assertRaises(ValueError):
+            g.personio_localize_jobs(jobs,{"2516722":"Talent Pool"},{"2516722":"New actual duties"},HOST,"es","external-novicap")
+    def test_same_requisition_application_only(self):
+        from types import SimpleNamespace
+        job={"title":"Operations Specialist","_page":{"final_url":BASE+"job/123?language=es"},"_parser":SimpleNamespace(h1=["Operations Specialist"],links=[{"url":BASE+"job/999/apply?language=es"},{"url":BASE+"job/123/apply?language=es"}])}
+        g.personio_confirm_detail(job,HOST,"123","Operations Specialist")
+        self.assertEqual(job["apply_url"],BASE+"job/123/apply?language=es")
+        with self.assertRaises(ValueError):g.personio_confirm_detail(job,HOST,"999","Operations Specialist")
+        job["_parser"].links=[{"url":BASE+"job/999/apply?language=es"}]
+        with self.assertRaises(ValueError):g.personio_confirm_detail(job,HOST,"123","Operations Specialist")
+
 if __name__=="__main__":unittest.main()
