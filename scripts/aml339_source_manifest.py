@@ -13,7 +13,12 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "aml339"))
+# The production workflow invokes this file by path, not as a module.
+# Direct execution sets sys.path[0] to scripts/, so add the repository root
+# for validate_greenhouse_plan's absolute scripts.* import.
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "experiments" / "aml339"))
 from alert_history import verify_input_coverage
 from batch50_sources import BATCH50
 from growth_wave50_sources import WAVE50_B

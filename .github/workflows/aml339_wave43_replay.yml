@@ -1,0 +1,50 @@
+name: AML339 wave43 production CLI regression and archived core replay
+on:
+  push:
+    branches: [aml339/wave43-publication-20261211]
+    paths: [.github/workflows/aml339_wave43_replay.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run production regression including exact direct CLI invocation
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Download original core receipts and provider plan from failed run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p evidence/core evidence/extra evidence/plan
+          gh run download 48854823492 --pattern 'aml339-main18-source-*' --dir evidence/core
+          gh run download 48854823492 --name aml339-http-cooldown-prior --dir evidence/plan
+          echo "ARCHIVED_CORE_FILES $(find evidence/core -name 'source_*.json' | wc -l)"
+      - name: Replay exact production manifest command with archived core evidence only
+        run: |
+          unset PYTHONPATH
+          python3 scripts/aml339_source_manifest.py --core-dir evidence/core --expansion-dir evidence/extra --paths-out evidence/paths.txt --ids-out evidence/ids.txt --manifest-out evidence/coverage.json --workday-plan evidence/plan/workday_plan.json --prior-pauses evidence/plan/prior.json --greenhouse-plan evidence/plan/greenhouse_plan.json --payabl-scheduled-deferred
+          python3 - <<'PY'
+          import json
+          from scripts.aml339_source_manifest import core_manifest_valid
+          m=json.load(open("evidence/coverage.json"))
+          assert core_manifest_valid(m)
+          assert not set(m["provider_deferred_core"]) & set(m["verified_source_ids"])
+          print("ARCHIVED_CORE_MANIFEST_OK",json.dumps({k:m.get(k) for k in ("core_expected","core_verified","strict_core_verified","missing_or_failed_core","provider_deferred_core","total_verified")}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave43-core-replay
+          path: |
+            evidence/coverage.json
+            evidence/ids.txt
+          if-no-files-found: warn

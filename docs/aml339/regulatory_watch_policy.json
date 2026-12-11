@@ -1,0 +1,71 @@
+{
+  "schema": "aml339_regulatory_watch_policy_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Early discovery of regulated employer candidates, independent of production vacancy scanning.",
+  "cadence": "daily independent research task; verify actual publication/update dates, not search index dates",
+  "target_home_countries": [
+    "LT",
+    "EE",
+    "MT",
+    "ES",
+    "LU"
+  ],
+  "primary_sources": [
+    {
+      "authority": "EBA",
+      "scope": "PSD2 payment and electronic money institutions",
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/data/registers/payment-institutions-register",
+      "notes": "Central register; download and cross-check with national competent authority."
+    },
+    {
+      "authority": "Bank of Lithuania",
+      "url": "https://www.lb.lt/en/licences-1",
+      "scope": "National financial market licences"
+    },
+    {
+      "authority": "Finantsinspektsioon",
+      "url": "https://www.fi.ee/en/supervised-entities",
+      "scope": "National supervised entities"
+    },
+    {
+      "authority": "MFSA",
+      "url": "https://fsr.mfsa.mt/",
+      "scope": "National licences"
+    },
+    {
+      "authority": "Banco de España",
+      "url": "https://www.bde.es/wbe/es/punto-informacion/contenidos/registros/registros-entidades/",
+      "scope": "National entity registers"
+    },
+    {
+      "authority": "CSSF",
+      "url": "https://www.cssf.lu/en/payment-institutions-electronic-money-institutions-aisp/",
+      "scope": "National supervised PI/EMI; extend to regulated fund managers"
+    },
+    {
+      "authority": "ESMA",
+      "url": "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica",
+      "scope": "MiCA CASPs; verify current public dataset format"
+    },
+    {
+      "authority": "EBA",
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/data/registers-and-other-list-institutions/credit-institutions-register",
+      "scope": "Credit institutions"
+    },
+    {
+      "authority": "CNMV",
+      "url": "https://www.cnmv.es/",
+      "scope": "Spanish securities, fund managers and CASPs"
+    }
+  ],
+  "rules": [
+    "Baseline current inventory and review last 30 days on first pass; do not treat entire inventory as newly authorised.",
+    "Compare stable legal identifiers, jurisdiction, exact authorisation dates, status and entity/group aliases. Distinguish passporting, agents, branch registration, changes of name, licence application and withdrawals.",
+    "Verify authorisation in national authority before asserting new licence; do not infer hiring from authorisation.",
+    "Report meaningful changes, official links and direct role evidence; show coverage gaps, no false no-change claim.",
+    "Prioritise operational AML/KYC/KYB, screening, SoF/SoW, TM/SAR; apply existing geography and level filters.",
+    "Deduplicate against original, active, complementary and research records. Never automatically enrol or send an application.",
+    "Respect access policy and HTTP cooldowns. No production registry/history changes from research. No separate GitHub scheduled job added in this wave."
+  ],
+  "implementation_status": "Independent daily research automation created in chat; repository policy only, no validated daily snapshot/diff pipeline or production integration claimed."
+}
