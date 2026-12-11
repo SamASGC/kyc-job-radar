@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from scripts.aml339_source_manifest import CORE, EXPANSION, REGULATED, REGULATOR50, REG100_LIVE, EXTERNAL50_LIVE, CATALOG_LIVE, OPTIONAL, STRICT_CORE, QUARANTINABLE_CORE
+from scripts.aml339_source_manifest import CORE, EXPANSION, REGULATED, REGULATOR50, REG100_LIVE, EXTERNAL50_LIVE, CATALOG_LIVE, OPTIONAL, STRICT_CORE, QUARANTINABLE_CORE, validate_core_deferrals
 from scripts.aml339_site import FEED_FILES, ROOT as PUBLIC_URL
 
 
@@ -78,14 +78,16 @@ def evaluate(summary: dict, candidates: dict, *, now: dt.datetime | None=None) -
     # Keep readiness consistent with the production manifest: only explicitly
     # quarantinable sources may be missing, and all mandatory sources must pass.
     # A missing optional core source is never counted as verified.
-    valid_quarantine=isinstance(quarantined,dict) and (
-        set(quarantined)<=set(QUARANTINABLE_CORE)
-        and core==len(CORE)-len(quarantined)
-        and all(isinstance(reason,str) and reason for reason in quarantined.values())
-    )
+    try:
+        required=validate_core_deferrals(quarantined,summary.get("provider_deferred_core",{}))
+        valid_quarantine=(core==len(CORE)-len(quarantined)
+                          and all(isinstance(reason,str) and reason for reason in quarantined.values()))
+    except (ValueError,TypeError,KeyError):
+        required=len(STRICT_CORE)
+        valid_quarantine=False
     complete_core=(summary.get("core_sources_expected")==len(CORE)
                    and summary.get("strict_core_sources_expected")==len(STRICT_CORE)
-                   and summary.get("strict_core_sources_complete")==len(STRICT_CORE)
+                   and summary.get("strict_core_sources_complete")==required
                    and valid_quarantine)
     recent=0<=age<=36
     has_new_source_metadata=(
@@ -117,7 +119,7 @@ def evaluate(summary: dict, candidates: dict, *, now: dt.datetime | None=None) -
         "original_core_expected":len(CORE),
         "quarantined_core_source_ids":sorted(quarantined) if isinstance(quarantined,dict) else [],
         "degraded_core_but_safe":bool(quarantined) if isinstance(quarantined,dict) else False,
-        "mandatory_core_verified":len(STRICT_CORE) if complete_core else 0,
+        "mandatory_core_verified":required if complete_core else 0,
         "original_core_verified":core,
         "novelty_history_guard_confirmed":history_guard,
         "100_extra_regulated_company_leads_imported":100,
