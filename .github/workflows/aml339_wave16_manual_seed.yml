@@ -1,0 +1,34 @@
+name: AML339 wave16 archived manual publication regression
+on:
+  push:
+    branches: [aml339/wave16-manual-publication-20261211]
+    paths: [.github/workflows/aml339_wave16_manual_seed.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Validate manual data and regression
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
+          python3 - <<'PY'
+          import json, datetime as dt
+          from pathlib import Path
+          from scripts import aml339_manual_review as m
+          doc=json.loads(Path("data/aml339_manual_review.json").read_text())
+          receipt=json.loads(Path("docs/aml339/wave16_manual_seed_receipt.json").read_text())
+          assert set(doc["source_status"])==set(m.SOURCE_URLS)
+          for source in receipt["sources"]:
+              status=doc["source_status"][source["employer"]]
+              assert status["attempted_at"]==source["attempted_at"]
+              assert status["leads"]==len(source["entries"])
+              assert {e["id"] for e in doc["entries"] if e["employer"]==source["employer"]}==set(source["entries"])
+          stamp=dt.datetime.now(dt.timezone.utc)
+          result=m.select(doc,now=stamp)
+          assert len(result["source_status"])==15
+          assert all(not e["application_verified"] and e["original_date"] is None for e in result["entries"])
+          print("MANUAL_SEED_VALIDATED",len(result["source_status"]),len(result["entries"]))
+          PY

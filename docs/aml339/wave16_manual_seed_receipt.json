@@ -1,0 +1,51 @@
+{
+  "schema": "aml339_manual_seed_receipt_v1",
+  "purpose": "Populate the four missing source statuses from successful archived isolated qualification logs. No new observations, no date refresh, no application verification.",
+  "sources": [
+    {
+      "employer": "Zerafa",
+      "run": 48657864793,
+      "job": 149550455494,
+      "attempted_at": "2026-12-10T22:01:42.395848+00:00",
+      "scoped_roles": 1,
+      "entries": [
+        "zerafa-clientservicesexecutive"
+      ],
+      "note": "Location reduced to Malta, as in merged parser; original timestamp preserved."
+    },
+    {
+      "employer": "GVZH",
+      "run": 48657864793,
+      "job": 149550455494,
+      "attempted_at": "2026-12-10T22:01:44.090009+00:00",
+      "scoped_roles": 1,
+      "entries": [
+        "gvzh-complianceadministratormalta"
+      ],
+      "note": "Original observed timestamp preserved."
+    },
+    {
+      "employer": "Baker Tilly Malta",
+      "run": 48666097568,
+      "job": 149579524993,
+      "attempted_at": "2026-12-10T22:48:33.150215+00:00",
+      "scoped_roles": 2,
+      "entries": [
+        "bakertilly-malta-customer-due-diligence-cdd-associate",
+        "bakertilly-malta-customer-due-diligence-cdd-executive"
+      ],
+      "note": "Original observed timestamp preserved."
+    },
+    {
+      "employer": "Hub88",
+      "run": 48668638632,
+      "job": 149588416375,
+      "attempted_at": "2026-12-10T23:03:48.893693+00:00",
+      "scoped_roles": 1,
+      "entries": [
+        "hub88-legal-assistant"
+      ],
+      "note": "Original observed timestamp preserved."
+    }
+  ]
+}
