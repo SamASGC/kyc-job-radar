@@ -572,6 +572,62 @@ def personio_reconcile(jobs,expected,host):
             j["title"]=expected[k]
     return jobs
 
+
+def personio_xml_descriptions(raw):
+    """Use only the documented requisition-specific HTML description blocks."""
+    from xml.etree import ElementTree as ET
+    from amlradar.model import plain
+    titles=personio_xml_inventory(raw)
+    root=ET.fromstring(raw);out={}
+    for p in root:
+        key=(p.findtext("id") or "").strip()
+        blocks=[]
+        for block in p.findall("./jobDescriptions/jobDescription"):
+            heading=(block.findtext("name") or "").strip()
+            value=plain(block.findtext("value") or "")
+            if value:blocks.append((heading+"\n"+value).strip())
+        out[key]="\n".join(blocks)
+    if set(out)!=set(titles):raise ValueError("Description identity mismatch")
+    return out
+
+def personio_localize_jobs(jobs,expected,descriptions,host,language,sid):
+    from amlradar.model import plain
+    jobs=personio_reconcile(jobs,expected,host)
+    for j in jobs:
+        key=personio_key(j["url"],host)
+        title=str(j.get("title","")).strip()
+        if title.casefold()!=expected[key].casefold():
+            raise ValueError("Personio language title mismatch")
+        if sid=="external-novicap" and key=="2516722" and title.casefold()=="talent pool":
+            # Official general expression of interest, not a requisition for
+            # defined work. Keep its inventory identity and never alert on it.
+            if descriptions[key].strip() or plain(j.get("description")):
+                raise ValueError("Reviewed talent-pool content changed")
+            j["_general_interest_only"]=True
+            continue
+        if len(plain(j.get("description")))<120 and len(plain(descriptions[key]))>=120:
+            j["description"]=descriptions[key]
+            j["url"]="https://"+host+"/job/"+key+"?language="+language
+        # The existing listing has no date evidence; no XML createdAt import.
+    return jobs
+
+def personio_confirm_detail(j,host,key,expected_title):
+    from amlradar.model import clean
+    page=j.get("_page",{});p=j.get("_parser")
+    if personio_key(page.get("final_url"),host)!=key or p is None:
+        raise ValueError("Personio detail identity mismatch")
+    norm=lambda x:clean(x).casefold()
+    if {norm(x) for x in p.h1 if norm(x)}!={norm(expected_title)} or norm(j.get("title"))!=norm(expected_title):
+        raise ValueError("Personio detail title mismatch")
+    links=set()
+    for l in p.links:
+        u=urlsplit(str(l.get("url","")))
+        if (u.scheme=="https" and u.netloc==host and u.path=="/job/"+key+"/apply"
+                and not u.fragment and (not u.query or re.fullmatch(r"language=(?:en|es|de|fr)",u.query))):
+            links.add(l["url"])
+    if len(links)!=1:raise ValueError("Unique same-job application link not established")
+    j["apply_url"]=next(iter(links))
+
 def audit_personio(row):
     from urllib.robotparser import RobotFileParser
     approved=PERSONIO_REVIEWED.get(row["id"])
@@ -585,20 +641,30 @@ def audit_personio(row):
     rp=RobotFileParser();rp.parse(robots.splitlines());ua="AML339-source-audit/1.0"
     if not all(rp.can_fetch(ua,u) for u in (base,page,feed,base+"xml",base+"xml?language=en")) or rp.crawl_delay(ua) or rp.request_rate(ua):
         raise PermissionError("Personio robots policy requires separate review")
-    expected=personio_xml_inventory(read_page(feed))
+    raw=read_page(feed)
+    expected=personio_xml_inventory(raw)
+    descriptions=personio_xml_descriptions(raw)
     if personio_html_keys(read_page(page),host)!=set(expected):
         raise ValueError("Personio HTML and XML inventories differ")
     if any(not rp.can_fetch(ua,base+"job/"+k) or not rp.can_fetch(ua,base+"job/"+k+"?apply") for k in expected):
         raise PermissionError("Personio job/application access disallowed")
     original=Board.listing;previous=audit.candidate
+    original_read=Board.read_post
     def checked(board):
-        return personio_reconcile(original(board),expected,host)
-    Board.listing=checked
-    # Small boards can contain operational AML duties under generic titles.
-    # Inspect all in-scope details through the unchanged evaluator.
-    audit.candidate=(lambda j:True) if len(expected)<=25 else candidate
+        return personio_localize_jobs(original(board),expected,descriptions,host,language,row["id"])
+    def checked_read(board,j):
+        key=personio_key(j.get("url"),host)
+        if key not in expected or not rp.can_fetch(ua,j["url"]):
+            raise PermissionError("Personio detail access disallowed")
+        result=original_read(board,j)
+        personio_confirm_detail(j,host,key,expected[key])
+        if not rp.can_fetch(ua,j["apply_url"]):
+            raise PermissionError("Personio application access disallowed")
+        return result
+    Board.listing=checked;Board.read_post=checked_read
+    audit.candidate=lambda j:not j.get("_general_interest_only") and (len(expected)<=25 or candidate(j))
     try:result=audit_one(row,minutes=4)
-    finally:Board.listing=original;audit.candidate=previous
+    finally:Board.listing=original;Board.read_post=original_read;audit.candidate=previous
     ok=positive_inventory(result,expected)
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
