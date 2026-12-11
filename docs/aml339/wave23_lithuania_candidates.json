@@ -68,7 +68,7 @@
       "hiring_evidence": {
         "status": "official_career_page_and_external_hiring_reference",
         "external_hiring_reference": "https://lt.linkedin.com/jobs/view/kyc-aml-specialist-at-blue-emi-4392622123",
-        "details": "CDD, monitoring, sanctions screening evidence; verify ownership, date, languages and job-specific application."
+        "details": "CDD, monitoring, sanctions screening evidence; verify ownership, date, languages and job-specific application. Official careers page explicitly reports no open roles in observed snapshot."
       }
     },
     {
@@ -242,14 +242,27 @@
       "id": "dipocket",
       "name": "DiPocket UAB",
       "aliases": [
-        "DiPocket"
+        "DiPocket",
+        "DiPocket Group"
       ],
       "country": "LT",
       "licence_type": "EMI",
       "licence_number": "75",
       "licence_date": "2020-11-10",
       "regulator_reference": "https://www.lb.lt/en/licences-1?ff=1&type=47",
-      "status": "research_only"
+      "status": "research_only",
+      "careers_url": "https://dipocket.org/careers",
+      "hiring_evidence": {
+        "status": "official_board_links_to_external_application",
+        "listed_roles_observed": 6,
+        "role": "Transaction Monitoring Analyst",
+        "details": "Official board links to LinkedIn; ownership by Rain disclosed. Historical AML Analyst listing closed, Junior EDD Specialist not verified open. Check group overlap and application date/eligibility before admission.",
+        "references": [
+          "https://dipocket.org/careers",
+          "https://lt.linkedin.com/jobs/view/anti-money-laundering-analyst-at-dipocket-group-4484971182",
+          "https://lt.linkedin.com/jobs/view/junior-edd-specialist-at-dipocket-group-4488821724"
+        ]
+      }
     },
     {
       "id": "curve",
