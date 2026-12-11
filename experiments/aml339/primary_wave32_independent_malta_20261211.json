@@ -1,0 +1,41 @@
+{
+  "schema": "aml339_primary_wave32_review_v1",
+  "reviewed_on": "2026-12-11",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-fexserv-funds",
+      "name": "Fexserv Fund Services Limited",
+      "aliases": [
+        "Fexserv",
+        "Fexserv Fund Services Ltd"
+      ],
+      "careers_url": "https://www.fexservfunds.com/careers/",
+      "route": [
+        "site_jobs",
+        "www.fexservfunds.com",
+        "^/jobs/[a-z0-9]+(?:-[a-z0-9]+)*/?$"
+      ],
+      "decision": "audit",
+      "reason": "Four official cards dated 9 March 2026; no fresh role asserted. Audit all details, including investor services AML checks. No application submissions.",
+      "hiring_reference": "https://www.fexservfunds.com/jobs/corporate-and-compliance-executive/"
+    },
+    {
+      "id": "external-finco-trust",
+      "name": "Finco Trust Services Limited",
+      "aliases": [
+        "Finco Trust",
+        "Finco Treasury Management Limited"
+      ],
+      "careers_url": "https://fincotrust.com/careers/",
+      "route": [
+        "site_jobs",
+        "fincotrust.com",
+        "^/careers/[a-z0-9]+(?:-[a-z0-9]+)*/?$"
+      ],
+      "decision": "audit",
+      "reason": "Official list today four linked roles closing December 31. Compliance Officer requires 5 years, degree and MFSA PQ; not eligible. No opening date inferred from closing deadline.",
+      "hiring_reference": "https://fincotrust.com/careers/compliance-officer/"
+    }
+  ]
+}
