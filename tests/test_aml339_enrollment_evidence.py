@@ -5,7 +5,7 @@ from scripts.aml339_enrollment_scope import changed_ids, scope_required, index_r
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path("scripts").resolve()))
-from scripts.aml339_enrollment_evidence import validate_envelope, validate_manifest
+from scripts.aml339_enrollment_evidence import validate_envelope, validate_manifest, manifest_path_allowed
 
 class EnrollmentEvidenceTests(unittest.TestCase):
     def setUp(self):
@@ -52,3 +52,18 @@ class EnrollmentEvidenceTests(unittest.TestCase):
         validate_manifest(self.row,manifest)
         manifest["external"][0]["route"]=["ashby","api.ashbyhq.com","wrong"]
         with self.assertRaises(ValueError):validate_manifest(self.row,manifest)
+
+    def test_exact_novicap_original_candidate_manifest(self):
+        row={"id":"external-novicap","name":"Novicap","route":["personio","novicap.jobs.personio.com",""],
+             "careers_url":"https://novicap.jobs.personio.com/",
+             "audit_manifest":"docs/aml339/wave38_personio_candidates.json"}
+        manifest={"schema":"aml339_family_candidates_v1","candidates":[{**row,"decision":"audit"}]}
+        self.assertTrue(manifest_path_allowed(row))
+        validate_manifest(row,manifest)
+        self.assertFalse(manifest_path_allowed(dict(row,id="other")))
+        self.assertFalse(manifest_path_allowed(dict(row,audit_manifest="docs/aml339/other.json")))
+        for bad in (dict(manifest,schema="wrong"),dict(manifest,external=[]),
+                    dict(manifest,candidates=manifest["candidates"]*2),
+                    dict(manifest,candidates=[dict(manifest["candidates"][0],decision="hold")]),
+                    dict(manifest,candidates=[dict(manifest["candidates"][0],route=["personio","other.jobs.personio.com",""])])):
+            with self.assertRaises(ValueError):validate_manifest(row,bad)
