@@ -1,0 +1,29 @@
+name: AML339 wave33 ATS offline preflight
+on:
+  push:
+    branches: [aml339/wave33-ats-preflight-20261211]
+    paths: [.github/workflows/aml339_wave33_preflight.yml]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Cross-check original and active identities without ATS requests
+        run: |
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py
+          python3 -m scripts.aml339_research_preflight --candidates docs/aml339/wave33_ats_candidates.json --out ats_preflight.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("ats_preflight.json").read_text())
+          for r in d["results"]:
+              print("ATS_PREFLIGHT",json.dumps({"id":r["candidate"]["id"],"status":r["status"],"matches":r["matches"]},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave33-ats-preflight
+          path: ats_preflight.json

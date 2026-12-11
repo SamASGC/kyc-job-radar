@@ -1,0 +1,37 @@
+name: AML339 wave33 production diagnosis
+on:
+  push:
+    branches: [aml339/wave33-ats-preflight-20261211]
+    paths: [.github/workflows/aml339_wave33_production_diagnosis.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Inspect recent production run status and all job pages, without employer requests
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=10" > runs.json
+          python3 - <<'PY'
+          import json,subprocess,os
+          from collections import Counter
+          runs=json.load(open("runs.json"))["workflow_runs"]
+          for x in runs:
+              print("PRODUCTION_RUN",json.dumps({k:x.get(k) for k in ("id","head_sha","event","status","conclusion","created_at","updated_at","run_attempt")}))
+          ids={48799021610}
+          ids.update(x["id"] for x in runs[:2] if x["status"]=="completed")
+          for rid in sorted(ids):
+              base=f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{rid}/jobs?per_page=100"
+              raw=subprocess.check_output(["gh","api","--paginate","--slurp",base],timeout=45)
+              pages=json.loads(raw);jobs=[j for p in pages for j in p["jobs"]]
+              assert len({j["id"] for j in jobs})==len(jobs)==pages[0]["total_count"]
+              print("PRODUCTION_JOB_COUNTS",rid,json.dumps(dict(Counter(str(j["conclusion"]) for j in jobs))))
+              for j in jobs:
+                  if j["conclusion"] not in ("success","skipped","neutral") or any(t in j["name"].lower() for t in ("prepare_cooldowns","persist","publish","audit complete scan")):
+                      print("PRODUCTION_JOB",rid,json.dumps({"id":j["id"],"name":j["name"],"status":j["status"],"conclusion":j["conclusion"],"failed_steps":[s["name"] for s in j.get("steps",[]) if s["conclusion"]=="failure"]}))
+          PY
