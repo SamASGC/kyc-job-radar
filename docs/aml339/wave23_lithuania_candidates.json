@@ -227,14 +227,16 @@
       "id": "b4b",
       "name": "UAB B4B Payments Europe",
       "aliases": [
-        "B4B Payments"
+        "B4B Payments",
+        "lt-b4b-employmenthero"
       ],
       "country": "LT",
       "licence_type": "EMI",
       "licence_number": "76",
       "licence_date": "2020-11-26",
       "regulator_reference": "https://www.lb.lt/en/licences-1?ff=1&type=47",
-      "status": "research_only"
+      "status": "research_only",
+      "identity_evidence": "https://github.com/SamASGC/kyc-job-radar/blob/main/public/aml339/desktop.json"
     },
     {
       "id": "dipocket",
@@ -551,6 +553,17 @@
       "licence_date": "2021-12-21",
       "regulator_reference": "https://www.lb.lt/en/licences-1?ff=1&type=48",
       "status": "research_only"
+    }
+  ],
+  "prior_research_evidence": [
+    {
+      "id": "stanhope",
+      "name": "UAB STANHOPE FINANCIAL",
+      "aliases": [
+        "Stanhope Financial"
+      ],
+      "source_url": "https://github.com/SamASGC/kyc-job-radar/issues/73",
+      "decision": "previous regulatory discovery evidence"
     }
   ]
 }
