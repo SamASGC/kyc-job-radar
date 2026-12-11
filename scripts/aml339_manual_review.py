@@ -59,6 +59,8 @@ def employer_key(value):
     if key in ("caml","externalcaml","camluab"):return "caml"
     if key in ("coingate","externalcoingate","uabdecentralized"):return "coingate"
     if key in ("paymont","externalpaymont","paymontuab"):return "paymont"
+    if key in ("depa","depafinance","depalatviasia","externaldepa","reglvdepa","depasify"):return "depa"
+    if key in ("bit2me","externalbit2me","bitcoinforme","bitcoinformesl"):return "bit2me"
     if key in ("vcfc","externalvcfc","vallettacreditfinancecorporation","vallettacreditfinancecorporationltd"):return "vcfc"
     if key in ("hhhubagencia","hhhub","hhhubseleccionfintechaml"):return "hhhub"
     if key in ("italentplusagencia","italentplus"):return "italentplus"
