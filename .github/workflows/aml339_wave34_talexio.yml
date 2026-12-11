@@ -1,0 +1,52 @@
+name: AML339 wave34 Talexio batch qualification
+on:
+  push:
+    branches: [aml339/wave34-independent-batch-20261211]
+    paths: [.github/workflows/aml339_wave34_talexio.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Offline regression
+        env:
+          AML339_WORKDAY_PLAN_REQUIRED: "1"
+          AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+        run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Qualify each explicitly scoped employer under existing guard
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts import aml339_manual_discovery as d
+          from scripts import aml339_manual_review as m
+          prior=d.merge_pauses(d.load_pauses(Path("data/aml339_http_cooldowns.json")),[d.load_pauses(Path("data/aml339_manual_review_pauses.json"))],d.now())
+          results=[]
+          for employer in m.TALEXIO_SOURCES:
+              stamp=d.now()
+              receipt=Path("evidence/"+m.normalize(employer)+".cooldown.json")
+              d.save_pauses(receipt,{})
+              result={"employer":employer,"observed":False,"attempted_at":stamp.isoformat()}
+              try:
+                  rows,n=d.fetch_board(employer,prior,receipt,d.talexio_parser(employer),stamp)
+                  m.select({"schema":"aml339_manual_review_input_v1","entries":rows},now=d.now())
+                  result.update(observed=True,listed=n,entries=rows)
+              except Exception as exc:
+                  result["error"]=type(exc).__name__+": "+str(exc)[:240]
+              finally:
+                  prior=d.merge_pauses(prior,[d.load_pauses(receipt)],d.now())
+              results.append(result)
+              print("TALEXIO_RESULT",json.dumps(result,ensure_ascii=False),flush=True)
+          Path("evidence/results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
+          assert any(r["observed"] for r in results),"No scoped observation verified"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave34-talexio
+          path: evidence/
