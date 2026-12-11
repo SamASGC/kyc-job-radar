@@ -1,7 +1,7 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-11T00:31:34+00:00",
-  "sources_expected": 346,
+  "checked_at_utc": "2026-12-11T00:41:21+00:00",
+  "sources_expected": 347,
   "sources_complete": 289,
   "roles_evaluated": 1129,
   "novelty_guard_enabled": true,
@@ -125,10 +125,10 @@
     {
       "id": "payabl",
       "name": "payabl",
-      "status": "verified",
-      "reason": null,
-      "listed": 22,
-      "relevant": 2
+      "status": "failed",
+      "reason": "payabl_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "airwallex",
@@ -1683,6 +1683,14 @@
       "relevant": 5
     },
     {
+      "id": "external-betclic",
+      "name": "external-betclic",
+      "status": "verified",
+      "reason": null,
+      "listed": 64,
+      "relevant": 1
+    },
+    {
       "id": "allica-bank",
       "name": "allica-bank",
       "status": "verified",
@@ -2495,8 +2503,8 @@
       "name": "stripe",
       "status": "verified",
       "reason": null,
-      "listed": 725,
-      "relevant": 26
+      "listed": 726,
+      "relevant": 27
     },
     {
       "id": "swissquote",
@@ -2920,7 +2928,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-11T00:23:28.694806+00:00",
+    "created_at": "2026-12-11T00:33:01.695061+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",

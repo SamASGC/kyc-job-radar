@@ -1,13 +1,13 @@
 {
-  "checked_at_utc": "2026-12-11T00:31:34+00:00",
+  "checked_at_utc": "2026-12-11T00:41:21+00:00",
   "sources_complete": 289,
   "source_count": 289,
-  "sources_expected": 346,
+  "sources_expected": 347,
   "catalog_live_expected": 137,
   "catalog_live_verified": 105,
   "external50_research_leads": 50,
-  "external50_live_expected": 62,
-  "external50_live_verified": 40,
+  "external50_live_expected": 63,
+  "external50_live_verified": 41,
   "growth50_expected": 50,
   "growth50_verified": 49,
   "reg100_research_leads": 100,
@@ -27,18 +27,19 @@
     "emi-paydo-mt"
   ],
   "external_regulated_sources_verified": 5,
-  "core_sources_complete": 17,
+  "core_sources_complete": 16,
   "core_sources_expected": 18,
   "strict_core_sources_complete": 16,
   "strict_core_sources_expected": 16,
   "missing_or_failed_core": {
-    "corpay": "workday_scheduled_deferred"
+    "corpay": "workday_scheduled_deferred",
+    "payabl": "payabl_scheduled_deferred"
   },
   "workday_schedule": {
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-11T00:23:28.694806+00:00",
+    "created_at": "2026-12-11T00:33:01.695061+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -163,7 +164,7 @@
       "western-union": "westernunion.wd5.myworkdayjobs.com"
     }
   },
-  "expanded_sources_complete": 272,
+  "expanded_sources_complete": 273,
   "missing_or_failed_expansion": {
     "aztec-group": "workday_scheduled_deferred",
     "remitly": "workday_scheduled_deferred",
@@ -249,7 +250,7 @@
     "promising_date_unconfirmed": 0
   },
   "novelty_guard_enabled": true,
-  "listing_ids_added_to_tracking_index_not_new_publications": 3,
+  "listing_ids_added_to_tracking_index_not_new_publications": 66,
   "sources_previously_baselined": 346,
   "limitations": [
     "Source discovery does not imply all 50 regulated companies have viable official job boards",
