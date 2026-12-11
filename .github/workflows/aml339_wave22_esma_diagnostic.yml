@@ -1,0 +1,25 @@
+name: AML339 wave22 ESMA CSV diagnostic
+on:
+  push:
+    branches: [aml339/wave22-regulator-payload-probe-20261211]
+    paths: [.github/workflows/aml339_wave22_esma_diagnostic.yml]
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Validate fixture and inspect ESMA response once
+        run: |
+          python3 - <<'PY'
+          from scripts.aml339_regulatory_payload_probe import describe_csv
+          assert describe_csv(b"code,name\n1,Example\n2,Test\n")["rows"] == 2
+          PY
+          python3 -m scripts.aml339_regulatory_payload_probe --only esma_casp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-esma-diagnostic
+          path: regulatory_probe.json
