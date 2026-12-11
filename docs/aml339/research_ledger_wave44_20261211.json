@@ -1,7 +1,7 @@
 {
   "schema": "aml339_regulatory_conversion_ledger_v1",
   "reviewed_on": "2026-12-11",
-  "purpose": "Official Lithuanian authorisations: three entities in the last 30 days and one older expansion lead. No admission or hiring assumption. Exact dedup pending repository preflight.",
+  "purpose": "Official Lithuanian authorisations: three entities in the last 30 days and one older expansion lead. No admission or hiring assumption. Exact dedup results recorded below.",
   "publication": {
     "commit": "b756cd30a22e13131281d95fb7016e7e4072f7a1",
     "run": 48865503258,
@@ -39,7 +39,14 @@
       ],
       "decision": "hold_careers_inventory",
       "priority": "high_research",
-      "reason": "Two national authorisations, same company and decision 2026/03-138. Website linked by supervisor but not accessible in web research; no actual hiring established."
+      "reason": "Two national authorisations, same company and decision 2026/03-138. Website linked by supervisor but not accessible in web research; no actual hiring established.",
+      "preflight": {
+        "id": "reg-lt-miqa",
+        "status": "new_exact_identity_no_board_proof",
+        "matches": [],
+        "licences": 2
+      },
+      "lei": "6488HYN2NH345I38G641"
     },
     {
       "id": "reg-lt-zerosum",
@@ -59,7 +66,14 @@
       ],
       "decision": "hold_careers_inventory",
       "priority": "medium_research",
-      "reason": "New licence for an existing manager with older permission dated 2018-07-09; not a new company."
+      "reason": "New licence for an existing manager with older permission dated 2018-07-09; not a new company.",
+      "preflight": {
+        "id": "reg-lt-zerosum",
+        "status": "new_exact_identity_no_board_proof",
+        "matches": [],
+        "licences": 1
+      },
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/risk-officer-at-zerosum-asset-management-4408179252"
     },
     {
       "id": "reg-lt-era-asset-management",
@@ -78,7 +92,13 @@
       ],
       "decision": "hold_corporate_and_careers_identity",
       "priority": "medium_research",
-      "reason": "National manager licence confirmed. No corporate careers site or suitable hiring established."
+      "reason": "National manager licence confirmed. No corporate careers site or suitable hiring established.",
+      "preflight": {
+        "id": "reg-lt-era-asset-management",
+        "status": "new_exact_identity_no_board_proof",
+        "matches": [],
+        "licences": 1
+      }
     },
     {
       "id": "reg-lt-savy",
@@ -101,7 +121,14 @@
       ],
       "decision": "hold_careers_inventory",
       "priority": "medium_research",
-      "reason": "Existing lending platform; national restricted EMI licence, not full EEA passport. Outside 30-day window, retained as historical lead. Official site confirms ongoing compliance function and client checks; no vacancies established."
+      "reason": "Existing lending platform; national restricted EMI licence, not full EEA passport. Outside 30-day window, retained as historical lead. Official site confirms ongoing compliance function and client checks; no vacancies established.",
+      "preflight": {
+        "id": "reg-lt-savy",
+        "status": "new_exact_identity_no_board_proof",
+        "matches": [],
+        "licences": 1
+      }
     }
-  ]
+  ],
+  "preflight_run": 48870842735
 }
