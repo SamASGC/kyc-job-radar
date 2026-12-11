@@ -51,7 +51,102 @@ class Scope(HTMLParser):
         if self.anchor:self.anchor[1].append(data)
         if self.active:self.visible.append(data)
 
+
+class VisibleAnchors(HTMLParser):
+    """Visible text/links only; never run scripts or fetch application destinations."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.hidden=0;self.anchor=None;self.links=[];self.visible=[]
+    def handle_starttag(self,tag,attrs):
+        if tag in ("script","style","template"):self.hidden+=1
+        if not self.hidden and tag=="a":
+            if self.anchor is not None:raise ValueError("Nested anchors")
+            self.anchor=(dict(attrs),[])
+    def handle_endtag(self,tag):
+        if tag in ("script","style","template"):
+            self.hidden=max(0,self.hidden-1);return
+        if not self.hidden and tag=="a" and self.anchor:
+            attrs,parts=self.anchor;self.anchor=None
+            self.links.append((attrs,clean(" ".join(parts))))
+    def handle_data(self,data):
+        if not self.hidden:
+            self.visible.append(data)
+            if self.anchor:self.anchor[1].append(data)
+
+def listing_item(employer,key,title,location,url,stamp):
+    import hashlib
+    return {"id":manual.normalize(employer)+"-"+hashlib.sha256(key.encode()).hexdigest()[:20],
+            "employer":employer,"title":title,"location":location,"source_url":manual.SOURCE_URLS[employer],
+            "review_url":url,"observed_at":stamp.isoformat(),"requirements_status":"not_available",
+            "reason":"Detectada en el listado oficial. Comprobar requisitos, fecha de publicación y candidatura; no es una alerta verificada."}
+
+def bit2me(page,stamp):
+    base=manual.SOURCE_URLS["Bit2Me"];p=VisibleAnchors();p.feed(page)
+    visible=clean(" ".join(p.visible))
+    counts={(int(a),int(b)) for a,b in re.findall(r"\bTenemos\s+(\d+)\s+ofertas\s+y\s+(\d+)\s+vacantes\b",visible,re.I)}
+    if len(counts)!=1 or re.search(r"\b(?:cargar m[aá]s|ver m[aá]s ofertas|siguiente p[aá]gina|load more|next page)\b",visible,re.I):
+        raise ValueError("Bit2Me listing count or pagination not established")
+    by={}
+    for attrs,label in p.links:
+        u=urlsplit(urljoin(base,attrs.get("href","")))
+        if u.scheme!="https" or u.netloc!="empleo.bit2me.com" or not re.fullmatch(r"/jobs/[a-z0-9]+(?:-[a-z0-9]+)*/?",u.path) or u.query or u.fragment:continue
+        if not label:raise ValueError("Missing Bit2Me role label")
+        key=u.path.rstrip("/")
+        if key in by and by[key]!=label:raise ValueError("Conflicting Bit2Me role label")
+        by[key]=label
+    if counts!={(len(by),len(by))} or len(by)>30:
+        raise ValueError("Bit2Me advertised count mismatch")
+    out=[]
+    for key,label in sorted(by.items()):
+        # Require a Spanish city and an operational AML title, not a generic remote flag.
+        m=re.fullmatch(r"(.+?)\s+(Castell[oó](?: de la Plana)?|Madrid|Valencia|Alicante|M[aá]laga|Sevilla|Bilbao|Las Palmas(?: de Gran Canaria)?)\s+(?:Presencial|Teletrabajo/Remoto|H[ií]brido)",label,re.I)
+        if not m:continue
+        title,city=m.groups()
+        if not re.search(r"\b(?:AML|KYC|KYB|CDD|EDD|compliance|fraude|prevenci[oó]n del blanqueo|sanciones|screening|transaction monitoring|monitorizaci[oó]n de transacciones)\b",title,re.I):continue
+        if EXCLUDE.search(title) or re.search(r"\b(?:beca|pr[aá]cticas|director|responsable|jefe|senior|ingenier[oa]|arquitect[oa]|DORA|GRC)\b",title,re.I):continue
+        if "candidatura espont" in title.casefold():continue
+        out.append(listing_item("Bit2Me",key,title,city+", Spain","https://empleo.bit2me.com"+key,stamp))
+    return out,len(by)
+
+def depa(page,stamp):
+    base=manual.SOURCE_URLS["Depa"];p=VisibleAnchors();p.feed(page)
+    visible=clean(" ".join(p.visible))
+    if not re.search(r"\bWork with us\b",visible,re.I) or not re.search(r"\bLearn about our teams\b",visible,re.I):
+        raise ValueError("Depa public careers boundaries missing")
+    if re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible,re.I):
+        raise ValueError("Depa pagination requires review")
+    by={};cta=0
+    for attrs,label in p.links:
+        classes=set(attrs.get("class","").split())
+        if not {"why-box","rails","w-inline-block"}<=classes:continue
+        if re.fullmatch(r"Open Positions\s+These are the positions we are currently looking for, but you can always send us your CV\.?",label,re.I):
+            cta+=1;continue
+        m=re.fullmatch(r"(.+?)\s+(Valencia or Remote|Valencia|Remote)",label,re.I)
+        if not m:raise ValueError("Unreviewed Depa career card")
+        title,loc=m.groups()
+        href=attrs.get("href","")
+        if href!="#":
+            u=urlsplit(href)
+            if u.scheme!="https" or u.netloc!="www.notion.so" or not re.fullmatch(r"/depasify/[A-Za-z0-9-]+-[a-f0-9]{32}",u.path) or u.fragment or u.query not in ("","source=copy_link"):
+                raise ValueError("Unreviewed Depa role destination")
+            key=u.path
+        else:key="inline:"+title.casefold()
+        if key in by:raise ValueError("Repeated Depa career card")
+        by[key]=(title,loc)
+    if cta!=1 or not 1<=len(by)<=25:raise ValueError("Depa positive listing scope missing")
+    if len({title.casefold() for title,loc in by.values()})!=len(by):raise ValueError("Ambiguous Depa job title")
+    out=[]
+    for key,(title,loc) in sorted(by.items()):
+        # Remote alone does not prove that Spain is permitted.
+        if not loc.casefold().startswith("valencia"):continue
+        if not RELEVANT.search(title) and not re.search(r"\bcompliance\b",title,re.I):continue
+        if EXCLUDE.search(title) or re.search(r"\b(?:DMLRO|chief|internship)\b",title,re.I):continue
+        out.append(listing_item("Depa",key,title,"Valencia, Spain",base,stamp))
+    return out,len(by)
+
 def parse_listing(employer,page,stamp):
+    if employer=="Bit2Me":return bit2me(page,stamp)
+    if employer=="Depa":return depa(page,stamp)
     if employer=="Amicorp":return parse_amicorp(page,stamp)
     base=manual.SOURCE_URLS[employer]
     host,pattern=manual.LISTING_ONLY_PATTERNS[employer]
