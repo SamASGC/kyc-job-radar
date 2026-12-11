@@ -1,0 +1,53 @@
+{
+  "schema": "aml339_family_candidates_v1",
+  "reviewed_on": "2026-12-11",
+  "candidates": [
+    {
+      "id": "external-one-group-solutions",
+      "name": "ONE group solutions",
+      "aliases": [
+        "ONE group solutions Sarl"
+      ],
+      "careers_url": "https://one-gs.careers.hibob.com/",
+      "route": [
+        "hibob",
+        "one-gs.careers.hibob.com",
+        ""
+      ],
+      "employer_reference": "https://www.one-gs.com/",
+      "hiring_reference": "https://jobezt.com/jobs/junior-compliance-aml-analyst-one-group-solutions-sarl-6642c308-8545",
+      "board_reference": "https://de.jobs.lu/ApplyForJob.aspx?Id=291987",
+      "decision": "diagnose_public_board",
+      "reason": "Named employer job ad links to exact HiBob tenant. Strong historical operational AML maker evidence; no current suitable role or original date asserted."
+    },
+    {
+      "id": "external-trust-payments",
+      "name": "Trust Payments",
+      "aliases": [
+        "Trust Payments (Malta) Limited",
+        "Trust Payments Ltd",
+        "Trust Payments (UK) Limited"
+      ],
+      "careers_url": "https://trustpayments.careers.hibob.com/",
+      "route": [
+        "hibob",
+        "trustpayments.careers.hibob.com",
+        ""
+      ],
+      "employer_reference": "https://www.trustpayments.com/careers/0",
+      "decision": "diagnose_public_board",
+      "reason": "Employer-owned site explicitly links to branded HiBob tenant and describes Malta payment services and compliance progression. Prior provider hold; inspect only public careers HTML."
+    },
+    {
+      "id": "dojo",
+      "name": "Dojo",
+      "aliases": [
+        "Paymentsense",
+        "PaymentSense Limited"
+      ],
+      "careers_url": "https://dojo.careers/jobs",
+      "decision": "offline_route_and_cooldown_review",
+      "reason": "Existing primary source with partial_or_failed_listing in last published report. Public corporate details carry Greenhouse identifiers. No Greenhouse requests while family cooldown is active."
+    }
+  ]
+}

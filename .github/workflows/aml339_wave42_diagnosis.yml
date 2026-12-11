@@ -1,0 +1,93 @@
+name: AML339 wave42 HiBob public board and Dojo offline diagnosis
+on:
+  push:
+    branches: [aml339/wave42-hibob-dojo-20261211]
+    paths: [.github/workflows/aml339_wave42_diagnosis.yml]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline identity and original Dojo route review
+        run: |
+          mkdir -p evidence
+          python3 -m scripts.aml339_research_preflight --candidates docs/aml339/wave42_hibob_candidates.json --out evidence/preflight.json
+          python3 - <<'PY'
+          import json,zipfile
+          from pathlib import Path
+          for r in json.load(open("evidence/preflight.json"))["results"]:
+              print("WAVE42_ID",json.dumps(r,ensure_ascii=False))
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              d=json.loads(z.read("fuentes.json"))
+              row=next(x for x in d["sources"] if x["id"]=="dojo")
+          print("DOJO_ORIGINAL_ROUTE",json.dumps(row,ensure_ascii=False))
+          print("DOJO_PAUSE_LEDGER",Path("data/aml339_http_cooldowns.json").read_text())
+          p=json.load(open("public/aml339/desktop.json"))
+          print("DOJO_PUBLISHED",json.dumps(next(x for x in p["sources"] if x["id"]=="dojo")))
+          PY
+      - name: Inspect public HiBob root and robots only
+        run: |
+          mkdir -p "$RUNNER_TEMP/hibob"
+          cp experiments/aml339/hourly_http_guard.py "$RUNNER_TEMP/hibob/"
+          cp data/aml339_http_cooldowns.json "$RUNNER_TEMP/hibob/prior.json"
+          cd "$RUNNER_TEMP/hibob"
+          cat > probe.py <<'PY'
+          import json,re,os
+          from urllib.request import urlopen,Request,build_opener,HTTPRedirectHandler
+          from urllib.parse import urlsplit,urljoin
+          from urllib.robotparser import RobotFileParser
+          from html.parser import HTMLParser
+          from pathlib import Path
+          ua="AML339-source-audit/1.0"
+          class SameHost(HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  if urlsplit(newurl).netloc!=urlsplit(req.full_url).netloc or urlsplit(newurl).scheme!="https":
+                      raise ValueError("Cross-origin redirect refused")
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          def get(url):
+              with build_opener(SameHost()).open(Request(url,headers={"User-Agent":ua}),timeout=12) as r:
+                  b=r.read(1500001)
+                  if len(b)>1500000:raise ValueError("Oversized public response")
+                  return b.decode("utf-8","replace")
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True);self.hidden=0;self.visible=[];self.jobs=set();self.scripts=[];self.json=[]
+              def handle_starttag(self,t,attrs):
+                  d=dict(attrs)
+                  if t in ("script","style","template"):self.hidden+=1
+                  if t=="script":
+                      if d.get("src"):self.scripts.append(d["src"])
+                      if d.get("type") in ("application/json","application/ld+json"):self.json.append(d.get("type"))
+                  if self.hidden:return
+                  if t=="a" and d.get("href"):
+                      u=urlsplit(urljoin(base,d["href"]))
+                      if u.scheme=="https" and u.netloc==urlsplit(base).netloc and re.fullmatch(r"/jobs/[0-9a-f-]{36}/?",u.path):self.jobs.add(u.path)
+              def handle_endtag(self,t):
+                  if t in ("script","style","template"):self.hidden=max(0,self.hidden-1)
+              def handle_data(self,d):
+                  if not self.hidden:self.visible.append(d)
+          out=[]
+          for base in ("https://one-gs.careers.hibob.com/","https://trustpayments.careers.hibob.com/"):
+              try:
+                  rp=RobotFileParser();robots=get(base+"robots.txt")
+                  if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
+                  rp.parse(robots.splitlines())
+                  if not rp.can_fetch(ua,base) or rp.crawl_delay(ua) or rp.request_rate(ua):raise PermissionError("robots requires review")
+                  page=get(base);p=P();p.feed(page)
+                  r={"board":base,"visible_job_links":sorted(p.jobs),"visible_text":" ".join(" ".join(p.visible).split())[:1000],"script_count":len(p.scripts),"structured_json_types":p.json,"html_length":len(page)}
+              except Exception as e:
+                  r={"board":base,"error":type(e).__name__+": "+str(e)[:400]}
+              out.append(r);print("HIBOB_PUBLIC_DIAG",json.dumps(r),flush=True)
+          Path(os.environ["GITHUB_WORKSPACE"],"evidence","hibob.json").write_text(json.dumps(out,indent=2))
+          PY
+          python3 hourly_http_guard.py run --prior prior.json --receipt "$GITHUB_WORKSPACE/evidence/hibob.cooldown.json" probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave42-diagnosis
+          path: evidence/

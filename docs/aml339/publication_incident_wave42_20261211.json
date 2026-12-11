@@ -1,0 +1,21 @@
+{
+  "schema": "aml339_publication_incident_v1",
+  "reviewed_on": "2026-12-11",
+  "production_run": 48832741917,
+  "publication_job": 150157297382,
+  "scan_sha": "9ef00799173a0c66f9aeb1e99b63b4a41b6efcc4",
+  "failed_step": "Confirm scan contract still matches the triggering revision",
+  "error": "Scan contract changed; refuse stale publication: experiments/aml339/live_external_generic.py, experiments/aml339/test_personio_inventory.py",
+  "diagnosis": "Wave38 Personio merge changed the scan contract during the active run. The guard correctly refused stale publication. This proves the cause of the last audited run, not all previous failures.",
+  "production_metadata_run": 48851781253,
+  "production_metadata_artifact": 16558848053,
+  "exact_gate_diagnostic_run": 48852172770,
+  "greenhouse_simulation": {
+    "sources": 68,
+    "first_after_expiry": "n26",
+    "dojo_reservation_slot": 40,
+    "slots_for_all": 87,
+    "simulation_only": true
+  },
+  "decision": "Preserve all safety guards. Keep qualification work on isolated branches and only merge production-contract changes after confirming no production run is active. Verify a fresh successful publication before counting configured additions as published. No extra production scan or provider request triggered by this research ledger."
+}
