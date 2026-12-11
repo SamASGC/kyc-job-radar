@@ -2164,6 +2164,29 @@
       "audit_artifact": 16474294199,
       "audit_manifest": "experiments/aml339/primary_wave17_rizzo_20261211.json",
       "review_note": "Independent successful full run: 3 unique official listings reconciled, all 3 detail and application checks covered, zero errors and zero unverified in-scope details. No publication date inferred from deadline."
+    },
+    {
+      "id": "external-sms-group",
+      "name": "SMS Group Malta / SMS Corporate Services",
+      "aliases": [
+        "SMS Group Malta",
+        "SMS Corporate Services",
+        "SMS Group Limited"
+      ],
+      "careers_url": "https://sms.com.mt/careers/",
+      "route": [
+        "site_jobs",
+        "sms.com.mt",
+        "^/(?:careers/)?[a-z0-9]+(?:-[a-z0-9]+)+/?$"
+      ],
+      "hiring_reference": "https://sms.com.mt/careers/compliance-executive/",
+      "employer_reference": "https://smscorporate.com.mt/",
+      "job_pattern": "^/(?:careers/)?[a-z0-9]+(?:-[a-z0-9]+)+/?$",
+      "driver": "generic",
+      "audit_run": 48688288312,
+      "audit_artifact": 16474537979,
+      "audit_manifest": "experiments/aml339/primary_wave18_sms_20261211.json",
+      "review_note": "Independent full audit 6/6 distinct visible role-card links reconciled against original extractor; 6/6 details covered, no unverified in-scope details or errors. Historical Compliance Executive evidence does not establish a current eligible or recent vacancy."
     }
   ]
 }
