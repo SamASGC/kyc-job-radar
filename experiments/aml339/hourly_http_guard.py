@@ -152,7 +152,27 @@ def main():
             raise ValueError("Invalid Greenhouse reservation")
         if a.args.count("--source")!=1 or a.args.index("--source")+1>=len(a.args):
             raise ValueError("Greenhouse guard requires exact source ID")
-        gh_allowed=a.args[a.args.index("--source")+1] in selected
+        source=a.args[a.args.index("--source")+1]
+        gh_allowed=source in selected
+        deferred=plan.get("deferred_sources")
+        if (not isinstance(deferred,dict) or set(deferred)!=set(hosts)-set(selected)
+            or any(v not in ("greenhouse_provider_cooldown","greenhouse_scheduled_deferred") for v in deferred.values())):
+            raise ValueError("Invalid Greenhouse deferred inventory")
+        if source in deferred:
+            # This is a reservation receipt, not a fetched source report.
+            save(a.receipt,{})
+            if source in ("n26","bvnk","transfergo"):
+                if a.args.count("--out")!=1:raise ValueError("Missing output path")
+                out=Path(a.args[a.args.index("--out")+1])
+                doc={"mode":"READ_ONLY_ISOLATED_NO_PRODUCTION_DATA","total_configured_sources":339,
+                     "checked_at_utc":now().isoformat(),"sources_requested":[source],
+                     "sources":[{"source_id":source,"state":"scheduled_deferred","list_complete":False,
+                                 "total_listed":None,"relevant_leads":None,"audited":[],
+                                 "unverified_in_scope":0,"errors":[],"greenhouse_deferral":deferred[source],
+                                 "plan_created_at":plan["created_at"]}]}
+                out.write_text(json.dumps(doc,indent=2)+"\n")
+            print("GREENHOUSE_RESERVATION_DEFERRED",source,deferred[source],flush=True)
+            return
     guard=Guard(load(a.prior),a.receipt,allowed,gh_allowed)
     save(a.receipt,{})
     original=ur.urlopen
