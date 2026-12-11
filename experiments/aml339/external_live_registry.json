@@ -2230,6 +2230,28 @@
       "audit_artifact": 16476890719,
       "audit_manifest": "experiments/aml339/primary_wave20_izola_20261211.json",
       "review_note": "Independent full audit: 9 distinct listing cards, including one open application; all 9 details evaluated, zero errors and zero unverified in-scope details. Not nine actual vacancies. CDD role contains local-bank/Maltese barriers; no suitable current vacancy asserted."
+    },
+    {
+      "id": "external-finco-trust",
+      "name": "Finco Trust Services Limited",
+      "aliases": [
+        "Finco Trust",
+        "Finco Treasury Management Limited"
+      ],
+      "careers_url": "https://fincotrust.com/careers/",
+      "route": [
+        "site_jobs",
+        "fincotrust.com",
+        "^/careers/[a-z0-9]+(?:-[a-z0-9]+)*/?$"
+      ],
+      "hiring_reference": "https://fincotrust.com/careers/compliance-officer/",
+      "employer_reference": "https://fincotrust.com/careers/",
+      "job_pattern": "^/careers/[a-z0-9]+(?:-[a-z0-9]+)*/?$",
+      "driver": "generic",
+      "audit_run": 48806426636,
+      "audit_artifact": 16533742482,
+      "audit_manifest": "experiments/aml339/primary_wave32_independent_malta_20261211.json",
+      "review_note": "Independent full audit reconciled 4 official cards and evaluated all 4 details; zero errors and zero unverified in-scope details. Compliance Officer requires five years, degree and MFSA PQ; deadline 31 December 2026 not a publication date."
     }
   ]
 }

@@ -175,6 +175,7 @@ def audit_ashby(row):
 # Explicit direct employer boards reviewed in the December scale wave.
 # Exact same-origin inventory, not merely a subset of visible links.
 SCALE_DIRECT={
+    "external-finco-trust":("https://fincotrust.com/careers/",r"^/careers/[a-z0-9]+(?:-[a-z0-9]+)*/?$","open roles"),
     "external-izola-bank":("https://www.izolabank.com/mt-en/who-we-are/join-our-team",r"^/mt-en/jobs/details/[0-9]+/?$","join the izola bank team"),
     "external-sms-group":("https://sms.com.mt/careers/",r"^/(?:careers/)?[a-z0-9]+(?:-[a-z0-9]+)+/?$","job opportunities"),
     "external-rizzo-farrugia":("https://rizzofarrugia.com/about-us/work-with-us/",r"^/job-opportunities/[a-z0-9-]+/?$","job opportunities"),
@@ -316,7 +317,7 @@ def audit_exact_direct(row):
         # This small explicitly reviewed board uses generic link labels and
         # some neutral titles hide AML duties. Audit all listed details, within
         # the existing hard 25-role bound; the evaluator still decides fit.
-        if sid in ("external-ganado","external-market-pay","external-fair-play","external-rizzo-farrugia","external-sms-group","external-izola-bank"):return True
+        if sid in ("external-ganado","external-market-pay","external-fair-play","external-rizzo-farrugia","external-sms-group","external-izola-bank","external-finco-trust"):return True
         return candidate(job) or candidate({"title":re.sub(r"[-_/]+"," ",k)})
     Board.listing=checked;audit.candidate=select
     try:result=audit_one(row,minutes=4)
