@@ -446,7 +446,55 @@ def dipocket(page,stamp):
         out.append(item)
     return out,len(links)
 
-PARSERS=(("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
+def evoke_malta(page,stamp,detail):
+    """Scoped observation of AML Officer ROW and CDD Officer on Malta landing page."""
+    base=manual.SOURCE_URLS["Evoke"]
+    p=CareerLinks();p.feed(page)
+    visible=clean(" ".join(p.visible))
+    if not re.search(r"\bOpen roles in Malta\b",visible,re.I):
+        raise ValueError("Malta listing marker missing")
+    by={}
+    for href,label in p.links:
+        u=urlsplit(urljoin(base,href))
+        if u.scheme!="https" or u.netloc!="careers.evokeplc.com" or u.query or u.fragment:continue
+        match=re.fullmatch(r"/en/jobs/([0-9]+)/[a-z0-9-]+/",u.path)
+        if not match:continue
+        title=clean(label)
+        if title not in ("AML Officer ROW","CDD Officer"):continue
+        url="https://careers.evokeplc.com"+u.path
+        if match[1] in by and by[match[1]]!=(url,title):raise ValueError("Conflicting role identity")
+        by[match[1]]=(url,title)
+    if len(by)>4:raise ValueError("Scoped detail budget exceeded")
+    out=[]
+    for ident,(url,title) in sorted(by.items()):
+        h=Headings();h.feed(detail(url))
+        starts=[i for i,row in enumerate(h.rows) if row["level"]=="h1" and row["title"]==title]
+        if len(starts)!=1:raise ValueError("Detail title mismatch")
+        start=starts[0]
+        end=next((i for i in range(start+1,len(h.rows)) if h.rows[i]["title"].casefold() in ("similar roles","additional details")),None)
+        if end is None:raise ValueError("Detail boundary not established")
+        body=clean(" ".join(row["title"]+" "+" ".join(row["text"]) for row in h.rows[start:end]))
+        if re.search(r"\b(?:no longer accepting|position filled|applications closed|vacancy closed)\b",body,re.I):continue
+        if not re.search(r"\bLocation Links:\s*Malta\b",body,re.I):raise ValueError("Role geography not established")
+        match=re.search(r"characteristics:\s*(.*?)\s*What we offer:",body,re.I)
+        if not match:raise ValueError("Requirements boundary missing")
+        req=match[1]
+        if not re.search(r"\bEnglish\b",req,re.I):raise ValueError("Language evidence missing")
+        if incompatible(title,req) or re.search(r"\b(?:native|fluent|fluency|required|mandatory)\b[^.;]{0,80}\b(?:Italian|Portuguese|Dutch|Swedish|Danish|Finnish|Norwegian)\b",req,re.I):continue
+        if re.search(r"\b(?:mandatory|required|must have|must possess)\b[^.;]{0,80}\b(?:degree|qualification|certification)\b",req,re.I):continue
+        if title=="AML Officer ROW":
+            if not all(re.search(x,body,re.I) for x in (r"\bsource of wealth\b",r"\bsource of funds\b",r"\binvestigations\b")):raise ValueError("SoF/SoW duties not established")
+            note="iGaming: investigaciones de origen de fondos/patrimonio y SAR. Revisar equivalencia de experiencia, condiciones y fecha original; no es una alerta reciente confirmada."
+        else:
+            if not all(re.search(x,body,re.I) for x in (r"\b(?:EDD|enhanced due diligence)\b",r"\b(?:SARs?|suspicious activity reports)\b")):raise ValueError("CDD duties not established")
+            note="iGaming: CDD/EDD, evaluación de riesgo, monitorización y SAR. Revisar experiencia, herramientas, turnos y fecha original; no es una alerta reciente confirmada."
+        item=entry("Evoke","evoke-"+ident,title,"Malta",url,stamp)
+        item["requirements_status"]="reviewed_with_gaps"
+        item["reason"]=note
+        out.append(item)
+    return out,len(by)
+
+PARSERS=(("Evoke",evoke_malta),("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
     (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):
@@ -469,7 +517,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
         save_pauses(receipt,{})
         state={"attempted_at":stamp.isoformat()}
         try:
-            if employer in ("CoinGate","VCFC","Baker Tilly Malta","Hub88") or employer in manual.TEAMTAILOR_SOURCES:
+            if employer in ("CoinGate","VCFC","Baker Tilly Malta","Hub88","Evoke") or employer in manual.TEAMTAILOR_SOURCES:
                 found,listed=fetch_board(employer,prior,receipt,parser,stamp)
             else:
                 page=fetch_board(employer,prior,receipt)
