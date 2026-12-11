@@ -1,0 +1,62 @@
+name: AML339 reusable ATS family regression
+on:
+  pull_request:
+    paths:
+      - 'experiments/aml339/live_external_generic.py'
+      - 'experiments/aml339/test_reusable_ats_families.py'
+      - 'docs/aml339/research_ledger_wave37_20261211.json'
+      - '.github/workflows/aml339_ats_families_regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract immutable source code for offline regression
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/aml339"
+          python3 - <<'PY'
+          import os,zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              assert sum(f.file_size for f in z.infolist())<800000
+              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
+          PY
+          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,live_external50_wave02.py,live_external50_next.py,live_external_generic.py,external_live_registry.py,external_live_registry.json,live_catalog_registry.py,hourly_http_guard.py,test_reusable_ats_families.py} "$RUNNER_TEMP/aml339/"
+          cd "$RUNNER_TEMP/aml339"
+          python3 repair_sources_20261121.py
+          python3 quality_audit.py --self-test
+          python3 -m unittest -v test_reusable_ats_families
+      - name: Production environment regression
+        env:
+          AML339_WORKDAY_PLAN_REQUIRED: "1"
+          AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+        run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Review upgrade eligibility and cadence without HTTP requests
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json
+          from pathlib import Path
+          from collections import Counter
+          from scripts.aml339_research_preflight import ROOT,build,assess
+          data=json.loads(Path("docs/aml339/research_ledger_wave37_20261211.json").read_text())
+          manual=json.loads(Path("data/aml339_manual_review.json").read_text())["source_status"]
+          now=dt.datetime.now(dt.timezone.utc)
+          index,stats=build(ROOT)
+          pauses=json.loads(Path("data/aml339_http_cooldowns.json").read_text())["hosts"]
+          print("WAVE37_STATS",json.dumps(stats))
+          for row in data["reviews"]:
+              r=assess(row,index,pauses,now)
+              status=manual.get(row.get("manual_name"),{})
+              last=status.get("attempted_at")
+              earliest=dt.datetime.fromisoformat(last)+dt.timedelta(hours=24) if last else None
+              print("WAVE37_ID",json.dumps({"id":row["id"],"status":r["status"],"decision":row["decision"],"last_manual_attempt":last,"earliest_manual_requalification":earliest.isoformat() if earliest else None,"cadence_ready":now>=earliest if earliest else None}))
+          print("WAVE37_NETWORK_REQUESTS 0")
+          PY
