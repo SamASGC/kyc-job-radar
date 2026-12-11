@@ -1,0 +1,26 @@
+{
+  "schema": "aml339_primary_wave26_review_v1",
+  "reviewed_on": "2026-12-11",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-sparkasse-malta",
+      "name": "Sparkasse Bank Malta plc",
+      "aliases": [
+        "Sparkasse Bank Malta",
+        "Sparkasse Malta",
+        "Sparkasse Bank Malta plc"
+      ],
+      "careers_url": "https://sbm.bank/Career",
+      "route": [
+        "site_jobs",
+        "sbm.bank",
+        "^/career/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/?$"
+      ],
+      "decision": "audit",
+      "reason": "ESMA Art. 60 notification; bank licence stated in footer. Official listing contains two roles dated Nov 10, neither eligible. Historical AML Officer and Customer Onboarding Officer establish hiring relevance; latter dated April 2025 is absent from current inventory. Do not query old pages as vacancies.",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/anti-money-laundering-officer-at-sparkasse-bank-malta-plc-3358781942",
+      "employer_reference": "https://sbm.bank/Career"
+    }
+  ]
+}
