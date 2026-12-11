@@ -1,0 +1,28 @@
+name: AML339 wave43 publication gate diagnosis
+on:
+  push:
+    branches: [aml339/wave43-publication-20261211]
+    paths: [.github/workflows/aml339_wave43_diagnosis.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Identify exact failed production controls without rescanning providers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/48854823492/jobs?per_page=100" --jq '.jobs[] | select(.name | test("publish|cooldowns";"i")) | {id,name,status,conclusion,steps: [.steps[] | select(.conclusion=="failure") | .name]}' | tee /tmp/gates.jsonl
+          python3 - <<'PY'
+          import json,subprocess
+          for line in open("/tmp/gates.jsonl"):
+              row=json.loads(line)
+              if row["conclusion"]!="failure":continue
+              data=subprocess.check_output(["gh","run","view","48854823492","--job",str(row["id"]),"--log-failed"],text=True,timeout=60)
+              for line in data.splitlines():
+                  if any(x in line for x in ("ValueError:","RuntimeError:","Traceback","Error:","##[error]","refuse stale","AssertionError","FAILED (")):
+                      print(line[:2000])
+          PY
