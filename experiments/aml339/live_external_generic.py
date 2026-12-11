@@ -148,7 +148,7 @@ def ashby_job_key(url,slug):
 
 def audit_ashby(row):
     # Explicit employer board, not arbitrary tenant discovery.
-    slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent","external-patrianna":"patrianna"}.get(row["id"])
+    slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent","external-patrianna":"patrianna","external-polar-software":"polar"}.get(row["id"])
     if (not slug or row["careers_url"]!="https://jobs.ashbyhq.com/"+slug
         or row["route"]!=["ashby","api.ashbyhq.com",slug]):
         raise ValueError("Unreviewed external Ashby route")
@@ -272,7 +272,7 @@ def audit_exact_direct(row):
 
 
 def audit_lever_external(row):
-    slug={"external-certik":"certik"}.get(row["id"])
+    slug={"external-certik":"certik","external-source-ai":"source.ai"}.get(row["id"])
     if not slug or row["route"]!=["lever","api.lever.co",slug] or row["careers_url"]!="https://jobs.lever.co/"+slug:
         raise ValueError("Unreviewed Lever route")
     url=row["careers_url"]
