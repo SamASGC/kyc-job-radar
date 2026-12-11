@@ -1,0 +1,44 @@
+name: AML339 wave31 historical archive qualification
+on:
+  push:
+    branches: [aml339/wave31-last-verified-20261211]
+    paths: [.github/workflows/aml339_wave31_archive.yml, scripts/aml339_last_verified.py, tests/test_aml339_last_verified.py]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Complete offline regression
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py' -v
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Simulate an interrupted source using actual published jobs
+        run: |
+          python3 - <<'PY'
+          import json, copy, datetime as dt
+          from pathlib import Path
+          from scripts.aml339_last_verified import merge,render,desktop
+          prior=json.loads(Path("public/aml339/desktop.json").read_text())
+          cur=copy.deepcopy(prior)
+          at,by,verified,jobs=desktop(prior)
+          cur["checked_at_utc"]=(at+dt.timedelta(hours=1)).isoformat()
+          paused=set(jobs)
+          assert paused
+          for s in cur["sources"]:
+              if s["id"] in paused:
+                  s.update(status="failed",reason="simulated_offline_deferral",listed=None,relevant=None)
+          cur["sources_complete"]-=len(paused)
+          cur["jobs"]=[]
+          cur["new_counts"]={k:0 for k in cur["new_counts"]}
+          original=json.dumps(cur,sort_keys=True)
+          archive=merge(cur,prior,None,verified-paused)
+          assert archive["historical_only_count"]==len(prior["jobs"])
+          assert all(x["new_in_scan"] is False for x in archive["historical_jobs"])
+          assert json.dumps(cur,sort_keys=True)==original
+          assert "disponibilidad actual no comprobada" in render(archive)
+          print("ARCHIVE_REPLAY",json.dumps({"real_previous_jobs":len(prior["jobs"]),"simulated_deferred_sources":len(paused),"historical_only":archive["historical_only_count"],"live_alerts":0,"network_requests":0}))
+          PY
