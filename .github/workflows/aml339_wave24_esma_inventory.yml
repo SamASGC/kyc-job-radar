@@ -1,0 +1,45 @@
+name: AML339 wave24 ESMA research inventory
+on:
+  push:
+    branches: [aml339/wave22-regulator-payload-probe-20261211]
+    paths: [.github/workflows/aml339_wave24_esma_inventory.yml]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Validate grouping and target country filters
+        run: |
+          python3 - <<'PY'
+          import csv, io
+          from scripts.aml339_esma_research_inventory import inventory,FIELDS
+          stream=io.StringIO()
+          w=csv.writer(stream)
+          cols=sorted(FIELDS)
+          w.writerow(cols+[""])
+          def add(country,lei,name,end):
+              row=dict.fromkeys(cols,"")
+              row.update(ae_homeMemberState=country,ae_lei=lei,ae_lei_name=name,ac_authorisationEndDate=end)
+              w.writerow([row[k] for k in cols]+[""])
+          add("LT","A"*20,"Test LT","")
+          add("LT","A"*20,"Test LT","01/01/2026")
+          add("MT","B"*20,"Test MT","")
+          add("DE","C"*20,"Test DE","")
+          add("ES","","Unresolved ES","")
+          add("ES","","Unresolved ES","")
+          report=inventory(stream.getvalue().encode())
+          assert report["rows"]==6 and report["target_rows"]==5 and report["target_groups"]==4
+          assert sum(c["identity_review_required"] for c in report["candidates"])==2
+          assert next(c for c in report["candidates"] if c["country"]=="LT")["state"]=="mixed_end_date_records_review"
+          print("ESMA_GROUPING_FIXTURES passed")
+          PY
+      - name: Extract official CASP research inventory once
+        run: python3 -m scripts.aml339_esma_research_inventory
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-esma-research-inventory
+          path: esma_research_snapshot.json

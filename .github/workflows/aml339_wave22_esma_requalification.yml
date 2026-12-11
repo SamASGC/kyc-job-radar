@@ -1,0 +1,42 @@
+name: AML339 wave22 ESMA shape requalification
+on:
+  push:
+    branches: [aml339/wave22-regulator-payload-probe-20261211]
+    paths: [.github/workflows/aml339_wave22_esma_requalification.yml]
+permissions:
+  contents: read
+jobs:
+  requalification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Validate strict padding treatment and inspect official file once
+        run: |
+          python3 - <<'PY'
+          from scripts.aml339_regulatory_payload_probe import describe_csv
+          import csv
+          plain = describe_csv(b"code,name\n1,Example\n2,Test\n")
+          assert plain["rows"] == 2 and not plain["empty_trailing_padding_removed"]
+          pad = describe_csv(b"code,name,\n1,Example,\n2,Test,\n")
+          assert pad["rows"] == 2 and pad["columns"] == ["code","name"] and pad["empty_trailing_padding_removed"]
+          for bad in [
+              b"code,name,\n1,Example,unexpected\n",
+              b"code,,name\n1,,Example\n",
+              b"code,name,,\n1,Example,,\n",
+              b"code,code,\n1,Example,\n",
+              b"code,name,\n1,Example,\n2,Test\n",
+              b"code,name,\n",
+              b"<html>not csv</html>",
+          ]:
+              try: describe_csv(bad)
+              except (ValueError,csv.Error,StopIteration): pass
+              else: raise AssertionError("Invalid fixture accepted")
+          print("ESMA_SHAPE_FIXTURES 9/9")
+          PY
+          python3 -m scripts.aml339_regulatory_payload_probe --only esma_casp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-esma-shape-requalification
+          path: regulatory_probe.json
