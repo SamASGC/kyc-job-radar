@@ -413,7 +413,97 @@ def audit_shine(row):
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
 
+
+# Recruitee Careers Site API (public GET, no authentication):
+# https://docs.recruitee.com/reference/offers
+# An approved employer route is still required. No tenant guessing or automatic
+# enrollment; translated/cross-tenant links and incomplete listings fail closed.
+RECRUITEE_REVIEWED={"external-vcfc":"vcfc"}
+
+def recruitee_key(url,host):
+    u=urlsplit(str(url or ""))
+    m=re.fullmatch(r"/o/([a-z0-9]+(?:-[a-z0-9]+)*)/?",u.path)
+    return m[1] if u.scheme=="https" and u.netloc==host and not u.query and not u.fragment and m else None
+
+def recruitee_inventory(payload,host):
+    if not isinstance(payload,dict) or not isinstance(payload.get("offers"),list):
+        raise ValueError("Unexpected Recruitee public API contract")
+    offers=payload["offers"]
+    if not 0<len(offers)<=100 or any(payload.get(k) for k in ("next","next_page","next_cursor","has_more","pagination")):
+        raise ValueError("Empty, oversized or potentially partial Recruitee inventory")
+    by={};ids=set()
+    for offer in offers:
+        if not isinstance(offer,dict):raise ValueError("Invalid public offer")
+        k=recruitee_key(offer.get("careers_url"),host)
+        ident=offer.get("id")
+        title=offer.get("title")
+        if (offer.get("status")!="published" or not k or offer.get("slug")!=k
+                or type(ident) is not int or ident<=0 or ident in ids or k in by
+                or not isinstance(title,str) or not title.strip()):
+            raise ValueError("Invalid, unpublished or duplicate Recruitee identity")
+        by[k]=title.strip()
+        ids.add(ident)
+    return by
+
+def recruitee_visible_keys(page,host):
+    from html.parser import HTMLParser
+    class Visible(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True);self.hidden=0;self.keys=set()
+        def handle_starttag(self,tag,attrs):
+            if tag in ("script","style","template"):self.hidden+=1
+            if self.hidden:return
+            if tag=="a":
+                k=recruitee_key(urljoin("https://"+host+"/",dict(attrs).get("href","")),host)
+                if k:self.keys.add(k)
+        def handle_endtag(self,tag):
+            if tag in ("script","style","template"):self.hidden=max(0,self.hidden-1)
+    p=Visible();p.feed(page);return p.keys
+
+def recruitee_reconcile(jobs,expected,host):
+    if not isinstance(jobs,list):raise ValueError("Invalid extractor listing")
+    keys=[recruitee_key(j.get("url"),host) for j in jobs]
+    if None in keys or len(keys)!=len(set(keys)) or set(keys)!=set(expected):
+        raise ValueError("Recruitee extractor and public inventory differ")
+    # Use the authoritative public title to avoid generic card labels hiding
+    # candidates. Do not copy API dates or change downstream verification.
+    for j,k in zip(jobs,keys):
+        j["title"]=expected[k]
+    return jobs
+
+def audit_recruitee(row):
+    from urllib.robotparser import RobotFileParser
+    slug=RECRUITEE_REVIEWED.get(row["id"])
+    if not slug:raise ValueError("Unreviewed Recruitee employer")
+    host=slug+".recruitee.com";base="https://"+host+"/"
+    api=base+"api/offers/"
+    if row["careers_url"]!=base or row["route"]!=["recruitee",host,slug]:
+        raise ValueError("Unreviewed Recruitee route")
+    robots=read_page(base+"robots.txt")
+    if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
+    rp=RobotFileParser();rp.parse(robots.splitlines());ua="AML339-source-audit/1.0"
+    if not all(rp.can_fetch(ua,u) for u in (base,api)) or rp.crawl_delay(ua) or rp.request_rate(ua):
+        raise PermissionError("Recruitee robots policy requires separate review")
+    expected=recruitee_inventory(json.loads(read_page(api)),host)
+    if recruitee_visible_keys(read_page(base),host)!=set(expected):
+        raise ValueError("Recruitee public HTML and API inventories differ")
+    if any(not rp.can_fetch(ua,base+"o/"+k) or not rp.can_fetch(ua,base+"o/"+k+"/c/new") for k in expected):
+        raise PermissionError("Recruitee role or application access disallowed")
+    original=Board.listing;previous=audit.candidate
+    def checked(board):
+        return recruitee_reconcile(original(board),expected,host)
+    Board.listing=checked;audit.candidate=candidate
+    try:
+        # Keep the original site_jobs parser and all downstream verification.
+        result=audit_one(dict(row,route=["site_jobs",host,r"^/o/[a-z0-9]+(?:-[a-z0-9]+)*/?$"]),minutes=4)
+    finally:
+        Board.listing=original;audit.candidate=previous
+    ok=positive_inventory(result,expected)
+    if not ok:result.update(state="listing_failed",list_complete=False)
+    return result,ok
+
 def audit_config(row):
+    if row.get('route',[None])[0]=='recruitee':return audit_recruitee(row)
     if row["id"]=="external-shine":return audit_shine(row)
     if row.get('route',[None])[0]=='lever':return audit_lever_external(row)
     if row.get("id") in SCALE_DIRECT:
