@@ -132,6 +132,9 @@ def render_html(roles, history, report, manifest=None, manual_review=None):
                 else "consultas aplazadas por el calendario o la pausa del proveedor")
         coverage_note=(f"<p><strong>Workday: {wd_count} fuentes no verificadas en este escaneo.</strong> "
                        f"{esc(status)}. No representan ausencia de vacantes.</p>")
+    gh=(manifest or {}).get("greenhouse_schedule") or {}
+    if gh.get("deferred_sources"):
+        coverage_note+=f"<p><strong>Greenhouse: {len(gh['deferred_sources'])} fuentes aplazadas por presupuesto o pausa.</strong> No equivale a vacantes cerradas.</p>"
     quality=report.get("quality_diagnostics") or {}
     quality_note=""
     if quality.get("schema")=="aml339_quality_diagnostics_v1":
@@ -322,6 +325,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
         "missing_or_failed_core":(manifest or {}).get("missing_or_failed_core",{}),
         "provider_deferred_core":(manifest or {}).get("provider_deferred_core",{}),
         "workday_schedule":(manifest or {}).get("workday_schedule"),
+        "greenhouse_schedule":(manifest or {}).get("greenhouse_schedule"),
         "expanded_sources_complete": count - (manifest or {}).get("core_verified",18),
         "missing_or_failed_expansion": (manifest or {}).get("missing_or_failed_expansion", {}),
         "roles_evaluated": report["roles_evaluated"],
@@ -378,7 +382,8 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
             "sources_expected":len(configured), "sources_complete":count,
             "roles_evaluated":report["roles_evaluated"], "novelty_guard_enabled":True,
             "new_counts":report["new_counts"], "sources":desktop_sources,"jobs":desktop_jobs,
-            "workday_schedule":manifest.get("workday_schedule"),"provider_deferred_core":manifest.get("provider_deferred_core",{})}
+            "workday_schedule":manifest.get("workday_schedule"),"provider_deferred_core":manifest.get("provider_deferred_core",{}),
+             "greenhouse_schedule":manifest.get("greenhouse_schedule")}
         (output / "desktop.json").write_text(json.dumps(desktop, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
     print("AML339_PUBLIC_SITE_BUILT", json.dumps({
         "current": len(roles), "new": report["new_counts"]

@@ -57,12 +57,22 @@ def workday_pause_until(records,stamp):
           if is_workday(host) and r.get("status") in (429,503) and parse_time(r["until"])>stamp]
     return max(ends,default=None)
 
+def is_greenhouse(host):
+    host=str(host).lower()
+    return host=="greenhouse.io" or host.endswith(".greenhouse.io")
+
+def greenhouse_pause_until(records,stamp):
+    return max((parse_time(r["until"]) for host,r in records.items()
+                if is_greenhouse(host) and r.get("status") in (429,503) and parse_time(r["until"])>stamp),default=None)
+
 class PausedHost(RuntimeError):pass
 class Guard:
-    def __init__(self,prior,out,allowed_workday=None):
+    def __init__(self,prior,out,allowed_workday=None,allowed_greenhouse=None):
         self.prior=prior;self.out=out;self.new={}
         self.allowed_workday=allowed_workday
         self.last_workday_request=None
+        self.allowed_greenhouse=allowed_greenhouse
+        self.last_greenhouse_request=None
     def request(self,original,url,*args,_pace=False,**kw):
         raw=url.full_url if hasattr(url,"full_url") else str(url)
         host=(urlsplit(raw).hostname or "").lower()
@@ -77,6 +87,16 @@ class Guard:
             entries=[x[h] for x in (self.prior,self.new) if h in x]
             if any(parse_time(r["until"])>stamp for r in entries):
                 raise PausedHost("Provider cooldown active: "+h)
+        if is_greenhouse(host):
+            if greenhouse_pause_until(self.prior,stamp) or greenhouse_pause_until(self.new,stamp):
+                raise PausedHost("Greenhouse provider family cooldown active")
+            if self.allowed_greenhouse is not None and not self.allowed_greenhouse:
+                raise PausedHost("Greenhouse scheduled deferred: "+host)
+            if _pace and self.allowed_greenhouse is not None:
+                current=time.monotonic()
+                if self.last_greenhouse_request is not None:
+                    time.sleep(max(0,2.0-(current-self.last_greenhouse_request)))
+                self.last_greenhouse_request=time.monotonic()
         # Pace actual opener calls, not the outer urlopen wrapper.
         if _pace and is_workday(host) and self.allowed_workday is not None:
             current=time.monotonic()
@@ -120,7 +140,40 @@ def main():
             raise ValueError("Production guard requires an exact source ID")
         source=a.args[a.args.index("--source")+1]
         allowed={selected[source]} if source in selected else set()
-    guard=Guard(load(a.prior),a.receipt,allowed)
+    gh_allowed=None
+    if os.environ.get("AML339_GREENHOUSE_PLAN_REQUIRED")=="1":
+        plan=json.loads(a.prior.with_name("greenhouse_plan.json").read_text())
+        selected=plan.get("allowed_sources")
+        hosts=plan.get("source_hosts")
+        if (plan.get("schema")!="aml339_greenhouse_plan_v1" or not isinstance(selected,list)
+            or len(selected)>1 or not isinstance(hosts,dict)
+            or not set(selected)<=set(hosts) or any(not is_greenhouse(h) for h in hosts.values())
+            or plan.get("provider_pause_until") and selected):
+            raise ValueError("Invalid Greenhouse reservation")
+        if a.args.count("--source")!=1 or a.args.index("--source")+1>=len(a.args):
+            raise ValueError("Greenhouse guard requires exact source ID")
+        source=a.args[a.args.index("--source")+1]
+        gh_allowed=source in selected
+        deferred=plan.get("deferred_sources")
+        if (not isinstance(deferred,dict) or set(deferred)!=set(hosts)-set(selected)
+            or any(v not in ("greenhouse_provider_cooldown","greenhouse_scheduled_deferred") for v in deferred.values())):
+            raise ValueError("Invalid Greenhouse deferred inventory")
+        if source in deferred:
+            # This is a reservation receipt, not a fetched source report.
+            save(a.receipt,{})
+            if source in ("n26","bvnk","transfergo"):
+                if a.args.count("--out")!=1:raise ValueError("Missing output path")
+                out=Path(a.args[a.args.index("--out")+1])
+                doc={"mode":"READ_ONLY_ISOLATED_NO_PRODUCTION_DATA","total_configured_sources":339,
+                     "checked_at_utc":now().isoformat(),"sources_requested":[source],
+                     "sources":[{"source_id":source,"state":"scheduled_deferred","list_complete":False,
+                                 "total_listed":None,"relevant_leads":None,"audited":[],
+                                 "unverified_in_scope":0,"errors":[],"greenhouse_deferral":deferred[source],
+                                 "plan_created_at":plan["created_at"]}]}
+                out.write_text(json.dumps(doc,indent=2)+"\n")
+            print("GREENHOUSE_RESERVATION_DEFERRED",source,deferred[source],flush=True)
+            return
+    guard=Guard(load(a.prior),a.receipt,allowed,gh_allowed)
     save(a.receipt,{})
     original=ur.urlopen
     ur.urlopen=lambda url,*args,**kw:guard.request(original,url,*args,**kw)

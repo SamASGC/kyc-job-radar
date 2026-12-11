@@ -1,0 +1,37 @@
+name: AML339 wave30 Greenhouse budget qualification
+on:
+  push:
+    branches: [aml339/wave30-greenhouse-budget-20261211]
+    paths: [.github/workflows/aml339_wave30_budget.yml, scripts/aml339_site.py, scripts/aml339_greenhouse_schedule.py, scripts/aml339_source_manifest.py, experiments/aml339/hourly_http_guard.py, tests/test_aml339_greenhouse_budget.py]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Complete offline regression
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py' -v
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Inspect exact configured inventory and simulate rotation without network
+        run: |
+          python3 - <<'PY'
+          import json, datetime as dt
+          from pathlib import Path
+          from scripts.aml339_greenhouse_schedule import inventory,make_plan
+          from hourly_http_guard import load
+          inv=inventory()
+          state=json.loads(Path("data/aml339_greenhouse_schedule.json").read_text())
+          p,_=make_plan(inv,state,load(Path("data/aml339_http_cooldowns.json")),dt.datetime.now(dt.timezone.utc))
+          print("GREENHOUSE_INVENTORY",json.dumps({"count":len(inv),"sources":inv,"current_allowed":p["allowed_sources"],"pause_until":p["provider_pause_until"]}))
+          start=dt.datetime(2026,12,12,1,23,tzinfo=dt.timezone.utc)
+          reservations=[]
+          for i in range(2*len(inv)):
+              p,state=make_plan(inv,state,{},start+dt.timedelta(hours=i))
+              reservations.extend(p["allowed_sources"])
+          assert set(reservations)==set(inv)
+          print("GREENHOUSE_ROTATION",json.dumps({"first_twelve":reservations[:12],"unique_covered":len(set(reservations)),"hours":2*len(inv),"employer_requests":0}))
+          PY
