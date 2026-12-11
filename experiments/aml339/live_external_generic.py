@@ -355,7 +355,66 @@ def audit_lever_external(row):
     return result,ok
 
 
+
+def shine_inventory(page,sitemap):
+    """Match Teamtailor's advertised count to the employer's full public sitemap."""
+    from html.parser import HTMLParser
+    base="https://careers.shine.co/jobs"
+    def key(href):
+        u=urlsplit(urljoin(base,href))
+        if u.scheme!="https" or u.netloc!="careers.shine.co" or u.query or u.fragment:return None
+        m=re.fullmatch(r"/jobs/([0-9]+)-[a-z0-9-]+/?",u.path)
+        return m[1] if m else None
+    class Visible(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True);self.hidden=0;self.text=[];self.keys=set()
+        def handle_starttag(self,tag,attrs):
+            if tag in ("script","style","template"):self.hidden+=1
+            if self.hidden:return
+            if tag=="a":
+                k=key(dict(attrs).get("href",""))
+                if k:self.keys.add(k)
+        def handle_endtag(self,tag):
+            if tag in ("script","style","template"):self.hidden=max(0,self.hidden-1)
+        def handle_data(self,data):
+            if not self.hidden:self.text.append(data)
+    p=Visible();p.feed(page)
+    s=Visible();s.feed(sitemap)
+    counts={int(x) for x in re.findall(r"\b([0-9]+)\s+jobs\b"," ".join(" ".join(p.text).split()),re.I)}
+    if len(counts)!=1 or counts!={len(s.keys)} or not 0<len(s.keys)<=100 or not p.keys or not p.keys<=s.keys:
+        raise ValueError("Shine full inventory not established")
+    if "job openings" not in " ".join(s.text).casefold():raise ValueError("Shine sitemap marker absent")
+    return s.keys,key
+
+def audit_shine(row):
+    from urllib.robotparser import RobotFileParser
+    base="https://careers.shine.co/jobs"
+    sitemap="https://careers.shine.co/sitemap"
+    if row["careers_url"]!=base or row["route"]!=["teamtailor","careers.shine.co",""]:
+        raise ValueError("Unreviewed Shine route")
+    robots=read_page("https://careers.shine.co/robots.txt")
+    if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
+    rp=RobotFileParser();rp.parse(robots.splitlines());ua="AML339-source-audit/1.0"
+    if not all(rp.can_fetch(ua,u) for u in (base,sitemap)) or rp.crawl_delay(ua) or rp.request_rate(ua):
+        raise PermissionError("Robots policy requires separate review")
+    expected,key=shine_inventory(read_page(base),read_page(sitemap))
+    old=Board.listing;select=audit.candidate
+    def checked(board):
+        jobs=old(board)
+        keys=[key(str(j.get("url") or "")) for j in jobs]
+        if None in keys or len(keys)!=len(set(keys)) or set(keys)!=expected:
+            raise ValueError("Shine full official listing differs from extractor")
+        if any(not rp.can_fetch(ua,j["url"]) for j in jobs):raise PermissionError("Role access disallowed")
+        return jobs
+    Board.listing=checked;audit.candidate=candidate
+    try:result=audit_one(row,minutes=4)
+    finally:Board.listing=old;audit.candidate=select
+    ok=positive_inventory(result,expected)
+    if not ok:result.update(state="listing_failed",list_complete=False)
+    return result,ok
+
 def audit_config(row):
+    if row["id"]=="external-shine":return audit_shine(row)
     if row.get('route',[None])[0]=='lever':return audit_lever_external(row)
     if row.get("id") in SCALE_DIRECT:
         return audit_exact_direct(row)
