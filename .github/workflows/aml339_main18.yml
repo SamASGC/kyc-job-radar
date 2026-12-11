@@ -811,6 +811,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if test -s public/aml339/desktop.json; then cp public/aml339/desktop.json restored/previous_desktop.json; fi
           cp state/isolated_alert_history.json data/aml339_main18_state.json
           python3 scripts/aml339_site.py \
             --sources-file source_paths.txt \
@@ -823,6 +824,10 @@ jobs:
           test -s public/aml339/index.html
           test -s public/aml339/confirmed.xml
           test -s public/aml339/review.xml
+      - name: Build separate historical observations without changing live feeds
+        continue-on-error: true
+        run: |
+          python3 scripts/aml339_last_verified.py --current public/aml339/desktop.json --previous restored/previous_desktop.json --sources-file source_paths.txt --out public/aml339
       - name: Commit atomic AML339 history + view only after every check passes
         shell: bash
         run: |
