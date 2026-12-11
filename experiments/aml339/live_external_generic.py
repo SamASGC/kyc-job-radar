@@ -356,13 +356,13 @@ def audit_lever_external(row):
 
 
 
-def shine_inventory(page,sitemap):
+def teamtailor_inventory(page,sitemap,host):
     """Match Teamtailor's advertised count to the employer's full public sitemap."""
     from html.parser import HTMLParser
-    base="https://careers.shine.co/jobs"
+    base="https://"+host+"/jobs"
     def key(href):
         u=urlsplit(urljoin(base,href))
-        if u.scheme!="https" or u.netloc!="careers.shine.co" or u.query or u.fragment:return None
+        if u.scheme!="https" or u.netloc!=host or u.query or u.fragment:return None
         m=re.fullmatch(r"/jobs/([0-9]+)-[a-z0-9-]+/?",u.path)
         return m[1] if m else None
     class Visible(HTMLParser):
@@ -382,28 +382,37 @@ def shine_inventory(page,sitemap):
     s=Visible();s.feed(sitemap)
     counts={int(x) for x in re.findall(r"\b([0-9]+)\s+jobs\b"," ".join(" ".join(p.text).split()),re.I)}
     if len(counts)!=1 or counts!={len(s.keys)} or not 0<len(s.keys)<=100 or not p.keys or not p.keys<=s.keys:
-        raise ValueError("Shine full inventory not established")
-    if "job openings" not in " ".join(s.text).casefold():raise ValueError("Shine sitemap marker absent")
+        raise ValueError("Teamtailor full inventory not established")
+    if "job openings" not in " ".join(s.text).casefold():raise ValueError("Teamtailor sitemap marker absent")
     return s.keys,key
 
-def audit_shine(row):
+def shine_inventory(page,sitemap):
+    return teamtailor_inventory(page,sitemap,"careers.shine.co")
+
+TEAMTAILOR_REVIEWED={"external-shine":"careers.shine.co",
+    "external-iute-group":"careers.iute.com","external-nordplay":"careers.nordplay.com",
+    "external-may-business-consulting":"jobs.mayconsulting.es"}
+
+def audit_teamtailor_reviewed(row):
     from urllib.robotparser import RobotFileParser
-    base="https://careers.shine.co/jobs"
-    sitemap="https://careers.shine.co/sitemap"
-    if row["careers_url"]!=base or row["route"]!=["teamtailor","careers.shine.co",""]:
-        raise ValueError("Unreviewed Shine route")
-    robots=read_page("https://careers.shine.co/robots.txt")
+    host=TEAMTAILOR_REVIEWED.get(row["id"])
+    if not host:raise ValueError("Unreviewed Teamtailor employer")
+    base="https://"+host+"/jobs"
+    sitemap="https://"+host+"/sitemap"
+    if row["careers_url"]!=base or row["route"]!=["teamtailor",host,""]:
+        raise ValueError("Unreviewed Teamtailor route")
+    robots=read_page("https://"+host+"/robots.txt")
     if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
     rp=RobotFileParser();rp.parse(robots.splitlines());ua="AML339-source-audit/1.0"
     if not all(rp.can_fetch(ua,u) for u in (base,sitemap)) or rp.crawl_delay(ua) or rp.request_rate(ua):
         raise PermissionError("Robots policy requires separate review")
-    expected,key=shine_inventory(read_page(base),read_page(sitemap))
+    expected,key=teamtailor_inventory(read_page(base),read_page(sitemap),host)
     old=Board.listing;select=audit.candidate
     def checked(board):
         jobs=old(board)
         keys=[key(str(j.get("url") or "")) for j in jobs]
         if None in keys or len(keys)!=len(set(keys)) or set(keys)!=expected:
-            raise ValueError("Shine full official listing differs from extractor")
+            raise ValueError("Teamtailor full official listing differs from extractor")
         if any(not rp.can_fetch(ua,j["url"]) for j in jobs):raise PermissionError("Role access disallowed")
         return jobs
     Board.listing=checked;audit.candidate=candidate
@@ -412,6 +421,9 @@ def audit_shine(row):
     ok=positive_inventory(result,expected)
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
+
+def audit_shine(row):
+    return audit_teamtailor_reviewed(row)
 
 
 # Recruitee Careers Site API (public GET, no authentication):
@@ -504,7 +516,7 @@ def audit_recruitee(row):
 
 def audit_config(row):
     if row.get('route',[None])[0]=='recruitee':return audit_recruitee(row)
-    if row["id"]=="external-shine":return audit_shine(row)
+    if row["id"] in TEAMTAILOR_REVIEWED:return audit_teamtailor_reviewed(row)
     if row.get('route',[None])[0]=='lever':return audit_lever_external(row)
     if row.get("id") in SCALE_DIRECT:
         return audit_exact_direct(row)
