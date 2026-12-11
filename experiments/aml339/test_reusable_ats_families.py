@@ -90,4 +90,30 @@ class TeamtailorTests(unittest.TestCase):
             with self.assertRaises(ValueError):g.audit_teamtailor_reviewed({"id":"external-iute-group","careers_url":"https://careers.nordplay.com/jobs","route":["teamtailor","careers.nordplay.com",""]})
             fetch.assert_not_called()
 
+
+class OneLifeTests(unittest.TestCase):
+    url="https://www.onelife.com/en/join-us"
+    key="/en/join-us/customer-services-associate-client-review-team"
+    title="Customer Services Associate - Client Review Team"
+    def test_exact_card(self):
+        pattern=g.SCALE_DIRECT["external-onelife"][1]
+        html='<h2>Current career opportunities with OneLife</h2><h3>'+self.title+'</h3><a href="'+self.key+'">See the offer</a>'
+        self.assertEqual(g.onelife_cards(html,self.url,pattern),{self.key:self.title})
+        with self.assertRaises(ValueError):g.onelife_cards(html+'<h3>Missing detail</h3>',self.url,pattern)
+        with self.assertRaises(ValueError):g.onelife_cards(html.replace(self.key,"https://other.example/job"),self.url,pattern)
+    def test_explicit_email_and_identity(self):
+        from types import SimpleNamespace
+        job={"title":self.title,"url":"https://www.onelife.com"+self.key,
+             "description":"Review and analyse client documentation for financial crime. "*8}
+        job["_page"]={"final_url":job["url"]}
+        wording="Interested candidates should submit their application, only your CV, to the following email address: hr@onelife.com"
+        job["_parser"]=SimpleNamespace(h1=[self.title],visible=lambda:wording)
+        self.assertEqual(g.onelife_verify_email(job,{self.key:self.title})["apply_url"],job["url"])
+        for bad in ("Contact us hr@onelife.com",wording+" This job is no longer available"):
+            job["_parser"].visible=lambda:bad
+            with self.assertRaises(ValueError):g.onelife_verify_email(job,{self.key:self.title})
+        job["_parser"].visible=lambda:wording
+        job["_page"]["final_url"]="https://www.onelife.com/en/join-us/other"
+        with self.assertRaises(ValueError):g.onelife_verify_email(job,{self.key:self.title})
+
 if __name__=="__main__":unittest.main()
