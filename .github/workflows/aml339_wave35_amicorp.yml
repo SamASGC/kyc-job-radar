@@ -17,7 +17,7 @@ jobs:
           AML339_WORKDAY_PLAN_REQUIRED: "1"
           AML339_GREENHOUSE_PLAN_REQUIRED: "1"
         run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
-      - name: Qualify regional observation under existing guard
+      - name: Requalify reviewed legacy requisition link under existing guard
         run: |
           mkdir -p evidence
           python3 - <<'PY'
