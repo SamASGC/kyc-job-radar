@@ -130,17 +130,21 @@ def parse_amicorp(page,stamp):
     for href,label in p.rows:
         u=urlsplit(urljoin(base,href))
         m=re.fullmatch(r"/(?:ami-news/)?careers/[a-z0-9-]+-jd([0-9]+)/?",u.path)
-        if not (u.scheme=="https" and u.netloc=="amicorp.com" and m and not u.query and not u.fragment):
+        # One public role uses a legacy slug without JD number, independently
+        # reviewed on the employer's detail page. Never accept arbitrary slugs.
+        legacy=u.path.rstrip("/") in ("/careers/senior-account-manager-company-management-services","/ami-news/careers/senior-account-manager-company-management-services")
+        if not (u.scheme=="https" and u.netloc=="amicorp.com" and (m or legacy) and not u.query and not u.fragment):
             raise ValueError("Unreviewed region link")
         match=re.search(r"(?P<title>.+?)\s+JD\s*(?P<id>[0-9]+)\s*-\s*(?P<loc>.+?)\s*-\s*(?P<date>[0-9]{1,2}\s+[A-Za-z]{3}\s+[0-9]{4})$",label)
-        if not match or m[1]!=match["id"]:raise ValueError("Region role identity not established")
+        if not match or (m and m[1]!=match["id"]) or (legacy and (match["id"]!="1595" or "London" not in match["loc"])):raise ValueError("Region role identity not established")
         title=match["title"].lstrip("\uf14b\uf14c\uf00a\uf00c ")
         title=re.sub(r"^[\uE000-\uF8FF\s]+","",title)
         date=dt.datetime.strptime(match["date"],"%d %b %Y").date()
         if date>stamp.date():raise ValueError("Future listed date")
         item=(u.path.rstrip("/"),title,match["loc"],date)
-        if m[1] in by and by[m[1]]!=item:raise ValueError("Conflicting region role")
-        by[m[1]]=item
+        ident=match["id"]
+        if ident in by and by[ident]!=item:raise ValueError("Conflicting region role")
+        by[ident]=item
     if not 0<len(by)<=30:raise ValueError("No bounded regional job links")
     out=[]
     for ident,(path,title,loc,date) in by.items():
