@@ -1,0 +1,590 @@
+{
+  "schema": "aml339_family_research_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Fourteen employer reviews with hiring and regulator evidence. Exact identity deduplication only, no automatic admissions. Adepa remains sole new exact identity with a proposed board route; Taleo was independently known from PR132 even though exact index did not match.",
+  "qualification_run": 48875320444,
+  "qualification_artifact": 16568692560,
+  "counts": {
+    "already_primary": 4,
+    "already_complementary": 2,
+    "prior_research_review_required": 5,
+    "new_identity_requires_qualification": 1,
+    "new_identity_missing_board_proof": 2
+  },
+  "reviews": [
+    {
+      "id": "external-phoenix-payments",
+      "name": "UAB Phoenix Payments",
+      "aliases": [
+        "Phoenix Payments"
+      ],
+      "country": "LT",
+      "company_number": "304920426",
+      "regulator_url": "https://www.lb.lt/en/sfi-financial-market-participants/uab-phoenix-payments",
+      "website": "https://www.phoenix-payments.com/",
+      "hiring_reference": "https://www.fintechcareers.com/job/53784/anti-money-laundering-specialist-vilnius-3/",
+      "decision": "hold_first_party_inventory",
+      "reason": "EMI since 2018-11-20; third-party AML vacancy dated December 9, first-party website not readable. Supervisor lists EUR 540000 AML fine on 2024-06-12; retain as employer due-diligence concern, not proof of present misconduct.",
+      "preflight": {
+        "id": "external-phoenix-payments",
+        "status": "prior_research_review_required",
+        "matches": [
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave17_20261211.json",
+            "id": null,
+            "name": "Phoenix Payments",
+            "decision": "hold_inventory"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave5_20261210.json",
+            "id": "external-phoenix-payments",
+            "name": "Phoenix Payments UAB",
+            "decision": "hold"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave7_20261210.json",
+            "id": "external-phoenix-payments",
+            "name": "Phoenix Payments",
+            "decision": "hold"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-gvzh",
+      "name": "GVZH Trustees Limited",
+      "aliases": [
+        "GVZH Advocates",
+        "GVZH Trustees"
+      ],
+      "country": "MT",
+      "careers_url": "https://gvzh.mt/careers-malta-legal-jobs/",
+      "regulator_reference": "https://www.mfsa.mt/news-item/mfsa-warning-gvzhlegaluk-clone/",
+      "hiring_reference": "https://gvzh.mt/careers-malta-legal-jobs/",
+      "requisition": "2026-T-ADM-01",
+      "decision": "already_complementary",
+      "reason": "Official Compliance Administrator includes screening, risk assessment, SoF/SoW alongside substantial administration and reception. Exact inline reference but no independently qualified full inventory or application identity. MFSA 2022 statement identifies genuine regulated trustee, not new licence.",
+      "preflight": {
+        "id": "external-gvzh",
+        "status": "already_complementary",
+        "matches": [
+          {
+            "category": "manual",
+            "origin": "manual source registry",
+            "id": null,
+            "name": "GVZH",
+            "decision": null
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-adepa",
+      "name": "Adepa Global Services",
+      "aliases": [
+        "Adepa",
+        "Fidupar",
+        "Adepa Global Services Group"
+      ],
+      "country": "LU",
+      "careers_url": "https://adepa.com/careers/",
+      "route": [
+        "site_jobs",
+        "adepa.com",
+        "^/join-us/[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://adepa.com/join-us/fund-administration-compliance-audit-manager/",
+      "decision": "hold_group_and_inventory_qualification",
+      "reason": "Official careers page has four distinct detail links across regions, repeated cards. Current manager role; historical operational AML/KYC and registration hiring. Fidupar acquired 2024-10-02. General application form requires exact role binding before admission.",
+      "preflight": {
+        "id": "external-adepa",
+        "status": "new_identity_requires_qualification",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-u-fund-services",
+      "name": "U Fund Services S.à r.l.",
+      "aliases": [
+        "U Fund Services",
+        "UFS",
+        "Ufenau Capital Partners"
+      ],
+      "country": "LU",
+      "careers_url": "https://ufundservices.com/careers/",
+      "hiring_reference": "https://ufundservices.jobs.personio.com/job/2287927",
+      "decision": "already_primary",
+      "reason": "Official page links two Personio tenants plus own detail, standalone UFS board contains only spontaneous application. Do not treat general interest or group tenant as full UFS inventory.",
+      "preflight": {
+        "id": "external-u-fund-services",
+        "status": "already_primary",
+        "matches": [
+          {
+            "category": "active",
+            "origin": "current manifest",
+            "id": "ufundservices",
+            "name": "ufundservices",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "last published roster",
+            "id": "ufundservices",
+            "name": "ufundservices",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "pinned original configured",
+            "id": "ufundservices",
+            "name": "U Fund Services (LU)",
+            "decision": null
+          },
+          {
+            "category": "original",
+            "origin": "pinned original",
+            "id": "ufundservices",
+            "name": "U Fund Services (LU)",
+            "decision": null
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-central-bank-malta",
+      "name": "Central Bank of Malta",
+      "country": "MT",
+      "careers_url": "https://www.centralbankmalta.org/en/current_opportunities_vacancies",
+      "hiring_reference": "https://www.centralbankmalta.org/mt/employment/1490",
+      "decision": "hold_no_current_positive_inventory",
+      "reason": "Historical Senior AFC Officer reference. Current opened page only general expression of interest. Public central bank, not new regulated commercial FI.",
+      "preflight": {
+        "id": "external-central-bank-malta",
+        "status": "prior_research_review_required",
+        "matches": [
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave13_20261210.json",
+            "id": "external-central-bank-malta",
+            "name": "Central Bank of Malta",
+            "decision": "hold_inventory"
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave18_20261211.json",
+            "id": null,
+            "name": "Central Bank of Malta",
+            "decision": "hold_inline"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave7_20261210.json",
+            "id": "external-central-bank-malta",
+            "name": "Central Bank of Malta",
+            "decision": "hold"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-dingli",
+      "name": "Dingli & Dingli",
+      "country": "MT",
+      "careers_url": "https://www.dingli.com.mt/careers",
+      "decision": "hold_inline_expired_or_undated",
+      "reason": "Official careers include compliance liaison duties, historical deadline July 31 2026; no fresh role or exact independently qualified inventory asserted.",
+      "preflight": {
+        "id": "external-dingli",
+        "status": "prior_research_review_required",
+        "matches": [
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave18_20261211.json",
+            "id": null,
+            "name": "Dingli & Dingli",
+            "decision": "hold_expired"
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave34_20261211.json",
+            "id": "external-dingli",
+            "name": "Dingli & Dingli",
+            "decision": "hold_no_stable_detail_identity"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave5_20261210.json",
+            "id": "external-dingli",
+            "name": "Dingli & Dingli",
+            "decision": "hold"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-cajamar",
+      "name": "Grupo Cooperativo Cajamar",
+      "aliases": [
+        "Cajamar",
+        "Cajamar Tecnología",
+        "Cajamar Caja Rural"
+      ],
+      "country": "ES",
+      "careers_url": "https://www.cajamar.es/es/comun/informacion-corporativa/empleo/",
+      "hiring_reference": "https://www.spainjobs.io/es/empresas/cajamar/personal-tecnico-cumplimiento-normativo-prevencion-fraude-y-financiacion-del-terrorismo--5aa2c26595",
+      "decision": "hold_technical_role_and_portal_identity",
+      "reason": "Compliance Data role requires technical degree and analytics; not evidence of suitable operational AML role. Exact employer portal not qualified.",
+      "preflight": {
+        "id": "external-cajamar",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-caml",
+      "name": "CAML UAB",
+      "country": "LT",
+      "careers_url": "https://www.caml.lt/career",
+      "decision": "already_complementary",
+      "reason": "Prior observer PR171; no duplicate requests.",
+      "preflight": {
+        "id": "external-caml",
+        "status": "already_complementary",
+        "matches": [
+          {
+            "category": "manual",
+            "origin": "manual source registry",
+            "id": null,
+            "name": "CAML",
+            "decision": null
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave13_20261210.json",
+            "id": "external-caml",
+            "name": "CAML",
+            "decision": "already_complementary"
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave18_20261211.json",
+            "id": null,
+            "name": "CAML",
+            "decision": "existing_complementary"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-evoke",
+      "name": "Evoke",
+      "aliases": [
+        "Evoke plc",
+        "William Hill",
+        "888"
+      ],
+      "country": "MT",
+      "careers_url": "https://careers.evokeplc.com/en/jobs/",
+      "hiring_reference": "https://careers.evokeplc.com/en/jobs/42108/aml-officer/",
+      "decision": "existing_complementary_review",
+      "reason": "Prior complementary observer PR215; AML role focuses SoF/SoW; no new publication date confirmed or duplicate request.",
+      "preflight": {
+        "id": "external-evoke",
+        "status": "prior_research_review_required",
+        "matches": [
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave13_20261210.json",
+            "id": "external-evoke",
+            "name": "Evoke",
+            "decision": "hold_pagination"
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave17_20261211.json",
+            "id": null,
+            "name": "Evoke",
+            "decision": "hold_prior_pagination"
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave18_20261211.json",
+            "id": null,
+            "name": "Evoke",
+            "decision": "hold_pagination"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_scale_wave_20261210.json",
+            "id": "external-evoke",
+            "name": "Evoke / William Hill / 888",
+            "decision": "hold"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave10_20261210.json",
+            "id": "external-evoke",
+            "name": "Evoke",
+            "decision": "hold_pagination_language"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave2_20261210.json",
+            "id": "external-evoke",
+            "name": "external-evoke",
+            "decision": "hold"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave3_20261210.json",
+            "id": "external-evoke",
+            "name": "Evoke",
+            "decision": "hold"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave8_20261210.json",
+            "id": "external-evoke",
+            "name": "Evoke / William Hill / 888",
+            "decision": "hold"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-bankera",
+      "name": "Bankera",
+      "aliases": [
+        "Pervesk",
+        "Bankera Group"
+      ],
+      "country": "LT",
+      "careers_url": "https://careers.bankera.com/",
+      "decision": "already_primary",
+      "reason": "Prior PR114; official four legal/compliance positions, check previous disposition rather than repeat unchanged.",
+      "preflight": {
+        "id": "external-bankera",
+        "status": "already_primary",
+        "matches": [
+          {
+            "category": "active",
+            "origin": "current manifest",
+            "id": "bankera",
+            "name": "bankera",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "last published roster",
+            "id": "bankera",
+            "name": "bankera",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "pinned original configured",
+            "id": "bankera",
+            "name": "Bankera / Pervesk (LT)",
+            "decision": null
+          },
+          {
+            "category": "original",
+            "origin": "pinned original",
+            "id": "bankera",
+            "name": "Bankera / Pervesk (LT)",
+            "decision": null
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave8_20261210.json",
+            "id": "external-bankera",
+            "name": "Bankera / Pervesk / BankingLab",
+            "decision": "already_covered"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-taleo",
+      "name": "Taleo Consulting",
+      "aliases": [
+        "Taleo Consulting SARL"
+      ],
+      "country": "LU",
+      "hiring_reference": "https://jobs.workinluxembourg.com/offers/d4d62606-9034-4c19-9dc8-7cd0035fb46b",
+      "decision": "hold_prior_and_degree",
+      "reason": "Prior PR132; external listing September 23 asks degree and local funds experience.",
+      "preflight": {
+        "id": "external-taleo",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "incard",
+      "name": "Incard",
+      "country": "EE",
+      "hiring_reference": "https://fincrimecareers.com/aml-jobs/estonia",
+      "decision": "already_primary",
+      "reason": "Prior original radar PR18; compare pinned catalog before any request.",
+      "preflight": {
+        "id": "incard",
+        "status": "already_primary",
+        "matches": [
+          {
+            "category": "active",
+            "origin": "current manifest",
+            "id": "incard",
+            "name": "incard",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "last published roster",
+            "id": "incard",
+            "name": "incard",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "live registry",
+            "id": "incard",
+            "name": "incard",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "pinned original configured",
+            "id": "incard",
+            "name": "Incard (fintech UK)",
+            "decision": null
+          },
+          {
+            "category": "original",
+            "origin": "pinned original",
+            "id": "incard",
+            "name": "Incard (fintech UK)",
+            "decision": null
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-wittix",
+      "name": "Wittix",
+      "country": "LT",
+      "hiring_reference": "https://www.fintechcareers.com/job/52182/aml-ctf-compliance-officer-vilnius-3/",
+      "decision": "hold_prior_first_party_board",
+      "reason": "Third-party hiring November 26; no new official inventory established.",
+      "preflight": {
+        "id": "external-wittix",
+        "status": "prior_research_review_required",
+        "matches": [
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave13_20261210.json",
+            "id": "external-wittix",
+            "name": "Wittix",
+            "decision": "hold_inventory"
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave19_20261211.json",
+            "id": null,
+            "name": "Wittix",
+            "decision": "hold_prior"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave10_20261210.json",
+            "id": "external-wittix",
+            "name": "Wittix",
+            "decision": "hold_inventory"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave2_20261210.json",
+            "id": "external-wittix",
+            "name": "external-wittix",
+            "decision": "hold"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave7_20261210.json",
+            "id": "external-wittix",
+            "name": "Wittix",
+            "decision": "hold"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-carta",
+      "name": "Carta",
+      "aliases": [
+        "Carta Lux S.à r.l."
+      ],
+      "country": "LU",
+      "decision": "already_primary",
+      "reason": "Official role requires seven years and Greenhouse provider remains paused. Do not fetch ATS.",
+      "preflight": {
+        "id": "external-carta",
+        "status": "already_primary",
+        "matches": [
+          {
+            "category": "active",
+            "origin": "current manifest",
+            "id": "carta",
+            "name": "carta",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "last published roster",
+            "id": "carta",
+            "name": "carta",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "live registry",
+            "id": "carta",
+            "name": "carta",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "pinned original configured",
+            "id": "carta",
+            "name": "Carta",
+            "decision": null
+          },
+          {
+            "category": "original",
+            "origin": "pinned original",
+            "id": "carta",
+            "name": "Carta",
+            "decision": null
+          }
+        ],
+        "provider_hold": null
+      }
+    }
+  ]
+}
