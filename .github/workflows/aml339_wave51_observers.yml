@@ -21,6 +21,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p 'test_aml339_*.py'
       - name: Replay archived public card evidence (no new employer requests)
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -44,7 +45,11 @@ jobs:
           m.select(state,now=now)
           print("WAVE51_OBSERVERS",json.dumps({"registered":len(PARSERS),"bit2me_cards":4,"depa_cards":5,"alerts":0,"primary_admissions":0,"replay_only":True}))
           PY
+      - name: Focused observer regression
+        if: always()
+        run: python3 -m unittest discover -s tests -p test_aml339_payments_observers.py -v
       - name: Inspect active production runs (read only)
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
