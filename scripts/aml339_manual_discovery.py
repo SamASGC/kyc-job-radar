@@ -450,7 +450,7 @@ def dipocket(page,stamp):
 def regulated_parser(employer):
     return lambda page,stamp:regulated.parse_listing(employer,page,stamp)
 
-PARSERS=tuple((employer,regulated_parser(employer)) for employer in manual.LISTING_ONLY_PATTERNS)+(("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
+PARSERS=tuple((employer,regulated_parser(employer)) for employer in manual.LISTING_ONLY_PATTERNS)+(("Depa",regulated_parser("Depa")),("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
     (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):
