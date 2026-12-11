@@ -1,0 +1,44 @@
+name: AML339 wave39 Novicap admission evidence
+on:
+  pull_request:
+    paths:
+      - 'experiments/aml339/primary_wave39_novicap_20261211.json'
+      - '.github/workflows/aml339_wave39_admission.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay successful archived evidence without new employer requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48839031547 --name aml339-wave39-novicap --dir "$RUNNER_TEMP/receipt"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"receipt"
+          d=json.loads((p/"external-novicap.json").read_text())
+          assert d["verified"] is True and d["sources_requested"]==["external-novicap"]
+          s=d["sources"][0]
+          assert s["state"]=="listing_extracted" and s["list_complete"] is True
+          assert s["total_listed"]==6 and len(set(s["listing_role_keys"]))==6
+          assert s["unverified_in_scope"]==s["listing_untrackable_count"]==0 and not s["errors"]
+          assert len(s["audited"])==s["relevant_leads"]
+          assert not any(a["title"].casefold()=="talent pool" for a in s["audited"])
+          for a in s["audited"]:
+              if not a["detail_skipped_outside_geo"]:
+                  assert a["evaluation"]["application_verified"] is True and a["description_length"]>=120
+          r=json.loads(Path("experiments/aml339/external_live_registry.json").read_text())
+          rows=[x for x in r["sources"] if x["id"]=="external-novicap"]
+          assert len(rows)==1 and rows[0]["audit_run"]==48839031547 and rows[0]["audit_artifact"]==16551539370
+          assert rows[0]["driver"]=="generic" and rows[0]["route"]==["personio","novicap.jobs.personio.com",""]
+          assert not any(json.loads(f.read_text())["hosts"] for f in p.glob("*.cooldown.json"))
+          print("NOVICAP_ADMISSION_EVIDENCE_OK",json.dumps({"listed":s["total_listed"],"audited":s["relevant_leads"],"unverified":s["unverified_in_scope"],"registry_count":len(r["sources"])}))
+          PY

@@ -27,11 +27,26 @@ def api(repo, suffix, raw=False):
     require(len(result) <= MAX_ARCHIVE, "Evidence API response exceeds bound")
     return result if raw else json.loads(result)
 
+def manifest_path_allowed(row):
+    path = row.get("audit_manifest", "")
+    return (re.fullmatch(r"experiments/aml339/[a-z0-9_]+\.json", path) is not None
+            or (row.get("id") == "external-novicap"
+                and path == "docs/aml339/wave38_personio_candidates.json"))
+
 def validate_manifest(row, manifest):
     sid = row["id"]
+    groups = ("catalog", "external")
+    # The Novicap qualification used this immutable candidate file directly.
+    # Do not accept a replacement manifest written after the audited commit.
+    if sid == "external-novicap" and row.get("audit_manifest") == "docs/aml339/wave38_personio_candidates.json":
+        require(manifest.get("schema") == "aml339_family_candidates_v1"
+                and isinstance(manifest.get("candidates"), list)
+                and "catalog" not in manifest and "external" not in manifest,
+                "Novicap: invalid original qualification manifest")
+        groups = ("candidates",)
     candidates = [
         candidate
-        for group in ("catalog", "external")
+        for group in groups
         for candidate in manifest.get(group, [])
         if candidate.get("id") == sid and candidate.get("decision") == "audit"
     ]
@@ -95,7 +110,7 @@ def verify_row(repo, row):
     require(type(run) is int and run > 0 and type(artifact) is int and artifact > 0,
             f"{sid}: missing run/artifact receipt")
     manifest = row.get("audit_manifest", "")
-    require(re.fullmatch(r"experiments/aml339/[a-z0-9_]+\.json", manifest) is not None,
+    require(manifest_path_allowed(row),
             f"{sid}: invalid audit manifest path")
     meta = api(repo, f"actions/artifacts/{artifact}")
     workflow = meta.get("workflow_run") or {}
