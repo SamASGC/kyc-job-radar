@@ -14,16 +14,14 @@ class Scope(HTMLParser):
     def __init__(self,employer):
         super().__init__(convert_charrefs=True)
         self.employer=employer;self.hidden=0;self.heading=None;self.anchor=None
-        self.active=False;self.started=False;self.finished=False;self.table=0;self.table_seen=False
+        self.active=False;self.started=False;self.finished=False
         self.rows=[];self.visible=[];self.advertised=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag in ("script","style","template"):self.hidden+=1
         if self.hidden:return
         if re.fullmatch(r"h[1-6]",tag):self.heading=(tag,[])
-        if self.active and self.employer=="Lombard Bank Malta" and tag=="table":
-            self.table+=1;self.table_seen=True
-        if tag=="a" and self.active and (self.employer!="Lombard Bank Malta" or self.table):
+        if tag=="a" and self.active:
             self.anchor=(a.get("href",""),[])
     def handle_endtag(self,tag):
         if tag in ("script","style","template"):
@@ -35,10 +33,7 @@ class Scope(HTMLParser):
             if label:self.rows.append((href,label))
         if self.heading and tag==self.heading[0]:
             title=clean(" ".join(self.heading[1]));self.heading=None
-            if self.employer=="Lombard Bank Malta" and title.casefold()=="vacancies":
-                if self.started:raise ValueError("Repeated vacancies marker")
-                self.started=self.active=True
-            elif self.employer=="FCM Bank":
+            if self.employer=="FCM Bank":
                 if title.casefold()=="recently opened positions":
                     if self.started:raise ValueError("Repeated vacancy marker")
                     self.started=self.active=True
@@ -49,9 +44,6 @@ class Scope(HTMLParser):
                 if match:
                     if self.started:raise ValueError("Repeated advertised count")
                     self.advertised=int(match[1]);self.started=self.active=True
-        if self.active and self.employer=="Lombard Bank Malta" and tag=="table" and self.table:
-            self.table-=1
-            if not self.table:self.active=False;self.finished=True
     def handle_data(self,data):
         if self.hidden:return
         if self.heading:self.heading[1].append(data)
@@ -82,9 +74,8 @@ def parse_listing(employer,page,stamp):
     for path,label in sorted(by.items()):
         if not RELEVANT.search(label) or EXCLUDE.search(label) or OUTSIDE.search(label):continue
         # FCM has Czech and German operations; Zastrpay also has Austrian jobs.
-        # Only accept a location from the listing itself. Lombard is a Malta-only
-        # local bank listing; country is conservative, not a city or remote claim.
-        if employer!="Lombard Bank Malta" and not MALTA.search(label):continue
+        # Only accept a location from the listing itself.
+        if not MALTA.search(label):continue
         ident=manual.normalize(employer)+"-"+manual.normalize(path)
         out.append({"id":ident,"employer":employer,"title":label,
                     "location":"Malta","source_url":base,"review_url":"https://"+host+path,
