@@ -1,0 +1,110 @@
+name: AML339 primary wave 15 qualification
+on:
+  push:
+    branches: [aml339/wave15-independent-20261211]
+    paths: [.github/workflows/aml339_wave15_betclic_qualification.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        group: [direct]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract and validate pinned original
+        shell: bash
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/aml339"
+          python3 - <<'PY'
+          import os,zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              assert sum(f.file_size for f in z.infolist())<800000
+              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
+          PY
+          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,live_external50_wave02.py,live_external50_next.py,live_external_generic.py,external_live_registry.py,external_live_registry.json,live_catalog_registry.py,hourly_http_guard.py,primary_wave15_20261211.json} "$RUNNER_TEMP/aml339/"
+          cp data/aml339_http_cooldowns.json "$RUNNER_TEMP/aml339/prior.json"
+          cd "$RUNNER_TEMP/aml339"
+          python3 repair_sources_20261121.py
+          python3 quality_audit.py --self-test
+      - name: Qualify candidates under the existing HTTP guard
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          cd "$RUNNER_TEMP/aml339"
+          python3 - <<'PY'
+          import json,os,subprocess,re,unicodedata
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from hourly_http_guard import load,merge,save,now
+          research=json.loads(Path("primary_wave15_20261211.json").read_text())
+          original=json.loads(Path("fuentes.json").read_text())["sources"]
+          registry=json.loads(Path("external_live_registry.json").read_text())
+          published=json.loads((Path(os.environ["GITHUB_WORKSPACE"])/"public/aml339/desktop.json").read_text())["sources"]
+          assert len(original)==339 and len({r["id"] for r in original})==339
+          existing=original+registry["sources"]+published
+          enrolled={r["id"] for r in registry["sources"]+published}
+          def norm(s):
+              return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",str(s)).encode("ascii","ignore").decode().lower())
+          def names(r):
+              return {norm(x) for x in [r.get("id",""),r.get("name",""),*r.get("aliases",[])] if x}
+          def routekey(r):
+              q=r.get("route",[])
+              if len(q)!=3:return None
+              return ("smart",str(q[2]).lower()) if "smart" in q[0] else tuple(str(x).lower() for x in q)
+          def urlkey(r):
+              u=urlsplit(r.get("careers_url",""))
+              return (u.hostname,u.path.rstrip("/").lower()) if u.hostname else None
+          groups={"direct":["external-betclic"]}
+          selected=groups[os.environ["GROUP"]]
+          candidates={r["id"]:(r,kind) for kind in ("catalog","external") for r in research[kind] if r["decision"]=="audit"}
+          assert set(sum(groups.values(),[]))==set(candidates)
+          out=Path("evidence");out.mkdir()
+          for sid in selected:
+              row,kind=candidates[sid]
+              if kind=="catalog":
+                  dup=sid in enrolled or not any(r["id"]==sid for r in original)
+                  entry={"id":sid,"driver":"catalog","audit_run":int(os.environ["GITHUB_RUN_ID"])}
+              else:
+                  dup=any(names(row)&names(r) or (routekey(row) and routekey(row)==routekey(r)) or (urlkey(row) and urlkey(row)==urlkey(r)) for r in existing)
+                  entry={k:v for k,v in row.items() if k not in ("decision","reason")}
+                  entry.update(driver="generic",audit_run=int(os.environ["GITHUB_RUN_ID"]))
+                  if row["route"][0]=="site_jobs":entry["job_pattern"]=row["route"][2]
+              if dup:
+                  print("PRIMARY_WAVE15_RESULT",json.dumps({"id":sid,"verified":False,"reason":"duplicate identity or route"}),flush=True);raise SystemExit("Duplicate source")
+              data={**registry,"sources":registry["sources"]+[entry]}
+              Path("external_live_registry.json").write_text(json.dumps(data))
+              dest=out/(sid+".json"); receipt=out/(sid+".cooldown.json")
+              cmd=["python3","hourly_http_guard.py","run","--prior","prior.json","--receipt",str(receipt),"live_catalog_registry.py" if kind=="catalog" else "live_external_generic.py","--source",sid,"--out",str(dest)]
+              if kind=="external":cmd.append("--production")
+              ok=False
+              try:
+                  p=subprocess.run(cmd,capture_output=True,text=True,timeout=275)
+                  print(p.stdout[-3000:],p.stderr[-3000:],flush=True)
+                  result=json.loads(dest.read_text()) if dest.exists() else {}
+                  s=(result.get("sources") or [{}])[0]
+                  n=s.get("total_listed")
+                  ok=p.returncode==0 and result.get("verified") is True and type(n) is int and n>0 and len(s.get("listing_role_keys",[]))==n and s.get("unverified_in_scope")==0 and s.get("listing_untrackable_count")==0
+                  print("PRIMARY_WAVE15_RESULT",json.dumps({"id":sid,"verified":ok,"listed":n,"relevant":s.get("relevant_leads"),"errors":s.get("errors"),"reason":None if ok else (p.stderr[-650:] or p.stdout[-650:])}),flush=True)
+              except subprocess.TimeoutExpired:
+                  print("PRIMARY_WAVE15_RESULT",json.dumps({"id":sid,"verified":False,"reason":"bounded audit timeout"}),flush=True)
+              finally:
+                  save(Path("prior.json"),merge(load(Path("prior.json")),[load(receipt)],now()))
+                  Path("external_live_registry.json").write_text(json.dumps(registry))
+              if not dest.exists() or not ok:raise SystemExit("Qualification failed")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave15-evidence-${{ matrix.group }}
+          path: ${{ runner.temp }}/aml339/evidence/
+          if-no-files-found: warn

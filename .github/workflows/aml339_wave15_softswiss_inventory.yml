@@ -1,0 +1,25 @@
+name: AML339 wave 15 SOFTSWISS inventory only
+on:
+  push:
+    branches: [aml339/wave15-independent-20261211]
+    paths: [.github/workflows/aml339_wave15_softswiss_inventory.yml]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Offline pagination tests
+        run: python3 -m unittest discover -s tests -p 'test_aml339_softswiss_inventory.py' -v
+      - name: Guarded public navigation
+        run: |
+          mkdir -p evidence
+          python3 experiments/aml339/softswiss_inventory.py --prior data/aml339_http_cooldowns.json --receipt evidence/http_pause_softswiss.json --out evidence/softswiss.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave15-softswiss-inventory
+          path: evidence/
