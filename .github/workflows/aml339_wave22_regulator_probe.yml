@@ -1,0 +1,32 @@
+name: AML339 wave22 regulator discovery qualification
+on:
+  push:
+    branches: [aml339/wave22-regulator-payload-probe-20261211]
+    paths: [.github/workflows/aml339_wave22_regulator_probe.yml]
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Offline employer deduplication
+        run: |
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py -v
+          python3 -m scripts.aml339_research_preflight --candidates docs/aml339/wave22_estonia_candidates.json --out estonia_preflight.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("estonia_preflight.json"))
+          for x in r["results"]:
+              print("PREFLIGHT_RESULT",json.dumps({"name":x["candidate"]["name"],"status":x["status"],"matched_records":len(x["matches"])}))
+          PY
+      - name: One-shot official regulator probe
+        run: python3 -m scripts.aml339_regulatory_payload_probe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave22-regulator-evidence
+          path: |
+            estonia_preflight.json
+            regulatory_probe.json
