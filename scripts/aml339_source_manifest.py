@@ -106,6 +106,29 @@ def reservation_deferral(envelope,sid,plan):
             "until":plan.get("provider_pause_until"),"plan_created_at":plan["created_at"],
             "checked_at_utc":envelope["checked_at_utc"]}
 
+def observed_greenhouse_limit(envelope,sid,path,plan):
+    # A newly encountered provider limit is independently corroborated by the
+    # guard receipt from this exact worker, not by the listing failure alone.
+    if not plan or sid not in GREENHOUSE_CORE or sid not in plan["allowed_sources"]:return None
+    from hourly_http_guard import load, is_greenhouse
+    receipt=path.with_name(f"http_pause_{sid}.json")
+    if not receipt.is_file():return None
+    pauses=load(receipt)
+    obj=envelope["sources"][0]
+    errors=obj.get("errors",[])
+    errors=errors+[row.get("verification_error","") for row in obj.get("audited",[]) if isinstance(row,dict)]
+    checked=_stamp(envelope["checked_at_utc"])
+    if not _stamp(plan["created_at"])<=checked<=dt.datetime.now(dt.timezone.utc):return None
+    if obj.get("state")!="listing_failed" and obj.get("unverified_in_scope",0)==0:return None
+    for host,record in sorted(pauses.items()):
+        if not is_greenhouse(host) or record.get("status") not in (429,503):continue
+        until=record["until"]
+        expected=f"PausedHost: HTTP {record['status']}; provider paused until {until}"
+        if expected in errors and checked<_stamp(until):
+            return {"kind":"observed_http_limit","host":host,"status":record["status"],"until":until,
+                    "checked_at_utc":envelope["checked_at_utc"],"plan_created_at":plan["created_at"]}
+    return None
+
 def validate_core_deferrals(excluded, proof):
     if not isinstance(excluded,dict) or not isinstance(proof,dict):
         raise ValueError("Invalid core deferral metadata")
@@ -114,6 +137,15 @@ def validate_core_deferrals(excluded, proof):
     expected=set(excluded)&set(GREENHOUSE_CORE)
     if expected!=set(proof):raise ValueError("Missing or unexpected Greenhouse pause proof")
     for sid,record in proof.items():
+        if isinstance(record,dict) and record.get("kind")=="observed_http_limit":
+            from hourly_http_guard import is_greenhouse
+            if (set(record)!={"kind","host","status","until","checked_at_utc","plan_created_at"}
+                or excluded[sid]!=GREENHOUSE_REASON or not is_greenhouse(record["host"])
+                or record["status"] not in (429,503)
+                or not _stamp(record["plan_created_at"])<=_stamp(record["checked_at_utc"])<_stamp(record["until"])
+                or _stamp(record["checked_at_utc"])>dt.datetime.now(dt.timezone.utc)):
+                raise ValueError("Invalid observed Greenhouse rate-limit proof")
+            continue
         if isinstance(record,dict) and record.get("kind")=="reservation":
             from hourly_http_guard import is_greenhouse
             if (set(record)!={"kind","host","reason","until","plan_created_at","checked_at_utc"}
@@ -204,6 +236,11 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
             excluded_core[sid]=proof["reason"]
             provider_deferred_core[sid]=proof
             continue
+        proof=observed_greenhouse_limit(envelope,sid,path,greenhouse_plan)
+        if proof is not None:
+            excluded_core[sid]=GREENHOUSE_REASON
+            provider_deferred_core[sid]=proof
+            continue
         proof=greenhouse_deferral(envelope,sid,prior_pauses)
         if proof is not None:
             excluded_core[sid]=GREENHOUSE_REASON
@@ -211,7 +248,7 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
             continue
         try:
             source = verify_input_coverage([path],[sid],require_complete=True)[sid]
-            if sid in QUARANTINABLE_CORE and source.get("unverified_in_scope", 0) != 0:
+            if sid in (*QUARANTINABLE_CORE,*GREENHOUSE_CORE) and source.get("unverified_in_scope", 0) != 0:
                 raise ValueError("Unverified in-scope role details: "+sid)
         except ValueError:
             if sid not in QUARANTINABLE_CORE:
