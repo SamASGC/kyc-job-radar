@@ -1,0 +1,446 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Payments-first research cohort; no production enrollment or new licence assertion based on secondary sources. Preserve previous access-policy holds; no automated employer network requests.",
+  "qualification_run": 48898635849,
+  "counts": {
+    "new_identity_missing_board_proof": 7,
+    "original_catalog_review_required": 1,
+    "already_primary": 1,
+    "provider_suspended": 1,
+    "prior_research_review_required": 2
+  },
+  "reviews": [
+    {
+      "id": "reg-mt-macropay",
+      "name": "MacroPay Limited",
+      "aliases": [
+        "Macropay",
+        "Mpay"
+      ],
+      "country": "MT",
+      "company_number": "C 102747",
+      "licences": [
+        {
+          "type": "PI",
+          "date": "2026-08-21",
+          "date_evidence": "EBA-derived register mirror; date not independently confirmed",
+          "reference": "MACR-28753",
+          "url": "https://www.macropay.io/about"
+        }
+      ],
+      "website": "https://www.macropay.io/",
+      "hiring_reference": "https://www.nextmove.mt/CWTJXD0ZS7/malta/full-time/finance-reporting-executive",
+      "decision": "priority_watch_verify_careers_identity",
+      "reason": "Corporate PI disclosure and recent named finance reporting hiring; no AML vacancy established. macropay.net historical MLRO and careers site not accepted as same legal employer without linkage.",
+      "preflight": {
+        "id": "reg-mt-macropay",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-mt-pyvio",
+      "name": "Pyvio Europe Limited",
+      "aliases": [
+        "Pyvio",
+        "Pyvio Europe"
+      ],
+      "country": "MT",
+      "licences": [
+        {
+          "type": "PI",
+          "date": "2026-08-26",
+          "date_evidence": "company announcement; MFSA individual record not retrieved",
+          "url": "https://pyvio.com/en/article/Payment_Institution_license"
+        }
+      ],
+      "website": "https://pyvio.com/",
+      "decision": "priority_watch_no_verified_job_inventory",
+      "reason": "New European PI; global group not assumed to be small or hiring AML in Malta. Verify national record, official careers and exact employment location.",
+      "preflight": {
+        "id": "reg-mt-pyvio",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-mt-credybl",
+      "name": "Credybl Finance Limited",
+      "aliases": [
+        "Credybl"
+      ],
+      "country": "MT",
+      "licences": [
+        {
+          "type": "PI",
+          "date": "2026-08-28",
+          "date_evidence": "secondary EBA-derived source; national confirmation pending",
+          "url": "https://agenticoperatingsystem.io/intelligence/payments/payment-institutions?regime=EU+PSD2"
+        }
+      ],
+      "website": "https://credybl.com/",
+      "decision": "hold_conflicting_authorisation_evidence",
+      "reason": "Recent press https://maltainvest.mt/malta-based-tech-company-credybl-becomes-payment-institution-after-receiving-mfsa-licence/ says licence granted but employer website still says application in progress. Do not assert national authorisation, hiring or request personal data.",
+      "preflight": {
+        "id": "reg-mt-credybl",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-es-criptan",
+      "name": "Criptan Trade S.L.",
+      "aliases": [
+        "Criptan"
+      ],
+      "country": "ES",
+      "website": "https://criptan.com/",
+      "regulator_reference": "https://www.cnmv.es/portal/consultas/proveedores-servicios-criptoactivos?lang=es",
+      "licences": [
+        {
+          "type": "CASP",
+          "date": "2026-06-26",
+          "date_evidence": "register mirror; CNMV list confirms identity",
+          "url": "https://www.cnmv.es/portal/consultas/proveedores-servicios-criptoactivos?lang=es"
+        },
+        {
+          "type": "PI",
+          "date": "2026-09-18",
+          "date_evidence": "EBA-derived; corporate legal disclosure confirms licence type",
+          "url": "https://criptan.com/documentos-legales/"
+        }
+      ],
+      "decision": "priority_watch_valencia_no_hiring",
+      "reason": "Valencia firm with both authorisations disclosed, no verified AML job or employer-controlled vacancy inventory found. No claim of current suitable role.",
+      "preflight": {
+        "id": "reg-es-criptan",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-lt-cbi-money",
+      "name": "CBI Money UAB",
+      "aliases": [
+        "CBI Money"
+      ],
+      "country": "LT",
+      "company_number": "305224044",
+      "regulator_reference": "https://www.lb.lt/en/sfi-financial-market-participants/cbi-money-uab",
+      "website": "https://cbimoney.com/",
+      "licences": [
+        {
+          "type": "EMI",
+          "date": "2019-08-27",
+          "reference": "LB001901",
+          "url": "https://www.lb.lt/en/sfi-financial-market-participants/cbi-money-uab"
+        }
+      ],
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/mlro-at-cbi-money-uab-4498735070",
+      "decision": "hold_seniority_and_board",
+      "reason": "Current indexed named employer MLRO hiring signals actual AML function; not analyst-level opportunity. No qualified first-party careers inventory.",
+      "preflight": {
+        "id": "reg-lt-cbi-money",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-lt-guru-pay",
+      "name": "UAB Guru Pay",
+      "aliases": [
+        "Guru Pay",
+        "GURUPAY"
+      ],
+      "country": "LT",
+      "company_number": "304891889",
+      "website": "https://gurupay.eu/",
+      "licences": [
+        {
+          "type": "EMI",
+          "date": "2019-11-25",
+          "reference": "LB001929",
+          "url": "https://www.lb.lt/en/sfi-financial-market-participants//uab-guru-pay"
+        }
+      ],
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/aml-specialist-monitoring-at-guru-pay-3372889222",
+      "decision": "priority_watch_historical_operational_hiring",
+      "reason": "Historical operational AML monitoring advert, recent October deputy AML role expired Nov 7; November business development advert not AML. No complete employer board. Supervisor lists 2020 public disclosure of violation; no present misconduct inference.",
+      "preflight": {
+        "id": "reg-lt-guru-pay",
+        "status": "original_catalog_review_required",
+        "matches": [
+          {
+            "category": "original",
+            "origin": "pinned original",
+            "id": "guru-pay",
+            "name": "Guru Pay",
+            "decision": null
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+            "id": "guru-pay",
+            "name": "Guru Pay",
+            "decision": "provider_suspended"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave7_20261210.json",
+            "id": "external-guru-pay",
+            "name": "Guru Pay",
+            "decision": "hold"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "lt-b4b-employmenthero",
+      "name": "B4B Payments Europe",
+      "aliases": [
+        "B4B Payments",
+        "UAB B4B Payments Europe",
+        "Banking Circle Group"
+      ],
+      "country": "LT",
+      "careers_url": "https://www.b4bpayments.com/c/careers",
+      "licences": [
+        {
+          "type": "EMI",
+          "date": "2020-11-26",
+          "reference": "76",
+          "url": "https://www.lb.lt/en/sfi-financial-market-participants/uab-b4b-payments-europe"
+        }
+      ],
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/compliance-analyst-at-b4b-payments-a-banking-circle-group-company-2745959802",
+      "decision": "already_primary_review",
+      "reason": "Published roster contains lt-b4b-employmenthero; historic client KYC and TM role. Do not duplicate group.",
+      "preflight": {
+        "id": "lt-b4b-employmenthero",
+        "status": "already_primary",
+        "matches": [
+          {
+            "category": "active",
+            "origin": "current manifest",
+            "id": "lt-b4b-employmenthero",
+            "name": "lt-b4b-employmenthero",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "last published roster",
+            "id": "lt-b4b-employmenthero",
+            "name": "lt-b4b-employmenthero",
+            "decision": null
+          },
+          {
+            "category": "active",
+            "origin": "pinned original configured",
+            "id": "lt-b4b-employmenthero",
+            "name": "B4B Payments Europe (Employment Hero oficial)",
+            "decision": null
+          },
+          {
+            "category": "original",
+            "origin": "pinned original",
+            "id": "lt-b4b-employmenthero",
+            "name": "B4B Payments Europe (Employment Hero oficial)",
+            "decision": null
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "colibrix-one",
+      "name": "COLIBRIX ONE / Mellifera Kartiera Limited",
+      "aliases": [
+        "Colibrix",
+        "Colibrix One",
+        "Mellifera Kartiera",
+        "Kartiera",
+        "Mellifera Operations"
+      ],
+      "country": "MT",
+      "company_number": "C 107685",
+      "careers_url": "https://apply.workable.com/colibrix-one/",
+      "route": [
+        "workable",
+        "apply.workable.com",
+        "colibrix-one"
+      ],
+      "licences": [
+        {
+          "type": "EMI",
+          "date": "2024-11-20",
+          "date_evidence": "company legal disclosure",
+          "reference": "MKL-24227",
+          "url": "https://www.lb.lt/en/sfi-financial-market-participants//mellifera-kartiera-limited"
+        }
+      ],
+      "hiring_reference": "https://apply.workable.com/colibrix-one/j/23A3289FFC",
+      "decision": "hold_workable_provider",
+      "reason": "Actual TM Specialist indexed, live web detail unreadable. Junior AML advertised historically and reported closed elsewhere. Prior PR71 429 and PR182 hold; no additional automated queries to Workable. Lithuanian supervisor lists passport, not new home licence.",
+      "preflight": {
+        "id": "colibrix-one",
+        "status": "provider_suspended",
+        "matches": [
+          {
+            "category": "original",
+            "origin": "pinned original",
+            "id": "colibrix-one",
+            "name": "Colibrix One",
+            "decision": null
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+            "id": "colibrix-one",
+            "name": "Colibrix One",
+            "decision": "provider_suspended"
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave32_20261211.json",
+            "id": "colibrix-one",
+            "name": "Colibrix One",
+            "decision": "hold_provider_suspended"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave3_20261210.json",
+            "id": "colibrix-one",
+            "name": "Colibrix One",
+            "decision": "hold"
+          }
+        ],
+        "provider_hold": "provider_suspended"
+      }
+    },
+    {
+      "id": "external-syspay",
+      "name": "SysPay Limited",
+      "aliases": [
+        "SysPay"
+      ],
+      "country": "MT",
+      "careers_url": "https://syspay.com/careers/",
+      "hiring_reference": "https://syspay.com/careers/regulatory-analyst/",
+      "decision": "hold_prior_qualification",
+      "reason": "PR213 already open qualification effort; named regulatory analyst deadline April 11 2026 expired. No unchanged retry. Distinguish unrelated System Pay Services.",
+      "preflight": {
+        "id": "external-syspay",
+        "status": "prior_research_review_required",
+        "matches": [
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave25_20261211.json",
+            "id": "syspay",
+            "name": "SysPay Limited",
+            "decision": "hold_qualification_required"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "external-alt21",
+      "name": "ALT21 Europe Limited",
+      "aliases": [
+        "ALT21",
+        "Alt21"
+      ],
+      "country": "MT",
+      "company_number": "C109724",
+      "regulator_reference": "https://www.alt21.com/legal-regulatory-eu/",
+      "hiring_reference": "https://www.remjobs.works/job/alt21/mlro-and-compliance-dc9b4b556ac82838",
+      "decision": "hold_prior_board_and_seniority",
+      "reason": "Corporate disclosure FI and investment firm; national record not independently obtained. Prior PR182 hold, MLRO role not operational analyst level.",
+      "preflight": {
+        "id": "external-alt21",
+        "status": "prior_research_review_required",
+        "matches": [
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave18_20261211.json",
+            "id": null,
+            "name": "ALT21",
+            "decision": "hold_bamboohr"
+          },
+          {
+            "category": "research",
+            "origin": "docs/aml339/research_ledger_wave32_20261211.json",
+            "id": "alt21",
+            "name": "ALT21 Europe Limited",
+            "decision": "hold_unvalidated_ats"
+          },
+          {
+            "category": "research",
+            "origin": "experiments/aml339/primary_wave3_20261210.json",
+            "id": "external-alt21",
+            "name": "ALT21",
+            "decision": "hold"
+          }
+        ],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-lv-moneliq",
+      "name": "MONELIQ EUROPE SIA",
+      "aliases": [
+        "Moneliq"
+      ],
+      "country": "LV",
+      "company_number": "40203616938",
+      "licences": [
+        {
+          "type": "EMI",
+          "date": "2026-03-03",
+          "url": "https://www.bank.lv/en/news-and-events/news-and-articles/news/17540-latvijas-banka-issues-an-electronic-money-institution-operating-licence-to-moneliq-europe-sia"
+        }
+      ],
+      "regulator_reference": "https://www.bank.lv/en/financial-market-participant-register/market-participants/moneliq-europe-sia",
+      "decision": "hold_no_target_hiring",
+      "reason": "Confirmed national authorisation, passports to Spain/Lithuania/Malta are not hiring proof. No qualified board or target-country role found.",
+      "preflight": {
+        "id": "reg-lv-moneliq",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    },
+    {
+      "id": "reg-lv-fibonatix",
+      "name": "SIA Fibonatix (LV)",
+      "aliases": [
+        "Fibonatix"
+      ],
+      "country": "LV",
+      "licences": [
+        {
+          "type": "PI",
+          "date": "2026-06-11",
+          "url": "https://www.bank.lv/en/financial-market-participant-register/market-participants/fibonatix-lv-sia"
+        }
+      ],
+      "hiring_reference": "https://lv.linkedin.com/jobs/view/mlro-compliance-officer-at-fibonatix-4348876505",
+      "decision": "hold_geography_seniority",
+      "reason": "National PI licence, historical Latvian MLRO recruitment, passport to Spain/Malta/Lithuania not an employment location. No suitable target role or qualified board.",
+      "preflight": {
+        "id": "reg-lv-fibonatix",
+        "status": "new_identity_missing_board_proof",
+        "matches": [],
+        "provider_hold": null
+      }
+    }
+  ],
+  "admissions": 0
+}
