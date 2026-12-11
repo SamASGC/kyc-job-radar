@@ -1,0 +1,28 @@
+name: AML339 production environment regression
+on:
+  push:
+    branches: [aml339/wave33-production-test-env-20261211]
+  pull_request:
+    paths:
+      - 'tests/test_aml339_*.py'
+      - 'experiments/aml339/hourly_http_guard.py'
+      - '.github/workflows/aml339_main18.yml'
+      - '.github/workflows/aml339_wave33_production_env.yml'
+permissions:
+  contents: read
+jobs:
+  production-env:
+    runs-on: ubuntu-latest
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run offline tests with actual production guard flags
+        run: |
+          python -m unittest discover -s tests -p 'test_aml339_*.py' -v
+          python experiments/aml339/alert_history.py --self-test

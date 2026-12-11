@@ -55,6 +55,7 @@ class HourlyHTTPGuardTests(unittest.TestCase):
             )
             env=dict(os.environ)
             env.pop("AML339_WORKDAY_PLAN_REQUIRED",None)
+            env.pop("AML339_GREENHOUSE_PLAN_REQUIRED",None)
             result=subprocess.run([sys.executable,"-c",harness,str(guard),"run",
                 "--prior",str(prior),"--receipt",str(root/"receipt.json"),str(script)],
                 env=env,capture_output=True,text=True,timeout=10)
