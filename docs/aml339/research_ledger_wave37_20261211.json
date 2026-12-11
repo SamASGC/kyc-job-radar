@@ -1,0 +1,203 @@
+{
+  "schema": "aml339_family_research_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Reusable Recruitee and Teamtailor checks; preserve prior identity, geography, employer and provider restrictions. No automated employer HTTP requests or admissions in this wave.",
+  "documentation": [
+    "https://docs.recruitee.com/reference/offers",
+    "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "https://github.com/lever/postings-api"
+  ],
+  "reviews": [
+    {
+      "id": "external-vcfc",
+      "name": "Valletta Credit Finance Corporation Ltd",
+      "aliases": [
+        "VCFC",
+        "Valletta Credit Finance Corporation"
+      ],
+      "manual_name": "VCFC",
+      "country": "MT",
+      "careers_url": "https://vcfc.recruitee.com/",
+      "route": [
+        "recruitee",
+        "vcfc.recruitee.com",
+        "vcfc"
+      ],
+      "hiring_reference": "https://vcfc.recruitee.com/o/transaction-monitoring-payments-analyst-3",
+      "decision": "hold_complementary_promotion_cadence",
+      "reason": "Existing complementary observer. Official public board advertises six roles including TM and compliance. Last manual observation 2026-12-11 10:36:31 UTC. No repeat automated request during 24h minimum; exact API + HTML + existing audit proof required and promotion must retire duplicate manual observation."
+    },
+    {
+      "id": "external-iute-group",
+      "name": "Iute Group",
+      "aliases": [
+        "Iute"
+      ],
+      "manual_name": "Iute Group",
+      "country": "EE",
+      "careers_url": "https://careers.iute.com/jobs",
+      "route": [
+        "teamtailor",
+        "careers.iute.com",
+        ""
+      ],
+      "decision": "hold_complementary_promotion_cadence",
+      "reason": "Existing complementary source. Public board shows two roles, no AML hiring asserted. Exact inventory qualification and hiring relevance review required before promotion."
+    },
+    {
+      "id": "external-nordplay",
+      "name": "Nordplay",
+      "manual_name": "Nordplay",
+      "country": "MT",
+      "careers_url": "https://careers.nordplay.com/jobs",
+      "route": [
+        "teamtailor",
+        "careers.nordplay.com",
+        ""
+      ],
+      "decision": "hold_complementary_promotion_cadence",
+      "reason": "Existing complementary source. Seven official listings include senior AML/RG role. Gaming employer, no suitable current vacancy asserted."
+    },
+    {
+      "id": "external-may-business-consulting",
+      "name": "May Business Consulting",
+      "manual_name": "May Business Consulting",
+      "country": "ES",
+      "careers_url": "https://jobs.mayconsulting.es/jobs",
+      "route": [
+        "teamtailor",
+        "jobs.mayconsulting.es",
+        ""
+      ],
+      "decision": "hold_complementary_promotion_cadence",
+      "reason": "Existing complementary consulting employer, distinct from anonymous recruitment agencies. No qualification until cadence and actual contract/employer evidence reviewed."
+    },
+    {
+      "id": "external-aubay",
+      "name": "Aubay BELUX",
+      "aliases": [
+        "Aubay S.A."
+      ],
+      "country": "LU",
+      "careers_url": "https://aubay.recruitee.com/",
+      "route": [
+        "recruitee",
+        "aubay.recruitee.com",
+        "aubay"
+      ],
+      "hiring_reference": "https://aubay.recruitee.com/o/ta-kyc-analyst-ref-464",
+      "decision": "hold_client_identity_and_employment_contract",
+      "reason": "Official TA KYC Analyst posting for client project, no explicit direct employment or complete multilingual listing evidence."
+    },
+    {
+      "id": "external-confirmo",
+      "name": "Confirmo",
+      "aliases": [
+        "Confirmo Limited"
+      ],
+      "country": "IE",
+      "careers_url": "https://confirmo.recruitee.com/",
+      "route": [
+        "recruitee",
+        "confirmo.recruitee.com",
+        "confirmo"
+      ],
+      "hiring_reference": "https://confirmo.recruitee.com/o/hmewlm2m1d/c/new",
+      "decision": "hold_geography_and_seniority",
+      "reason": "Published MLRO role limited to Ireland; no target geography/level proof."
+    },
+    {
+      "id": "external-global-jet-luxembourg",
+      "name": "Global Jet Luxembourg",
+      "country": "LU",
+      "careers_url": "https://globaljetluxembourg.recruitee.com/",
+      "route": [
+        "recruitee",
+        "globaljetluxembourg.recruitee.com",
+        "globaljetluxembourg"
+      ],
+      "hiring_reference": "https://globaljetluxembourg.recruitee.com/o/legal-compliance-officer",
+      "decision": "hold_nonfinancial_legal_role",
+      "reason": "Aviation legal role, law degree and legal experience required; incidental KYC not relevant operational financial crime hiring."
+    },
+    {
+      "id": "external-waystone",
+      "name": "Waystone",
+      "aliases": [
+        "Waystone Management Company (Lux) S.A.",
+        "Waystone Group",
+        "KB Associates"
+      ],
+      "country": "LU",
+      "careers_url": "https://www.waystone.com/careers/",
+      "hiring_reference": "https://waystone.bamboohr.com/careers/1784",
+      "decision": "hold_bamboohr_public_detail_unverified",
+      "reason": "Official employer careers page has links to BambooHR. Direct linked page not readable in public web verification; no authenticated API or fallback requests. Prior family failures make this a research lead only."
+    },
+    {
+      "id": "external-seven-seas-finance",
+      "name": "Seven Seas Europe Ltd",
+      "aliases": [
+        "Seven Seas Finance",
+        "Seven Seas Europe"
+      ],
+      "country": "LT",
+      "employer_reference": "https://www.sevenseasfinance.com/company/",
+      "hiring_reference": "https://lt.linkedin.com/jobs/view/quality-assurance-analyst-aml-at-seven-seas-finance-4498387562",
+      "decision": "hold_no_first_party_inventory",
+      "reason": "Strong AML QA/KYC hiring evidence, corporate site identifies EMI. No employer-controlled recruitment inventory established."
+    },
+    {
+      "id": "external-alber-blanc",
+      "name": "Àlber Blanc",
+      "aliases": [
+        "Alber Blanc"
+      ],
+      "country": "CY",
+      "careers_url": "https://alberblanc.teamtailor.com/jobs",
+      "route": [
+        "teamtailor",
+        "alberblanc.teamtailor.com",
+        ""
+      ],
+      "hiring_reference": "https://alberblanc.teamtailor.com/jobs/8656737-kyc-onboarding-specialist",
+      "decision": "hold_geography",
+      "reason": "Official KYC role based in Limassol; corporate counterparty-side onboarding. No approved target geography proof."
+    },
+    {
+      "id": "external-aduna",
+      "name": "Aduna Global",
+      "aliases": [
+        "Aduna"
+      ],
+      "country": "ES",
+      "careers_url": "https://jobs.lever.co/adunaglobal",
+      "route": [
+        "lever",
+        "api.lever.co",
+        "adunaglobal"
+      ],
+      "hiring_reference": "https://jobs.lever.co/adunaglobal/8a40bde2-d7e1-41af-ac98-fce330280e7c",
+      "decision": "hold_prior_nonoperational",
+      "reason": "Senior commercial KYC product use-case role, not hands-on AML operations."
+    },
+    {
+      "id": "external-bjak",
+      "name": "BJAK",
+      "aliases": [
+        "Bjak / Doit",
+        "Doit"
+      ],
+      "country": "LT",
+      "careers_url": "https://jobs.ashbyhq.com/bjakcareer",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "bjakcareer"
+      ],
+      "hiring_reference": "https://jobs.ashbyhq.com/bjakcareer/41136dad-a373-4ad6-9c5c-df8c6b0173fe/",
+      "decision": "hold_prior_regulatory_and_seniority",
+      "reason": "Head of Compliance; previous authorization and role-fit holds remain."
+    }
+  ]
+}
