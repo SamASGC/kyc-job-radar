@@ -1,0 +1,36 @@
+name: AML339 wave35 investment regulator preflight
+on:
+  push:
+    branches: [aml339/wave35-investment-register-20261211]
+    paths: [.github/workflows/aml339_wave35_preflight.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Cross-check 27 identities against active and historical sources
+        run: |
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py
+          python3 -m scripts.aml339_research_preflight --candidates docs/aml339/wave35_investment_candidates.json --out preflight.json
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          d=json.loads(Path("preflight.json").read_text())
+          for r in d["results"]:
+              print("WAVE35_ID",json.dumps({"id":r["candidate"]["id"],"status":r["status"],"matches":r["matches"]},ensure_ascii=False))
+          print("WAVE35_SUMMARY",json.dumps(dict(Counter(r["status"] for r in d["results"]))))
+          PY
+      - name: Current scheduled production status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=3" --jq '.workflow_runs[] | {id,status,conclusion,head_sha,created_at}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave35-preflight
+          path: preflight.json
