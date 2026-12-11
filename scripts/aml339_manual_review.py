@@ -31,6 +31,7 @@ SOURCE_URLS={
     "Baker Tilly Malta":"https://www.bakertilly.mt/careers/vacancies/",
     "Hub88":"https://hub88.io/careers/",
     "DiPocket":"https://dipocket.org/careers",
+    "Bank DiMare":"https://www.bankdimare.com/career",
     "FCM Bank":"https://www.fcmbank.com.mt/Vacancies/",
     "Zastrpay":"https://zastrpay.com/en/jobs/",
 }
@@ -66,6 +67,7 @@ def employer_key(value):
     if key in ("dipocket","dipocketuab","dipocketgroup","rain"):return "rain"
     if key in ("fcmbank","fcmbanklimited","externalfcmbank"):return "fcmbank"
     if key in ("zastrpay","c2dpaymentsolutionsltd","c2dpaymentsolutionslimited","externalzastrpay"):return "zastrpay"
+    if key in ("bankdimare","bankdimarelimited","novumbank","novumbanklimited","novumbankgroup","externalbankdimare"):return "bankdimare"
     return key
 
 LISTING_ONLY_PATTERNS={
@@ -91,6 +93,10 @@ def validate(entry):
         raise ValueError("Individual reviewed Baker Tilly role required")
     if entry["employer"]=="DiPocket" and not (link.scheme=="https" and link.netloc=="www.linkedin.com" and LINKEDIN.fullmatch(link.path) and not link.query and not link.fragment):
         raise ValueError("Individual DiPocket job link required")
+    if entry["employer"]=="Bank DiMare" and not (link.scheme=="https" and link.netloc=="www.bankdimare.com"
+        and re.fullmatch(r"/career/[a-z0-9]+(?:-[a-z0-9]+)*/?",link.path)
+        and not link.query and not link.fragment and not link.username and not link.password):
+        raise ValueError("Individual Bank DiMare role required")
     if entry["employer"] in LISTING_ONLY_PATTERNS:
         host,pattern=LISTING_ONLY_PATTERNS[entry["employer"]]
         if not (link.scheme=="https" and link.netloc==host and re.fullmatch(pattern,link.path) and not link.query and not link.fragment and not link.username and not link.password):
@@ -99,7 +105,7 @@ def validate(entry):
     if entry["employer"]=="Hub88" and entry["review_url"]!="https://hub88.io/careers/legal-assistant/":
         raise ValueError("Individual reviewed Hub88 role required")
     if entry["review_url"]!=entry["source_url"] and not (entry["employer"]=="Hub88") and not (
-        entry["employer"]=="Baker Tilly Malta") and entry["employer"] not in LISTING_ONLY_PATTERNS and not (
+        entry["employer"]=="Baker Tilly Malta") and entry["employer"] not in LISTING_ONLY_PATTERNS and entry["employer"]!="Bank DiMare" and not (
         entry["employer"] in ("PAYSTRAX","DiPocket") and link.scheme=="https"
         and link.netloc=="www.linkedin.com" and LINKEDIN.fullmatch(link.path)
         and not link.query and not link.fragment) and not (

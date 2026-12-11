@@ -450,7 +450,49 @@ def dipocket(page,stamp):
 def regulated_parser(employer):
     return lambda page,stamp:regulated.parse_listing(employer,page,stamp)
 
-PARSERS=tuple((employer,regulated_parser(employer)) for employer in manual.LISTING_ONLY_PATTERNS)+(("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
+
+def bankdimare(page,stamp,detail):
+    """First-party listing/detail observations only; never contact BambooHR."""
+    base=manual.SOURCE_URLS["Bank DiMare"]
+    p=CareerLinks();p.feed(page)
+    body=clean(" ".join(p.visible))
+    if not re.search(r"\bCareers\b",body,re.I) or "bank dimare" not in body.casefold():
+        raise ValueError("Employer listing marker missing")
+    if re.search(r"\b(?:load more|show more|next page|more vacancies)\b",body,re.I):
+        raise ValueError("Unreviewed pagination")
+    by={}
+    for href,label in p.links:
+        u=urlsplit(urljoin(base,href))
+        if not (u.scheme=="https" and u.netloc=="www.bankdimare.com" and re.fullmatch(r"/career/[a-z0-9]+(?:-[a-z0-9]+)*/?",u.path) and not u.query and not u.fragment):continue
+        if not label:continue
+        path=u.path.rstrip("/")
+        if path in by and by[path]!=label:raise ValueError("Conflicting role identity")
+        by[path]=label
+    if not 0<len(by)<=30:raise ValueError("No bounded listing")
+    candidates=[(path,title) for path,title in by.items() if not incompatible(title,"") and (RELEVANT.search(title) or re.match(r"^Banking Operations Officer\b",title,re.I))]
+    if len(candidates)>4:raise ValueError("Detail budget exceeded")
+    out=[]
+    for path,title in candidates:
+        url="https://www.bankdimare.com"+path
+        h=Headings();h.feed(detail(url))
+        starts=[i for i,row in enumerate(h.rows) if row["level"]=="h1" and row["title"]==title]
+        if len(starts)!=1:raise ValueError("Detail identity mismatch")
+        start=starts[0];header=clean(" ".join(h.rows[start]["text"]))
+        if not re.search(r"\bLocation\b.*\bMsida\b.*\bMalta\b",header,re.I):raise ValueError("Role location missing")
+        reqs=[i for i,row in enumerate(h.rows) if row["title"].casefold().rstrip(":")=="skills & experience"]
+        if len(reqs)!=1 or reqs[0]<=start:raise ValueError("Requirements boundary missing")
+        req=clean(" ".join(h.rows[reqs[0]]["text"]))
+        text=clean(" ".join(row["title"]+" "+" ".join(row["text"]) for row in h.rows[start:reqs[0]]))
+        if not RELEVANT.search(text) or not req:continue
+        if incompatible(title,req) or re.search(r"\b(?:degree|bachelor.s degree)\b[^.;]{0,40}\b(?:mandatory|required)\b",req,re.I):continue
+        if re.search(r"\b(?:no longer accepting|position filled|applications closed|vacancy closed)\b",text+" "+req,re.I):continue
+        e=entry("Bank DiMare","bankdimare-"+manual.normalize(path),title,"Msida, Malta",url,stamp)
+        e["requirements_status"]="reviewed_with_gaps"
+        e["reason"]="Ficha corporativa: comprobar alcance AML, requisitos y fecha original. La candidatura BambooHR no se ha consultado. No es una alerta reciente confirmada."
+        out.append(e)
+    return out,len(by)
+
+PARSERS=(("Bank DiMare",bankdimare),)+tuple((employer,regulated_parser(employer)) for employer in manual.LISTING_ONLY_PATTERNS)+(("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
     (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):
@@ -473,7 +515,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
         save_pauses(receipt,{})
         state={"attempted_at":stamp.isoformat()}
         try:
-            if employer in ("CoinGate","VCFC","Baker Tilly Malta","Hub88") or employer in manual.TEAMTAILOR_SOURCES:
+            if employer in ("CoinGate","VCFC","Baker Tilly Malta","Hub88","Bank DiMare") or employer in manual.TEAMTAILOR_SOURCES:
                 found,listed=fetch_board(employer,prior,receipt,parser,stamp)
             else:
                 page=fetch_board(employer,prior,receipt)

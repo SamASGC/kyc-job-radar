@@ -1,0 +1,36 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Verify Novum Bank rebrand, first-party recruitment scope, no BambooHR requests",
+  "reviews": [
+    {
+      "id": "external-bankdimare",
+      "name": "Bank DiMare Limited",
+      "aliases": [
+        "Bank DiMare",
+        "Novum Bank",
+        "Novum Bank Limited",
+        "Novum Bank Group",
+        "Novumbank"
+      ],
+      "careers_url": "https://www.bankdimare.com/career",
+      "hiring_reference": "https://www.bankdimare.com/career/banking-operations-officer",
+      "employer_reference": "https://www.bankdimare.com/who-we-are",
+      "decision": "audit_complementary",
+      "reason": "Corporate site displays role-specific same-origin descriptions and a separate BambooHR application link. Bank rebranded in July 2026; no automated application endpoint requests. Banking Operations Officer requires 2 years and secondary education; role mixes CDD/KYB and operations, no direct screening assumed."
+    },
+    {
+      "id": "external-multitude",
+      "name": "Multitude Bank",
+      "aliases": [
+        "Multitude",
+        "Ferratum",
+        "CapitalBox"
+      ],
+      "careers_url": "https://www.multitude.com/careers",
+      "hiring_reference": "https://keepmeposted.com.mt/jobs/Multitude-Operations-Transaction-Monitoring-Specialist-KMP109442",
+      "decision": "hold_workday",
+      "reason": "Employer links Workday, no automated qualification. TM and screening role accepts AML/CTF operations, 2+ years, degree or equivalent experience; publication date not established."
+    }
+  ]
+}
