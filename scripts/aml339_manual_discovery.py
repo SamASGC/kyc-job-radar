@@ -475,7 +475,12 @@ def evoke_malta(page,stamp,detail):
         if end is None:raise ValueError("Detail boundary not established")
         body=clean(" ".join(row["title"]+" "+" ".join(row["text"]) for row in h.rows[start:end]))
         if re.search(r"\b(?:no longer accepting|position filled|applications closed|vacancy closed)\b",body,re.I):continue
-        if not re.search(r"\bLocation Links:\s*Malta\b",body,re.I):raise ValueError("Role geography not established")
+        # The rendered label may be accessibility-only. Require the exact Malta
+        # location link in the role header, never a footer or another job card.
+        header=h.rows[start]
+        location_links={urljoin(url,href) for href in header["links"]}
+        if base not in location_links or not re.search(r"\bMalta\b",clean(" ".join(header["text"])),re.I):
+            raise ValueError("Role geography not established")
         match=re.search(r"characteristics:\s*(.*?)\s*What we offer:",body,re.I)
         if not match:raise ValueError("Requirements boundary missing")
         req=match[1]
