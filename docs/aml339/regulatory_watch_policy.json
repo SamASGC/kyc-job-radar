@@ -102,5 +102,14 @@
     "baseline": "docs/aml339/regulatory_snapshots/ee_pi_emi_20261211.json",
     "comparison_script": "scripts/aml339_regulatory_roster_diff.py",
     "limitations": "Input snapshots must be independently reviewed. Comparator uses regulator record URLs, not legal IDs; changes and missing entries require confirmation from actual national decisions. No scheduled GitHub fetch or new licence assertion."
+  },
+  "expansion_priority": {
+    "effective": "2026-12-11",
+    "primary": "Small and emerging national EMI/PI/FI employers with plausible hands-on financial-crime hiring; recent licences first, then existing niche firms with direct AML hiring evidence.",
+    "geography": "LT, EE, MT, ES excluding Barcelona-only; other jurisdictions only with credible employment fit. Existing coverage retained; Luxembourg not a priority for new relocation opportunities.",
+    "secondary": "CASPs, small banks and regulated investment firms only when concrete operational AML fit exists.",
+    "deprioritised": "Large generic consultancies, unrelated gaming or technology employers, and additions justified solely by the numerical 400-source target.",
+    "success_metric": "Count separate verified admissions of regulated employers, newly licensed employer leads and actual operational vacancies; do not treat research entries as monitorable sources.",
+    "no_inference": "Licensing, company size, applicant competition and operational role suitability are distinct facts. Retain all existing access, quality, deduplication and cadence controls."
   }
 }
