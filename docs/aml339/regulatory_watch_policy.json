@@ -56,6 +56,16 @@
       "authority": "CNMV",
       "url": "https://www.cnmv.es/",
       "scope": "Spanish securities, fund managers and CASPs"
+    },
+    {
+      "authority": "Latvijas Banka",
+      "scope": "National payment, e-money and MiCA licence decisions; secondary geography with explicit Spain or priority-market connection",
+      "url": "https://www.bank.lv/en/news-and-events/news-and-articles/news/?tag=supervision"
+    },
+    {
+      "authority": "MFSA",
+      "scope": "Voluntary licence surrenders, mergers and regulatory notices; negative evidence, not new licence announcements",
+      "url": "https://www.mfsa.mt/publications/notices-and-decisions/"
     }
   ],
   "rules": [
@@ -65,7 +75,14 @@
     "Report meaningful changes, official links and direct role evidence; show coverage gaps, no false no-change claim.",
     "Prioritise operational AML/KYC/KYB, screening, SoF/SoW, TM/SAR; apply existing geography and level filters.",
     "Deduplicate against original, active, complementary and research records. Never automatically enrol or send an application.",
-    "Respect access policy and HTTP cooldowns. No production registry/history changes from research. No separate GitHub scheduled job added in this wave."
+    "Respect access policy and HTTP cooldowns. No production registry/history changes from research. No separate GitHub scheduled job added in this wave.",
+    "Track new national authorisations of already monitored employer groups as expansion signals, without increasing the employer count. Treat third-party register mirrors solely as leads when the underlying national record cannot be read."
   ],
-  "implementation_status": "Independent daily research automation created in chat; repository policy only, no validated daily snapshot/diff pipeline or production integration claimed."
+  "implementation_status": "Independent daily research automation created in chat; repository policy only, no validated daily snapshot/diff pipeline or production integration claimed.",
+  "secondary_home_countries": [
+    {
+      "country": "LV",
+      "criteria": "Explicit hiring presence in priority markets or verified remote-from-Spain opportunity; record group expansion separately from new employer identities."
+    }
+  ]
 }
