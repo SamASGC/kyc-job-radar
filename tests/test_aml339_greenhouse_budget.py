@@ -60,7 +60,7 @@ class GreenhouseBudget(unittest.TestCase):
     def test_pacing_actual_opener(self):
         with tempfile.TemporaryDirectory() as tmp:
             g=Guard({},Path(tmp)/"r.json",allowed_greenhouse=True)
-            with patch("hourly_http_guard.time.monotonic",side_effect=[10.0,10.5,12.0]),patch("hourly_http_guard.time.sleep") as sleep:
+            with patch("hourly_http_guard.time.monotonic",side_effect=[10.0,10.0,10.5,12.0]),patch("hourly_http_guard.time.sleep") as sleep:
                 for _ in range(2):g.request(lambda *a:42,"https://boards-api.greenhouse.io/jobs",_pace=True)
                 sleep.assert_called_once_with(1.5)
     def test_schedule_receipts_and_no_false_coverage(self):
