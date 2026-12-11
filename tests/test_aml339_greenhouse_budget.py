@@ -134,3 +134,34 @@ class GreenhouseBudget(unittest.TestCase):
             self.assertIn("GREENHOUSE_RESERVATION_DEFERRED",result.stdout)
             self.assertEqual(json.loads(output.read_text())["sources"][0]["state"],"scheduled_deferred")
             self.assertEqual(json.loads(receipt.read_text())["hosts"],{})
+
+    def test_production_manifest_direct_cli_without_pythonpath(self):
+        import subprocess,sys
+        from scripts.aml339_greenhouse_schedule import ROOT
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            core=root/"core";core.mkdir()
+            extra=root/"extra";extra.mkdir()
+            plan,_=make_plan(inventory(),initial(),PAUSE,STAMP)
+            for sid in CORE:
+                doc=source(sid)
+                if sid in GREENHOUSE_CORE:
+                    doc["checked_at_utc"]=STAMP.isoformat()
+                    doc["sources_requested"]=[sid]
+                    doc["sources"]=[{"source_id":sid,"state":"scheduled_deferred","list_complete":False,"total_listed":None,"relevant_leads":None,"audited":[],"unverified_in_scope":0,"errors":[],"greenhouse_deferral":plan["deferred_sources"][sid],"plan_created_at":plan["created_at"]}]
+                (core/f"source_{sid}.json").write_text(json.dumps(doc))
+            (root/"prior.json").write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":PAUSE}))
+            (root/"greenhouse_plan.json").write_text(json.dumps(plan))
+            env=dict(os.environ)
+            env.pop("PYTHONPATH",None)
+            result=subprocess.run([sys.executable,str(ROOT/"scripts/aml339_source_manifest.py"),
+                "--core-dir",str(core),"--expansion-dir",str(extra),"--paths-out",str(root/"paths.txt"),
+                "--ids-out",str(root/"ids.txt"),"--manifest-out",str(root/"coverage.json"),
+                "--prior-pauses",str(root/"prior.json"),"--greenhouse-plan",str(root/"greenhouse_plan.json")],
+                cwd=root,env=env,capture_output=True,text=True,timeout=30)
+            self.assertEqual(result.returncode,0,result.stderr)
+            manifest=json.loads((root/"coverage.json").read_text())
+            self.assertTrue(core_manifest_valid(manifest))
+            self.assertEqual(manifest["core_verified"],15)
+            self.assertEqual(set(manifest["provider_deferred_core"]),set(GREENHOUSE_CORE))
+            self.assertFalse(set(manifest["verified_source_ids"])&set(GREENHOUSE_CORE))
