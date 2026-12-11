@@ -2,7 +2,7 @@ name: AML339 wave29 Greenhouse continuity qualification
 on:
   push:
     branches: [aml339/wave29-greenhouse-continuity-20261211]
-    paths: [.github/workflows/aml339_wave29_continuity.yml]
+    paths: [.github/workflows/aml339_wave29_continuity.yml, scripts/aml339_site.py, scripts/aml339_source_manifest.py, tests/test_aml339_greenhouse_continuity.py]
 permissions:
   contents: read
   actions: read
