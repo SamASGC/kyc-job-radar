@@ -163,7 +163,7 @@ def render(doc):
       "article{border:1px solid #ccc;border-radius:8px;padding:1rem;margin:1rem 0}article h2{font-size:1.1rem}</style></head><body>"
       "<p><a href='index.html'>Volver al radar actual</a></p><h1>Últimas vacantes observadas — no verificadas en la última auditoría</h1>"
       "<p>Esta sección es histórica. No confirma ofertas abiertas, no genera alertas ni cuenta como cobertura actual. "
-      "Conservación máxima: siete días desde la última observación, no desde su primera detección.</p>"
+      "Se excluyen observaciones de más de siete días en cada publicación. Comprueba también la fecha de generación del archivo.</p>"
       "<p>Archivo generado: "+e(doc["generated_at"])+" · "+str(doc["historical_only_count"])+" observaciones históricas.</p>"
       +("".join(rows) if rows else "<p>No hay observaciones históricas pendientes de revalidación en este archivo.</p>")+"</body></html>")
 
@@ -182,7 +182,14 @@ def main():
     complete=full_detail_sources([Path(x) for x in a.sources_file.read_text().splitlines() if x.strip()],verified)
     doc=merge(cur,prev,old,complete)
     page=render(doc)
-    for name,value in (("last-verified.json",json.dumps(doc,ensure_ascii=False,indent=2)+"\n"),("last-verified.html",page)):
+    index=a.out/"index.html"
+    current_html=index.read_text(encoding="utf-8")
+    marker="</body></html>"
+    if current_html.count(marker)!=1 or "last-verified.html" in current_html:
+        raise ValueError("Unexpected current dashboard structure")
+    link="<section><h2>Observaciones históricas separadas</h2><p><a href=\'last-verified.html\'>Últimas vacantes observadas de fuentes no revalidadas</a> (no son ofertas actuales ni alertas nuevas).</p></section>"
+    linked=current_html.replace(marker,link+marker)
+    for name,value in (("last-verified.json",json.dumps(doc,ensure_ascii=False,indent=2)+"\n"),("last-verified.html",page),("index.html",linked)):
         tmp=a.out/(name+".tmp")
         tmp.write_text(value,encoding="utf-8")
         tmp.replace(a.out/name)
