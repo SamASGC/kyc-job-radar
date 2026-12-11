@@ -19,7 +19,13 @@ TEAMTAILOR_SOURCES={
     "HHHub (agencia)":"https://careers.hhhub.eu/jobs",
     "iTalent PLUS (agencia)":"https://italentplus.teamtailor.com/jobs",
 }
+TALEXIO_SOURCES={
+    "RSM Malta":"https://rsm-malta-careers.talexio.com/jobs",
+    "Lidion Bank":"https://lidion-bank-p-l-c.talexio.com/jobs",
+    "Finanzi":"https://finanzi.talexio.com/jobs",
+}
 SOURCE_URLS={
+    **TALEXIO_SOURCES,
     **TEAMTAILOR_SOURCES,
     "PAYSTRAX":"https://paystrax.com/career/",
     "CAML":"https://www.caml.lt/career",
@@ -66,6 +72,9 @@ def employer_key(value):
     if key in ("dipocket","dipocketuab","dipocketgroup","rain"):return "rain"
     if key in ("fcmbank","fcmbanklimited","externalfcmbank"):return "fcmbank"
     if key in ("zastrpay","c2dpaymentsolutionsltd","c2dpaymentsolutionslimited","externalzastrpay"):return "zastrpay"
+    if key in ("rsmmalta","rsmmaltatalentmanagementserviceslimited","externalrsmmalta"):return "rsmmalta"
+    if key in ("lidionbank","lidionbankplc","agribank","agribankplc","externallidionbank"):return "lidionbank"
+    if key in ("finanzi","finanzigroup","finanziservices","externalfinanzi"):return "finanzi"
     return key
 
 LISTING_ONLY_PATTERNS={
@@ -91,6 +100,11 @@ def validate(entry):
         raise ValueError("Individual reviewed Baker Tilly role required")
     if entry["employer"]=="DiPocket" and not (link.scheme=="https" and link.netloc=="www.linkedin.com" and LINKEDIN.fullmatch(link.path) and not link.query and not link.fragment):
         raise ValueError("Individual DiPocket job link required")
+    if entry["employer"] in TALEXIO_SOURCES:
+        if not (link.scheme=="https" and link.netloc==urlsplit(TALEXIO_SOURCES[entry["employer"]]).netloc
+                and re.fullmatch(r"/jobs/[0-9]+/[a-z0-9-]+/?",link.path)
+                and not link.query and not link.fragment and not link.username and not link.password):
+            raise ValueError("Individual same-tenant Talexio role required")
     if entry["employer"] in LISTING_ONLY_PATTERNS:
         host,pattern=LISTING_ONLY_PATTERNS[entry["employer"]]
         if not (link.scheme=="https" and link.netloc==host and re.fullmatch(pattern,link.path) and not link.query and not link.fragment and not link.username and not link.password):
@@ -99,7 +113,7 @@ def validate(entry):
     if entry["employer"]=="Hub88" and entry["review_url"]!="https://hub88.io/careers/legal-assistant/":
         raise ValueError("Individual reviewed Hub88 role required")
     if entry["review_url"]!=entry["source_url"] and not (entry["employer"]=="Hub88") and not (
-        entry["employer"]=="Baker Tilly Malta") and entry["employer"] not in LISTING_ONLY_PATTERNS and not (
+        entry["employer"]=="Baker Tilly Malta") and entry["employer"] not in LISTING_ONLY_PATTERNS and entry["employer"] not in TALEXIO_SOURCES and not (
         entry["employer"] in ("PAYSTRAX","DiPocket") and link.scheme=="https"
         and link.netloc=="www.linkedin.com" and LINKEDIN.fullmatch(link.path)
         and not link.query and not link.fragment) and not (
