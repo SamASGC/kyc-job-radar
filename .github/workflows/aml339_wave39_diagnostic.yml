@@ -1,0 +1,41 @@
+name: AML339 wave39 archived Personio failure diagnostic
+on:
+  push:
+    branches: [aml339/wave39-novicap-recovery-20261211]
+    paths: [.github/workflows/aml339_wave39_diagnostic.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay archived evidence and inspect immutable parser without employer requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          gh run download 48833203983 --name aml339-wave38-personio --dir "$RUNNER_TEMP/receipt"
+          python3 - <<'PY'
+          import os,json,zipfile,ast
+          from pathlib import Path
+          r=Path(os.environ["RUNNER_TEMP"])/"receipt"
+          d=json.loads((r/"external-novicap.json").read_text())
+          assert d["sources_requested"]==["external-novicap"] and d["verified"] is False
+          print("ARCHIVED_NOVICAP",json.dumps(d["sources"][0],ensure_ascii=False),flush=True)
+          print("ARCHIVED_COOLDOWNS",[(x.name,json.loads(x.read_text())) for x in r.glob("*.cooldown.json")],flush=True)
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              s=z.read("amlradar/sources.py").decode()
+              tree=ast.parse(s)
+              for cls in tree.body:
+                  if isinstance(cls,ast.ClassDef) and cls.name=="Board":
+                      for node in cls.body:
+                          if isinstance(node,ast.FunctionDef) and node.name in ("hydrate","read_post","verify","job"):
+                              print("PARSER_METHOD",ast.get_source_segment(s,node),flush=True)
+              start=s.index('elif k=="personio":')
+              print("PERSONIO_LISTING",s[start:start+2000],flush=True)
+          PY
