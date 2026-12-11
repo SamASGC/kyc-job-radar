@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, fetch-depth: 0}
       - name: Offline regression
         run: |
           python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
@@ -24,7 +24,14 @@ jobs:
           from scripts import aml339_manual_discovery as d
           from scripts import aml339_manual_review as m
           from scripts.aml339_research_preflight import ROOT, build, read, assess
-          index,stats=build(ROOT)
+          # Index the pre-existing source registry, not the three proposals under test.
+          import subprocess
+          from unittest.mock import patch
+          base=subprocess.check_output(["git","show","853188ec3f2f8368a311a91e27ef0df0c8f8cbb3:scripts/aml339_manual_review.py"],text=True)
+          ns={"__name__":"baseline_manual_review"}
+          exec(compile(base,"baseline_manual_review.py","exec"),ns)
+          with patch.object(m,"SOURCE_URLS",ns["SOURCE_URLS"]):
+              index,stats=build(ROOT)
           prior=d.merge_pauses(d.load_pauses(Path("data/aml339_http_cooldowns.json")),[d.load_pauses(Path("data/aml339_manual_review_pauses.json"))],d.now())
           candidates=[
               {"id":"external-lombard-bank-malta","name":"Lombard Bank Malta","aliases":["Lombard Bank Malta plc","Lombard Bank"]},
@@ -41,7 +48,7 @@ jobs:
               d.save_pauses(receipt,{})
               result={"employer":employer,"preflight":checked["status"],"observed":False}
               try:
-                  if checked["status"] in ("already_primary","already_complementary","provider_paused"):
+                  if checked["status"] in ("already_primary","already_complementary","provider_suspended","active_host_pause","active_provider_family_pause"):
                       raise ValueError("Existing coverage or provider pause")
                   page=d.fetch_board(employer,prior,receipt)
                   rows,n=d.regulated.parse_listing(employer,page,stamp)
