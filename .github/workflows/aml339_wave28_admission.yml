@@ -1,0 +1,42 @@
+name: AML339 wave28 archived admission verification
+on:
+  push:
+    branches: [aml339/wave28-malta-batch-20261211]
+    paths: [.github/workflows/aml339_wave28_admission.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with:
+          name: aml339-wave28-malta-batch
+          run-id: 48788695042
+          github-token: ${{ github.token }}
+          path: archived
+      - name: Confirm only positive independent observations admitted
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts import aml339_manual_discovery as d
+          from scripts import aml339_manual_review as m
+          rows=json.loads(Path("archived/results.json").read_text())
+          verified={r["employer"]:r["listed"] for r in rows if r["observed"]}
+          assert verified=={"FCM Bank":5,"Zastrpay":1}
+          assert set(m.LISTING_ONLY_PATTERNS)==set(verified)
+          assert "Lombard Bank Malta" not in m.SOURCE_URLS
+          assert {e for e,_ in d.PARSERS}==set(m.SOURCE_URLS)
+          for row in rows:
+              if row["observed"]:
+                  assert row["entries"]==[]
+              else:
+                  assert row["employer"]=="Lombard Bank Malta" and "404" in row["error"]
+          print("WAVE28_ADMISSION",json.dumps({"qualified":verified,"excluded":["Lombard Bank Malta"],"configured_complementary":len(m.SOURCE_URLS),"network_requests":0,"primary_admissions":0}))
+          PY

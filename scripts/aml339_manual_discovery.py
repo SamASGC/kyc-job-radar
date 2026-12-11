@@ -15,6 +15,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"/"aml339"))
 from scripts import aml339_manual_review as manual
 from scripts import aml339_teamtailor_manual as teamtailor
+from scripts import aml339_regulated_listings as regulated
 from hourly_http_guard import Guard, load as load_pauses, merge as merge_pauses, save as save_pauses, PausedHost
 
 UTC=dt.timezone.utc
@@ -446,7 +447,10 @@ def dipocket(page,stamp):
         out.append(item)
     return out,len(links)
 
-PARSERS=(("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
+def regulated_parser(employer):
+    return lambda page,stamp:regulated.parse_listing(employer,page,stamp)
+
+PARSERS=tuple((employer,regulated_parser(employer)) for employer in manual.LISTING_ONLY_PATTERNS)+(("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
     (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
 def refresh(input_file,shared_pauses,local_pauses,force=False):

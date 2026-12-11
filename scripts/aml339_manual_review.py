@@ -31,6 +31,8 @@ SOURCE_URLS={
     "Baker Tilly Malta":"https://www.bakertilly.mt/careers/vacancies/",
     "Hub88":"https://hub88.io/careers/",
     "DiPocket":"https://dipocket.org/careers",
+    "FCM Bank":"https://www.fcmbank.com.mt/Vacancies/",
+    "Zastrpay":"https://zastrpay.com/en/jobs/",
 }
 REQUIRED={"id","employer","title","location","source_url","review_url",
           "observed_at","requirements_status","reason"}
@@ -62,8 +64,14 @@ def employer_key(value):
     if key in ("hub88","externalhub88","hub88limited"):return "hub88"
     if key in ("bakertillymalta","externalbakertillymalta"):return "bakertillymalta"
     if key in ("dipocket","dipocketuab","dipocketgroup","rain"):return "rain"
+    if key in ("fcmbank","fcmbanklimited","externalfcmbank"):return "fcmbank"
+    if key in ("zastrpay","c2dpaymentsolutionsltd","c2dpaymentsolutionslimited","externalzastrpay"):return "zastrpay"
     return key
 
+LISTING_ONLY_PATTERNS={
+    "FCM Bank":("www.fcmbank.com.mt",r"/file/[0-9]+/?"),
+    "Zastrpay":("zastrpay.com",r"/en/jobs/[a-z0-9]+(?:-[a-z0-9]+)+/?"),
+}
 def validate(entry):
     if not isinstance(entry,dict) or set(entry)!=REQUIRED:
         raise ValueError("Manual lead schema mismatch")
@@ -83,10 +91,15 @@ def validate(entry):
         raise ValueError("Individual reviewed Baker Tilly role required")
     if entry["employer"]=="DiPocket" and not (link.scheme=="https" and link.netloc=="www.linkedin.com" and LINKEDIN.fullmatch(link.path) and not link.query and not link.fragment):
         raise ValueError("Individual DiPocket job link required")
+    if entry["employer"] in LISTING_ONLY_PATTERNS:
+        host,pattern=LISTING_ONLY_PATTERNS[entry["employer"]]
+        if not (link.scheme=="https" and link.netloc==host and re.fullmatch(pattern,link.path) and not link.query and not link.fragment and not link.username and not link.password):
+            raise ValueError("Individual reviewed employer listing link required")
+        if entry["requirements_status"]!="not_available":raise ValueError("Listing-only requirements cannot be marked reviewed")
     if entry["employer"]=="Hub88" and entry["review_url"]!="https://hub88.io/careers/legal-assistant/":
         raise ValueError("Individual reviewed Hub88 role required")
     if entry["review_url"]!=entry["source_url"] and not (entry["employer"]=="Hub88") and not (
-        entry["employer"]=="Baker Tilly Malta") and not (
+        entry["employer"]=="Baker Tilly Malta") and entry["employer"] not in LISTING_ONLY_PATTERNS and not (
         entry["employer"] in ("PAYSTRAX","DiPocket") and link.scheme=="https"
         and link.netloc=="www.linkedin.com" and LINKEDIN.fullmatch(link.path)
         and not link.query and not link.fragment) and not (
