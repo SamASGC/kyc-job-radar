@@ -1,0 +1,51 @@
+name: AML339 wave51 scoped payments observer regression
+on:
+  push:
+    branches: [aml339/wave51-payments-recovery-20261211]
+    paths: [.github/workflows/aml339_wave51_observers.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline regression
+        env:
+          AML339_WORKDAY_PLAN_REQUIRED: "1"
+          AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Replay archived public card evidence (no new employer requests)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48901267172 --name aml339-wave51-diagnostic --dir "$RUNNER_TEMP/receipt"
+          python3 - <<'PY'
+          import datetime as dt,html,json,os
+          from pathlib import Path
+          from scripts import aml339_regulated_listings as r, aml339_manual_review as m
+          from scripts.aml339_manual_discovery import PARSERS
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"receipt"/"public_diagnostic.json").read_text())
+          now=dt.datetime.fromisoformat("2026-12-11T23:51:31+00:00")
+          b=d["bit2me"];a,c=b["advertised_counts"][0]
+          bit=f"<p>Tenemos {a} ofertas y {c} vacantes</p>"+''.join('<a href="'+html.escape(row["url"],quote=True)+'">'+html.escape(row["card_title"])+'</a>' for row in b["details"])
+          dep='<h1>Work with us</h1>'+''.join('<a '+ ' '.join(k+'="'+html.escape(v,quote=True)+'"' for k,v in row["attrs"].items())+'>'+html.escape(row["text"])+'</a>' for row in d["depa"]["visible_role_links"])+'<h2>Learn about our teams</h2>'
+          assert r.bit2me(bit,now)==([],4)
+          assert r.depa(dep,now)==([],5)
+          state=json.load(open("data/aml339_manual_review.json"))
+          for name,count in (("Bit2Me",4),("Depa",5)):
+              assert state["source_status"][name]=={"attempted_at":now.isoformat(),"state":"listing_observed","listed":count,"leads":0}
+          assert len(PARSERS)==len(set(name for name,parser in PARSERS))==len(m.SOURCE_URLS)
+          m.select(state,now=now)
+          print("WAVE51_OBSERVERS",json.dumps({"registered":len(PARSERS),"bit2me_cards":4,"depa_cards":5,"alerts":0,"primary_admissions":0,"replay_only":True}))
+          PY
+      - name: Inspect active production runs (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=5" --jq '.workflow_runs[] | {id,status,conclusion,created_at}'
