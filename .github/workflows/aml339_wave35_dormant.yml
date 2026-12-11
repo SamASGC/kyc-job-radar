@@ -1,0 +1,31 @@
+name: AML339 wave35 dormant catalogue compatible route inventory
+on:
+  push:
+    branches: [aml339/wave35-investment-register-20261211]
+    paths: [.github/workflows/aml339_wave35_dormant.yml]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Identify original non-enrolled compatible routes and prior holds
+        run: |
+          python3 - <<'PY'
+          import json,zipfile,datetime as dt
+          from pathlib import Path
+          from scripts.aml339_research_preflight import ROOT,build,assess
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              rows=json.loads(z.read("fuentes.json"))["sources"]
+          i,stats=build(ROOT)
+          prior=json.loads(Path("data/aml339_http_cooldowns.json").read_text())["hosts"]
+          pending=[r for r in rows if r["id"] not in CORE+OPTIONAL]
+          print("DORMANT_COUNTS",len(pending))
+          for r in pending:
+              a=assess(r,i,prior,dt.datetime.now(dt.timezone.utc))
+              decisions=[{"origin":m["origin"],"decision":m["decision"]} for m in a["matches"] if m["category"]=="research"]
+              print("DORMANT_ROW",json.dumps({"id":r["id"],"name":r.get("name"),"route":r.get("route"),"careers_url":r.get("careers_url"),"status":a["status"],"decisions":decisions},ensure_ascii=False))
+          PY
