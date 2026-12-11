@@ -1,0 +1,222 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "ATS preflight findings; no admissions",
+  "reviews": [
+    {
+      "id": "external-shine",
+      "name": "Shine",
+      "aliases": [
+        "Ageras",
+        "Ageras A/S",
+        "Shine formerly Ageras"
+      ],
+      "careers_url": "https://careers.shine.co/jobs",
+      "route": [
+        "teamtailor",
+        "careers.shine.co",
+        ""
+      ],
+      "evidence": "https://careers.shine.co/jobs/8530423-product-director-customer-lifecycle",
+      "decision": "review_priority",
+      "reason": "Madrid office; own banking customer lifecycle includes KYB, screening, monitoring. Current reference is director-level, not eligible. Official listing advertises 27 roles and initial page exposes only 20; official sitemap shows 27 individual cards. Requires exact full inventory comparison."
+    },
+    {
+      "id": "external-jeeves",
+      "name": "Jeeves",
+      "aliases": [
+        "TryJeeves",
+        "Jeeves Inc"
+      ],
+      "careers_url": "https://jobs.lever.co/tryjeeves",
+      "route": [
+        "lever",
+        "api.lever.co",
+        "tryjeeves"
+      ],
+      "evidence": "https://jobs.lever.co/tryjeeves/fa02486c-09dd-40d0-a37a-22e59c25b6bc",
+      "decision": "hold_prior_geography",
+      "reason": "Madrid hiring and KYC/B onboarding team, current KYC analyst is Bogotá only. Future Madrid hiring potential, not current eligible role."
+    },
+    {
+      "id": "external-capital-com",
+      "name": "Capital.com",
+      "aliases": [
+        "Capital Com",
+        "Capital Com SV Investments"
+      ],
+      "careers_url": "https://jobs.lever.co/capital",
+      "route": [
+        "lever",
+        "api.lever.co",
+        "capital"
+      ],
+      "evidence": "https://jobs.lever.co/capital/8ad5cc02-ec95-4fcc-b3d4-08349003cffa",
+      "decision": "hold_nonpriority_geography",
+      "reason": "EU regulated brokerage, TM investigations role in Cyprus/Bulgaria, experience barrier; nonpriority geography."
+    },
+    {
+      "id": "external-tether",
+      "name": "Tether Operations Limited",
+      "aliases": [
+        "Tether",
+        "Tether Operations"
+      ],
+      "careers_url": "https://tether.recruitee.com/",
+      "route": [
+        "site_jobs",
+        "tether.recruitee.com",
+        "^/o/[a-z0-9-]+/?$"
+      ],
+      "evidence": "https://careers.tether.io/jobs/?department=Compliance",
+      "decision": "hold_group_overlap",
+      "reason": "International remote recruiting and compliance department, no current eligible operational role verified; possible Bitfinex group overlap requires review. Recruitee landing redirects to careers.tether.io; earlier group hold remains."
+    },
+    {
+      "id": "external-seccl",
+      "name": "Seccl",
+      "aliases": [
+        "Seccl Technology",
+        "Seccl Ireland"
+      ],
+      "careers_url": "https://jobs.ashbyhq.com/seccl",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "seccl"
+      ],
+      "evidence": "https://jobs.ashbyhq.com/seccl/7b090d09-7a64-4901-b94b-f0b0f690aab8/",
+      "decision": "hold_pending_irish_authorisation",
+      "reason": "Hiring Head of Compliance and MLRO for authorisation and launch, not an eligible role; future Irish opportunity only."
+    },
+    {
+      "id": "external-doit",
+      "name": "Doit",
+      "aliases": [
+        "BJAK",
+        "Doit Lithuania"
+      ],
+      "careers_url": "https://jobs.ashbyhq.com/doit",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "doit"
+      ],
+      "evidence": "https://jobs.ashbyhq.com/doit/41136dad-a373-4ad6-9c5c-df8c6b0173fe/",
+      "decision": "hold_authorisation_not_verified",
+      "reason": "Building Vilnius compliance team; same posting also appears on BJAK ATS. Do not duplicate or assume licence."
+    },
+    {
+      "id": "external-aduna",
+      "name": "Aduna Global",
+      "aliases": [
+        "Aduna"
+      ],
+      "careers_url": "https://jobs.lever.co/adunaglobal",
+      "route": [
+        "lever",
+        "api.lever.co",
+        "adunaglobal"
+      ],
+      "evidence": "https://jobs.lever.co/adunaglobal/8a40bde2-d7e1-41af-ac98-fce330280e7c",
+      "decision": "hold_nonoperational",
+      "reason": "Telecom identity technology, senior product/use case role, not hands-on regulated AML."
+    },
+    {
+      "id": "external-fayara",
+      "name": "Fayara",
+      "aliases": [
+        "Fayara Group"
+      ],
+      "careers_url": "https://jobs.ashbyhq.com/fayaracareers",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "fayaracareers"
+      ],
+      "evidence": "https://jobs.ashbyhq.com/fayaracareers/dfd81c91-d4c7-4ba1-89ed-5299bbc21ccd",
+      "decision": "hold_nonfi_merchant_side",
+      "reason": "Madrid merchant onboarding from business side; AdTech/MarTech group, not FI screening."
+    },
+    {
+      "id": "external-blue-earth",
+      "name": "Blue Earth Capital AG",
+      "aliases": [
+        "Blue Earth Capital"
+      ],
+      "careers_url": "https://blueearthcapitalag.recruitee.com/",
+      "route": [
+        "site_jobs",
+        "blueearthcapitalag.recruitee.com",
+        "^/o/[a-z0-9-]+/?$"
+      ],
+      "evidence": "https://blueearthcapitalag.recruitee.com/o/credit-investment-analyst-private-credit-asia",
+      "decision": "hold_weak_aml_hiring",
+      "reason": "Madrid credit investment analyst incidental KYC, not direct AML hiring."
+    },
+    {
+      "id": "external-vcfc",
+      "name": "Valletta Credit Finance Corporation Ltd",
+      "aliases": [
+        "VCFC",
+        "Valletta Credit Finance Corporation"
+      ],
+      "careers_url": "https://vcfc.recruitee.com/",
+      "route": [
+        "site_jobs",
+        "vcfc.recruitee.com",
+        "^/o/[a-z0-9-]+/?$"
+      ],
+      "evidence": "https://vcfc.recruitee.com/o/transaction-monitoring-payments-analyst-3",
+      "decision": "review_existing_complementary",
+      "reason": "Already complementary, potential upgrade only; no double counting."
+    },
+    {
+      "id": "external-monex-europe",
+      "name": "Monex Europe",
+      "aliases": [
+        "Monex Global",
+        "Monex Europa"
+      ],
+      "careers_url": "https://monex.wd3.myworkdayjobs.com/Careers",
+      "route": [
+        "workday",
+        "monex.wd3.myworkdayjobs.com",
+        "Careers"
+      ],
+      "evidence": "https://monex.wd3.myworkdayjobs.com/Careers/job/Madrid/Compliance-Analyst_JR100830",
+      "decision": "hold_provider_suspended",
+      "reason": "Madrid compliance analyst evidence; Workday suspended, no qualification request."
+    },
+    {
+      "id": "external-payward",
+      "name": "Payward",
+      "aliases": [
+        "Kraken",
+        "Payward Inc"
+      ],
+      "careers_url": "https://jobs.ashbyhq.com/Payward",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "Payward"
+      ],
+      "evidence": "https://jobs.ashbyhq.com/Payward/2c02fbc3-5c48-4896-8f2c-a22a70e71c5d/",
+      "decision": "hold_group_overlap",
+      "reason": "Kraken parent and listed market surveillance role requires direct trade surveillance. Review existing Kraken coverage."
+    },
+    {
+      "id": "external-onhires",
+      "name": "OnHires",
+      "careers_url": "https://jobs.ashbyhq.com/onhires",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "onhires"
+      ],
+      "evidence": "https://jobs.ashbyhq.com/onhires/e15947af-e78f-4a97-8cdd-188de21c389b",
+      "decision": "hold_recruiter_unidentified_client",
+      "reason": "Unnamed fintech client; agency is not a primary employer."
+    }
+  ]
+}
