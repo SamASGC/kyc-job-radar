@@ -395,11 +395,15 @@ def main():
     p.add_argument("--manual-review-file",default=str(Path(__file__).resolve().parents[1]/"data"/"aml339_manual_review.json"))
     a = p.parse_args()
     paths = [Path(line.strip()) for line in Path(a.sources_file).read_text().splitlines() if line.strip()]
-    if not len(STRICT_CORE)-len(GREENHOUSE_CORE) <= len(paths) <= len(CORE+OPTIONAL):
+    manifest = json.loads(Path(a.manifest_file).read_text(encoding="utf-8")) if a.manifest_file else None
+    scoped_degraded=(manifest is not None and core_manifest_valid(manifest)
+                     and manifest.get("total_verified")==len(paths)
+                     and bool(manifest.get("provider_deferred_core")))
+    lower=len(STRICT_CORE)-len(manifest["provider_deferred_core"]) if scoped_degraded else len(STRICT_CORE)
+    if not lower <= len(paths) <= len(CORE+OPTIONAL):
         raise ValueError("Expected complete strict core and verified remaining configured source snapshots")
     state = json.loads(Path(a.state_file).read_text(encoding="utf-8"))
     report = json.loads(Path(a.report_file).read_text(encoding="utf-8"))
-    manifest = json.loads(Path(a.manifest_file).read_text(encoding="utf-8")) if a.manifest_file else None
     build(paths, state, report, Path(a.dest), manifest, a.manual_review_file)
 
 
