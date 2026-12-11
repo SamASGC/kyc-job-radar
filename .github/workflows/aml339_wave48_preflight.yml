@@ -1,0 +1,31 @@
+name: AML339 wave48 promotion and regulatory preflight
+on:
+  push:
+    branches: [aml339/wave48-promotion-preflight-20261211]
+    paths: [.github/workflows/aml339_wave48_preflight.yml]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test promotion gates and read current evidence without employer requests
+        run: |
+          mkdir -p evidence
+          python3 -m unittest discover -s tests -p test_aml339_promotion_readiness.py -v
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py
+          python3 -m scripts.aml339_promotion_readiness --out evidence/promotion.json
+          python3 -m scripts.aml339_research_preflight --candidates docs/aml339/wave48_regulatory_candidates.json --out evidence/regulatory.json
+          python3 - <<'PY'
+          import json
+          for r in json.load(open("evidence/regulatory.json"))["results"]:
+              print("WAVE48_ID",json.dumps({"id":r["candidate"]["id"],"status":r["status"],"matches":r["matches"]},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave48-preflight
+          path: evidence/
