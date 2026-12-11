@@ -1,0 +1,491 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Preserve 33 reviewed identities and exact qualification outcome; no admissions. Group relationships require further review even without exact index matches.",
+  "reviews": [
+    {
+      "id": "afi-esca",
+      "name": "AFI.ESCA Luxembourg S.A.",
+      "aliases": [
+        "AFI ESCA"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "allianz-life-lu",
+      "name": "ALLIANZ Life Luxembourg",
+      "aliases": [
+        "Allianz"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "axa-vie-lu",
+      "name": "AXA Assurances Vie Luxembourg",
+      "aliases": [
+        "AXA"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "axa-wealth-europe",
+      "name": "AXA Wealth Europe",
+      "aliases": [
+        "AXA"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "baloise-vie-lu",
+      "name": "BALOISE VIE Luxembourg S.A.",
+      "aliases": [
+        "Baloise",
+        "Helvetia Baloise"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_merged_group_route",
+      "hiring_reference": "https://lu.linkedin.com/jobs/view/kyc-officer-at-baloise-lu-4050249430",
+      "careers_url": "https://www.baloise.lu/en/jobs/luxembourg.html",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "bpce-life",
+      "name": "BPCE Life",
+      "aliases": [
+        "BPCE"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_filtered_group_inventory",
+      "careers_url": "https://recrutement.bpce.fr/offres-emploi?external=false&tax_brands=bpce-life",
+      "hiring_reference": "https://recrutement.bpce.fr/job/compliance-officer-f-h/",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "cali-europe",
+      "name": "CALI Europe",
+      "aliases": [
+        "CALI Europe",
+        "Crédit Agricole Life Insurance Europe"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_group_and_prior_hiring_only",
+      "hiring_reference": "https://lu.linkedin.com/jobs/view/compliance-officer-h-f-at-cali-europe-cr%C3%A9dit-agricole-life-insurance-europe-1655896427",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "cardif-lux-vie",
+      "name": "Cardif Lux Vie",
+      "aliases": [
+        "BNP Paribas Cardif"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "historical_hiring_evidence_not_board_proof",
+      "hiring_reference": "https://lu.linkedin.com/jobs/view/aml-kyc-officer-h-f-at-bnp-paribas-cardif-3433200150",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "cnp-luxembourg",
+      "name": "CNP Luxembourg",
+      "aliases": [
+        "CNP Assurances"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_profession_page_not_requisition",
+      "careers_url": "https://www.cnpluxembourg.lu/candidats/",
+      "hiring_reference": "https://www.cnpluxembourg.lu/metiers/compliance-officer/",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "db-vita",
+      "name": "DB Vita",
+      "aliases": [
+        "DB Vita"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "ergo-life",
+      "name": "ERGO Life S.A.",
+      "aliases": [
+        "ERGO"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "foyer-vie",
+      "name": "FOYER VIE S.A.",
+      "aliases": [
+        "Foyer"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_paginated_board",
+      "careers_url": "https://groupe.foyer.lu/en/jobs/vacant-positions",
+      "hiring_reference": "https://groupe.foyer.lu/en/jobs/vacant-positions/6aa7d8e42e36201484375980",
+      "reason": "KYC Officer first-party detail, 65 advertised positions but 10 displayed; group filters include Wealins. No complete public inventory established.",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "generali-lu",
+      "name": "GENERALI Luxembourg",
+      "aliases": [
+        "Generali"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "icm-life",
+      "name": "INTERNATIONAL CREDIT MUTUEL LIFE",
+      "aliases": [
+        "ICM Life"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "iptiq-life",
+      "name": "iptiQ Life S.A.",
+      "aliases": [
+        "iptiQ"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "lalux-vie",
+      "name": "LA LUXEMBOURGEOISE-VIE S.A.",
+      "aliases": [
+        "LALUX"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_no_direct_aml_requisition_verified",
+      "careers_url": "https://www.lalux.lu/fr/jobs",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "la-mondiale-europartner",
+      "name": "La Mondiale Europartner S.A.",
+      "aliases": [
+        "La Mondiale Europartner"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "monument-assurance-lu",
+      "name": "Monument Assurance Luxembourg S.A.",
+      "aliases": [
+        "Monument Re"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "candidate_personio_route_requires_exact_proof",
+      "careers_url": "https://monument-re-insurance.jobs.personio.de/?language=en",
+      "employer_reference": "https://www.monumentregroup.com/careers-at-monument/",
+      "hiring_reference": "https://lu.linkedin.com/jobs/view/life-policy-administrator-luxembourg-at-monument-re-group-3785573480",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "raiffeisen-vie",
+      "name": "RAIFFEISEN VIE S.A.",
+      "aliases": [
+        "Raiffeisen Vie"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_group_identity_review",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "scottish-widows-europe",
+      "name": "Scottish Widows Europe",
+      "aliases": [
+        "Scottish Widows"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "sogelife",
+      "name": "SOGELIFE S.A.",
+      "aliases": [
+        "Sogelife",
+        "Sogecap",
+        "Société Générale"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_group_route",
+      "hiring_reference": "https://en.moovijob.com/events/unicareers/luxembourg/exhibitor-societe-generale-luxembourg/responsable-securite-financiere-amlo",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "swiss-life-lu",
+      "name": "Swiss Life (Luxembourg)",
+      "aliases": [
+        "Swiss Life"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "historical_hiring_evidence_not_board_proof",
+      "hiring_reference": "https://lu.linkedin.com/jobs/view/aml-kyc-and-business-support-officer-cdd-at-swiss-life-global-solutions-3835576992",
+      "decision": "already_primary_group_review",
+      "preflight_status": "already_primary"
+    },
+    {
+      "id": "swiss-life-products-lu",
+      "name": "Swiss Life Products (Luxembourg) S.A.",
+      "aliases": [
+        "Swiss Life"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "already_primary_group_review",
+      "preflight_status": "already_primary"
+    },
+    {
+      "id": "external-onelife",
+      "name": "The OneLife Company S.A.",
+      "aliases": [
+        "OneLife"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "candidate_bounded_direct_board",
+      "careers_url": "https://www.onelife.com/en/join-us",
+      "route": [
+        "site_jobs",
+        "www.onelife.com",
+        "^/en/join-us/[a-z0-9]+(?:-[a-z0-9]+)*/?$"
+      ],
+      "job_pattern": "^/en/join-us/[a-z0-9]+(?:-[a-z0-9]+)*/?$",
+      "hiring_reference": "https://www.onelife.com/nl/ons-vervoegen/compliance-officer",
+      "employer_reference": "https://www.onelife.com/en/join-us/customer-services-associate-client-review-team",
+      "reason": "Official life insurer; current careers page shows one role card with generic See the offer link, prior AML/KYC compliance hiring. Require exact identity and all details, no publication assumption.",
+      "decision": "hold_unverified_in_scope",
+      "preflight_status": "new_identity_requires_qualification",
+      "qualification_run": 48827934910,
+      "qualification_artifact": 16546211365,
+      "qualification": {
+        "listed": 1,
+        "details_attempted": 1,
+        "unverified_in_scope": 1,
+        "verified": false
+      }
+    },
+    {
+      "id": "utmost-luxembourg",
+      "name": "UTMOST LUXEMBOURG S.A.",
+      "aliases": [
+        "Utmost"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_external_job_board_route",
+      "careers_url": "https://www.utmostgroup.com/careers",
+      "hiring_reference": "https://en.jobs.lu/Utmost-Luxembourg-S-A-415507/",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "vitis-life",
+      "name": "VITIS LIFE S.A.",
+      "aliases": [
+        "Vitis Life"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_no_direct_aml_requisition_verified",
+      "careers_url": "https://www.vitislife.com/carriere/",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "wealins",
+      "name": "WEALINS",
+      "aliases": [
+        "Wealins",
+        "Foyer"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "hold_shared_foyer_group_board",
+      "careers_url": "https://groupe.foyer.lu/en/jobs/vacant-positions",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "zurich-eurolife",
+      "name": "ZURICH EUROLIFE S.A.",
+      "aliases": [
+        "Zurich"
+      ],
+      "country": "LU",
+      "category": "life_insurance",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/assurances-directes/assureurs-luxembourgeois-vie",
+      "research_status": "regulator_entry_only_no_admission",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "external-aubay",
+      "name": "Aubay BELUX",
+      "aliases": [
+        "Aubay S.A.",
+        "Aubay"
+      ],
+      "country": "LU",
+      "category": "consulting",
+      "careers_url": "https://aubay.recruitee.com/",
+      "hiring_reference": "https://aubay.recruitee.com/l/en/o/aml-kyc-officer-in-the-private-equity-real-estate-debt-infrastructure-industry-with-specific-knowledge-of-local-amlkyc-requirements-in-luxembourg-ref-lu478",
+      "research_status": "hold_client_identity_and_employment_contract",
+      "reason": "First-party recruitment for undisclosed bank client; distinguish direct employment/consulting from agency referrals.",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "external-ease",
+      "name": "EASE S.A.",
+      "aliases": [
+        "EASE Luxembourg"
+      ],
+      "country": "LU",
+      "category": "consulting",
+      "careers_url": "https://www.ease.lu/job-opportunities/",
+      "hiring_reference": "https://en.moovijob.com/company/ease",
+      "research_status": "hold_pdf_and_detail_identity",
+      "reason": "Own consultancy and operational assignments; independent job board needs stable job detail and application verification.",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "external-firstance",
+      "name": "Firstance Agency Luxembourg S.A.",
+      "aliases": [
+        "Firstance Luxembourg",
+        "Firstance"
+      ],
+      "country": "LU",
+      "category": "insurance_intermediary",
+      "regulator_url": "https://www.caa.lu/fr/operateurs/distribution/agences-d-assurances",
+      "hiring_reference": "https://lu.linkedin.com/jobs/view/compliance-officer-at-firstance-4221332235",
+      "research_status": "hold_identity_and_board",
+      "reason": "Agency on regulator register; historical hiring under Firstance Luxembourg name, verify exact employing entity.",
+      "decision": "hold_no_qualified_board",
+      "preflight_status": "new_identity_missing_board_proof"
+    },
+    {
+      "id": "external-komply",
+      "name": "Komply",
+      "aliases": [
+        "Komply Malta"
+      ],
+      "country": "MT",
+      "category": "financial_crime_consulting",
+      "careers_url": "https://komply.com.mt/careers/",
+      "research_status": "hold_no_stable_job_inventory",
+      "reason": "Official careers page describes financial crime practice and potential opportunities, no concrete job inventory verified.",
+      "decision": "hold_prior_research",
+      "preflight_status": "prior_research_review_required"
+    },
+    {
+      "id": "external-camilleri-galea",
+      "name": "Camilleri Galea",
+      "aliases": [
+        "Camilleri Galea Malta"
+      ],
+      "country": "MT",
+      "category": "corporate_services",
+      "careers_url": "https://cg.com.mt/careers/",
+      "hiring_reference": "https://cg.com.mt/careers/",
+      "research_status": "hold_inline_no_detail_identity",
+      "reason": "Official inline Compliance and Corporate Officer, no separate job identity verified.",
+      "decision": "hold_prior_research",
+      "preflight_status": "prior_research_review_required"
+    }
+  ]
+}
