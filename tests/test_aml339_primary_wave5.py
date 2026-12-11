@@ -23,6 +23,18 @@ class PrimaryWave5Tests(unittest.TestCase):
         self.assertEqual(registry["external-ganado"]["job_pattern"],expected["external-ganado"][0][2])
         self.assertIn("external-fyorin",OPTIONAL)
         research=json.loads(Path("experiments/aml339/primary_wave5_20261210.json").read_text())
-        self.assertFalse(({r["id"] for r in research["external"]}-set(expected)) & set(registry))
+        # Wave 5 holds remain binding except the independently qualified
+        # Rizzo route, which is covered by the exact wave 17 artifact and
+        # manifest admission checks. Historical wave 5 evidence is unchanged.
+        superseded={"external-rizzo-farrugia"}
+        self.assertFalse(({r["id"] for r in research["external"]}-set(expected)-superseded) & set(registry))
+        r=registry["external-rizzo-farrugia"]
+        self.assertEqual(r["driver"],"generic")
+        self.assertEqual(r["route"],["site_jobs","rizzofarrugia.com",r"^/job-opportunities/[a-z0-9-]+/?$"])
+        self.assertEqual(r["careers_url"],"https://rizzofarrugia.com/about-us/work-with-us/")
+        self.assertEqual(r["audit_run"],48686587942)
+        self.assertEqual(r["audit_artifact"],16474294199)
+        self.assertEqual(r["audit_manifest"],"experiments/aml339/primary_wave17_rizzo_20261211.json")
+        self.assertIn("external-rizzo-farrugia",OPTIONAL)
         self.assertLessEqual(len(CORE+OPTIONAL),400)
         self.assertEqual(len(CORE+OPTIONAL),len(set(CORE+OPTIONAL)))

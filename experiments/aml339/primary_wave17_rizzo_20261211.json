@@ -1,0 +1,26 @@
+{
+  "schema": "aml339_primary_wave17_review_v1",
+  "reviewed_on": "2026-12-11",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-rizzo-farrugia",
+      "name": "Rizzo Farrugia & Co (Stockbrokers)",
+      "aliases": [
+        "Rizzo Farrugia",
+        "Rizzo Farrugia & Co",
+        "Rizzo Farrugia Stockbrokers"
+      ],
+      "careers_url": "https://rizzofarrugia.com/about-us/work-with-us/",
+      "route": [
+        "site_jobs",
+        "rizzofarrugia.com",
+        "^/job-opportunities/[a-z0-9-]+/?$"
+      ],
+      "decision": "audit",
+      "reason": "First-party Work With Us page lists three roles with individual More details links; compliance role includes CDD, sanctions searches, periodic reviews and transaction review. Application deadline is not publication date; form submission not attempted.",
+      "hiring_reference": "https://rizzofarrugia.com/job-opportunities/compliance-and-aml-executive/",
+      "employer_reference": "https://rizzofarrugia.com/about-us/work-with-us/"
+    }
+  ]
+}

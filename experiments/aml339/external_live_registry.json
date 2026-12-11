@@ -2141,6 +2141,29 @@
       "audit_artifact": 16473562195,
       "audit_manifest": "experiments/aml339/primary_wave16_sourceai_20261211.json",
       "review_note": "Independent full run: 68 unique listings reconciled, one matched detail covered, zero errors or unverified in-scope details. Lithuanian requirement makes current identified role ineligible; adjacent non-bank KYC risk coverage only."
+    },
+    {
+      "id": "external-rizzo-farrugia",
+      "name": "Rizzo Farrugia & Co (Stockbrokers)",
+      "aliases": [
+        "Rizzo Farrugia",
+        "Rizzo Farrugia & Co",
+        "Rizzo Farrugia Stockbrokers"
+      ],
+      "careers_url": "https://rizzofarrugia.com/about-us/work-with-us/",
+      "route": [
+        "site_jobs",
+        "rizzofarrugia.com",
+        "^/job-opportunities/[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://rizzofarrugia.com/job-opportunities/compliance-and-aml-executive/",
+      "employer_reference": "https://rizzofarrugia.com/about-us/work-with-us/",
+      "job_pattern": "^/job-opportunities/[a-z0-9-]+/?$",
+      "driver": "generic",
+      "audit_run": 48686587942,
+      "audit_artifact": 16474294199,
+      "audit_manifest": "experiments/aml339/primary_wave17_rizzo_20261211.json",
+      "review_note": "Independent successful full run: 3 unique official listings reconciled, all 3 detail and application checks covered, zero errors and zero unverified in-scope details. No publication date inferred from deadline."
     }
   ]
 }
