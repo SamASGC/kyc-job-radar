@@ -16,7 +16,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: wave32-malta-evidence-finco
-          run-id: 48805695379
+          run-id: 48806426636
           github-token: ${{ github.token }}
           path: archived
       - name: Validate exact receipt, role eligibility and complete offline regressions
