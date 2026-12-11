@@ -43,3 +43,10 @@ class SoftswissInventoryTests(unittest.TestCase):
     def test_35_33_mismatch(self):
         pages={ROOT:page(35,range(1,7),P2),P2:page(33,range(7,13),P3)}
         with self.assertRaises(ValueError):inventory(pages.__getitem__)
+    def test_cardinality_diagnostic(self):
+        with self.assertRaisesRegex(ValueError,r"page=1, expected=6, observed=5, advertised=13"):
+            parse_page(page(13,range(1,6),P2),ROOT,1)
+    def test_count_change_diagnostic(self):
+        pages=self.complete();pages[P2]=page(14,range(7,13),P3)
+        with self.assertRaisesRegex(ValueError,r"page=2, initial=13, observed=14"):
+            inventory(pages.__getitem__)

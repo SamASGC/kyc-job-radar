@@ -63,7 +63,7 @@ def parse_page(page,url,index):
             if key in roles and roles[key]!=label:raise ValueError("Conflicting role labels")
             roles[key]=label
     expected=min(SIZE,total-(index-1)*SIZE)
-    if expected<=0 or len(roles)!=expected:raise ValueError("Unexpected page cardinality")
+    if expected<=0 or len(roles)!=expected:raise ValueError(f"Unexpected page cardinality: page={index}, expected={expected}, observed={len(roles)}, advertised={total}")
     remaining=index*SIZE<total
     if len(nexts)!=int(remaining):raise ValueError("Missing or unexpected next-page link")
     return total,roles,next(iter(nexts),None)
@@ -74,7 +74,7 @@ def inventory(fetch):
         if index>MAX_PAGES or url in seen:raise ValueError("Pagination loop or budget exceeded")
         seen.add(url)
         n,current,nxt=parse_page(fetch(url),url,index)
-        if total is not None and n!=total:raise ValueError("Advertised total changed during scan")
+        if total is not None and n!=total:raise ValueError(f"Advertised total changed during scan: page={index}, initial={total}, observed={n}")
         if roles.keys() & current.keys():raise ValueError("Duplicate requisition across pages")
         total=n;roles.update(current);pages.append({"url":url,"count":len(current)})
         url=nxt;index+=1
