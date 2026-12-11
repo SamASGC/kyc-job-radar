@@ -13,7 +13,7 @@ from test_aml339_payabl_quarantine import source
 STAMP=dt.datetime(2026,12,11,13,35,tzinfo=dt.timezone.utc)
 HOST="boards-api.greenhouse.io"
 PAUSE={HOST:{"status":429,"until":"2026-12-12T00:49:37.583208+00:00"}}
-def initial():return {"schema":SCHEMA,"last_reserved":{},"next_pool":"core"}
+def initial():return {"schema":SCHEMA,"last_reserved":{},"next_slot":0}
 class GreenhouseBudget(unittest.TestCase):
     def test_inventory(self):
         inv=inventory()
@@ -37,8 +37,10 @@ class GreenhouseBudget(unittest.TestCase):
             self.assertEqual(h2,h)
             time+=dt.timedelta(hours=1)
         self.assertEqual(set(seen),set(inv))
-        self.assertTrue(all(s in GREENHOUSE_CORE for s in seen[::2]))
-        self.assertTrue(all(s not in GREENHOUSE_CORE for s in seen[1::2]))
+        self.assertEqual(seen[:4],["n26","emi-trumia-mt","fourthline","ebury"])
+        self.assertTrue(all(s in GREENHOUSE_CORE for s in seen[::4]))
+        self.assertTrue(all(s not in GREENHOUSE_CORE for i,s in enumerate(seen) if i%4))
+        self.assertLessEqual(next(i+1 for i in range(len(seen)) if len(set(seen[:i+1]))==len(inv)),88)
     def test_family_block_all_hosts(self):
         with tempfile.TemporaryDirectory() as tmp:
             g=Guard(PAUSE,Path(tmp)/"r.json",allowed_greenhouse=True)
