@@ -1,0 +1,46 @@
+name: AML339 wave23 Lithuanian regulator preflight
+on:
+  push:
+    branches: [aml339/wave23-lithuania-regulatory-20261211]
+    paths: [.github/workflows/aml339_wave23_lithuania.yml, docs/aml339/wave23_lithuania_candidates.json]
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Offline research and prior regulatory leads
+        run: |
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py -v
+          python3 - <<'PY'
+          import datetime as dt, json
+          from collections import Counter
+          from scripts.aml339_research_preflight import ROOT, build, read, assess
+          index, stats = build(ROOT)
+          prior = ROOT / "docs/aml339/wave21_regulatory_candidates.json"
+          for row in read(prior)["candidates"]:
+              index.add(row, "research", str(prior.relative_to(ROOT)))
+          plan = ROOT / "docs/aml339/regulatory_discovery_plan.json"
+          for row in read(plan)["initial_leads"]:
+              index.add(row, "research", str(plan.relative_to(ROOT)))
+          batch = read(ROOT / "docs/aml339/wave23_lithuania_candidates.json")
+          for row in batch["prior_research_evidence"]:
+              index.add(row, "research", row["source_url"])
+          candidates = batch["candidates"]
+          assert len(candidates) == 41 and len({r["id"] for r in candidates}) == 41
+          assert len({(r["licence_type"], r["licence_number"]) for r in candidates}) == 41
+          pauses = read(ROOT / "data/aml339_http_cooldowns.json")["hosts"]
+          results = [assess(r, index, pauses, dt.datetime.now(dt.timezone.utc)) for r in candidates]
+          report = {"index":stats, "prior_regulatory_rows":len(read(prior)["candidates"]), "dispositions":dict(Counter(r["status"] for r in results)), "network_requests":0, "admissions":0, "results":results}
+          with open("wave23_preflight.json","w") as f: json.dump(report,f,indent=2,ensure_ascii=False)
+          print("WAVE23_SUMMARY",json.dumps({k:v for k,v in report.items() if k!="results"}))
+          for r in results:
+              print("WAVE23_RESULT",json.dumps({"name":r["candidate"]["name"],"status":r["status"],"matched_records":len(r["matches"])}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave23-lithuania-preflight
+          path: wave23_preflight.json
