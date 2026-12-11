@@ -1,0 +1,25 @@
+{
+  "schema": "aml339_primary_wave40_onelife_v1",
+  "reviewed_on": "2026-12-11",
+  "catalog": [],
+  "external": [
+    {
+      "id": "external-onelife",
+      "name": "The OneLife Company S.A.",
+      "aliases": [
+        "OneLife"
+      ],
+      "careers_url": "https://www.onelife.com/en/join-us",
+      "route": [
+        "site_jobs",
+        "www.onelife.com",
+        "^/en/join-us/[a-z0-9]+(?:-[a-z0-9]+)*/?$"
+      ],
+      "job_pattern": "^/en/join-us/[a-z0-9]+(?:-[a-z0-9]+)*/?$",
+      "employer_reference": "https://www.onelife.com/en/join-us/customer-services-associate-client-review-team",
+      "hiring_reference": "https://www.onelife.com/nl/ons-vervoegen/compliance-officer",
+      "decision": "audit",
+      "reason": "Wave36 recorded one matching role with an unverified application. Official role detail explicitly directs applicants to HR email. Verify visible heading, exact same job URL, complete bounded board and unambiguous explicit email instruction without sending email. Preserve original date and eligibility gates."
+    }
+  ]
+}
