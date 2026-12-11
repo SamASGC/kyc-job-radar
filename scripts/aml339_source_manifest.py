@@ -48,6 +48,7 @@ STRICT_CORE = tuple(sid for sid in CORE if sid not in QUARANTINABLE_CORE)
 GREENHOUSE_CORE = ("n26", "bvnk", "transfergo")
 GREENHOUSE_HOST = "boards-api.greenhouse.io"
 GREENHOUSE_REASON = "greenhouse_provider_cooldown"
+GREENHOUSE_SCHEDULE_REASON = "greenhouse_scheduled_deferred"
 def _stamp(value):
     stamp=dt.datetime.fromisoformat(value)
     if stamp.tzinfo is None:raise ValueError("Timezone required")
@@ -68,6 +69,43 @@ def greenhouse_deferral(envelope, sid, prior):
     return {"host":GREENHOUSE_HOST,"status":record["status"],"until":record["until"],
             "checked_at_utc":envelope["checked_at_utc"]}
 
+def validate_greenhouse_plan(plan, prior):
+    from hourly_http_guard import greenhouse_pause_until
+    from scripts.aml339_greenhouse_schedule import inventory
+    if not isinstance(plan,dict) or plan.get("schema")!="aml339_greenhouse_plan_v1":
+        raise ValueError("Invalid Greenhouse plan")
+    hosts=plan.get("source_hosts")
+    selected=plan.get("allowed_sources")
+    deferred=plan.get("deferred_sources")
+    created=_stamp(plan["created_at"])
+    if (hosts!=inventory() or not isinstance(selected,list) or len(selected)>1
+        or not set(selected)<=set(hosts) or not isinstance(deferred,dict)
+        or set(deferred)!=set(hosts)-set(selected)
+        or created>dt.datetime.now(dt.timezone.utc)):
+        raise ValueError("Invalid Greenhouse plan coverage")
+    family=greenhouse_pause_until(prior or {},created)
+    reason=GREENHOUSE_REASON if family else GREENHOUSE_SCHEDULE_REASON
+    if (plan.get("provider_pause_until")!=(family.isoformat() if family else None)
+        or (family and selected) or any(v!=reason for v in deferred.values())):
+        raise ValueError("Greenhouse plan conflicts with pause evidence")
+    return deferred
+
+def reservation_deferral(envelope,sid,plan):
+    if not plan or sid not in GREENHOUSE_CORE or sid not in plan["deferred_sources"]:return None
+    obj=envelope["sources"][0]
+    reason=plan["deferred_sources"][sid]
+    if (obj.get("state")!="scheduled_deferred" or obj.get("list_complete") is not False
+        or obj.get("greenhouse_deferral")!=reason or obj.get("plan_created_at")!=plan["created_at"]
+        or obj.get("errors")!=[] or obj.get("audited")!=[] or obj.get("total_listed") is not None
+        or obj.get("unverified_in_scope")!=0 or envelope.get("sources_requested")!=[sid]):
+        raise ValueError("Invalid scheduled core receipt")
+    checked=_stamp(envelope["checked_at_utc"])
+    if not _stamp(plan["created_at"])<=checked<=dt.datetime.now(dt.timezone.utc):
+        raise ValueError("Invalid reservation receipt timestamp")
+    return {"kind":"reservation","host":plan["source_hosts"][sid],"reason":reason,
+            "until":plan.get("provider_pause_until"),"plan_created_at":plan["created_at"],
+            "checked_at_utc":envelope["checked_at_utc"]}
+
 def validate_core_deferrals(excluded, proof):
     if not isinstance(excluded,dict) or not isinstance(proof,dict):
         raise ValueError("Invalid core deferral metadata")
@@ -76,6 +114,16 @@ def validate_core_deferrals(excluded, proof):
     expected=set(excluded)&set(GREENHOUSE_CORE)
     if expected!=set(proof):raise ValueError("Missing or unexpected Greenhouse pause proof")
     for sid,record in proof.items():
+        if isinstance(record,dict) and record.get("kind")=="reservation":
+            from hourly_http_guard import is_greenhouse
+            if (set(record)!={"kind","host","reason","until","plan_created_at","checked_at_utc"}
+                or record["reason"]!=excluded[sid] or record["reason"] not in (GREENHOUSE_REASON,GREENHOUSE_SCHEDULE_REASON)
+                or not is_greenhouse(record["host"])
+                or not _stamp(record["plan_created_at"])<=_stamp(record["checked_at_utc"])<=dt.datetime.now(dt.timezone.utc)
+                or (record["reason"]==GREENHOUSE_REASON and (not record["until"] or not _stamp(record["plan_created_at"])<_stamp(record["until"])))
+                or (record["reason"]==GREENHOUSE_SCHEDULE_REASON and record["until"] is not None)):
+                raise ValueError("Invalid Greenhouse reservation proof")
+            continue
         if (excluded[sid]!=GREENHOUSE_REASON or not isinstance(record,dict)
             or set(record)!={"host","status","until","checked_at_utc"}
             or record["host"]!=GREENHOUSE_HOST or record["status"] not in (429,503)
@@ -111,9 +159,10 @@ if len(CORE+OPTIONAL)-len(DYNAMIC_LIVE)+MAX_DYNAMIC_SOURCES!=MAX_CONFIGURED_SOUR
     raise ValueError("Fixed inventory and dynamic source ceiling disagree")
 
 
-def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_scheduled_deferred=False, prior_pauses=None):
+def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_scheduled_deferred=False, prior_pauses=None, greenhouse_plan=None):
     # Isolate the two known intermittent core providers; other core evidence
     # remains mandatory. Malformed or mismatched artifacts still fail closed.
+    gh_deferred=validate_greenhouse_plan(greenhouse_plan,prior_pauses) if greenhouse_plan is not None else {}
     raw_core_paths = sorted(core_dir.rglob("source_*.json"))
     if len(raw_core_paths)>len(CORE):
         raise ValueError("Duplicate/unexpected original core evidence")
@@ -149,7 +198,13 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
             raise ValueError("Missing mandatory core evidence: "+sid)
         # Only a precise guard refusal backed by the scan-start pause ledger
         # can exempt an otherwise mandatory Greenhouse source.
-        proof=greenhouse_deferral(json.loads(path.read_text(encoding="utf-8")),sid,prior_pauses)
+        envelope=json.loads(path.read_text(encoding="utf-8"))
+        proof=reservation_deferral(envelope,sid,greenhouse_plan)
+        if proof is not None:
+            excluded_core[sid]=proof["reason"]
+            provider_deferred_core[sid]=proof
+            continue
+        proof=greenhouse_deferral(envelope,sid,prior_pauses)
         if proof is not None:
             excluded_core[sid]=GREENHOUSE_REASON
             provider_deferred_core[sid]=proof
@@ -236,6 +291,11 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
             continue
         accepted.append(path)
 
+    if gh_deferred:
+        if not set(gh_deferred)<=set(excluded_core)|set(skipped):
+            raise ValueError("Greenhouse deferred source supplied verified evidence")
+        for sid,reason in gh_deferred.items():
+            if sid in skipped:skipped[sid]=reason
     if workday_plan is not None:
         if workday_plan.get("schema")!="aml339_workday_plan_v1":
             raise ValueError("Invalid Workday plan schema")
@@ -293,6 +353,7 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
         "quarantinable_core_source_ids":list(QUARANTINABLE_CORE),
         "quarantined_provider_role_count":0,
         "workday_schedule":workday_plan,
+        "greenhouse_schedule":greenhouse_plan,
     }
     if not core_manifest_valid(manifest):raise ValueError("Invalid core deferral contract")
     return paths, ids, manifest
@@ -308,13 +369,14 @@ def main():
     p.add_argument("--workday-plan",type=Path)
     p.add_argument("--payabl-scheduled-deferred",action="store_true")
     p.add_argument("--prior-pauses",type=Path)
+    p.add_argument("--greenhouse-plan",type=Path)
     a = p.parse_args()
     plan=json.loads(a.workday_plan.read_text()) if a.workday_plan else None
     pauses=None
     if a.prior_pauses:
         from hourly_http_guard import load
         pauses=load(a.prior_pauses)
-    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan,payabl_scheduled_deferred=a.payabl_scheduled_deferred,prior_pauses=pauses)
+    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan,payabl_scheduled_deferred=a.payabl_scheduled_deferred,prior_pauses=pauses,greenhouse_plan=json.loads(a.greenhouse_plan.read_text()) if a.greenhouse_plan else None)
     Path(a.paths_out).write_text("\n".join(map(str, paths)) + "\n", encoding="utf-8")
     Path(a.ids_out).write_text(",".join(ids) + "\n", encoding="utf-8")
     Path(a.manifest_out).write_text(
