@@ -1,0 +1,130 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Batch review of employer-owned listing sources and outstanding holds; no claims of complete job detail or eligibility.",
+  "reviews": [
+    {
+      "id": "fcm-bank",
+      "name": "FCM Bank",
+      "aliases": [
+        "FCM Bank Limited",
+        "FCM Bank Ltd"
+      ],
+      "careers_url": "https://www.fcmbank.com.mt/Vacancies/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-compliance-officer-at-fcm-bank-limited-4357363156",
+      "decision": "qualified_complementary_listing_only",
+      "reason": "Run 48788695042 observed five first-party PDF links, zero eligible leads in listing. Explicit Malta geography required; PDF details not fetched; never claim coverage of geographic-unknown roles."
+    },
+    {
+      "id": "zastrpay",
+      "name": "Zastrpay",
+      "aliases": [
+        "C2D Payment Solutions Ltd",
+        "C2D Payment Solutions Limited"
+      ],
+      "careers_url": "https://zastrpay.com/en/jobs/",
+      "hiring_reference": "https://www.nextmove.mt/C1O14WMCCL/saint-julian-s-malta/full-time/senior-compliance-and-aml-analyst-m-f-x",
+      "decision": "qualified_complementary_listing_only",
+      "reason": "Run 48788695042: one linked role, advertised count agrees; Vienna software engineer, no eligible lead. Current Malta eligibility requires explicit listing location."
+    },
+    {
+      "id": "lombard-bank-malta",
+      "name": "Lombard Bank Malta",
+      "aliases": [
+        "Lombard Bank Malta plc",
+        "Lombard Bank"
+      ],
+      "careers_url": "https://www.lombardmalta.com/en/vacancies-available",
+      "decision": "hold_http_404",
+      "reason": "Eight links visible in web research, but guarded run 48788695042 returned HTTP 404. Excluded from active registry; no retry."
+    },
+    {
+      "id": "doit",
+      "name": "Doit",
+      "careers_url": "https://doit.uk/career/593969cc-c034-4718-b24d-0825ee0a596f",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "doit"
+      ],
+      "decision": "hold_licence_not_verified",
+      "reason": "Lithuanian CEO and compliance director hiring; no Lithuanian authorisation independently verified. Do not equate group recruitment with licensed entity."
+    },
+    {
+      "id": "op-digital",
+      "name": "OP Digital Services Limited",
+      "aliases": [
+        "OP Digital",
+        "OpenPayd"
+      ],
+      "decision": "hold_group_coverage_review",
+      "reason": "ESMA record refers to OpenPayd website, already monitored parent brand; distinguish entity and group coverage."
+    },
+    {
+      "id": "paywerk",
+      "name": "Paywerk AS",
+      "aliases": [
+        "Paywerk",
+        "Swedbank"
+      ],
+      "decision": "hold_group_coverage_review",
+      "reason": "Swedbank advert for Paywerk team; Swedbank already covered. Do not count as independent board without evidence."
+    },
+    {
+      "id": "venga",
+      "name": "Venga Europe S.L.",
+      "aliases": [
+        "Venga"
+      ],
+      "careers_url": "https://venga.com/en/careers/",
+      "decision": "hold_excluded_geography",
+      "reason": "Corporate site describes Barcelona base; historical head of FC role Barcelona. No eligible location established."
+    },
+    {
+      "id": "monavate",
+      "name": "UAB Monavate",
+      "aliases": [
+        "Monavate",
+        "Exodus"
+      ],
+      "careers_url": "https://www.monavate.com/careers",
+      "decision": "hold_empty_board",
+      "reason": "Official Monavate board states no open roles; Exodus board client-rendered, group licence not assumed."
+    },
+    {
+      "id": "iig-bank",
+      "name": "IIG Bank (Malta) Ltd",
+      "careers_url": "https://iigbank-malta.com/page/about-careers",
+      "decision": "hold_empty_board",
+      "reason": "Official bank page says no vacancies. No positive job inventory."
+    },
+    {
+      "id": "xcoins",
+      "name": "CF Technologies Ltd",
+      "aliases": [
+        "Xcoins"
+      ],
+      "careers_url": "https://xcoins.com/en/careers/",
+      "decision": "hold_no_positive_inventory",
+      "reason": "Previously observed no current job cards; no new qualification attempt."
+    },
+    {
+      "id": "vcfc",
+      "name": "Valletta Credit Finance Corporation Ltd",
+      "aliases": [
+        "VCFC"
+      ],
+      "careers_url": "https://vcfc.recruitee.com/",
+      "hiring_reference": "https://vcfc.recruitee.com/o/transaction-monitoring-payments-analyst-3",
+      "decision": "already_complementary",
+      "reason": "Official TM & Payments Analyst role asks for experience in TM, AML, payments or similar. Already monitored as complementary, no duplicate admission."
+    },
+    {
+      "id": "fima",
+      "name": "Financial Institutions Malta Association",
+      "careers_url": "https://fima.mt/careers",
+      "decision": "hold_third_party_association",
+      "reason": "Nine visible member-company listings, all Moneybase. Useful research evidence but not a verified employer board."
+    }
+  ]
+}
