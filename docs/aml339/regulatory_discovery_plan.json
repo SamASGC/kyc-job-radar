@@ -1,0 +1,85 @@
+{
+  "schema": "aml339_regulatory_discovery_plan_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Find new and lesser-known regulated employers before repeated job-board discovery. Separate regulatory leads from admitted primary sources and eligible vacancies.",
+  "priority_countries": [
+    "LT",
+    "EE",
+    "MT",
+    "ES"
+  ],
+  "suggested_interval": "weekly",
+  "sources": [
+    {
+      "id": "eba-psd2",
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/data/registers/payment-institutions-register",
+      "scope": "EEA payment and electronic money institutions; filter home authorization, agents and passport-only entries separately",
+      "status": "official_source_identified_download_not_validated"
+    },
+    {
+      "id": "lt-licences",
+      "url": "https://www.lb.lt/en/licences-1",
+      "scope": "Lithuanian licences and issue dates",
+      "status": "public_records_observed"
+    },
+    {
+      "id": "mt-fsr",
+      "url": "https://fsr.mfsa.mt/",
+      "scope": "Malta financial institutions and licence verification",
+      "status": "official_source_identified"
+    },
+    {
+      "id": "ee-supervised",
+      "url": "https://www.fi.ee/en/supervised-entities",
+      "scope": "Estonian authorized entities, distinguish cross-border",
+      "status": "official_source_identified"
+    },
+    {
+      "id": "es-register",
+      "url": "https://www.bde.es/wbe/es/punto-informacion/contenidos/registros/registros-entidades/",
+      "scope": "Spanish registered entities and changes",
+      "status": "official_source_identified"
+    },
+    {
+      "id": "esma-mica",
+      "url": "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica",
+      "scope": "Optional licensed CASPs",
+      "status": "official_source_identified"
+    }
+  ],
+  "initial_leads": [
+    {
+      "name": "UAB Bendras finansavimas",
+      "brand": "SAVY",
+      "country": "LT",
+      "licence_type": "restricted EMI",
+      "licence_date": "2026-10-27",
+      "source": "https://www.lb.lt/en/sfi-financial-market-participants/uab-bendras-finansavimas",
+      "licence_reference": "https://www.lb.lt/en/licences-1/view_license?id=2747",
+      "status": "research_only"
+    },
+    {
+      "name": "UAB Miqa",
+      "country": "LT",
+      "licence_type": "CASP",
+      "licence_date": "2026-12-03",
+      "source": "https://www.lb.lt/en/licences-1",
+      "status": "research_only"
+    },
+    {
+      "name": "FinCause, UAB",
+      "country": "LT",
+      "licence_type": "EMI",
+      "licence_date": "2023-03-09",
+      "source": "https://www.lb.lt/en/frd/listing_licenses?activity=114&ff=1",
+      "status": "research_only"
+    }
+  ],
+  "rules": [
+    "Use public regulator identity and licence number plus national country, not name alone. Licence grant differs from new company formation, new licence category, or new local AML hiring.",
+    "Compare full validated snapshots; no missing snapshot or partial download treated as withdrawal.",
+    "Run offline preflight before employer career research; do not activate unverified names or count regulatory leads as monitored sources.",
+    "Keep production geography, hands-on AML duties, degree and language filters and access pauses unchanged.",
+    "No automated regulatory fetching enabled by this plan; verify official download schema, terms, complete inventory, and update semantics first."
+  ]
+}
