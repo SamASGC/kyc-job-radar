@@ -1,0 +1,16 @@
+name: AML339 wave27 Evoke offline requalification
+on:
+  push:
+    branches: [aml339/wave27-evoke-complementary-20261211]
+    paths: [.github/workflows/aml339_wave27_evoke_offline.yml]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Validate manual regression without further employer requests
+        run: python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
