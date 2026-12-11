@@ -1,0 +1,223 @@
+{
+  "schema": "aml339_family_research_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Persist 13 reviewed employer identities, no admission. Official Personio XML is optional; missing positive inventory is a failure, not a closed board.",
+  "qualification_run": 48833203983,
+  "qualification_artifact": 16549176403,
+  "reviews": [
+    {
+      "id": "external-novicap",
+      "name": "Novicap",
+      "aliases": [
+        "Novicap Spain SL",
+        "Novicap Spain S.L.",
+        "Novicap Limited"
+      ],
+      "country": "ES",
+      "careers_url": "https://novicap.jobs.personio.com/",
+      "route": [
+        "personio",
+        "novicap.jobs.personio.com",
+        ""
+      ],
+      "employer_reference": "https://novicap.com/en/work-with-us/",
+      "hiring_reference": "https://novicap.jobs.personio.com/job/2704102?language=es",
+      "decision": "hold_in_scope_description_extraction",
+      "reason": "Corporate careers links to Personio; working-capital financing, Madrid Operations Specialist role explicitly includes KYC and fraud checks, no claim of eligible recent alert or specific regulatory licence. Exact XML/HTML/extractor inventory reconciled, but four in-scope details failed description verification. Do not retry unchanged.",
+      "qualification": {
+        "run": 48833203983,
+        "artifact": 16549176403,
+        "listed": 6,
+        "unverified_in_scope": 4,
+        "verified": false
+      }
+    },
+    {
+      "id": "external-monument-re",
+      "name": "Monument Re Group",
+      "aliases": [
+        "Monument Assurance Luxembourg S.A.",
+        "Monument Assurance Luxembourg",
+        "Monument Re",
+        "Monument Assurance"
+      ],
+      "country": "LU",
+      "careers_url": "https://monument-re-insurance.jobs.personio.de/",
+      "route": [
+        "personio",
+        "monument-re-insurance.jobs.personio.de",
+        ""
+      ],
+      "employer_reference": "https://www.monumentregroup.com/careers-at-monument/",
+      "hiring_reference": "https://lu.linkedin.com/jobs/view/business-data-analyst-compliance-at-monument-re-group-3808644693",
+      "decision": "hold_empty_xml_positive_html",
+      "reason": "Corporate careers and Luxembourg insurer current job inventory. Historical compliance function hiring; prior wave36 research acknowledged, no current AML vacancy asserted. XML response yielded zero or oversized inventory; no positive feed proof. Do not claim that a disabled XML interface is established without further evidence.",
+      "qualification": {
+        "run": 48833203983,
+        "artifact": 16549176403,
+        "verified": false
+      }
+    },
+    {
+      "id": "external-plutus",
+      "name": "Plutus",
+      "country": "LT",
+      "careers_url": "https://plutus.jobs.personio.com/",
+      "route": [
+        "personio",
+        "plutus.jobs.personio.com",
+        ""
+      ],
+      "hiring_reference": "https://plutus.jobs.personio.com/job/1613425?language=en",
+      "decision": "hold_regulatory_identity_and_seniority",
+      "reason": "Lithuania senior compliance hiring, entity/authorization and operational-level roles not established."
+    },
+    {
+      "id": "external-qivalis",
+      "name": "Qivalis",
+      "country": "NL",
+      "careers_url": "https://qivalis-eu.jobs.personio.com/",
+      "route": [
+        "personio",
+        "qivalis-eu.jobs.personio.com",
+        ""
+      ],
+      "hiring_reference": "https://qivalis-eu.jobs.personio.com/job/2894756",
+      "decision": "hold_geography",
+      "reason": "AML role in Amsterdam hybrid, hands-on TM/SAR prerequisites; no Spain remote proof."
+    },
+    {
+      "id": "external-lafinteca",
+      "name": "LaFinteca",
+      "aliases": [
+        "Victo Postanova SL",
+        "Victo Postanova S.L."
+      ],
+      "country": "ES",
+      "careers_url": "https://victo-postanova-sl.jobs.personio.com/",
+      "route": [
+        "personio",
+        "victo-postanova-sl.jobs.personio.com",
+        ""
+      ],
+      "hiring_reference": "https://victo-postanova-sl.jobs.personio.com/job/2877990",
+      "decision": "hold_barcelona",
+      "reason": "Official listing Barcelona, degree required. No approved target location proven."
+    },
+    {
+      "id": "external-aion-bank",
+      "name": "Aion Bank / UniCredit",
+      "aliases": [
+        "Aion Bank",
+        "UniCredit"
+      ],
+      "country": "PL",
+      "careers_url": "https://aionbank.jobs.personio.com/",
+      "route": [
+        "personio",
+        "aionbank.jobs.personio.com",
+        ""
+      ],
+      "hiring_reference": "https://aionbank.jobs.personio.com/job/2732429?language=en",
+      "decision": "hold_group_geography",
+      "reason": "UniCredit branded board; group dedup and target geography required."
+    },
+    {
+      "id": "external-getjet",
+      "name": "GetJet Airlines",
+      "country": "LT",
+      "careers_url": "https://getjet2.jobs.personio.com/",
+      "route": [
+        "personio",
+        "getjet2.jobs.personio.com",
+        ""
+      ],
+      "hiring_reference": "https://getjet2.jobs.personio.com/job/2834364",
+      "decision": "hold_nonfinancial_legal",
+      "reason": "Legal operations coordinator, incidental KYC not demonstrated financial-crime operational duties."
+    },
+    {
+      "id": "avega-luxembourg",
+      "name": "AVEGA",
+      "country": "LU",
+      "careers_url": "https://avega.jobs.personio.com/",
+      "route": [
+        "personio",
+        "avega.jobs.personio.com",
+        ""
+      ],
+      "hiring_reference": "https://avega.jobs.personio.de/job/2084472",
+      "decision": "already_primary_review",
+      "reason": "Existing primary AVEGA source; do not duplicate .de/.com."
+    },
+    {
+      "id": "vivid-money",
+      "name": "Vivid Money",
+      "country": "LU",
+      "careers_url": "https://vivid.jobs.personio.de/",
+      "route": [
+        "personio",
+        "vivid.jobs.personio.de",
+        ""
+      ],
+      "hiring_reference": "https://vivid.jobs.personio.de/job/2713755",
+      "decision": "already_primary_review",
+      "reason": "Existing primary employer."
+    },
+    {
+      "id": "booming-games",
+      "name": "Booming Games",
+      "country": "MT",
+      "careers_url": "https://booming-games.jobs.personio.com/",
+      "route": [
+        "personio",
+        "booming-games.jobs.personio.com",
+        ""
+      ],
+      "decision": "already_primary_review",
+      "reason": "Existing primary employer."
+    },
+    {
+      "id": "external-regpit",
+      "name": "Regpit GmbH",
+      "country": "DE",
+      "careers_url": "https://regpit-gmbh.jobs.personio.com/",
+      "route": [
+        "personio",
+        "regpit-gmbh.jobs.personio.com",
+        ""
+      ],
+      "hiring_reference": "https://regpit-gmbh.jobs.personio.com/job/2928038",
+      "decision": "hold_geography_role",
+      "reason": "German legal engineer/customer success role, no target geography proof."
+    },
+    {
+      "id": "external-confero",
+      "name": "Confero Group AG",
+      "country": "CH",
+      "careers_url": "https://confero-group.jobs.personio.de/",
+      "route": [
+        "personio",
+        "confero-group.jobs.personio.de",
+        ""
+      ],
+      "hiring_reference": "https://confero-group.jobs.personio.de/job/2149696",
+      "decision": "hold_geography_language",
+      "reason": "German-language consulting advert; exact location and requirements need review."
+    },
+    {
+      "id": "external-ambior",
+      "name": "Ambior GmbH",
+      "country": "DE",
+      "careers_url": "https://ambior-gmbh.jobs.personio.de/",
+      "route": [
+        "personio",
+        "ambior-gmbh.jobs.personio.de",
+        ""
+      ],
+      "hiring_reference": "https://ambior-gmbh.jobs.personio.de/job/2654954",
+      "decision": "hold_geography_language",
+      "reason": "German consulting advert, no target geography proof."
+    }
+  ]
+}
