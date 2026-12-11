@@ -1,0 +1,238 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Research only; no source admissions. Talexio qualification run 48813268082 failed with HTTP 404 for all three tenants; Bank DiMare run 48813853860 failed with conflicting role identity. Preserve holds and aliases, not failed adapters.",
+  "reviews": [
+    {
+      "id": "external-finanzi",
+      "name": "Finanzi",
+      "aliases": [
+        "Finanzi Group",
+        "Finanzi Services"
+      ],
+      "careers_url": "https://finanzi.talexio.com/jobs",
+      "route": [
+        "site_jobs",
+        "finanzi.talexio.com",
+        "^/jobs/[0-9]+/[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/compliance-and-aml-administrator-at-finanzi-3732231788",
+      "reason": "Three Talexio entries; historical operational AML hiring, no current AML on board; reconcile with employer career page.",
+      "decision": "hold_talexio_404"
+    },
+    {
+      "id": "external-lidion-bank",
+      "name": "Lidion Bank plc",
+      "aliases": [
+        "Lidion Bank",
+        "AgriBank",
+        "AgriBank plc"
+      ],
+      "careers_url": "https://lidion-bank-p-l-c.talexio.com/jobs",
+      "route": [
+        "site_jobs",
+        "lidion-bank-p-l-c.talexio.com",
+        "^/jobs/[0-9]+/[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://lidion-bank-p-l-c.talexio.com/jobs/92631/senior-onboarding-officer",
+      "reason": "Three cards including senior onboarding and regulatory compliance; former AgriBank corroborated FSMA; check previous holds.",
+      "decision": "hold_talexio_404"
+    },
+    {
+      "id": "external-rsm-malta",
+      "name": "RSM Malta",
+      "aliases": [
+        "RSM Malta Talent Management Services Limited",
+        "RSM"
+      ],
+      "careers_url": "https://rsm-malta-careers.talexio.com/jobs",
+      "route": [
+        "site_jobs",
+        "rsm-malta-careers.talexio.com",
+        "^/jobs/[0-9]+/[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://rsm-malta-careers.talexio.com/jobs/92103/due-diligence-specialist",
+      "reason": "Junior due diligence specialist publication 29 Sep, deadline 31 Jan; 15 inventory, first page only 10, prior Talexio hold possible.",
+      "decision": "hold_talexio_404"
+    },
+    {
+      "id": "external-csb-group",
+      "name": "CSB Group",
+      "aliases": [
+        "CSB International Ltd",
+        "CSB International Limited"
+      ],
+      "careers_url": "https://www.csbgroup.com/careers/",
+      "hiring_reference": "https://www.nextmove.mt/CHG0NPRDGR/swatar-malta/full-time/compliance-support-officer",
+      "reason": "First-party page requires JS, load more; no complete inventory. Real compliance hiring.",
+      "decision": "hold_incomplete_inventory"
+    },
+    {
+      "id": "external-investors-europe",
+      "name": "Investors Europe (Malta) Limited",
+      "aliases": [
+        "Investors Europe",
+        "Dolfin Asset Services Limited"
+      ],
+      "careers_url": "https://investorseurope.com/careers",
+      "route": [
+        "site_jobs",
+        "investorseurope.com",
+        "^/jobs/[a-z0-9-]+/?$"
+      ],
+      "employer_reference": "https://www.fsma.be/en/party/investors-europe-malta-ltd",
+      "reason": "One investment operations role, no current AML evidence. MFSA 2025 penalty independently recorded; keep separate from hiring fit.",
+      "decision": "hold_no_aml_hiring_evidence"
+    },
+    {
+      "id": "external-aegis",
+      "name": "Aegis Corporate Services Limited",
+      "aliases": [
+        "Aegis Corporate Services",
+        "Aegis Malta"
+      ],
+      "careers_url": "https://www.aegismalta.com/",
+      "hiring_reference": "https://www.nextmove.mt/CHUQQSJSB3/malta/full-time-part-time/corporate-aml-administrator",
+      "reason": "Named employer; no job-specific first-party listing verified.",
+      "decision": "hold_no_first_party_inventory"
+    },
+    {
+      "id": "external-dingli",
+      "name": "Dingli & Dingli",
+      "aliases": [
+        "Dingli and Dingli Law Firm"
+      ],
+      "careers_url": "https://www.dingli.com.mt/careers",
+      "reason": "Inline AML role, no stable detail identity; 2–3 years experience, undated.",
+      "decision": "hold_no_stable_detail_identity"
+    },
+    {
+      "id": "external-bnext",
+      "name": "Bnext",
+      "aliases": [
+        "Bnext Electronic Issuer",
+        "Bnext EDE"
+      ],
+      "careers_url": "https://bnext.es/",
+      "hiring_reference": "https://www.studentjob.es/ofertas/9418105-junior-aml-analyst",
+      "reason": "Strong screening and alerts duties, 1 year; aggregator only, no verified employer board.",
+      "decision": "hold_aggregator_only"
+    },
+    {
+      "id": "external-paysera",
+      "name": "Paysera LT UAB",
+      "aliases": [
+        "Paysera",
+        "Paysera LT"
+      ],
+      "careers_url": "https://www.paysera.com/v2/en/career",
+      "reason": "First-party listings and historical AML recruitment; query-based individual identity and completeness require review; likely original catalog.",
+      "decision": "hold_incomplete_inventory"
+    },
+    {
+      "id": "external-amex",
+      "name": "American Express",
+      "aliases": [
+        "Amex",
+        "American Express Europe"
+      ],
+      "careers_url": "https://careers.americanexpress.com/en/sites/CX_1",
+      "route": [
+        "oracle",
+        "careers.americanexpress.com",
+        "CX_1"
+      ],
+      "hiring_reference": "https://careers.americanexpress.com/en/sites/CX_1/job/26016453",
+      "reason": "Madrid AML role requires TM/SAR and degree; verify route and prior hold.",
+      "decision": "hold_prior_access_failure"
+    },
+    {
+      "id": "external-epay",
+      "name": "epay",
+      "aliases": [
+        "Euronet Worldwide",
+        "Euronet",
+        "Ria Money Transfer"
+      ],
+      "hiring_reference": "https://jobs.referso.com/jobs/senior-compliance-data-analyst-at-epay-a-euronet-worldwide-company-44395619",
+      "reason": "Madrid compliance data role, not direct analyst; group identity/coverage to check.",
+      "decision": "hold_group_identity_and_role_fit"
+    },
+    {
+      "id": "external-exact-change",
+      "name": "Maccorp Exact Change EP SA",
+      "aliases": [
+        "Exact Change",
+        "Maccorp"
+      ],
+      "careers_url": "https://www.exactchange.es/trabaja-con-nosotros",
+      "reason": "PI career page inline financial-institution onboarding and AML knowledge; no detail URLs established.",
+      "decision": "hold_no_detail_identity"
+    },
+    {
+      "id": "external-mga",
+      "name": "Malta Gaming Authority",
+      "aliases": [
+        "MGA"
+      ],
+      "careers_url": "https://mga.talexio.com/jobs",
+      "route": [
+        "site_jobs",
+        "mga.talexio.com",
+        "^/jobs/[0-9]+/[a-z0-9-]+/?$"
+      ],
+      "hiring_reference": "https://mga.talexio.com/jobs/92738/officer-anti-money-laundering-jobsplus-permit-number-2962026",
+      "reason": "Regulator, not private FI; supervision examinations not operational screening. Adjacent research only.",
+      "decision": "hold_supervisory_not_operational"
+    },
+    {
+      "id": "external-eurotrust",
+      "name": "EuroTrust",
+      "careers_url": "https://eurotrust-tech.eu/careers",
+      "hiring_reference": "https://eurotrust-tech.eu/careers/compliance-analyst",
+      "reason": "Unverified identity; not eligible for admission without independent supervisor confirmation.",
+      "decision": "hold_unverified_identity"
+    },
+    {
+      "id": "external-verified-payments",
+      "name": "Verified Payments",
+      "aliases": [
+        "Verifo",
+        "Verified Payments UAB",
+        "verifo-lithuania"
+      ],
+      "hiring_reference": "https://jobs.evolc.com/job/verified-payments-aml-specialist-9kaub",
+      "reason": "Likely covered group; no duplicate source.",
+      "decision": "already_primary_verifo"
+    },
+    {
+      "id": "external-bankdimare",
+      "name": "Bank DiMare Limited",
+      "aliases": [
+        "Bank DiMare",
+        "Novum Bank",
+        "Novum Bank Limited",
+        "Novum Bank Group",
+        "Novumbank"
+      ],
+      "careers_url": "https://www.bankdimare.com/career",
+      "hiring_reference": "https://www.bankdimare.com/career/banking-operations-officer",
+      "employer_reference": "https://www.bankdimare.com/who-we-are",
+      "decision": "hold_conflicting_role_identity",
+      "reason": "Corporate site displays role-specific same-origin descriptions and a separate BambooHR application link. Bank rebranded in July 2026; no automated application endpoint requests. Banking Operations Officer requires 2 years and secondary education; role mixes CDD/KYB and operations, no direct screening assumed."
+    },
+    {
+      "id": "external-multitude",
+      "name": "Multitude Bank",
+      "aliases": [
+        "Multitude",
+        "Ferratum",
+        "CapitalBox"
+      ],
+      "careers_url": "https://www.multitude.com/careers",
+      "hiring_reference": "https://keepmeposted.com.mt/jobs/Multitude-Operations-Transaction-Monitoring-Specialist-KMP109442",
+      "decision": "hold_workday",
+      "reason": "Employer links Workday, no automated qualification. TM and screening role accepts AML/CTF operations, 2+ years, degree or equivalent experience; publication date not established."
+    }
+  ]
+}
