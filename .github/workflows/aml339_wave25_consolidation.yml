@@ -1,0 +1,30 @@
+name: AML339 wave25 offline regulatory consolidation
+on:
+  push:
+    branches: [aml339/wave25-consolidated-regulatory-20261211]
+    paths: [.github/workflows/aml339_wave25_consolidation.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reindex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: aml339-esma-research-inventory
+          run-id: 48703658206
+          github-token: ${{ github.token }}
+          path: archived
+      - name: Run existing regression tests and offline reconciliation
+        run: |
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py -v
+          python3 -m scripts.aml339_esma_offline_reindex --snapshot archived/esma_research_snapshot.json --out esma_reindex.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave25-esma-reindex
+          path: esma_reindex.json
