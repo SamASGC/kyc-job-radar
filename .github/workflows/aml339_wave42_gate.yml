@@ -1,0 +1,18 @@
+name: AML339 wave42 exact publication gate diagnostic
+on:
+  push:
+    branches: [aml339/wave42-hibob-dojo-20261211]
+    paths: [.github/workflows/aml339_wave42_gate.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read all job pages of last completed production run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/48832741917/jobs?per_page=100" --jq '.jobs[] | select(.name | test("publish|cooldowns";"i")) | {id,name,status,conclusion,steps}' 
