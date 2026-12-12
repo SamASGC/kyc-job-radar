@@ -1,0 +1,48 @@
+name: AML339 wave58 provider recovery evidence (read only)
+on:
+  push:
+    branches: [aml339/wave58-access-recovery-20261212]
+    paths: [.github/workflows/aml339_wave58_diagnostic.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Current production state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=5" --jq '.workflow_runs[] | {id,status,conclusion,created_at}'
+      - name: Inspect immutable parser and effective Greenhouse routes offline
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,zipfile,ast
+          from pathlib import Path
+          p=Path("experiments/aml339/full_original_339_sources.zip")
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02"
+          with zipfile.ZipFile(p) as z:
+              s=z.read("amlradar/sources.py").decode()
+              rows=json.loads(z.read("fuentes.json"))["sources"]
+          tree=ast.parse(s)
+          for n in ast.walk(tree):
+              if isinstance(n,ast.FunctionDef) and n.name in ("listing","hydrate","read_post","verify","job"):
+                  lines=s.splitlines()[n.lineno-1:n.end_lineno]
+                  if n.name=="listing":
+                      for i,l in enumerate(lines):
+                          if 'k=="greenhouse"' in l or "k == 'greenhouse'" in l or "k == \"greenhouse\"" in l:
+                              print("GH_LISTING", "\n".join(lines[i:i+35]))
+                  else:
+                      print("PARSER_FUNCTION",n.name,"\n".join(lines))
+          for r in rows:
+              if r["id"] in {"n26","bvnk","transfergo","nasdaq","western-union"}:
+                  print("ROUTE",json.dumps({k:r.get(k) for k in ("id","route","careers_url","name")}))
+          d=json.loads(Path("public/aml339/desktop.json").read_text())
+          print("SNAPSHOT",json.dumps({"time":d["checked_at_utc"],"verified":d["sources_complete"],"total":d["sources_expected"],"selected":d["greenhouse_schedule"]["allowed_sources"]}))
+          PY
