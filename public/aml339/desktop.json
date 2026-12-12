@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-12T11:15:55+00:00",
+  "checked_at_utc": "2026-12-12T12:46:13+00:00",
   "sources_expected": 357,
-  "sources_complete": 230,
-  "roles_evaluated": 762,
+  "sources_complete": 232,
+  "roles_evaluated": 786,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -245,10 +245,10 @@
     {
       "id": "modulr",
       "name": "modulr",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 23,
+      "relevant": 4
     },
     {
       "id": "lemonway",
@@ -637,10 +637,10 @@
     {
       "id": "bigbank",
       "name": "bigbank",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 9,
+      "relevant": 1
     },
     {
       "id": "lightspark",
@@ -997,10 +997,10 @@
     {
       "id": "payhawk",
       "name": "payhawk",
-      "status": "verified",
-      "reason": null,
-      "listed": 87,
-      "relevant": 2
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "dlocal",
@@ -1509,10 +1509,10 @@
     {
       "id": "external-danske-bank",
       "name": "external-danske-bank",
-      "status": "failed",
-      "reason": "no_live_source_evidence",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 127,
+      "relevant": 21
     },
     {
       "id": "external-ssctech",
@@ -2942,6 +2942,21 @@
       "new_in_scan": false
     },
     {
+      "role_key": "98ac9d517fd206acb8c1297c",
+      "employer_id": "external-danske-bank",
+      "title": "AML Officer",
+      "url": "https://ejqi.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1001/job/25149",
+      "location": "Vilnius, Lithuania (Hybrid)",
+      "lane": "promising_date_unconfirmed",
+      "original_date": null,
+      "confirmed_job_duties": [
+        "Sanctions screening"
+      ],
+      "geography": "target",
+      "first_seen": "2026-12-12T02:24:49+00:00",
+      "new_in_scan": false
+    },
+    {
       "role_key": "3a433c6d6868e3fbf106f4a9",
       "employer_id": "verifo-lithuania",
       "title": "AML Specialist",
@@ -2992,7 +3007,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T11:07:49.205339+00:00",
+    "created_at": "2026-12-12T12:37:45.273326+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3123,31 +3138,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T11:07:49.274271+00:00",
-      "checked_at_utc": "2026-12-12T11:08:22.271811+00:00"
+      "plan_created_at": "2026-12-12T12:37:45.340945+00:00",
+      "checked_at_utc": "2026-12-12T12:38:13.641242+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T11:07:49.274271+00:00",
-      "checked_at_utc": "2026-12-12T11:08:43.639320+00:00"
+      "plan_created_at": "2026-12-12T12:37:45.340945+00:00",
+      "checked_at_utc": "2026-12-12T12:38:34.801093+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T11:07:49.274271+00:00",
-      "checked_at_utc": "2026-12-12T11:08:50.048298+00:00"
+      "plan_created_at": "2026-12-12T12:37:45.340945+00:00",
+      "checked_at_utc": "2026-12-12T12:38:51.560865+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "payhawk"
+      "modulr"
     ],
-    "created_at": "2026-12-12T11:07:49.274271+00:00",
+    "created_at": "2026-12-12T12:37:45.340945+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3187,11 +3202,11 @@
       "lhv-uk": "greenhouse_scheduled_deferred",
       "luno": "greenhouse_scheduled_deferred",
       "lynxtech": "greenhouse_scheduled_deferred",
-      "modulr": "greenhouse_scheduled_deferred",
       "moniepoint": "greenhouse_scheduled_deferred",
       "monzo": "greenhouse_scheduled_deferred",
       "n26": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
+      "payhawk": "greenhouse_scheduled_deferred",
       "payoneer": "greenhouse_scheduled_deferred",
       "primexbt": "greenhouse_scheduled_deferred",
       "raisin": "greenhouse_scheduled_deferred",

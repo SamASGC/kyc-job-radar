@@ -1,11 +1,11 @@
 {
   "schema": "aml339_last_verified_v1",
-  "generated_at": "2026-12-12T11:15:55+00:00",
+  "generated_at": "2026-12-12T12:46:13+00:00",
   "retention_days": 7,
-  "historical_only_count": 1,
+  "historical_only_count": 0,
   "snapshots": {
     "aps-bank": {
-      "observed_at": "2026-12-12T11:15:55+00:00",
+      "observed_at": "2026-12-12T12:46:13+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -63,7 +63,7 @@
       ]
     },
     "demivolt-lithuania": {
-      "observed_at": "2026-12-12T11:15:55+00:00",
+      "observed_at": "2026-12-12T12:46:13+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -86,7 +86,7 @@
       ]
     },
     "external-danske-bank": {
-      "observed_at": "2026-12-12T09:16:17+00:00",
+      "observed_at": "2026-12-12T12:46:13+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -106,7 +106,7 @@
       ]
     },
     "verifo-lithuania": {
-      "observed_at": "2026-12-12T11:15:55+00:00",
+      "observed_at": "2026-12-12T12:46:13+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -155,26 +155,5 @@
       ]
     }
   },
-  "historical_jobs": [
-    {
-      "role_key": "98ac9d517fd206acb8c1297c",
-      "employer_id": "external-danske-bank",
-      "title": "AML Officer",
-      "url": "https://ejqi.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1001/job/25149",
-      "location": "Vilnius, Lithuania (Hybrid)",
-      "lane": "promising_date_unconfirmed",
-      "original_date": null,
-      "confirmed_job_duties": [
-        "Sanctions screening"
-      ],
-      "geography": "target",
-      "first_seen": "2026-12-12T02:24:49+00:00",
-      "last_verified_at": "2026-12-12T09:16:17+00:00",
-      "observation_basis": "complete_source_audit",
-      "source_status": "failed",
-      "source_reason": "no_live_source_evidence",
-      "status": "historical_not_reverified",
-      "new_in_scan": false
-    }
-  ]
+  "historical_jobs": []
 }
