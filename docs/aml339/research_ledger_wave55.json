@@ -1,0 +1,51 @@
+{
+  "schema": "aml339_research_ledger_v1",
+  "wave": 55,
+  "production": {
+    "run_id": 48907144698,
+    "checked_at_utc": "2026-12-12T00:45:55+00:00",
+    "configured": 357,
+    "complete": 231,
+    "greenhouse_deferred": 68,
+    "workday_deferred": 57,
+    "payabl_deferred": 1,
+    "confirmed_recent": 0,
+    "promising_date_unconfirmed": 0
+  },
+  "reviews": [
+    {
+      "name": "Lightspark",
+      "id": "lightspark",
+      "decision": "already_primary",
+      "reason": "Published source identity confirmed; previous unmatched crosswalk was not an admission opportunity."
+    },
+    {
+      "name": "Solidgate",
+      "id": "solidgate",
+      "decision": "already_primary"
+    },
+    {
+      "name": "Moneybase",
+      "careers_url": "https://moneybase.com/careers",
+      "decision": "hold",
+      "reason": "No complete official inventory demonstrated."
+    },
+    {
+      "name": "Sparkasse Bank Malta",
+      "id": "external-sparkasse-malta",
+      "careers_url": "https://sbm.bank/Career",
+      "decision": "hold",
+      "reason": "Archived audit run 48784665623: two detail descriptions retrieved; both verification errors HTTP 404, both locations blank. Listing table explicitly supplies location/date label; isolated reconciliation helper is not wired into production, tested only on reconstructed fixtures. No date or application claims; no new employer requests."
+    },
+    {
+      "name": "Camilleri Galea",
+      "id": "external-camilleri-galea",
+      "careers_url": "https://cg.com.mt/careers/",
+      "decision": "hold",
+      "reason": "Inline CDD/risk/ongoing monitoring role, employer invites applications by email, no original date or explicit role location. Do not infer remote eligibility or enroll without geographical and guarded evidence."
+    }
+  ],
+  "admissions": 0,
+  "new_employer_requests_via_workflow": 0,
+  "scope": "Offline qualification preparation only; production run occurred independently. No changes to scan contract, provider guards or roster."
+}
