@@ -244,24 +244,29 @@ class SameOrigin(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         raise ValueError("Redirect requires review")
 
-def fetch_board(employer,prior,receipt,parser=None,stamp=None):
+def fetch_board(employer,prior,receipt,parser=None,stamp=None,qualification=None,qualification_dir=None):
     url=manual.SOURCE_URLS[employer];origin=urlsplit(url).netloc
     guard=Guard(prior,receipt,set())
     opener=build_opener(SameOrigin())
-    rules=None;last=None;interval=1.0
+    rules=None;last=None;interval=1.0;cache={}
     def fetch(target):
         nonlocal last
         u=urlsplit(target)
         if u.scheme!="https" or u.netloc!=origin:raise ValueError("Outside reviewed origin")
         if u.path!="/robots.txt" and (rules is None or not rules.can_fetch(UA,target)):
             raise PermissionError("Robots permission not established")
+        if target in cache:return cache[target]
         if last is not None:time.sleep(max(0,interval-(time.monotonic()-last)))
         last=time.monotonic()
-        req=Request(target,headers={"User-Agent":UA,"Accept":"application/rss+xml, application/xml, text/xml" if u.path.endswith(".rss") else "text/html,text/plain"})
+        accept="application/json" if u.path=="/api/offers/" and qualification is not None else ("application/rss+xml, application/xml, text/xml" if u.path.endswith(".rss") else "text/html,text/plain")
+        req=Request(target,headers={"User-Agent":UA,"Accept":accept})
         with guard.request(opener.open,req,timeout=15) as response:
+            if response.status!=200:raise ValueError("Expected HTTP 200")
             raw=response.read(2_000_001)
         if len(raw)>2_000_000:raise ValueError("Response exceeds bounded size")
-        return raw.decode("utf-8","replace")
+        result=raw.decode("utf-8","replace")
+        if qualification is not None:cache[target]=result
+        return result
     robots=fetch("https://"+origin+"/robots.txt")
     if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
     rules=RobotFileParser();rules.parse(robots.splitlines())
@@ -272,7 +277,11 @@ def fetch_board(employer,prior,receipt,parser=None,stamp=None):
     interval=max(1.0,delay or 1.0,rate.seconds/rate.requests if rate else 1.0)
     if interval>10:raise ValueError("Crawl delay exceeds audit budget")
     page=fetch(url)
-    return parser(page,stamp,fetch) if parser is not None else page
+    result=parser(page,stamp,fetch) if parser is not None else page
+    if qualification is None:return result
+    from scripts.aml339_shared_qualification import qualify,save_receipt
+    audited=qualify(qualification,fetch,cache,result[1])
+    return (*result,save_receipt(qualification_dir,audited))
 
 def atomic_json(path,doc):
     temp=path.with_suffix(".tmp")
@@ -453,13 +462,23 @@ def regulated_parser(employer):
 PARSERS=tuple((employer,regulated_parser(employer)) for employer in manual.LISTING_ONLY_PATTERNS)+(("Depa",regulated_parser("Depa")),("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
     (employer,teamtailor_parser(employer)) for employer in manual.TEAMTAILOR_SOURCES)
 
-def refresh(input_file,shared_pauses,local_pauses,force=False):
+def refresh(input_file,shared_pauses,local_pauses,force=False,qualification_dir=None):
+    if force and qualification_dir is not None:raise ValueError("Qualification cannot force an early visit")
     doc=json.loads(input_file.read_text(encoding="utf-8"))
     stamp=now()
     # Validate curated input before replacing anything.
     manual.select(doc,now=stamp)
     old=doc.get("source_status",{})
     prior=merge_pauses(load_pauses(shared_pauses),[load_pauses(local_pauses)],stamp)
+    candidates={}
+    if qualification_dir is not None:
+        from scripts.aml339_promotion_readiness import ROOT,plan
+        from scripts.aml339_research_preflight import build
+        rows=json.loads((ROOT/"docs/aml339/research_ledger_wave37_20261211.json").read_text())["reviews"][:4]
+        index,_=build(ROOT)
+        readiness=plan(rows,doc,prior,index,stamp,manual.SOURCE_URLS)
+        eligible={r["id"] for r in readiness["results"] if r["status"]=="requires_fresh_live_qualification"}
+        candidates={r["manual_name"]:r for r in rows if r["id"] in eligible and not old.get(r["manual_name"],{}).get("qualification")}
     entries=[];statuses={}
     for employer,parser in PARSERS:
         prev=old.get(employer,{})
@@ -472,8 +491,12 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
         receipt=local_pauses.with_name("manual_receipt_"+employer.lower()+".json")
         save_pauses(receipt,{})
         state={"attempted_at":stamp.isoformat()}
+        if prev.get("qualification"):state["qualification"]=prev["qualification"]
         try:
-            if employer in ("CoinGate","VCFC","Baker Tilly Malta","Hub88") or employer in manual.TEAMTAILOR_SOURCES:
+            if employer in candidates:
+                found,listed,proof=fetch_board(employer,prior,receipt,parser,stamp,qualification=candidates[employer],qualification_dir=qualification_dir)
+                state["qualification"]=proof
+            elif employer in ("CoinGate","VCFC","Baker Tilly Malta","Hub88") or employer in manual.TEAMTAILOR_SOURCES:
                 found,listed=fetch_board(employer,prior,receipt,parser,stamp)
             else:
                 page=fetch_board(employer,prior,receipt)
@@ -482,6 +505,8 @@ def refresh(input_file,shared_pauses,local_pauses,force=False):
             manual.select({"schema":"aml339_manual_review_input_v1","entries":found},now=stamp)
             entries.extend(found)
             state.update(state="listing_observed",listed=listed,leads=len(found))
+            if state.get("qualification",{}).get("access_review_required"):
+                state.update(state="access_review_required",reason="qualification access review")
         except HTTPError as exc:
             state.update(state="access_review_required" if exc.code in (401,403,410) else "unavailable",
                          reason="HTTP "+str(exc.code))
@@ -509,6 +534,7 @@ def main():
     p.add_argument("--shared-pauses",type=Path,required=True)
     p.add_argument("--local-pauses",type=Path,required=True)
     p.add_argument("--force",action="store_true",help="Isolated qualification only")
+    p.add_argument("--qualification-dir",type=Path,help="Single-visit reviewed promotion evidence, no admission")
     a=p.parse_args()
-    refresh(a.input,a.shared_pauses,a.local_pauses,a.force)
+    refresh(a.input,a.shared_pauses,a.local_pauses,a.force,a.qualification_dir)
 if __name__=="__main__":main()
