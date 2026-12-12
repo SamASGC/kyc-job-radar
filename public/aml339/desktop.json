@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-12T20:45:51+00:00",
+  "checked_at_utc": "2026-12-12T22:18:47+00:00",
   "sources_expected": 357,
   "sources_complete": 232,
-  "roles_evaluated": 785,
+  "roles_evaluated": 786,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -365,10 +365,10 @@
     {
       "id": "gocardless",
       "name": "gocardless",
-      "status": "verified",
-      "reason": null,
-      "listed": 28,
-      "relevant": 3
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "inbank",
@@ -813,10 +813,10 @@
     {
       "id": "sumup",
       "name": "sumup",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 340,
+      "relevant": 5
     },
     {
       "id": "artea",
@@ -839,8 +839,8 @@
       "name": "alter-domus",
       "status": "verified",
       "reason": null,
-      "listed": 224,
-      "relevant": 27
+      "listed": 222,
+      "relevant": 26
     },
     {
       "id": "aps-bank",
@@ -3007,7 +3007,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T20:37:49.185787+00:00",
+    "created_at": "2026-12-12T22:10:37.573503+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3138,31 +3138,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T20:37:49.271546+00:00",
-      "checked_at_utc": "2026-12-12T20:38:35.383835+00:00"
+      "plan_created_at": "2026-12-12T22:10:37.637484+00:00",
+      "checked_at_utc": "2026-12-12T22:11:10.729294+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T20:37:49.271546+00:00",
-      "checked_at_utc": "2026-12-12T20:39:03.483004+00:00"
+      "plan_created_at": "2026-12-12T22:10:37.637484+00:00",
+      "checked_at_utc": "2026-12-12T22:11:41.303017+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T20:37:49.271546+00:00",
-      "checked_at_utc": "2026-12-12T20:39:01.813026+00:00"
+      "plan_created_at": "2026-12-12T22:10:37.637484+00:00",
+      "checked_at_utc": "2026-12-12T22:11:41.644281+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "gocardless"
+      "sumup"
     ],
-    "created_at": "2026-12-12T20:37:49.271546+00:00",
+    "created_at": "2026-12-12T22:10:37.637484+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3192,6 +3192,7 @@
       "flowtraders": "greenhouse_scheduled_deferred",
       "forter": "greenhouse_scheduled_deferred",
       "fourthline": "greenhouse_scheduled_deferred",
+      "gocardless": "greenhouse_scheduled_deferred",
       "imc": "greenhouse_scheduled_deferred",
       "inbank": "greenhouse_scheduled_deferred",
       "infront": "greenhouse_scheduled_deferred",
@@ -3221,7 +3222,6 @@
       "sonata-one": "greenhouse_scheduled_deferred",
       "strike": "greenhouse_scheduled_deferred",
       "stripe": "greenhouse_scheduled_deferred",
-      "sumup": "greenhouse_scheduled_deferred",
       "taxbit": "greenhouse_scheduled_deferred",
       "telcoin": "greenhouse_scheduled_deferred",
       "thunes": "greenhouse_scheduled_deferred",
