@@ -25,11 +25,7 @@ jobs:
           p=list(pathlib.Path(os.environ['RUNNER_TEMP'],'sparkasse').rglob('external-sparkasse-malta.json'))
           assert len(p)==1
           d=json.loads(p[0].read_text())
-          for r in d.get('audited',[]):
-              print('SPARKASSE_DETAIL',json.dumps({k:r.get(k) for k in ('title','url','location','verification_error','description_length','evaluation')},ensure_ascii=False))
-          print('TOP_KEYS',list(d))
-          if not d.get('audited'):
-              for k,v in d.items():
-                  if isinstance(v,dict) and 'audited' in v:
-                      for r in v['audited']:print('SPARKASSE_DETAIL',json.dumps({a:r.get(a) for a in ('title','url','location','verification_error','description_length','evaluation')},ensure_ascii=False))
+          for source in d["sources"]:
+              for r in source["audited"]:
+                  print("SPARKASSE_DETAIL",json.dumps({k:r.get(k) for k in ("title","url","location","verification_error","description_length","evaluation")},ensure_ascii=False))
           PY
