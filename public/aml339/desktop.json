@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-12T04:16:05+00:00",
+  "checked_at_utc": "2026-12-12T06:07:35+00:00",
   "sources_expected": 357,
   "sources_complete": 232,
-  "roles_evaluated": 781,
+  "roles_evaluated": 782,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -1117,10 +1117,10 @@
     {
       "id": "emi-trumia-mt",
       "name": "emi-trumia-mt",
-      "status": "verified",
-      "reason": null,
-      "listed": 8,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "emi-zen-lt",
@@ -1671,8 +1671,8 @@
       "name": "external-market-pay",
       "status": "verified",
       "reason": null,
-      "listed": 13,
-      "relevant": 13
+      "listed": 15,
+      "relevant": 15
     },
     {
       "id": "external-fair-play",
@@ -1885,10 +1885,10 @@
     {
       "id": "fourthline",
       "name": "fourthline",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 3,
+      "relevant": 0
     },
     {
       "id": "gnosis",
@@ -3007,7 +3007,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T04:07:43.842531+00:00",
+    "created_at": "2026-12-12T05:58:32.600890+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3138,31 +3138,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T04:07:43.927136+00:00",
-      "checked_at_utc": "2026-12-12T04:08:23.018632+00:00"
+      "plan_created_at": "2026-12-12T05:58:32.660249+00:00",
+      "checked_at_utc": "2026-12-12T05:59:04.993987+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T04:07:43.927136+00:00",
-      "checked_at_utc": "2026-12-12T04:08:56.733988+00:00"
+      "plan_created_at": "2026-12-12T05:58:32.660249+00:00",
+      "checked_at_utc": "2026-12-12T05:59:40.720191+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T04:07:43.927136+00:00",
-      "checked_at_utc": "2026-12-12T04:08:56.708487+00:00"
+      "plan_created_at": "2026-12-12T05:58:32.660249+00:00",
+      "checked_at_utc": "2026-12-12T05:59:43.049003+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "emi-trumia-mt"
+      "fourthline"
     ],
-    "created_at": "2026-12-12T04:07:43.927136+00:00",
+    "created_at": "2026-12-12T05:58:32.660249+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3184,13 +3184,13 @@
       "convera": "greenhouse_scheduled_deferred",
       "dojo": "greenhouse_scheduled_deferred",
       "ebury": "greenhouse_scheduled_deferred",
+      "emi-trumia-mt": "greenhouse_scheduled_deferred",
       "etoroltd": "greenhouse_scheduled_deferred",
       "external-exante": "greenhouse_scheduled_deferred",
       "falconx": "greenhouse_scheduled_deferred",
       "fireblocks": "greenhouse_scheduled_deferred",
       "flowtraders": "greenhouse_scheduled_deferred",
       "forter": "greenhouse_scheduled_deferred",
-      "fourthline": "greenhouse_scheduled_deferred",
       "gocardless": "greenhouse_scheduled_deferred",
       "imc": "greenhouse_scheduled_deferred",
       "inbank": "greenhouse_scheduled_deferred",
