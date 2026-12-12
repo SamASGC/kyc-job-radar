@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "aml339"))
 from two_lane_alert_preview import triage, read_evidence
 from alert_history import check_history
-from scripts import aml339_manual_review, aml339_second_look
+from scripts import aml339_manual_review, aml339_second_look, aml339_blocked_observations
 from scripts.aml339_source_manifest import CORE, OPTIONAL, EXTERNAL50_LIVE, CATALOG_LIVE, STRICT_CORE, QUARANTINABLE_CORE, GREENHOUSE_CORE, core_manifest_valid
 
 ROOT = "https://samasgc.github.io/kyc-job-radar/aml339/"
@@ -76,7 +76,7 @@ def render_card(item, first_seen, new_keys):
     )
 
 
-def render_html(roles, history, report, manifest=None, manual_review=None, second_look=None):
+def render_html(roles, history, report, manifest=None, manual_review=None, second_look=None, blocked_observations=None):
     esc = lambda v: html.escape(str(v or ""), quote=True)
     recent = {lane: [] for lane in LANES}
     for item in roles:
@@ -181,6 +181,7 @@ def render_html(roles, history, report, manifest=None, manual_review=None, secon
         + "".join(sections) + "</details>"
         + (aml339_manual_review.render(manual_review) if manual_review is not None else "")
         + (aml339_second_look.render(second_look) if second_look is not None else "")
+        + aml339_blocked_observations.render(blocked_observations or [])
         + "<footer><p>Solo anuncios comprobados hoy; 17 fuentes esenciales, una fuente susceptible de bloqueo temporal (Payabl), más fuentes opcionales con exclusión individual de fallos; "
         "no representa la cobertura efectiva de las 339 fuentes originales.</p></footer></body></html>"
     )
@@ -229,7 +230,7 @@ def render_rss(items, history, lane, checked, source_count=18):
     return ET.tostring(channel_root, encoding="unicode", xml_declaration=True)
 
 
-def build(evidence_paths, state, report, output, manifest=None, manual_review_file=None):
+def build(evidence_paths, state, report, output, manifest=None, manual_review_file=None, blocked_observations_file=None):
     count = report.get("source_count")
     if not isinstance(count, int) or not len(STRICT_CORE)-len(GREENHOUSE_CORE) <= count <= len(CORE+OPTIONAL):
         raise ValueError("Refuse to publish a partial core pilot scan or unexpected source count")
@@ -289,7 +290,9 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
     manual = (aml339_manual_review.load(manual_review_file, roles)
               if manual_review_file is not None else None)
     second_look = aml339_second_look.review(evidence_records) if manifest is not None and report.get("strict_novelty") else None
-    (output / "index.html").write_text(render_html(roles, history, report, manifest, manual, second_look), encoding="utf-8")
+    blocked = (aml339_blocked_observations.load(blocked_observations_file, manifest, report["checked_at_utc"], roles)
+               if blocked_observations_file is not None and manifest is not None and report.get("strict_novelty") else [])
+    (output / "index.html").write_text(render_html(roles, history, report, manifest, manual, second_look, blocked), encoding="utf-8")
     if manual is not None:
         (output / "manual-review.json").write_text(json.dumps(manual,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     for lane, filename in FEED_FILES.items():
@@ -401,6 +404,7 @@ def main():
     p.add_argument("--dest", required=True)
     p.add_argument("--manifest-file")
     p.add_argument("--manual-review-file",default=str(Path(__file__).resolve().parents[1]/"data"/"aml339_manual_review.json"))
+    p.add_argument("--blocked-observations-file",default=str(Path(__file__).resolve().parents[1]/"data"/"aml339_blocked_observations.json"))
     a = p.parse_args()
     paths = [Path(line.strip()) for line in Path(a.sources_file).read_text().splitlines() if line.strip()]
     manifest = json.loads(Path(a.manifest_file).read_text(encoding="utf-8")) if a.manifest_file else None
@@ -412,7 +416,7 @@ def main():
         raise ValueError("Expected complete strict core and verified remaining configured source snapshots")
     state = json.loads(Path(a.state_file).read_text(encoding="utf-8"))
     report = json.loads(Path(a.report_file).read_text(encoding="utf-8"))
-    build(paths, state, report, Path(a.dest), manifest, a.manual_review_file)
+    build(paths, state, report, Path(a.dest), manifest, a.manual_review_file, a.blocked_observations_file)
 
 
 if __name__ == "__main__":
