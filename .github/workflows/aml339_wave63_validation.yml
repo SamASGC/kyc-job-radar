@@ -1,0 +1,38 @@
+name: AML339 wave63 Nasdaq inventory reconciliation
+on:
+  push:
+    branches: [aml339/wave63-nasdaq-inventory-20261212]
+    paths: [.github/workflows/aml339_wave63_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_nasdaq_inventory.py' -v
+      - name: Replay latest reservation state without contacting employers
+        run: |
+          python3 - <<'PY'
+          import json,datetime as dt
+          from pathlib import Path
+          from scripts.aml339_greenhouse_schedule import inventory,make_plan,NASDAQ_REVIEWED_RESERVATION
+          from scripts.aml339_workday_schedule import inventory as wd_inventory
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          s=json.loads(Path("data/aml339_greenhouse_schedule.json").read_text())
+          p=json.loads(Path("data/aml339_http_cooldowns.json").read_text())["hosts"]
+          now=dt.datetime.now(dt.timezone.utc)
+          plan,_=make_plan(inventory(),s,p,now)
+          assert len(CORE+OPTIONAL)==357 and len(wd_inventory())==57 and len(plan["allowed_sources"])<=1
+          if now<dt.datetime.fromisoformat(NASDAQ_REVIEWED_RESERVATION)+dt.timedelta(hours=24):
+              assert "nasdaq" not in plan["allowed_sources"]
+          print("NASDAQ_REVIEWED_RETRY",plan["allowed_sources"],"qualification-only",plan["qualification_only_sources"],"configured",len(CORE+OPTIONAL),"workday suspended inventory",len(wd_inventory()))
+          PY

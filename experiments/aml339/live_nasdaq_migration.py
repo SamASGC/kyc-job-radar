@@ -74,7 +74,7 @@ def qualify(old,plan,workday):
     check_plan(plan,workday)
     if old.get("id")!=SOURCE or old.get("route",[])[0]!="workday":
         raise ValueError("Existing Nasdaq catalog identity required")
-    result=None;verified=False;error=None
+    result=None;verified=False;error=None;inventory_diagnostics={}
     try:
         policies=check_robots()
         original=ur.OpenerDirector.open
@@ -82,14 +82,14 @@ def qualify(old,plan,workday):
             approved_request(url,policies,data)
             return original(opener,url,data,*args,**kwargs)
         with patch.object(ur.OpenerDirector,"open",restricted):
-            result,verified=audit_greenhouse({"id":SOURCE,"name":old["name"],"careers_url":BOARD,"route":ROUTE})
+            result,verified=audit_greenhouse({"id":SOURCE,"name":old["name"],"careers_url":BOARD,"route":ROUTE},migration_diagnostics=inventory_diagnostics)
     except Exception as exc:
         error=type(exc).__name__+": "+str(exc)[:220]
     return {"schema":"aml339_nasdaq_migration_canary_v1","checked_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
         "source_id":SOURCE,"reservation_created_at":plan["created_at"],
         "new_route":ROUTE,"old_route":old["route"],"board":BOARD,
         "board_audit_verified":bool(verified),"full_employer_scope_confirmed":False,
-        "production_admitted":False,"error":error,"evidence":result}
+        "production_admitted":False,"error":error,"inventory_diagnostics":inventory_diagnostics,"evidence":result}
 
 def main():
     p=argparse.ArgumentParser()

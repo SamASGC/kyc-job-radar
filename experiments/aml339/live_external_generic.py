@@ -46,7 +46,42 @@ def audit_workday(row):
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
 
-def audit_greenhouse(row):
+def reconcile_nasdaq_inventory(payload,expected,parsed,diagnostics):
+    """Compare every public job-post ID; exclude only documented prospect posts.
+
+    Greenhouse Job Board API defines a null internal_job_id as a prospect
+    post, not a vacancy. No missing/unknown IDs, truncation or title-based
+    exception is accepted. Record exact differences even on failure.
+    """
+    if not isinstance(payload,dict) or not isinstance(payload.get("jobs"),list):
+        raise ValueError("Invalid Nasdaq Greenhouse inventory")
+    rows=payload["jobs"];meta=payload.get("meta")
+    if not isinstance(meta,dict) or type(meta.get("total")) is not int or meta["total"]!=len(rows):
+        raise ValueError("Nasdaq API total mismatch")
+    if not rows or len(rows)>2000:raise ValueError("Empty or oversized Nasdaq inventory")
+    keys=set();prospects=set();actual=set()
+    for item in rows:
+        if not isinstance(item,dict) or type(item.get("id")) is not int or item["id"]<=0 or "internal_job_id" not in item:
+            raise ValueError("Missing or invalid Nasdaq job identity")
+        k=str(item["id"]);internal=item["internal_job_id"]
+        if k in keys:raise ValueError("Duplicate Nasdaq API job-post ID")
+        keys.add(k)
+        if internal is None:prospects.add(k)
+        elif type(internal) is int and internal>0:actual.add(k)
+        else:raise ValueError("Invalid Nasdaq internal job ID")
+    visible=set(expected)
+    parser_keys=set(parsed)
+    visible_jobs=visible-prospects
+    diagnostics.update(api_total=len(rows),visible_total=len(visible),
+        actual_job_total=len(actual),parsed_total=len(parsed),
+        prospect_ids=sorted(prospects),visible_prospect_ids=sorted(visible&prospects),
+        visible_only_ids=sorted(visible-keys),api_jobs_not_visible=sorted(actual-visible_jobs),
+        parser_missing_ids=sorted(actual-parser_keys),parser_extra_ids=sorted(parser_keys-actual))
+    if not actual or visible_jobs!=actual or parser_keys!=actual or len(parsed)!=len(parser_keys):
+        raise ValueError("Nasdaq actual vacancy identities disagree")
+    return visible_jobs
+
+def audit_greenhouse(row,*,migration_diagnostics=None):
     """Cross-check the approved public board against its exact API listing."""
     url=row["careers_url"]; route=row["route"]; u=urlsplit(url)
     hosts={"boards-api.greenhouse.io":"job-boards.greenhouse.io",
@@ -62,12 +97,32 @@ def audit_greenhouse(row):
     def key(href):
         link=urlsplit(urljoin(url,href)); m=rx.fullmatch(link.path)
         return m[1] if link.scheme=="https" and link.netloc in allowed and m else None
+    if migration_diagnostics is not None and (row["id"]!="nasdaq" or route!=["greenhouse","boards-api.greenhouse.io","nasdaq"] or url!="https://job-boards.greenhouse.io/nasdaq"):
+        raise ValueError("Nasdaq-only migration diagnostics")
     page=Anchors(); page.feed(read_page(url))
     expected={key(h):title for h,title in page.links.items() if key(h) and title}
     if not expected:raise ValueError("No independent positive job-link proof")
     original=Board.listing; previous=audit.candidate
     def checked(board):
-        jobs=original(board)
+        nonlocal expected
+        if migration_diagnostics is None:
+            jobs=original(board)
+        else:
+            from unittest.mock import patch
+            captured=[];original_js=board.js
+            def capture(target,payload=None):
+                if target!="https://boards-api.greenhouse.io/v1/boards/nasdaq/jobs?content=false" or payload is not None or captured:
+                    raise ValueError("Unexpected Nasdaq listing request")
+                data=original_js(target,payload)
+                captured.append(data)
+                return data
+            with patch.object(board,"js",capture):
+                jobs=original(board)
+            if len(captured)!=1:raise ValueError("Missing Nasdaq inventory evidence")
+            parsed=[key(str(j.get("url",""))) for j in jobs]
+            if None in parsed:raise ValueError("Invalid Nasdaq parsed job URL")
+            real=reconcile_nasdaq_inventory(captured[0],expected,parsed,migration_diagnostics)
+            expected={k:v for k,v in expected.items() if k in real}
         by={key(str(j.get("url",""))):j for j in jobs}
         if None in by or len(by)!=len(jobs) or set(expected)!=set(by):
             raise ValueError("Public ATS and visible board job identities disagree")
