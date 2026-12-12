@@ -17,6 +17,7 @@ PATHS = (
     "scripts/aml339_source_manifest.py",
     "scripts/aml339_site.py",
     "scripts/aml339_second_look.py",
+    "scripts/aml339_blocked_observations.py",
     "scripts/aml339_last_verified.py",
     "scripts/aml339_workday_schedule.py",
     "scripts/aml339_greenhouse_schedule.py",
