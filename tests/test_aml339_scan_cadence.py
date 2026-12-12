@@ -9,7 +9,7 @@ from scripts.aml339_scan_cadence import decide,SCHEMA
 UTC=dt.timezone.utc
 T=dt.datetime(2026,12,12,20,0,tzinfo=UTC)
 def state(at=None,run=None):
-    return {"schema":SCHEMA,"last_started_at":at.isoformat() if at else None,"last_run_id":run}
+    return {"schema":SCHEMA,"last_started_at":at.isoformat() if at else None,"last_run_id":run,"last_payabl_started_at":(T-dt.timedelta(days=2)).isoformat()}
 def desktop(at=T):
     return {"schema":"aml339_desktop_v1","checked_at_utc":at.isoformat(),"novelty_guard_enabled":True}
 def greenhouse(at=None):
@@ -18,8 +18,8 @@ def workday(at=None):
     return {"schema":"aml339_workday_schedule_v1","last_reserved":{"tenant":at.isoformat()} if at else {},"last_source_reserved":{}}
 
 class ScanCadenceTests(unittest.TestCase):
-    def admit(self,prior,now,run="12",gh=None,wd=None,pub=T):
-        return decide(prior,desktop(pub),greenhouse(gh),workday(wd),now,run)
+    def admit(self,prior,now,run="12",gh=None,wd=None,pub=T,schedule=""):
+        return decide(prior,desktop(pub),greenhouse(gh),workday(wd),now,run,schedule)
     def test_bootstrap_from_previous_publication(self):
         d,n=self.admit(state(),T+dt.timedelta(minutes=59))
         self.assertFalse(d["due"]);self.assertIsNone(n)
@@ -65,11 +65,34 @@ class ScanCadenceTests(unittest.TestCase):
             if d["due"]:accepted.append(m);p=n
         self.assertEqual(accepted,[23,83,143,203])
         self.assertTrue(all(b-a>=60 for a,b in zip(accepted,accepted[1:])))
+    def test_payabl_daily_backup_is_scheduled_only_and_at_least_24_hours(self):
+        morning=T.replace(hour=7,minute=53)+dt.timedelta(days=1)
+        p=state(morning-dt.timedelta(hours=2),"11")
+        d,n=self.admit(p,morning,schedule="53 * * * *")
+        self.assertTrue(d["payabl_due"])
+        self.assertEqual(n["last_payabl_started_at"],morning.isoformat())
+        d,n2=self.admit(n,morning+dt.timedelta(hours=1),"13",schedule="23 7 * * *")
+        self.assertTrue(d["due"])
+        self.assertFalse(d["payabl_due"])
+        self.assertEqual(n2["last_payabl_started_at"],n["last_payabl_started_at"])
+        d,_=self.admit(n2,morning+dt.timedelta(days=1),"14",schedule="")
+        self.assertFalse(d["payabl_due"])
+        d,_=self.admit(n2,morning+dt.timedelta(days=1),"14",schedule="53 * * * *")
+        self.assertTrue(d["payabl_due"])
+        d,_=self.admit(n2,morning+dt.timedelta(days=1, hours=4),"14",schedule="53 * * * *")
+        self.assertFalse(d["payabl_due"])
+    def test_payabl_not_reserved_when_full_scan_skipped(self):
+        morning=T.replace(hour=7)+dt.timedelta(days=1)
+        p=state(morning-dt.timedelta(minutes=5),"11")
+        d,n=self.admit(p,morning,schedule="23 7 * * *")
+        self.assertFalse(d["due"])
+        self.assertFalse(d["payabl_due"])
+        self.assertIsNone(n)
     def test_workflow_gates_every_worker_and_preserves_payabl(self):
         y=Path(".github/workflows/aml339_main18.yml").read_text()
         self.assertIn('cron: "53 * * * *"',y)
         self.assertIn('cron: "23 7 * * *"',y)
-        self.assertIn('"$SOURCE" == "payabl" && "$EVENT_SCHEDULE" != "23 7 * * *"',y)
+        self.assertIn('"$SOURCE" == "payabl" && "$PAYABL_DUE" != "true"',y)
         self.assertIn("cancel-in-progress: false",y)
         sections=dict((m.group(1),m.group(2)) for m in re.finditer(r"(?ms)^  ([a-z0-9_]+):\n(.*?)(?=^  [a-z0-9_]+:\n|\Z)",y[y.index("jobs:\n"):]))
         gate=sections["prepare_cooldowns"]
@@ -84,4 +107,6 @@ class ScanCadenceTests(unittest.TestCase):
             self.assertIn("needs.prepare_cooldowns.outputs.scan_due == 'true'",sections[j],j)
             self.assertIn("github.run_attempt == 1",sections[j],j)
         self.assertIn("needs.persist_cooldowns.result == 'success'",sections["publish"])
+        self.assertIn("needs.prepare_cooldowns.outputs.payabl_due",sections["scan"])
+        self.assertIn("needs.prepare_cooldowns.outputs.payabl_due",sections["publish"])
         self.assertIn("github.run_attempt == 1",sections["publish"])
