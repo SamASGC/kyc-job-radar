@@ -5,6 +5,7 @@ on:
     paths: [.github/workflows/aml339_wave59_validation.yml]
 permissions:
   contents: read
+  actions: read
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -18,6 +19,27 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Inspect exact archived recall rows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48914702980 --name aml339-wave59-recall --dir "$RUNNER_TEMP/recall"
+          PYTHONPATH=experiments/aml339:scripts:. python3 - <<'PY'
+          import json,os,pathlib
+          from scripts.aml339_second_look import review
+          rows=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"recall/recall-review.json").read_text())
+          records=[]
+          for r in rows:
+              e={"class":"manual_review","geography":"target","application_verified":True,"functions":r["duties"],"explicit_duties":r["duties"],"barriers":r["barriers"],"uncertainties":r["uncertainties"],"requirement_evidence":r["requirements"],"original_posting_date":r["date"],"date_field":r["date_field"],"publication_status":"fresh" if r["date"] else "undated"}
+              records.append((r["id"],{"title":r["title"],"url":r["url"],"location":r["location"],"evaluation":e}))
+          # This is a reduced replay of the archived review subset, not a full
+          # re-evaluation of the raw descriptions or all production receipts.
+          actual=review(records)
+          assert any(x["employer_id"]=="dinotech" for x in actual)
+          assert any(x["employer_id"]=="incard" for x in actual)
+          assert not any(x["employer_id"]=="bnf-bank-malta" for x in actual)
+          print("ARCHIVED_SUBSET_SECOND_LOOK",json.dumps([{"id":x["employer_id"],"title":x["title"]} for x in actual]))
+          PY
       - name: Confirm independent review does not modify existing feeds or history
         run: |
           python3 -m unittest discover -s tests -p 'test_aml339_second_look.py'
