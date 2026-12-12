@@ -1,0 +1,65 @@
+name: AML339 wave54 coverage triage and regulated roster preflight
+on:
+  push:
+    branches: [aml339/wave54-coverage-conversion-20261212]
+    paths: [.github/workflows/aml339_wave54_preflight.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline regression (no employer requests)
+        env:
+          AML339_WORKDAY_PLAN_REQUIRED: "1"
+          AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Audit historical snapshot and cross-check regulator roster
+        run: |
+          python3 -m scripts.aml339_coverage_triage --out coverage.json
+          python3 -m scripts.aml339_research_preflight --candidates docs/aml339/wave54_regulated_roster_candidates.json --out preflight.json
+          python3 -m scripts.aml339_promotion_readiness --out readiness.json
+          python3 - <<'PY'
+          import json
+          for r in json.load(open("preflight.json"))["results"]:
+              row=r["candidate"]
+              print("WAVE54_ID",json.dumps({"id":row["id"],"name":row["name"],"status":r["status"],"matches":[{"category":m["category"],"id":m["id"],"name":m["name"],"origin":m["origin"],"decision":m["decision"]} for m in r["matches"]],"provider_hold":r["provider_hold"]},ensure_ascii=False))
+          PY
+      - name: Validate archived crosswalk receipt
+        run: |
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          root=Path("docs/aml339")
+          ledger=json.loads((root/"research_ledger_wave54_20261212.json").read_text())
+          candidates=json.loads((root/"wave54_regulated_roster_candidates.json").read_text())["candidates"]
+          rows=ledger["crosswalk_results"]
+          assert len(rows)==len(candidates)==55
+          assert len({r["id"] for r in rows})==55
+          assert {r["id"]:r["name"] for r in rows}=={r["id"]:r["name"] for r in candidates}
+          assert Counter(r["status"] for r in rows)==ledger["counts"]
+          assert len({r["id"] for r in ledger["reviews"]})==len(ledger["reviews"])==9
+          assert ledger["admissions"]==0 and ledger["regression_tests_passed"]==451
+          print("Historical receipt integrity verified; fresh preflight may differ after indexing reviewed entries.")
+          PY
+      - name: Inspect production runs and publication gate (read only)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=5" --jq '.workflow_runs[] | {id,status,conclusion,created_at,head_sha}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave54-preflight
+          path: |
+            coverage.json
+            preflight.json
+            readiness.json
