@@ -1,0 +1,52 @@
+name: AML339 wave57 recovery evidence (read only)
+on:
+  push:
+    branches: [aml339/wave57-access-recovery-20261212]
+    paths: [.github/workflows/aml339_wave57_recovery.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Current production run metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=6" --jq '.workflow_runs[] | {id,status,conclusion,created_at,run_started_at,head_sha}'
+      - name: Actual distinct verified employers in recent published snapshots
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,subprocess
+          from collections import Counter
+          from scripts.aml339_last_verified import desktop
+          now=dt.datetime.now(dt.timezone.utc)
+          path="public/aml339/desktop.json"
+          commits=subprocess.check_output(["git","log","--since=4.days","--format=%H","--",path],text=True).splitlines()
+          current=json.load(open(path))
+          at,roster,verified,_=desktop(current)
+          snapshots={}
+          for sha in commits:
+              d=json.loads(subprocess.check_output(["git","show",sha+":"+path],text=True))
+              t,by,ok,_=desktop(d)
+              if t>now:raise ValueError("Future publication")
+              if t>=now-dt.timedelta(hours=72):
+                  if t in snapshots and snapshots[t]!=ok:raise ValueError("Conflicting publication at same timestamp")
+                  snapshots[t]=ok
+          if at not in snapshots:raise ValueError("Current snapshot outside audit window")
+          gh=set(current["greenhouse_schedule"]["source_hosts"])
+          wd=set(current["workday_schedule"]["source_hosts"])
+          groups={"greenhouse":gh,"workday":wd,"other":set(roster)-gh-wd}
+          for hours in (24,72):
+              seen=set().union(*(s for t,s in snapshots.items() if t>=now-dt.timedelta(hours=hours)))&set(roster)
+              print("WINDOW_EVIDENCE",json.dumps({"hours":hours,"snapshots":sum(t>=now-dt.timedelta(hours=hours) for t in snapshots),"distinct_verified":len(seen),"groups":{k:len(v&seen) for k,v in groups.items()},"last_verified":{sid:max(t for t,s in snapshots.items() if sid in s).isoformat() for sid in sorted(seen&(gh|wd))}},sort_keys=True))
+          print("CURRENT_EVIDENCE",json.dumps({"checked":at.isoformat(),"verified":len(verified),"expected":len(roster),"groups":{k:len(v&verified) for k,v in groups.items()},"deferrals":dict(Counter(r.get("reason") for r in roster.values() if r["status"]!="verified"))}))
+          print("No provider requests, no admissions, no current alert claims from historical snapshots.")
+          PY
