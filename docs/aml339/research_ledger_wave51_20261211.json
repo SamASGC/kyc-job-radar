@@ -1,0 +1,113 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-11",
+  "purpose": "Prioritise conversion of regulated payment employers into recurring scoped listing observations; no primary admission without full detail and application verification.",
+  "diagnostic_run": 48901267172,
+  "diagnostic_artifact": 16584097030,
+  "admissions": 0,
+  "reviews": [
+    {
+      "id": "external-bit2me",
+      "name": "Bit2Me",
+      "aliases": [
+        "Bitcoinforme SL",
+        "Bitcoinforme"
+      ],
+      "country": "ES",
+      "careers_url": "https://empleo.bit2me.com/jobs",
+      "decision": "proposed_complementary_observer",
+      "reason": "Four of four current job cards and details in guarded diagnosis. Public Apply button is JavaScript-dependent; no visible form or direct application URL, no current AML title. Listing-only observer with exact advertised-count reconciliation and location filter. CASP authorisation disclosed by company; not an EMI.",
+      "regulator_reference": "https://www.cnmv.es/portal/consultas/proveedores-servicios-criptoactivos?lang=es"
+    },
+    {
+      "id": "reg-lv-depa",
+      "name": "Depa Latvia SIA",
+      "aliases": [
+        "Depa",
+        "Depasify",
+        "Hodl the Lab Holding SL"
+      ],
+      "country": "LV",
+      "careers_url": "https://depa.finance/careers",
+      "decision": "proposed_complementary_observer",
+      "reason": "Five visible Valencia-or-remote cards; four employer-linked Notion links and one inline card; no AML title. Observe scoped first-party list, not complete inventory, no Notion requests or application verification.",
+      "regulator_reference": "https://www.bank.lv/en/news-and-events/news-and-articles/news/17877-latvijas-banka-is-issuing-two-licences-to-depa-latvia-sia"
+    },
+    {
+      "id": "external-alunafi",
+      "name": "Alunafi",
+      "country": "MT",
+      "decision": "hold_dynamic_inventory",
+      "careers_url": "https://alunafi.com/careers.html",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/financial-crime-compliance-office-deputy-mlro-at-alunafi-worldwide-digital-payments-4496184955",
+      "reason": "Public markup shows template with empty job data; Deputy MLRO advert requires practical TM and STR experience. No complete public inventory established."
+    },
+    {
+      "id": "external-bamboo-payment",
+      "name": "Bamboo Payment Europe Limited",
+      "country": "MT",
+      "careers_url": "https://bamboopaymentsystems.com/careers/",
+      "regulator_reference": "https://www.lb.lt/en/sfi-financial-market-participants/bamboo-payment-europe-limited",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/compliance-onboarding-analyst-at-bamboo-3628776930",
+      "decision": "hold_geography_and_inventory",
+      "reason": "Historical Malta onboarding compliance role. Current corporate site displays Panama compliance and LATAM technical role plus contradictory no-hiring wording. No Malta role or complete application inventory."
+    },
+    {
+      "id": "external-papaya",
+      "name": "Papaya Ltd",
+      "aliases": [
+        "Blackcat",
+        "Blackcatcard"
+      ],
+      "country": "MT",
+      "careers_url": null,
+      "employer_reference": "https://blackcat.app/about-us",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-executive-at-papaya-ltd-4316781820",
+      "decision": "hold_no_verified_employer_board",
+      "reason": "Corporate EMI disclosure and historical AML Executive hiring, but no verified employer-controlled careers inventory or current suitable role."
+    },
+    {
+      "id": "external-epg",
+      "name": "EPG Financial Services Limited",
+      "country": "MT",
+      "employer_reference": "https://epg-financials.com/",
+      "decision": "hold_product_termination_and_board",
+      "reason": "Corporate disclosure PI and EMI, notice of paylado wallet termination. No suitable active job board or vacancy established; product termination is not proof of licence withdrawal."
+    },
+    {
+      "id": "external-vcfc",
+      "name": "Valletta Credit Finance Corporation Ltd",
+      "aliases": [
+        "Insignia Cards Ltd",
+        "Insignia Group"
+      ],
+      "decision": "already_complementary",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/regulatory-compliance-analyst-at-insignia-group-of-companies-4285477510",
+      "reason": "Employer states formerly Insignia Cards Ltd; do not duplicate. Existing 24h observation cadence retained."
+    },
+    {
+      "id": "verifo-lithuania",
+      "name": "Verified Payments UAB",
+      "aliases": [
+        "Verifo"
+      ],
+      "decision": "already_primary",
+      "reason": "Same employer as existing Verifo source; no duplicate."
+    },
+    {
+      "id": "reg-es-split-flanks",
+      "name": "Flanks Technologies S.L. / Split Payments S.L.",
+      "country": "ES",
+      "decision": "hold_name_change_not_new_authorisation",
+      "regulator_reference": "https://www.bde.es/webbe/en/estadisticas/otras-clasificaciones/clasificacion-entidades/listas-instituciones-financieras/listas-instituciones-relevantes-estadisticas-pago-pais/lista-psri-es.html",
+      "reason": "Secondary EBA-derived change feed reports name change; Banco de España statistics still show Split Payments, Barcelona, same LEI 959800GV3CG9C0N0S145 and code 6920. Not a new employer or newly granted licence."
+    },
+    {
+      "id": "ria-lithuania",
+      "name": "RIA Lithuania UAB",
+      "country": "LT",
+      "decision": "permission_change_not_new_employer",
+      "reason": "EBA-derived report of additional payment permissions, not national new licence or new employer; confirm separately with supervisor."
+    }
+  ]
+}

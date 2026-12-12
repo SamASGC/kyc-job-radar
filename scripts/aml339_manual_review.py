@@ -34,6 +34,8 @@ SOURCE_URLS={
     "Amicorp":"https://amicorp.com/ami-news/careers/",
     "FCM Bank":"https://www.fcmbank.com.mt/Vacancies/",
     "Zastrpay":"https://zastrpay.com/en/jobs/",
+    "Depa":"https://depa.finance/careers",
+    "Bit2Me":"https://empleo.bit2me.com/jobs",
 }
 REQUIRED={"id","employer","title","location","source_url","review_url",
           "observed_at","requirements_status","reason"}
@@ -57,6 +59,8 @@ def employer_key(value):
     if key in ("caml","externalcaml","camluab"):return "caml"
     if key in ("coingate","externalcoingate","uabdecentralized"):return "coingate"
     if key in ("paymont","externalpaymont","paymontuab"):return "paymont"
+    if key in ("depa","depafinance","depalatviasia","externaldepa","reglvdepa","depasify"):return "depa"
+    if key in ("bit2me","externalbit2me","bitcoinforme","bitcoinformesl"):return "bit2me"
     if key in ("vcfc","externalvcfc","vallettacreditfinancecorporation","vallettacreditfinancecorporationltd"):return "vcfc"
     if key in ("hhhubagencia","hhhub","hhhubseleccionfintechaml"):return "hhhub"
     if key in ("italentplusagencia","italentplus"):return "italentplus"
@@ -71,6 +75,7 @@ def employer_key(value):
     return key
 
 LISTING_ONLY_PATTERNS={
+    "Bit2Me":("empleo.bit2me.com",r"/jobs/[a-z0-9]+(?:-[a-z0-9]+)*/?"),
     "Amicorp":("amicorp.com",r"/(?:ami-news/)?careers/[a-z0-9-]+-jd[0-9]+/?"),
     "FCM Bank":("www.fcmbank.com.mt",r"/file/[0-9]+/?"),
     "Zastrpay":("zastrpay.com",r"/en/jobs/[a-z0-9]+(?:-[a-z0-9]+)+/?"),
@@ -99,6 +104,8 @@ def validate(entry):
         if not (link.scheme=="https" and link.netloc==host and re.fullmatch(pattern,link.path) and not link.query and not link.fragment and not link.username and not link.password):
             raise ValueError("Individual reviewed employer listing link required")
         if entry["requirements_status"]!="not_available":raise ValueError("Listing-only requirements cannot be marked reviewed")
+    if entry["employer"]=="Depa" and (entry["review_url"]!=entry["source_url"] or entry["requirements_status"]!="not_available"):
+        raise ValueError("Depa listing-only observation required")
     if entry["employer"]=="Hub88" and entry["review_url"]!="https://hub88.io/careers/legal-assistant/":
         raise ValueError("Individual reviewed Hub88 role required")
     if entry["review_url"]!=entry["source_url"] and not (entry["employer"]=="Hub88") and not (

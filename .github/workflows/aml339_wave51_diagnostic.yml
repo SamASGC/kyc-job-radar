@@ -1,0 +1,25 @@
+name: AML339 wave51 regulated payments recovery diagnostics
+on:
+  push:
+    branches: [aml339/wave51-payments-recovery-20261211]
+    paths: [.github/workflows/aml339_wave51_diagnostic.yml]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Review public pages under existing HTTP guard
+        run: |
+          mkdir -p evidence
+          cp experiments/aml339/hourly_http_guard.py "$RUNNER_TEMP/"
+          python3 "$RUNNER_TEMP/hourly_http_guard.py" run --prior data/aml339_http_cooldowns.json --receipt evidence/cooldown.json docs/aml339/wave51_public_diagnostic.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave51-diagnostic
+          path: evidence/

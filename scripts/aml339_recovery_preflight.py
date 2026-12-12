@@ -6,7 +6,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from scripts.aml339_source_manifest import CORE, STRICT_CORE, QUARANTINABLE_CORE, OPTIONAL, MAX_CONFIGURED_SOURCES
+from scripts.aml339_source_manifest import CORE, STRICT_CORE, QUARANTINABLE_CORE, OPTIONAL, MAX_CONFIGURED_SOURCES, validate_core_deferrals
 
 def validate_snapshot(summary, desktop, state, now):
     def require(ok, message):
@@ -19,15 +19,41 @@ def validate_snapshot(summary, desktop, state, now):
     expected=summary["sources_expected"]
     complete=summary["sources_complete"]
     require(type(expected) is int and type(complete) is int and
-            len(STRICT_CORE)<=complete<=expected<=min(MAX_CONFIGURED_SOURCES,len(CORE+OPTIONAL)),
+            0<=complete<=expected<=min(MAX_CONFIGURED_SOURCES,len(CORE+OPTIONAL)),
             "Invalid source counts")
     excluded=summary["missing_or_failed_core"]
-    require(isinstance(excluded,dict) and set(excluded)<=set(QUARANTINABLE_CORE),
-            "Mandatory core exclusion")
+    proof=summary.get("provider_deferred_core",{})
+    # Apply the same proof gate used by production. A provider deferral is
+    # not a verified source and does not permit an arbitrary core failure.
+    require(proof==desktop.get("provider_deferred_core",{}),
+            "Desktop and summary deferral proof mismatch")
+    required_strict=validate_core_deferrals(excluded,proof)
+    require(required_strict<=complete,"Insufficient verified sources")
+    require(summary.get("greenhouse_schedule")==desktop.get("greenhouse_schedule"),
+            "Desktop and summary Greenhouse plan mismatch")
+    plan=summary.get("greenhouse_schedule") or {}
+    for sid,record in proof.items():
+        observed=dt.datetime.fromisoformat(record["checked_at_utc"])
+        require(observed<=checked,"Core deferral proof postdates snapshot")
+        if record.get("kind") in ("reservation","observed_http_limit"):
+            require(plan.get("schema")=="aml339_greenhouse_plan_v1" and
+                    record["plan_created_at"]==plan.get("created_at"),
+                    "Core deferral proof lacks matching published plan")
+            if record["kind"]=="reservation":
+                require(plan.get("deferred_sources",{}).get(sid)==record["reason"] and
+                        plan.get("source_hosts",{}).get(sid)==record["host"] and
+                        record["until"]==plan.get("provider_pause_until") and
+                        sid not in plan.get("allowed_sources",[]),
+                        "Core reservation disagrees with published plan")
+            else:
+                require(sid in plan.get("allowed_sources",[]) and
+                        sid not in plan.get("deferred_sources",{}),
+                        "Observed HTTP limit lacks source reservation")
     require(summary["core_sources_expected"]==len(CORE) and
             summary["core_sources_complete"]==len(CORE)-len(excluded) and
             summary["strict_core_sources_expected"]==len(STRICT_CORE) and
-            summary["strict_core_sources_complete"]==len(STRICT_CORE),"Core count mismatch")
+            summary["strict_core_sources_complete"]==required_strict,
+            "Core count mismatch")
     require(summary["novelty_guard_enabled"] is True and desktop["novelty_guard_enabled"] is True,
             "Novelty guard absent")
     require(desktop["schema"]=="aml339_desktop_v1" and all(desktop[k]==summary[k] for k in
@@ -46,7 +72,7 @@ def validate_snapshot(summary, desktop, state, now):
             "Core exclusion reason mismatch")
     require(state.get("schema")==1 and isinstance(state.get("records"),dict) and
             len(state["records"])>=3,"Persistent history missing or invalid")
-    return {"core":len(verified.intersection(CORE)),"strict_core":len(STRICT_CORE),
+    return {"core":len(verified.intersection(CORE)),"strict_core":required_strict,"strict_core_expected":len(STRICT_CORE),"provider_deferred_core":len(proof),
             "sources":complete,"snapshot_configured":expected,"registry_configured":len(CORE+OPTIONAL),
             "records":len(state["records"]),"age_minutes":round(age.total_seconds()/60,1),"network_job_checks":0}
 
