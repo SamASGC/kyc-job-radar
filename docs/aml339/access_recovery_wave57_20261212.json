@@ -1,0 +1,76 @@
+{
+  "schema": "aml339_access_recovery_review_v1",
+  "reviewed_on": "2026-12-12",
+  "policy": {
+    "freeze_new_primary_and_complementary_admissions": true,
+    "priority": "recover existing configured employer access; do not increase provider rate or bypass holds",
+    "coverage_target": "more than 300 existing employer sources consistently verified within a defined monitoring interval; 24h and 72h measured separately, never label historical observations as current"
+  },
+  "evidence": {
+    "audit_run": 48913377340,
+    "checked_at": "2026-12-12T00:54:28+00:00",
+    "configured": 357,
+    "latest_verified": 232,
+    "distinct_verified_24h": 232,
+    "distinct_verified_72h": 300,
+    "snapshots_72h": 45,
+    "greenhouse_24h": 0,
+    "greenhouse_72h": 68,
+    "workday_72h": 0,
+    "production_latest_run": 48907270595
+  },
+  "provider_reviews": [
+    {
+      "provider": "Greenhouse",
+      "reference": "https://docs.greenhouse.io/job-board",
+      "decision": "retain existing one employer per 60 minutes reservation; public GET documented but rate limits possible; no increase without demonstrated stability and access authorization; no independent retries"
+    },
+    {
+      "provider": "Workday",
+      "reference": "https://doc.workday.com/admin-guide/en-us/human-capital-management/recruiting/career-sites/san1394588983205.html",
+      "decision": "direct polling remains suspended. Employer-enabled external candidate email alerts are supported, but not a full inventory and not activated here."
+    }
+  ],
+  "existing_source_recovery": [
+    {
+      "id": "nasdaq",
+      "current_provider": "workday",
+      "official_reference": "https://www.nasdaq.com/about/careers",
+      "official_iframe_reference": "https://www.nasdaq.com/campaign/greenhouse/",
+      "candidate_board": "https://job-boards.greenhouse.io/nasdaq",
+      "decision": "possible employer ATS migration; confirm exact employer-linked board, scope, absence of duplicate coverage and obtain authorized Greenhouse reservation before any live qualification; no route change yet"
+    },
+    {
+      "id": "mastercard",
+      "reference": "https://careers.mastercard.com/us/en/search-results?from=0&s=1",
+      "decision": "official job alert option confirmed; candidate consent required; not subscribed"
+    },
+    {
+      "id": "fis",
+      "reference": "https://careers.fisglobal.com/us/en/search-results/",
+      "decision": "official filtered job alerts; not subscribed"
+    },
+    {
+      "id": "fiserv",
+      "reference": "https://careers.fiserv.com/us/en",
+      "decision": "official job alerts, frequency management; not subscribed"
+    },
+    {
+      "id": "western-union",
+      "reference": "https://careers.westernunion.com/apply/",
+      "decision": "official candidate account and multiple job alerts; not subscribed"
+    },
+    {
+      "id": "state-street",
+      "reference": "https://careers.statestreet.com/global/en/jobalert",
+      "decision": "official job alert landing page found, activation and delivery unverified"
+    },
+    {
+      "id": "remitly",
+      "reference": "https://careers.remitly.com/",
+      "decision": "talent community mentions opening updates; not equivalent to exact search alert or full inventory"
+    }
+  ],
+  "scope": "No new primary or complementary employer source, no account signup, no external email, no new automated provider requests, no scheduler or production contract changes. Public documentation and employer website review only.",
+  "limitations": "Historical 72h distinct verified count does not establish a sustainable 72h service level. With one Greenhouse reservation per hour and one core slot in four, full noncore rotation may exceed 72h even without failures. Candidate notifications are a separate lead mechanism, not complete source verification."
+}
