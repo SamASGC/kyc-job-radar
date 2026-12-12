@@ -69,7 +69,7 @@ class HourlyHTTPGuardTests(unittest.TestCase):
         s=Path(".github/workflows/aml339_main18.yml").read_text()
         self.assertIn('cron: "23 0-6,8-23 * * *"',s)
         self.assertIn('cron: "23 7 * * *"',s)
-        self.assertIn('"$SOURCE" == "payabl" && "$EVENT_SCHEDULE" != "23 7 * * *"',s)
+        self.assertIn('"$SOURCE" == "payabl" && "$PAYABL_DUE" != "true"',s)
         self.assertEqual(s.count('hourly_http_guard.py" run'),13)
         # Nasdaq uses an exclusive branch in the existing catalog worker,
         # not a new job or a second call for that employer.
