@@ -1,0 +1,95 @@
+name: AML339 wave56 Langham Hall official public feed canary
+on:
+  push:
+    branches: [aml339/wave56-pinpoint-live-20261212]
+    paths: [.github/workflows/aml339_wave56_pinpoint.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: current-main
+          sparse-checkout: |
+            data/aml339_http_cooldowns.json
+            data/aml339_manual_review_pauses.json
+            public/aml339/desktop.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact deduplication and guarded public inventory proof
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import datetime as dt,json,re
+          from pathlib import Path
+          from urllib.parse import urlsplit,urljoin
+          from scripts.aml339_research_preflight import build,assess
+          from scripts import aml339_manual_discovery as m
+          from hourly_http_guard import load,merge,save,now
+          root=Path.cwd()
+          host="careers.langhamhall.com"
+          base="https://"+host+"/"
+          sid="external-langham-hall"
+          row={"id":sid,"name":"Langham Hall","aliases":["Langham Hall Luxembourg","Langham Hall Luxembourg S.a.r.l."],"careers_url":base,"route":["site_jobs",host,r"^/postings/[0-9a-f-]{36}/?$"]}
+          idx,stats=build(root)
+          prior=merge(load(root/"current-main/data/aml339_http_cooldowns.json"),[load(root/"current-main/data/aml339_manual_review_pauses.json")],now())
+          result=assess(row,idx,prior,now())
+          print("PINPOINT_PREFLIGHT",json.dumps(result,ensure_ascii=False),flush=True)
+          assert result["status"] in ("new_identity_requires_qualification","prior_research_review_required") and not result["provider_hold"]
+          recent=json.loads((root/"current-main/public/aml339/desktop.json").read_text())["sources"]
+          assert not any("langham" in str(x["id"]).casefold() for x in recent)
+          m.manual.SOURCE_URLS["Langham Hall"]=base
+          receipt=root/"evidence/http_pause_langham_hall.json"
+          save(receipt,{})
+          def parser(page,stamp,fetch):
+              p=m.CareerLinks();p.feed(page)
+              visible=" ".join(" ".join(p.visible).split())
+              counts={int(x) for x in re.findall(r"\b([0-9]+)\s+jobs? available\b",visible,re.I)}
+              assert len(counts)==1,"No unique declared count"
+              def key(href):
+                  u=urlsplit(urljoin(base,href))
+                  if u.scheme!="https" or u.netloc!=host or u.query or u.fragment:return None
+                  match=re.fullmatch(r"/(?:en/)?postings/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})/?",u.path)
+                  return match[1] if match else None
+              html_keys={key(h) for h,t in p.links if key(h)}
+              data=json.loads(fetch(base+"postings.json"))
+              assert isinstance(data,dict) and isinstance(data.get("data"),list)
+              assert not any(data.get(k) for k in ("next","next_page","next_cursor","has_more","pagination")),"Partial feed"
+              by={};ids=set()
+              for item in data["data"]:
+                  k=key(item.get("url",""))
+                  ident=item.get("id")
+                  title=item.get("title")
+                  loc=item.get("location")
+                  assert k and key(item.get("path",""))==k and k not in by
+                  assert isinstance(ident,str) and ident and ident not in ids
+                  assert isinstance(title,str) and title.strip() and isinstance(loc,dict) and loc.get("name")
+                  ids.add(ident)
+                  by[k]={"title":title,"location":loc["name"],"url":item["url"],"id":ident}
+              assert 0<len(by)<=100 and counts=={len(by)}
+              assert html_keys==set(by),"HTML and feed IDs disagree"
+              out={"verified_inventory":True,"listed":len(by),"html_keys":len(html_keys),"roles":[v for v in by.values() if m.RELEVANT.search(v["title"])]}
+              print("PINPOINT_INVENTORY",json.dumps(out,ensure_ascii=False),flush=True)
+              (root/"evidence/inventory.json").write_text(json.dumps(out,indent=2))
+              return out
+          try:
+              m.fetch_board("Langham Hall",prior,receipt,parser,now())
+          except Exception as e:
+              print("PINPOINT_HOLD",type(e).__name__,str(e)[:250],flush=True)
+              raise
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave56-pinpoint
+          path: evidence/
+          if-no-files-found: warn
