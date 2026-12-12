@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "aml339"))
 from two_lane_alert_preview import triage, read_evidence
 from alert_history import check_history
-from scripts import aml339_manual_review
+from scripts import aml339_manual_review, aml339_second_look
 from scripts.aml339_source_manifest import CORE, OPTIONAL, EXTERNAL50_LIVE, CATALOG_LIVE, STRICT_CORE, QUARANTINABLE_CORE, GREENHOUSE_CORE, core_manifest_valid
 
 ROOT = "https://samasgc.github.io/kyc-job-radar/aml339/"
@@ -76,7 +76,7 @@ def render_card(item, first_seen, new_keys):
     )
 
 
-def render_html(roles, history, report, manifest=None, manual_review=None):
+def render_html(roles, history, report, manifest=None, manual_review=None, second_look=None):
     esc = lambda v: html.escape(str(v or ""), quote=True)
     recent = {lane: [] for lane in LANES}
     for item in roles:
@@ -180,6 +180,7 @@ def render_html(roles, history, report, manifest=None, manual_review=None):
           "(no son nuevos descubrimientos)</summary>"
         + "".join(sections) + "</details>"
         + (aml339_manual_review.render(manual_review) if manual_review is not None else "")
+        + (aml339_second_look.render(second_look) if second_look is not None else "")
         + "<footer><p>Solo anuncios comprobados hoy; 17 fuentes esenciales, una fuente susceptible de bloqueo temporal (Payabl), más fuentes opcionales con exclusión individual de fallos; "
         "no representa la cobertura efectiva de las 339 fuentes originales.</p></footer></body></html>"
     )
@@ -278,7 +279,8 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
     if set(report.get("new_counts", {})) != set(LANES):
         raise ValueError("Missing both alert lanes")
     history = check_history(state)
-    roles = live_roles(read_evidence(evidence_paths))
+    evidence_records = list(read_evidence(evidence_paths))
+    roles = live_roles(evidence_records)
     if len(roles) != report.get("qualifying_distinct_roles"):
         raise ValueError("Mismatch between published live jobs and audited history")
     if any(item["role_key"] not in history["records"] for item in roles):
@@ -286,7 +288,8 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
     output.mkdir(parents=True, exist_ok=True)
     manual = (aml339_manual_review.load(manual_review_file, roles)
               if manual_review_file is not None else None)
-    (output / "index.html").write_text(render_html(roles, history, report, manifest, manual), encoding="utf-8")
+    second_look = aml339_second_look.review(evidence_records) if manifest is not None and report.get("strict_novelty") else None
+    (output / "index.html").write_text(render_html(roles, history, report, manifest, manual, second_look), encoding="utf-8")
     if manual is not None:
         (output / "manual-review.json").write_text(json.dumps(manual,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     for lane, filename in FEED_FILES.items():

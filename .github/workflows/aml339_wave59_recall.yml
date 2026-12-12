@@ -1,0 +1,77 @@
+name: AML339 wave59 archived rejection review (no employer requests)
+on:
+  push:
+    branches: [aml339/wave59-recall-audit-20261212]
+    paths: [.github/workflows/aml339_wave59_recall.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Review archived source receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/receipt"
+          gh run download 48907270595 --name aml339-main18-audit --dir "$RUNNER_TEMP/receipt"
+          find "$RUNNER_TEMP/receipt" -type f | head -40
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"receipt"
+          for f in p.rglob("*.json"):
+              d=json.loads(f.read_text())
+              print("AUDIT_FILE",f.name,list(d) if isinstance(d,dict) else type(d).__name__)
+              if isinstance(d,dict):
+                  for k,v in d.items():
+                      if isinstance(v,list):print("ARRAY",k,len(v),list(v[0]) if v and isinstance(v[0],dict) else "")
+          PY
+      - name: Inspect existing source evidence and capture rejection examples
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/sources"
+          gh run download 48907270595 --pattern 'aml339-main18-source-*' --pattern 'aml339-expansion-source-*' --pattern 'aml339-wave50-source-*' --pattern 'aml339-growth50-live-source-*' --pattern 'aml339-external50-live-*' --pattern 'aml339-regulated-source-*' --pattern 'aml339-regulator50-live-source-*' --pattern 'aml339-reg100-live-*' --dir "$RUNNER_TEMP/sources"
+          PYTHONPATH=experiments/aml339 python3 - <<'PY'
+          import collections,json,os,pathlib
+          from two_lane_alert_preview import triage,PURPOSE,KNOWN_FIRST_POSTING
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"sources"
+          snap=json.load(open("public/aml339/desktop.json"))
+          if snap["checked_at_utc"]!="2026-12-12T00:54:28+00:00":
+              print("NOTE: current publication changed; archive analysis is still historical")
+          counts=collections.Counter();barriers=collections.Counter();review=[];sources=set();missing=[]
+          for p in root.rglob("*.json"):
+              if not p.name.startswith(("source_","candidate_")):continue
+              d=json.loads(p.read_text())
+              for s in d.get("sources",[]):
+                  sid=s.get("source_id")
+                  if not sid or sid in sources:raise ValueError("Duplicate or missing source identity")
+                  sources.add(sid)
+                  if s.get("state")!="listing_extracted" or not s.get("list_complete") or s.get("unverified_in_scope",0):continue
+                  for r in s.get("audited",[]):
+                      e=r.get("evaluation") or {}
+                      item,reason=triage(sid,r)
+                      counts[reason or "qualified"]+=1
+                      for b in e.get("barriers",[]):barriers[b]+=1
+                      if not e.get("application_verified") or not set(e.get("explicit_duties",[]))&PURPOSE:continue
+                      if e.get("geography") not in ("target","swiss_future"):continue
+                      if not reason:continue
+                      if e.get("publication_status") not in ("fresh","boundary","undated"):continue
+                      row={"id":sid,"title":r.get("title"),"location":r.get("location"),"url":r.get("url"),"reason":reason,"date":e.get("original_posting_date"),"date_field":e.get("date_field"),"barriers":e.get("barriers"),"requirements":e.get("requirement_evidence"),"uncertainties":e.get("uncertainties"),"duties":e.get("explicit_duties")}
+                      review.append(row)
+          print("RECALL_COUNTS",json.dumps({"source_receipts":len(sources),"evaluated":dict(counts),"barriers":dict(barriers),"review_rows":len(review)},ensure_ascii=False))
+          for r in review[:100]:print("RECALL_ROW",json.dumps(r,ensure_ascii=False))
+          pathlib.Path("recall-review.json").write_text(json.dumps(review,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave59-recall
+          path: recall-review.json
+          if-no-files-found: warn
