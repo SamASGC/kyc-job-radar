@@ -1,0 +1,32 @@
+name: AML339 wave53 operational hiring offline preflight
+on:
+  push:
+    branches: [aml339/wave53-operational-payments-20261212]
+    paths: [.github/workflows/aml339_wave53_preflight.yml]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate employer identities and promotion cadence offline
+        run: |
+          python3 -m unittest discover -s tests -p test_aml339_research_preflight.py
+          python3 -m unittest discover -s tests -p test_aml339_promotion_readiness.py
+          python3 -m scripts.aml339_research_preflight --candidates docs/aml339/wave53_operational_candidates.json --out preflight.json
+          python3 -m scripts.aml339_promotion_readiness --out readiness.json
+          python3 - <<'PY'
+          import json
+          for r in json.load(open("preflight.json"))["results"]:
+              print("WAVE53_ID",json.dumps({"id":r["candidate"]["id"],"status":r["status"],"matches":r["matches"],"provider_hold":r["provider_hold"]},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave53-preflight
+          path: |
+            preflight.json
+            readiness.json
