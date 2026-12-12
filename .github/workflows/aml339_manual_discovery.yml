@@ -20,7 +20,7 @@ jobs:
   discover:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       contents: write
     steps:
@@ -32,10 +32,35 @@ jobs:
           python-version: '3.12'
       - name: Validate isolated discovery and manual-review rules
         run: python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
+      - name: Prepare pinned qualification parser (offline)
+        run: |
+          set -euo pipefail
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/aml339-qualify"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              allowed={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              assert set(z.namelist())==allowed and sum(f.file_size for f in z.infolist())<800000
+              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339-qualify")
+          PY
+          cp experiments/aml339/repair_sources_20261121.py "$RUNNER_TEMP/aml339-qualify/"
+          python3 "$RUNNER_TEMP/aml339-qualify/repair_sources_20261121.py"
+          echo "PYTHONPATH=$RUNNER_TEMP/aml339-qualify:$GITHUB_WORKSPACE/experiments/aml339:$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
       - name: Refresh only eligible official listing observations
         run: |
           set -euo pipefail
-          python3 scripts/aml339_manual_discovery.py --input data/aml339_manual_review.json --shared-pauses data/aml339_http_cooldowns.json --local-pauses data/aml339_manual_review_pauses.json
+          python3 scripts/aml339_manual_discovery.py --input data/aml339_manual_review.json --shared-pauses data/aml339_http_cooldowns.json --local-pauses data/aml339_manual_review_pauses.json --qualification-dir "$RUNNER_TEMP/qualification"
+      - name: Preserve qualification evidence without admission
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-shared-qualification
+          path: ${{ runner.temp }}/qualification/
+          retention-days: 30
+          if-no-files-found: ignore
       - name: Commit only separate manual input and pause ledger
         run: |
           set -euo pipefail
