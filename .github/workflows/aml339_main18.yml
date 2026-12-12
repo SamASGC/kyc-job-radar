@@ -35,6 +35,9 @@ jobs:
     permissions: {contents: write}
     outputs:
       scan_due: ${{ steps.admission.outputs.scan_due }}
+      payabl_due: ${{ steps.admission.outputs.payabl_due }}
+    env:
+      EVENT_SCHEDULE: ${{ github.event.schedule }}
     steps:
       - uses: actions/checkout@v4
         with: {ref: main, fetch-depth: 0}
@@ -47,9 +50,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p cooldown
-          python3 scripts/aml339_scan_cadence.py --state data/aml339_scan_cadence.json --desktop public/aml339/desktop.json --greenhouse-state data/aml339_greenhouse_schedule.json --workday-state data/aml339_workday_schedule.json --run-id "$GITHUB_RUN_ID" --out cooldown
+          python3 scripts/aml339_scan_cadence.py --state data/aml339_scan_cadence.json --desktop public/aml339/desktop.json --greenhouse-state data/aml339_greenhouse_schedule.json --workday-state data/aml339_workday_schedule.json --run-id "$GITHUB_RUN_ID" --schedule "$EVENT_SCHEDULE" --out cooldown
           if [[ ! -f cooldown/scan_cadence_next.json ]]; then
             echo "scan_due=false" >> "$GITHUB_OUTPUT"
+            echo "payabl_due=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           python3 experiments/aml339/hourly_http_guard.py merge --prior data/aml339_http_cooldowns.json --receipts cooldown --out cooldown/prior.json
@@ -66,6 +70,7 @@ jobs:
           # Do not rebase or retry an admission decided from an older ledger.
           git push origin HEAD:main
           echo "scan_due=true" >> "$GITHUB_OUTPUT"
+          echo "payabl_due=$(cat cooldown/payabl_due.txt)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: steps.admission.outputs.scan_due == 'true'
         with:
@@ -124,11 +129,11 @@ jobs:
         shell: bash
         env:
           SOURCE: ${{ matrix.source }}
-          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          PAYABL_DUE: ${{ needs.prepare_cooldowns.outputs.payabl_due }}
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/aml339"
-          if [[ "$SOURCE" == "payabl" && "$EVENT_SCHEDULE" != "23 7 * * *" ]]; then
+          if [[ "$SOURCE" == "payabl" && "$PAYABL_DUE" != "true" ]]; then
             echo "Payabl reserved for daily scheduled audit; no network request"
             exit 0
           fi
@@ -669,7 +674,7 @@ jobs:
 
   publish:
     name: Audit complete scan, preserve history and publish independent page
-    needs: [scan, expansion, regulated, wave50, growth50, regulator50, reg100_live, external50_live, persist_cooldowns]
+    needs: [prepare_cooldowns, scan, expansion, regulated, wave50, growth50, regulator50, reg100_live, external50_live, persist_cooldowns]
     # The manifest still requires every mandatory source unless exact Greenhouse cooldown proof exists.
     if: ${{ always() && needs.scan.result == 'success' && needs.persist_cooldowns.result == 'success' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
@@ -746,12 +751,12 @@ jobs:
       - name: Verify core 18 and accept only fully audited optional sources
         shell: bash
         env:
-          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          PAYABL_DUE: ${{ needs.prepare_cooldowns.outputs.payabl_due }}
         run: |
           set -euo pipefail
           mkdir -p extras
           payabl_schedule_args=()
-          if [[ "$EVENT_SCHEDULE" != "23 7 * * *" ]]; then
+          if [[ "$PAYABL_DUE" != "true" ]]; then
             payabl_schedule_args+=(--payabl-scheduled-deferred)
           fi
           python3 scripts/aml339_source_manifest.py \
