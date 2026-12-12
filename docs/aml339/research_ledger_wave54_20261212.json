@@ -1,0 +1,1335 @@
+{
+  "schema": "aml339_regulatory_conversion_ledger_v1",
+  "reviewed_on": "2026-12-12",
+  "purpose": "Preserve exact 55-row offline crosswalk receipt and nine targeted dispositions. Crosswalk rows are not new independent legal identities; only explicitly reviewed entities enter the research index.",
+  "qualification_run": 48906858426,
+  "job_id": 150411906227,
+  "regression_tests_passed": 451,
+  "coverage": {
+    "schema": "aml339_coverage_triage_v1",
+    "snapshot_checked_at": "2026-12-11T20:16:28+00:00",
+    "report_checked_at": "2026-12-12T00:35:28.747748+00:00",
+    "snapshot_age_minutes": 259,
+    "configured_primary": 357,
+    "published_primary": 357,
+    "not_in_snapshot": [],
+    "counts": {
+      "greenhouse_provider_cooldown": 68,
+      "payabl_scheduled_deferred": 1,
+      "verified": 231,
+      "workday_scheduled_deferred": 57
+    },
+    "verified_roles": 7,
+    "greenhouse_inventory": 68,
+    "greenhouse_selected": [],
+    "greenhouse_pause_in_snapshot": "2026-12-12T00:49:37.583208+00:00",
+    "workday_inventory": 57,
+    "workday_direct_polling_in_snapshot": false,
+    "network_requests": 0,
+    "admissions": 0,
+    "limitations": "Historical snapshot only; no independent provider access or freshness confirmation. Unresolved means not explained by a matching published reservation, not necessarily a parser defect. Payabl scheduled label is reported, not independently revalidated."
+  },
+  "counts": {
+    "new_identity_missing_board_proof": 17,
+    "prior_research_review_required": 23,
+    "already_primary": 14,
+    "already_complementary": 1
+  },
+  "crosswalk_results": [
+    {
+      "id": "ee-roster-adson-as",
+      "name": "Adson AS",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-crowdestate-as",
+      "name": "Crowdestate AS",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-crowdestate",
+          "name": "Crowdestate",
+          "origin": "experiments/aml339/primary_wave10_20261210.json",
+          "decision": "hold_inventory"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-maaelu-edendamise-hoiu-laenuuhistu",
+      "name": "Maaelu Edendamise Hoiu-laenuühistu",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-maksekeskus-as",
+      "name": "Maksekeskus AS",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "makecommerce",
+          "name": "Maksekeskus AS",
+          "origin": "docs/aml339/research_ledger_wave25_20261211.json",
+          "decision": "hold_group_and_inventory"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-meieni-ou",
+      "name": "Meieni OÜ",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-modena-payments-ou",
+      "name": "Modena Payments OÜ",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-paywerk-as",
+      "name": "Paywerk AS",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "paywerk",
+          "name": "Paywerk AS",
+          "origin": "docs/aml339/research_ledger_wave28_20261211.json",
+          "decision": "hold_group_coverage_review"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-tavexwise-as",
+      "name": "TavexWise AS",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-wallester-as",
+      "name": "Wallester AS",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "wallester",
+          "name": "wallester",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "wallester",
+          "name": "wallester",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "wallester",
+          "name": "Wallester",
+          "origin": "pinned original configured",
+          "decision": null
+        },
+        {
+          "category": "original",
+          "id": "wallester",
+          "name": "Wallester",
+          "origin": "pinned original",
+          "decision": null
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-inhouse-pay-as",
+      "name": "inHouse Pay AS",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-ipf-digital-as",
+      "name": "IPF Digital AS",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "ipf-digital",
+          "name": "ipf-digital",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "ipf-digital",
+          "name": "ipf-digital",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "ipf-digital",
+          "name": "IPF Digital",
+          "origin": "pinned original configured",
+          "decision": null
+        },
+        {
+          "category": "original",
+          "id": "ipf-digital",
+          "name": "IPF Digital",
+          "origin": "pinned original",
+          "decision": null
+        },
+        {
+          "category": "research",
+          "id": null,
+          "name": "IPF Digital",
+          "origin": "docs/aml339/research_ledger_wave18_20261211.json",
+          "decision": "existing_primary"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-lightspark-payments-europe-as",
+      "name": "Lightspark Payments Europe AS",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "ee-roster-monemon-as",
+      "name": "Monemon AS",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "monemon",
+          "name": "Monemon AS",
+          "origin": "docs/aml339/research_ledger_wave47_20261211.json",
+          "decision": "hold_language_and_direct_tm_experience"
+        },
+        {
+          "category": "research",
+          "id": "external-monemon",
+          "name": "Monemon",
+          "origin": "experiments/aml339/primary_wave10_20261210.json",
+          "decision": "hold_inventory"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-01",
+      "name": "Moneybase",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-moneybase",
+          "name": "Moneybase",
+          "origin": "docs/aml339/research_ledger_wave13_20261210.json",
+          "decision": "hold_inventory"
+        },
+        {
+          "category": "research",
+          "id": "moneybase",
+          "name": "Calamatta Cuschieri Investment Services Limited",
+          "origin": "docs/aml339/research_ledger_wave25_20261211.json",
+          "decision": "hold_complete_board_unverified"
+        },
+        {
+          "category": "research",
+          "id": "external-moneybase",
+          "name": "Moneybase",
+          "origin": "experiments/aml339/primary_wave10_20261210.json",
+          "decision": "hold_inventory"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-02",
+      "name": "Alpine Holdings (Fexserv)",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-fexserv-funds",
+          "name": "Fexserv Fund Services Limited",
+          "origin": "docs/aml339/research_ledger_wave32_20261211.json",
+          "decision": "hold_remote_disconnected"
+        },
+        {
+          "category": "research",
+          "id": "external-fexserv-funds",
+          "name": "Fexserv Fund Services Limited",
+          "origin": "experiments/aml339/primary_wave32_independent_malta_20261211.json",
+          "decision": "hold_remote_disconnected"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-03",
+      "name": "Xace Malta Ltd",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-xace",
+          "name": "Xace",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_bamboohr"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-04",
+      "name": "Alunafi",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "alunafi",
+          "name": "Alunafi Ltd",
+          "origin": "docs/aml339/research_ledger_wave32_20261211.json",
+          "decision": "hold_no_verified_board"
+        },
+        {
+          "category": "research",
+          "id": "reg-mt-alunafi",
+          "name": "Alunafi Ltd",
+          "origin": "docs/aml339/research_ledger_wave50_20261211.json",
+          "decision": "hold_dynamic_inventory"
+        },
+        {
+          "category": "research",
+          "id": "external-alunafi",
+          "name": "Alunafi",
+          "origin": "docs/aml339/research_ledger_wave51_20261211.json",
+          "decision": "hold_dynamic_inventory"
+        },
+        {
+          "category": "research",
+          "id": "external-alunafi",
+          "name": "Alunafi",
+          "origin": "experiments/aml339/primary_wave8_20261210.json",
+          "decision": "hold"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-05",
+      "name": "Andaria Financial Services Limited",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "emi-andaria-mt",
+          "name": "emi-andaria-mt",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "emi-andaria-mt",
+          "name": "emi-andaria-mt",
+          "origin": "last published roster",
+          "decision": null
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-06",
+      "name": "Apex Group Ltd",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "apex-group",
+          "name": "apex-group",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "apex-group",
+          "name": "apex-group",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "apex-group",
+          "name": "apex-group",
+          "origin": "live registry",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "apex-group",
+          "name": "Apex Group",
+          "origin": "pinned original configured",
+          "decision": null
+        },
+        {
+          "category": "original",
+          "id": "apex-group",
+          "name": "Apex Group",
+          "origin": "pinned original",
+          "decision": null
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-07",
+      "name": "Bamboo Payment Europe Limited",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-bamboo-payment",
+          "name": "Bamboo Payment",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_geography_inventory"
+        },
+        {
+          "category": "research",
+          "id": "external-bamboo-payment",
+          "name": "Bamboo Payment Europe Limited",
+          "origin": "docs/aml339/research_ledger_wave51_20261211.json",
+          "decision": "hold_geography_and_inventory"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-08",
+      "name": "C2D Payment Solutions Limited",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-c2d",
+          "name": "C2D Payment Solutions",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_inventory"
+        },
+        {
+          "category": "research",
+          "id": "zastrpay",
+          "name": "Zastrpay",
+          "origin": "docs/aml339/research_ledger_wave28_20261211.json",
+          "decision": "qualified_complementary_listing_only"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-09",
+      "name": "dLocal Ltd",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "dlocal",
+          "name": "dlocal",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "dlocal",
+          "name": "dlocal",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "dlocal",
+          "name": "dLocal",
+          "origin": "pinned original configured",
+          "decision": null
+        },
+        {
+          "category": "original",
+          "id": "dlocal",
+          "name": "dLocal",
+          "origin": "pinned original",
+          "decision": null
+        },
+        {
+          "category": "research",
+          "id": "dlocal",
+          "name": "dLocal",
+          "origin": "docs/aml339/research_ledger_wave41_20261211.json",
+          "decision": "already_primary"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-10",
+      "name": "Em@ney plc",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-emoney",
+          "name": "Em@ney",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_inventory"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-11",
+      "name": "EPG Financial Services Limited",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-epg",
+          "name": "EPG Financial Services Limited",
+          "origin": "docs/aml339/research_ledger_wave51_20261211.json",
+          "decision": "hold_product_termination_and_board"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-12",
+      "name": "eToro",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-13",
+      "name": "Eurochange Financial Services Ltd",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-14",
+      "name": "Finductive Ltd",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-finductive",
+          "name": "Finductive",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_robots"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-15",
+      "name": "FinXP Limited",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "emi-finxp-mt",
+          "name": "emi-finxp-mt",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "emi-finxp-mt",
+          "name": "emi-finxp-mt",
+          "origin": "last published roster",
+          "decision": null
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-16",
+      "name": "Fyorin (PorterPays Limited)",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "external-fyorin",
+          "name": "Fyorin",
+          "origin": "live registry",
+          "decision": null
+        },
+        {
+          "category": "research",
+          "id": "external-fyorin",
+          "name": "Fyorin",
+          "origin": "experiments/aml339/primary_wave4_20261210.json",
+          "decision": "audit"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-17",
+      "name": "IDT Services Ltd",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-idt",
+          "name": "IDT",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_inventory_geography"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-18",
+      "name": "Insignia Cards Ltd",
+      "status": "already_complementary",
+      "matches": [
+        {
+          "category": "manual",
+          "id": null,
+          "name": "VCFC",
+          "origin": "manual source registry",
+          "decision": null
+        },
+        {
+          "category": "research",
+          "id": "vcfc",
+          "name": "Valletta Credit Finance Corporation Ltd",
+          "origin": "docs/aml339/research_ledger_wave28_20261211.json",
+          "decision": "already_complementary"
+        },
+        {
+          "category": "research",
+          "id": "external-vcfc",
+          "name": "Valletta Credit Finance Corporation Ltd",
+          "origin": "docs/aml339/research_ledger_wave33_20261211.json",
+          "decision": "review_existing_complementary"
+        },
+        {
+          "category": "research",
+          "id": "external-vcfc",
+          "name": "Valletta Credit Finance Corporation Ltd",
+          "origin": "docs/aml339/research_ledger_wave37_20261211.json",
+          "decision": "hold_complementary_promotion_cadence"
+        },
+        {
+          "category": "research",
+          "id": "external-vcfc",
+          "name": "Valletta Credit Finance Corporation Ltd",
+          "origin": "docs/aml339/research_ledger_wave51_20261211.json",
+          "decision": "already_complementary"
+        },
+        {
+          "category": "research",
+          "id": "external-vcfc",
+          "name": "VCFC",
+          "origin": "experiments/aml339/primary_wave10_20261210.json",
+          "decision": "existing_complementary"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-19",
+      "name": "Ixaris Financial Services Malta Ltd",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "nium",
+          "name": "nium",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "nium",
+          "name": "nium",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "nium",
+          "name": "Nium",
+          "origin": "pinned original configured",
+          "decision": null
+        },
+        {
+          "category": "original",
+          "id": "nium",
+          "name": "Nium",
+          "origin": "pinned original",
+          "decision": null
+        },
+        {
+          "category": "research",
+          "id": null,
+          "name": "Nium",
+          "origin": "docs/aml339/research_ledger_wave19_20261211.json",
+          "decision": "existing_primary"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-20",
+      "name": "Nextmarkets",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-21",
+      "name": "One4All",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-22",
+      "name": "OpenPayd Financial Services Malta Ltd",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "openpayd",
+          "name": "openpayd",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "openpayd",
+          "name": "openpayd",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "openpayd",
+          "name": "OpenPayd",
+          "origin": "pinned original configured",
+          "decision": null
+        },
+        {
+          "category": "original",
+          "id": "openpayd",
+          "name": "OpenPayd",
+          "origin": "pinned original",
+          "decision": null
+        },
+        {
+          "category": "research",
+          "id": "op-digital",
+          "name": "OP Digital Services Limited",
+          "origin": "docs/aml339/research_ledger_wave28_20261211.json",
+          "decision": "hold_group_coverage_review"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-23",
+      "name": "OTP Financing Malta Company Limited",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-24",
+      "name": "Papaya Ltd",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-papaya",
+          "name": "Papaya Ltd",
+          "origin": "docs/aml339/research_ledger_wave51_20261211.json",
+          "decision": "hold_no_verified_employer_board"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-25",
+      "name": "Soft2Bet",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-soft2bet",
+          "name": "Soft2Bet",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_dns"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-26",
+      "name": "SysPay Limited",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "syspay",
+          "name": "SysPay Limited",
+          "origin": "docs/aml339/research_ledger_wave25_20261211.json",
+          "decision": "hold_qualification_required"
+        },
+        {
+          "category": "research",
+          "id": "external-syspay",
+          "name": "SysPay Limited",
+          "origin": "docs/aml339/research_ledger_wave49_20261211.json",
+          "decision": "hold_prior_qualification"
+        },
+        {
+          "category": "research",
+          "id": "external-syspay",
+          "name": "SysPay Limited",
+          "origin": "docs/aml339/research_ledger_wave50_20261211.json",
+          "decision": "hold_prior_robots_unreadable"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-27",
+      "name": "Truevo Payments Limited",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": null,
+          "name": "Truevo",
+          "origin": "docs/aml339/research_ledger_wave16_20261211.json",
+          "decision": "hold_prior"
+        },
+        {
+          "category": "research",
+          "id": "external-truevo-payments",
+          "name": "Truevo Payments",
+          "origin": "experiments/aml339/primary_scale_wave_20261210.json",
+          "decision": "hold"
+        },
+        {
+          "category": "research",
+          "id": "external-truevo",
+          "name": "Truevo",
+          "origin": "experiments/aml339/primary_wave10_20261210.json",
+          "decision": "hold_bamboohr"
+        },
+        {
+          "category": "research",
+          "id": "external-truevo",
+          "name": "Truevo Payments",
+          "origin": "experiments/aml339/primary_wave4_20261210.json",
+          "decision": "hold"
+        },
+        {
+          "category": "research",
+          "id": "external-truevo",
+          "name": "Truevo Payments",
+          "origin": "experiments/aml339/primary_wave8_20261210.json",
+          "decision": "hold"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-28",
+      "name": "Trumia Limited",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "emi-trumia-mt",
+          "name": "emi-trumia-mt",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "emi-trumia-mt",
+          "name": "emi-trumia-mt",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "research",
+          "id": null,
+          "name": "Trumia",
+          "origin": "docs/aml339/research_ledger_wave18_20261211.json",
+          "decision": "existing_primary"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-29",
+      "name": "Trust Payments (Malta) Ltd",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-trust-payments",
+          "name": "Trust Payments",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_provider"
+        },
+        {
+          "category": "research",
+          "id": "external-trust-payments",
+          "name": "Trust Payments",
+          "origin": "docs/aml339/research_ledger_wave42_20261211.json",
+          "decision": "hold_unverified_robots_policy"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-30",
+      "name": "W&J Coppini & Co.",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-31",
+      "name": "Weavr (Europe) Limited",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-weavr",
+          "name": "Weavr",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_inventory"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-32",
+      "name": "Alpha FX Europe Limited",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "corpay",
+          "name": "corpay",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "corpay",
+          "name": "corpay",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "corpay",
+          "name": "Corpay",
+          "origin": "pinned original configured",
+          "decision": null
+        },
+        {
+          "category": "original",
+          "id": "corpay",
+          "name": "Corpay",
+          "origin": "pinned original",
+          "decision": null
+        },
+        {
+          "category": "research",
+          "id": "external-alpha-group",
+          "name": "Alpha Group",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "existing_identity"
+        },
+        {
+          "category": "research",
+          "id": null,
+          "name": "Corpay",
+          "origin": "docs/aml339/research_ledger_wave18_20261211.json",
+          "decision": "hold_workday"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-33",
+      "name": "Bitpanda",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "bitpanda",
+          "name": "bitpanda",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "bitpanda",
+          "name": "bitpanda",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "bitpanda",
+          "name": "bitpanda",
+          "origin": "live registry",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "bitpanda",
+          "name": "Bitpanda (UE)",
+          "origin": "pinned original configured",
+          "decision": null
+        },
+        {
+          "category": "original",
+          "id": "bitpanda",
+          "name": "Bitpanda (UE)",
+          "origin": "pinned original",
+          "decision": null
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-34",
+      "name": "FalconX Limited",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "falconx",
+          "name": "falconx",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "falconx",
+          "name": "falconx",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "falconx",
+          "name": "falconx",
+          "origin": "live registry",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "falconx",
+          "name": "FalconX (MT)",
+          "origin": "pinned original configured",
+          "decision": null
+        },
+        {
+          "category": "original",
+          "id": "falconx",
+          "name": "FalconX (MT)",
+          "origin": "pinned original",
+          "decision": null
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-35",
+      "name": "Foris MT Limited (Crypto.com)",
+      "status": "already_primary",
+      "matches": [
+        {
+          "category": "active",
+          "id": "crypto-com",
+          "name": "crypto-com",
+          "origin": "current manifest",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "crypto-com",
+          "name": "crypto-com",
+          "origin": "last published roster",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "crypto-com",
+          "name": "crypto-com",
+          "origin": "live registry",
+          "decision": null
+        },
+        {
+          "category": "active",
+          "id": "crypto-com",
+          "name": "Crypto.com",
+          "origin": "pinned original configured",
+          "decision": null
+        },
+        {
+          "category": "original",
+          "id": "crypto-com",
+          "name": "Crypto.com",
+          "origin": "pinned original",
+          "decision": null
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-36",
+      "name": "Payhound Limited",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-payhound",
+          "name": "Payhound",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_empty"
+        },
+        {
+          "category": "research",
+          "id": null,
+          "name": "Payhound",
+          "origin": "docs/aml339/research_ledger_wave19_20261211.json",
+          "decision": "hold_explicit_empty"
+        },
+        {
+          "category": "research",
+          "id": "external-payhound",
+          "name": "Payhound",
+          "origin": "docs/aml339/research_ledger_wave47_20261211.json",
+          "decision": "hold_prior_inventory"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "mt-fima-37",
+      "name": "StablR Ltd",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-stablr",
+          "name": "StablR",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_inventory"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "reg-lt-paytend-europe",
+      "name": "PAYTEND EUROPE UAB",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "reg-lt-seven-seas-europe",
+      "name": "UAB Seven Seas Europe",
+      "status": "prior_research_review_required",
+      "matches": [
+        {
+          "category": "research",
+          "id": "external-seven-seas",
+          "name": "Seven Seas Finance",
+          "origin": "docs/aml339/research_ledger_wave12_20261210.json",
+          "decision": "hold_inventory"
+        },
+        {
+          "category": "research",
+          "id": "external-seven-seas-finance",
+          "name": "Seven Seas Europe Ltd",
+          "origin": "docs/aml339/research_ledger_wave37_20261211.json",
+          "decision": "hold_no_first_party_inventory"
+        }
+      ],
+      "provider_hold": null
+    },
+    {
+      "id": "reg-lt-wallter",
+      "name": "Wallter UAB",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "reg-lt-glocash-payment",
+      "name": "UAB Glocash Payment",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    },
+    {
+      "id": "reg-mt-finance-incorporated",
+      "name": "Finance Incorporated Limited",
+      "status": "new_identity_missing_board_proof",
+      "matches": [],
+      "provider_hold": null
+    }
+  ],
+  "reviews": [
+    {
+      "id": "reg-mt-eurochange",
+      "name": "Eurochange Limited",
+      "aliases": [
+        "Eurochange Financial Services Limited",
+        "Eurochange Financial Services Ltd"
+      ],
+      "country": "MT",
+      "regulator_reference": "https://www.mfsa.mt/publication/surrender-of-licence-by-eurochange-limited-formerly-eurochange-financial-services-limited-the-institution/",
+      "decision": "exclude_surrendered_financial_institution_licence",
+      "reason": "MFSA notice dated 2025-05-28 confirms voluntary surrender effective 2024-12-31. FIMA listing is not current national licensing proof; no adverse enforcement inference."
+    },
+    {
+      "id": "reg-lt-paytend-europe",
+      "name": "PAYTEND EUROPE UAB",
+      "aliases": [
+        "Paytend",
+        "Paytend Europe"
+      ],
+      "country": "LT",
+      "regulator_reference": "https://www.lb.lt/en/commentary/paytend-europe-uab-has-lost-its-licence",
+      "decision": "exclude_revoked_emi_licence",
+      "reason": "National regulator announced 2026-03-06 that licence revoked effective 2026-03-03. Historic hiring evidence not current."
+    },
+    {
+      "id": "reg-ee-lightspark",
+      "name": "Lightspark Payments Europe AS",
+      "aliases": [
+        "Lightspark",
+        "Lightspark Payments Europe"
+      ],
+      "country": "EE",
+      "company_number": "16298772",
+      "regulator_reference": "https://subjektid.fi.ee/view/48096/ESTONIAN_E_MONEY_INSTITUTIONS?lang=en",
+      "licence_date": "2026-06-16",
+      "careers_url": "https://jobs.ashbyhq.com/lightspark",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "lightspark"
+      ],
+      "hiring_reference": "https://jobs.ashbyhq.com/lightspark/1c61f59f-c19a-49af-b3fa-b869c79a4769/",
+      "prior_reference": "https://github.com/SamASGC/kyc-job-radar/pull/19",
+      "decision": "prior_legacy_radar_route_review_required",
+      "reason": "June 2026 EMI and CASP authorisation confirmed; old legacy radar PR19 already qualified public Ashby board in October. Current indexed roles AML Manager and Regulatory Compliance Officer, role seniority or requirements require review. Exact alias/route omitted in first roster check. Reconcile current AML339 and legacy coverage before new ATS request; no fresh qualification or admission."
+    },
+    {
+      "id": "external-etoro",
+      "name": "eToro",
+      "aliases": [
+        "eToro Money Malta Limited",
+        "etoro"
+      ],
+      "country": "MT",
+      "careers_url": "https://www.etoro.com/about/careers/",
+      "hiring_reference": "https://www.etoro.com/it/about/careers/position/5001530101/",
+      "decision": "hold_current_inventory_and_role_location",
+      "reason": "Public global board has 14 visible openings, none Malta; indexed historical 2LoD AML role detail not accessible. Do not treat old role as current or use localized URLs as alternate inventory. Provider route not qualified."
+    },
+    {
+      "id": "external-wj-coppini",
+      "name": "W & J Coppini & Co",
+      "aliases": [
+        "W&J Coppini & Co.",
+        "W & J Coppini"
+      ],
+      "country": "MT",
+      "careers_url": "https://www.wjcoppini.com/careers/",
+      "employer_reference": "https://www.wjcoppini.com/about-us/",
+      "decision": "hold_no_operational_aml_hiring",
+      "reason": "Corporate FI/PI disclosure; visible inline 2026-11-06 cashier/clerk vacancy only, email application. Separate MFSA surrender for W & J Coppini Investment Services Limited not same legal person. Do not attribute generic Coppini Daniel third-party advert to this employer."
+    },
+    {
+      "id": "external-finductive",
+      "name": "Finductive Ltd",
+      "aliases": [
+        "Finductive"
+      ],
+      "country": "MT",
+      "careers_url": "https://finductive.com/careers/",
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-transaction-monitoring-officer-at-finductive-3422465534",
+      "decision": "hold_prior_robots",
+      "reason": "Public web view now displays one Business Analyst card, historical AML/TM and onboarding hiring references. Prior robots hold preserved; no direct automated request or qualification."
+    },
+    {
+      "id": "external-monemon",
+      "name": "Monemon AS",
+      "aliases": [
+        "Monemon"
+      ],
+      "country": "EE",
+      "regulator_reference": "https://subjektid.fi.ee/view/14120/ESTONIAN_E_MONEY_INSTITUTIONS?lang=en",
+      "hiring_reference": "https://www.cv.ee/en/vacancy/1683210/monemon-as/aml-and-customer-operations-lead",
+      "decision": "hold_prior_inventory_and_eligibility",
+      "reason": "EMI since 2023-10-09. Prior language and TM experience holds; indexed operations lead advert not new analyst vacancy."
+    },
+    {
+      "id": "external-crowdestate",
+      "name": "Crowdestate AS",
+      "aliases": [
+        "Crowdestate"
+      ],
+      "country": "EE",
+      "regulator_reference": "https://fi.ee/en/news/finantsinspektsioon-has-withdrawn-licence-crowdfunder-crowdestate",
+      "decision": "hold_prior_inventory",
+      "reason": "Regulator confirms PI remains valid after withdrawal of crowdfunding authorisation; indexed risk and compliance role not complete official inventory."
+    },
+    {
+      "id": "reg-lt-seven-seas-europe",
+      "name": "UAB Seven Seas Europe",
+      "aliases": [
+        "Seven Seas Europe",
+        "Seven Seas Finance"
+      ],
+      "country": "LT",
+      "regulator_reference": "https://www.lb.lt/en/sfi-financial-market-participants/uab-seven-seas-europe",
+      "additional_reference": "https://www.lb.lt/lt/naujienos/finansu-rinkos-prieziuros-komiteto-sprendimai-37",
+      "decision": "hold_first_party_board_regulatory_due_diligence",
+      "reason": "Exact individual record lists EMI and 36000 EUR measure; committee announcement confirms agreement. Generic search table snippets about licence suspension/revocation were ambiguous. No licence withdrawal established; preserve first-party inventory hold."
+    }
+  ],
+  "admissions": 0
+}
