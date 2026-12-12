@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-12T00:54:28+00:00",
+  "checked_at_utc": "2026-12-12T02:24:49+00:00",
   "sources_expected": 357,
-  "sources_complete": 232,
-  "roles_evaluated": 784,
+  "sources_complete": 230,
+  "roles_evaluated": 774,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -61,10 +61,10 @@
     {
       "id": "n26",
       "name": "n26",
-      "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 27,
+      "relevant": 8
     },
     {
       "id": "wise",
@@ -94,7 +94,7 @@
       "id": "transfergo",
       "name": "transfergo",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -102,7 +102,7 @@
       "id": "bvnk",
       "name": "bvnk",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -125,10 +125,10 @@
     {
       "id": "payabl",
       "name": "payabl",
-      "status": "verified",
-      "reason": null,
-      "listed": 22,
-      "relevant": 2
+      "status": "failed",
+      "reason": "payabl_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "airwallex",
@@ -174,7 +174,7 @@
       "id": "ebury",
       "name": "ebury",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -214,7 +214,7 @@
       "id": "convera",
       "name": "convera",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -222,7 +222,7 @@
       "id": "complyadvantage",
       "name": "complyadvantage",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -246,7 +246,7 @@
       "id": "modulr",
       "name": "modulr",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -302,7 +302,7 @@
       "id": "bybit",
       "name": "bybit",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -318,7 +318,7 @@
       "id": "bondora",
       "name": "bondora",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -366,7 +366,7 @@
       "id": "gocardless",
       "name": "gocardless",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -374,7 +374,7 @@
       "id": "inbank",
       "name": "inbank",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -502,7 +502,7 @@
       "id": "scalapay",
       "name": "scalapay",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -542,7 +542,7 @@
       "id": "thunes",
       "name": "thunes",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -637,10 +637,10 @@
     {
       "id": "bigbank",
       "name": "bigbank",
-      "status": "verified",
-      "reason": null,
-      "listed": 9,
-      "relevant": 1
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "lightspark",
@@ -654,7 +654,7 @@
       "id": "lhv-ee",
       "name": "lhv-ee",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -758,7 +758,7 @@
       "id": "dojo",
       "name": "dojo",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -798,7 +798,7 @@
       "id": "payoneer",
       "name": "payoneer",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -806,7 +806,7 @@
       "id": "boku",
       "name": "boku",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -814,7 +814,7 @@
       "id": "sumup",
       "name": "sumup",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -886,7 +886,7 @@
       "id": "adyen",
       "name": "adyen",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -926,7 +926,7 @@
       "id": "etoroltd",
       "name": "etoroltd",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -958,7 +958,7 @@
       "id": "raisin",
       "name": "raisin",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -998,7 +998,7 @@
       "id": "payhawk",
       "name": "payhawk",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1030,7 +1030,7 @@
       "id": "lhv-uk",
       "name": "lhv-uk",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1038,7 +1038,7 @@
       "id": "solarisbank",
       "name": "solarisbank",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1046,7 +1046,7 @@
       "id": "tide",
       "name": "tide",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1070,7 +1070,7 @@
       "id": "lynxtech",
       "name": "lynxtech",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1078,7 +1078,7 @@
       "id": "fireblocks",
       "name": "fireblocks",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1110,7 +1110,7 @@
       "id": "xapo-bank",
       "name": "xapo-bank",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1118,7 +1118,7 @@
       "id": "emi-trumia-mt",
       "name": "emi-trumia-mt",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1406,7 +1406,7 @@
       "id": "external-exante",
       "name": "external-exante",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1669,10 +1669,10 @@
     {
       "id": "external-market-pay",
       "name": "external-market-pay",
-      "status": "verified",
-      "reason": null,
-      "listed": 15,
-      "relevant": 15
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-fair-play",
@@ -1790,7 +1790,7 @@
       "id": "b2c2",
       "name": "b2c2",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1798,7 +1798,7 @@
       "id": "bitgo",
       "name": "bitgo",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1806,7 +1806,7 @@
       "id": "bitpanda",
       "name": "bitpanda",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1830,7 +1830,7 @@
       "id": "capitalontap",
       "name": "capitalontap",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1862,7 +1862,7 @@
       "id": "falconx",
       "name": "falconx",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1886,7 +1886,7 @@
       "id": "fourthline",
       "name": "fourthline",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1926,7 +1926,7 @@
       "id": "luno",
       "name": "luno",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1958,7 +1958,7 @@
       "id": "moniepoint",
       "name": "moniepoint",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -1966,7 +1966,7 @@
       "id": "monzo",
       "name": "monzo",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2038,7 +2038,7 @@
       "id": "strike",
       "name": "strike",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2054,7 +2054,7 @@
       "id": "taxbit",
       "name": "taxbit",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2062,7 +2062,7 @@
       "id": "telcoin",
       "name": "telcoin",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2086,7 +2086,7 @@
       "id": "verifone",
       "name": "verifone",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2102,7 +2102,7 @@
       "id": "whitetech",
       "name": "whitetech",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2110,7 +2110,7 @@
       "id": "xendit",
       "name": "xendit",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2142,7 +2142,7 @@
       "id": "consensys",
       "name": "consensys",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2198,7 +2198,7 @@
       "id": "riskified",
       "name": "riskified",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2238,7 +2238,7 @@
       "id": "blockchain-com",
       "name": "blockchain-com",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2270,7 +2270,7 @@
       "id": "carta",
       "name": "carta",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2278,7 +2278,7 @@
       "id": "coinbase",
       "name": "coinbase",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2286,7 +2286,7 @@
       "id": "infront",
       "name": "infront",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2302,7 +2302,7 @@
       "id": "alpaca",
       "name": "alpaca",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2382,7 +2382,7 @@
       "id": "flowtraders",
       "name": "flowtraders",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2390,7 +2390,7 @@
       "id": "forter",
       "name": "forter",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2422,7 +2422,7 @@
       "id": "imc",
       "name": "imc",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2446,7 +2446,7 @@
       "id": "jumio",
       "name": "jumio",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2454,7 +2454,7 @@
       "id": "justmarkets",
       "name": "justmarkets",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2518,7 +2518,7 @@
       "id": "okx",
       "name": "okx",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2558,7 +2558,7 @@
       "id": "sonata-one",
       "name": "sonata-one",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2582,7 +2582,7 @@
       "id": "stripe",
       "name": "stripe",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2598,7 +2598,7 @@
       "id": "wolt",
       "name": "wolt",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2614,7 +2614,7 @@
       "id": "securitize",
       "name": "securitize",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2622,7 +2622,7 @@
       "id": "shifttechnology",
       "name": "shifttechnology",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2702,7 +2702,7 @@
       "id": "robinhood",
       "name": "robinhood",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2726,7 +2726,7 @@
       "id": "capco",
       "name": "capco",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2750,7 +2750,7 @@
       "id": "betsson",
       "name": "betsson",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2822,7 +2822,7 @@
       "id": "rushstreetinteractive",
       "name": "rushstreetinteractive",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2846,7 +2846,7 @@
       "id": "primexbt",
       "name": "primexbt",
       "status": "failed",
-      "reason": "greenhouse_provider_cooldown",
+      "reason": "greenhouse_scheduled_deferred",
       "listed": null,
       "relevant": null
     },
@@ -2942,6 +2942,21 @@
       "new_in_scan": false
     },
     {
+      "role_key": "98ac9d517fd206acb8c1297c",
+      "employer_id": "external-danske-bank",
+      "title": "AML Officer",
+      "url": "https://ejqi.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1001/job/25149",
+      "location": "Vilnius, Lithuania (Hybrid)",
+      "lane": "promising_date_unconfirmed",
+      "original_date": null,
+      "confirmed_job_duties": [
+        "Sanctions screening"
+      ],
+      "geography": "target",
+      "first_seen": "2026-12-12T02:24:49+00:00",
+      "new_in_scan": false
+    },
+    {
       "role_key": "3a433c6d6868e3fbf106f4a9",
       "employer_id": "verifo-lithuania",
       "title": "AML Specialist",
@@ -2992,7 +3007,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T00:46:13.028207+00:00",
+    "created_at": "2026-12-12T02:16:06.068293+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3118,107 +3133,100 @@
     }
   },
   "provider_deferred_core": {
-    "n26": {
-      "kind": "reservation",
-      "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_provider_cooldown",
-      "until": "2026-12-12T00:49:37.583208+00:00",
-      "plan_created_at": "2026-12-12T00:46:13.079823+00:00",
-      "checked_at_utc": "2026-12-12T00:46:48.680121+00:00"
-    },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_provider_cooldown",
-      "until": "2026-12-12T00:49:37.583208+00:00",
-      "plan_created_at": "2026-12-12T00:46:13.079823+00:00",
-      "checked_at_utc": "2026-12-12T00:47:11.008891+00:00"
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-12T02:16:06.159048+00:00",
+      "checked_at_utc": "2026-12-12T02:17:12.376831+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_provider_cooldown",
-      "until": "2026-12-12T00:49:37.583208+00:00",
-      "plan_created_at": "2026-12-12T00:46:13.079823+00:00",
-      "checked_at_utc": "2026-12-12T00:47:12.184701+00:00"
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-12T02:16:06.159048+00:00",
+      "checked_at_utc": "2026-12-12T02:17:16.283925+00:00"
     }
   },
   "greenhouse_schedule": {
-    "allowed_sources": [],
-    "created_at": "2026-12-12T00:46:13.079823+00:00",
+    "allowed_sources": [
+      "n26"
+    ],
+    "created_at": "2026-12-12T02:16:06.159048+00:00",
     "deferred_sources": {
-      "adyen": "greenhouse_provider_cooldown",
-      "alpaca": "greenhouse_provider_cooldown",
-      "b2c2": "greenhouse_provider_cooldown",
-      "betsson": "greenhouse_provider_cooldown",
-      "bitgo": "greenhouse_provider_cooldown",
-      "bitpanda": "greenhouse_provider_cooldown",
-      "blockchain-com": "greenhouse_provider_cooldown",
-      "boku": "greenhouse_provider_cooldown",
-      "bondora": "greenhouse_provider_cooldown",
-      "bvnk": "greenhouse_provider_cooldown",
-      "bybit": "greenhouse_provider_cooldown",
-      "capco": "greenhouse_provider_cooldown",
-      "capitalontap": "greenhouse_provider_cooldown",
-      "carta": "greenhouse_provider_cooldown",
-      "coinbase": "greenhouse_provider_cooldown",
-      "complyadvantage": "greenhouse_provider_cooldown",
-      "consensys": "greenhouse_provider_cooldown",
-      "convera": "greenhouse_provider_cooldown",
-      "dojo": "greenhouse_provider_cooldown",
-      "ebury": "greenhouse_provider_cooldown",
-      "emi-trumia-mt": "greenhouse_provider_cooldown",
-      "etoroltd": "greenhouse_provider_cooldown",
-      "external-exante": "greenhouse_provider_cooldown",
-      "falconx": "greenhouse_provider_cooldown",
-      "fireblocks": "greenhouse_provider_cooldown",
-      "flowtraders": "greenhouse_provider_cooldown",
-      "forter": "greenhouse_provider_cooldown",
-      "fourthline": "greenhouse_provider_cooldown",
-      "gocardless": "greenhouse_provider_cooldown",
-      "imc": "greenhouse_provider_cooldown",
-      "inbank": "greenhouse_provider_cooldown",
-      "infront": "greenhouse_provider_cooldown",
-      "jumio": "greenhouse_provider_cooldown",
-      "justmarkets": "greenhouse_provider_cooldown",
-      "lhv-ee": "greenhouse_provider_cooldown",
-      "lhv-uk": "greenhouse_provider_cooldown",
-      "luno": "greenhouse_provider_cooldown",
-      "lynxtech": "greenhouse_provider_cooldown",
-      "modulr": "greenhouse_provider_cooldown",
-      "moniepoint": "greenhouse_provider_cooldown",
-      "monzo": "greenhouse_provider_cooldown",
-      "n26": "greenhouse_provider_cooldown",
-      "okx": "greenhouse_provider_cooldown",
-      "payhawk": "greenhouse_provider_cooldown",
-      "payoneer": "greenhouse_provider_cooldown",
-      "primexbt": "greenhouse_provider_cooldown",
-      "raisin": "greenhouse_provider_cooldown",
-      "riskified": "greenhouse_provider_cooldown",
-      "robinhood": "greenhouse_provider_cooldown",
-      "rushstreetinteractive": "greenhouse_provider_cooldown",
-      "scalapay": "greenhouse_provider_cooldown",
-      "securitize": "greenhouse_provider_cooldown",
-      "shifttechnology": "greenhouse_provider_cooldown",
-      "solarisbank": "greenhouse_provider_cooldown",
-      "sonata-one": "greenhouse_provider_cooldown",
-      "strike": "greenhouse_provider_cooldown",
-      "stripe": "greenhouse_provider_cooldown",
-      "sumup": "greenhouse_provider_cooldown",
-      "taxbit": "greenhouse_provider_cooldown",
-      "telcoin": "greenhouse_provider_cooldown",
-      "thunes": "greenhouse_provider_cooldown",
-      "tide": "greenhouse_provider_cooldown",
-      "transfergo": "greenhouse_provider_cooldown",
-      "verifone": "greenhouse_provider_cooldown",
-      "whitetech": "greenhouse_provider_cooldown",
-      "wolt": "greenhouse_provider_cooldown",
-      "xapo-bank": "greenhouse_provider_cooldown",
-      "xendit": "greenhouse_provider_cooldown"
+      "adyen": "greenhouse_scheduled_deferred",
+      "alpaca": "greenhouse_scheduled_deferred",
+      "b2c2": "greenhouse_scheduled_deferred",
+      "betsson": "greenhouse_scheduled_deferred",
+      "bitgo": "greenhouse_scheduled_deferred",
+      "bitpanda": "greenhouse_scheduled_deferred",
+      "blockchain-com": "greenhouse_scheduled_deferred",
+      "boku": "greenhouse_scheduled_deferred",
+      "bondora": "greenhouse_scheduled_deferred",
+      "bvnk": "greenhouse_scheduled_deferred",
+      "bybit": "greenhouse_scheduled_deferred",
+      "capco": "greenhouse_scheduled_deferred",
+      "capitalontap": "greenhouse_scheduled_deferred",
+      "carta": "greenhouse_scheduled_deferred",
+      "coinbase": "greenhouse_scheduled_deferred",
+      "complyadvantage": "greenhouse_scheduled_deferred",
+      "consensys": "greenhouse_scheduled_deferred",
+      "convera": "greenhouse_scheduled_deferred",
+      "dojo": "greenhouse_scheduled_deferred",
+      "ebury": "greenhouse_scheduled_deferred",
+      "emi-trumia-mt": "greenhouse_scheduled_deferred",
+      "etoroltd": "greenhouse_scheduled_deferred",
+      "external-exante": "greenhouse_scheduled_deferred",
+      "falconx": "greenhouse_scheduled_deferred",
+      "fireblocks": "greenhouse_scheduled_deferred",
+      "flowtraders": "greenhouse_scheduled_deferred",
+      "forter": "greenhouse_scheduled_deferred",
+      "fourthline": "greenhouse_scheduled_deferred",
+      "gocardless": "greenhouse_scheduled_deferred",
+      "imc": "greenhouse_scheduled_deferred",
+      "inbank": "greenhouse_scheduled_deferred",
+      "infront": "greenhouse_scheduled_deferred",
+      "jumio": "greenhouse_scheduled_deferred",
+      "justmarkets": "greenhouse_scheduled_deferred",
+      "lhv-ee": "greenhouse_scheduled_deferred",
+      "lhv-uk": "greenhouse_scheduled_deferred",
+      "luno": "greenhouse_scheduled_deferred",
+      "lynxtech": "greenhouse_scheduled_deferred",
+      "modulr": "greenhouse_scheduled_deferred",
+      "moniepoint": "greenhouse_scheduled_deferred",
+      "monzo": "greenhouse_scheduled_deferred",
+      "okx": "greenhouse_scheduled_deferred",
+      "payhawk": "greenhouse_scheduled_deferred",
+      "payoneer": "greenhouse_scheduled_deferred",
+      "primexbt": "greenhouse_scheduled_deferred",
+      "raisin": "greenhouse_scheduled_deferred",
+      "riskified": "greenhouse_scheduled_deferred",
+      "robinhood": "greenhouse_scheduled_deferred",
+      "rushstreetinteractive": "greenhouse_scheduled_deferred",
+      "scalapay": "greenhouse_scheduled_deferred",
+      "securitize": "greenhouse_scheduled_deferred",
+      "shifttechnology": "greenhouse_scheduled_deferred",
+      "solarisbank": "greenhouse_scheduled_deferred",
+      "sonata-one": "greenhouse_scheduled_deferred",
+      "strike": "greenhouse_scheduled_deferred",
+      "stripe": "greenhouse_scheduled_deferred",
+      "sumup": "greenhouse_scheduled_deferred",
+      "taxbit": "greenhouse_scheduled_deferred",
+      "telcoin": "greenhouse_scheduled_deferred",
+      "thunes": "greenhouse_scheduled_deferred",
+      "tide": "greenhouse_scheduled_deferred",
+      "transfergo": "greenhouse_scheduled_deferred",
+      "verifone": "greenhouse_scheduled_deferred",
+      "whitetech": "greenhouse_scheduled_deferred",
+      "wolt": "greenhouse_scheduled_deferred",
+      "xapo-bank": "greenhouse_scheduled_deferred",
+      "xendit": "greenhouse_scheduled_deferred"
     },
     "max_employers_per_window": 1,
     "minimum_request_spacing_seconds": 2,
-    "provider_pause_until": "2026-12-12T00:49:37.583208+00:00",
+    "provider_pause_until": null,
     "schema": "aml339_greenhouse_plan_v1",
     "source_hosts": {
       "adyen": "boards-api.greenhouse.io",
