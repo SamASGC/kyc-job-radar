@@ -55,17 +55,18 @@ def qualify(row,fetch,cache,listed,deadline=None):
     if row["manual_name"]!=name or row["careers_url"]!=url or row["route"]!=route:
         raise ValueError("Unreviewed qualification identity")
     reader=SharedRead(fetch,cache,deadline)
-    import live_external_generic as generic
-    import live_e2e18_full as audit
-    result=None;ok=False;error=None
+    result=None;ok=False;error=None;exception=None
     try:
+        import live_external_generic as generic
+        import live_e2e18_full as audit
         with patch.object(generic,"read_page",reader),patch.object(audit,"Client",lambda **kwargs:SharedClient(reader,**kwargs)):
             result,ok=generic.audit_config(row)
         if ok and (reader.failure is not None or result.get("total_listed")!=listed):
             ok=False;error="Manual and complete inventory disagree or request failed"
     except Exception as exc:
+        exception=exc
         error=type(exc).__name__+": "+str(exc)[:160]
-    failure=reader.failure
+    failure=reader.failure or exception
     # Blocked or disallowed requests are never silently retried by this audit.
     blocked=isinstance(failure,PermissionError) or isinstance(failure,HTTPError) and failure.code in (401,403,410)
     return {"schema":"aml339_shared_qualification_v1","source_id":sid,
