@@ -154,6 +154,11 @@ def main():
             raise ValueError("Greenhouse guard requires exact source ID")
         source=a.args[a.args.index("--source")+1]
         gh_allowed=source in selected
+        qualifications=plan.get("qualification_only_sources",[])
+        if qualifications!=(["nasdaq"] if "nasdaq" in hosts else []):
+            raise ValueError("Invalid qualification-only reservation inventory")
+        if source in qualifications and (Path(a.script).name!="live_nasdaq_migration.py" or a.args.count("--out")!=1 or a.args.index("--out")+1>=len(a.args) or Path(a.args[a.args.index("--out")+1]).name!="migration_nasdaq.json" or allowed):
+            raise ValueError("Qualification-only source cannot supply production evidence")
         deferred=plan.get("deferred_sources")
         if (not isinstance(deferred,dict) or set(deferred)!=set(hosts)-set(selected)
             or any(v not in ("greenhouse_provider_cooldown","greenhouse_scheduled_deferred") for v in deferred.values())):

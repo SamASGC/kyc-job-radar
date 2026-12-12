@@ -17,8 +17,11 @@ PLAN="aml339_greenhouse_plan_v1"
 WINDOW=dt.timedelta(minutes=60)
 EARLIEST=dt.datetime.min.replace(tzinfo=dt.timezone.utc)
 # No priority starvation: this ordering only breaks equal/never-reserved timestamps.
-PRIORITY=("n26","bvnk","transfergo","emi-trumia-mt","fourthline","ebury","payhawk","modulr","adyen","gocardless","sumup","stripe","inbank","lhv-ee","bitpanda","coinbase","monzo","xapo-bank")
+PRIORITY=("n26","bvnk","transfergo","emi-trumia-mt","fourthline","ebury","payhawk","modulr","nasdaq","adyen","gocardless","sumup","stripe","inbank","lhv-ee","bitpanda","coinbase","monzo","xapo-bank")
 PRIORITY_RANK={sid:i for i,sid in enumerate(PRIORITY)}
+# A distinct employer-published ATS is a migration candidate, not an admission.
+# Retain the old Workday suspension and use at most one existing noncore slot.
+QUALIFICATION_ONLY={"nasdaq":"boards-api.greenhouse.io"}
 def inventory(root=ROOT):
     archive=root/"experiments/aml339/full_original_339_sources.zip"
     if hashlib.sha256(archive.read_bytes()).hexdigest()!="e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02":
@@ -39,6 +42,10 @@ def inventory(root=ROOT):
         if (route and route[0]=="greenhouse") or is_greenhouse(host) or is_greenhouse(career_host):
             result[sid]=host if is_greenhouse(host) else career_host
             if not is_greenhouse(result[sid]):raise ValueError("Unrecognized Greenhouse host: "+sid)
+    for sid,host in QUALIFICATION_ONLY.items():
+        if sid not in set(OPTIONAL) or sid in result or rows[sid]["route"][0]!="workday":
+            raise ValueError("Unexpected migration candidate identity: "+sid)
+        result[sid]=host
     if set(result)&set(CORE)!=set(GREENHOUSE_CORE):
         raise ValueError("Core Greenhouse inventory changed; review required")
     return result
@@ -54,7 +61,10 @@ def make_plan(sources, history, pauses, stamp):
     if type(slot) is not int or not 0<=slot<4:raise ValueError("Invalid rotation slot")
     family=greenhouse_pause_until(pauses,stamp)
     available=not family and all(t<=stamp-WINDOW for t in times.values())
-    pools={"core":set(sources)&set(GREENHOUSE_CORE),"other":set(sources)-set(GREENHOUSE_CORE)}
+    # An attempted migration stays held pending human review; no automatic retry.
+    candidates=set(sources)&set(QUALIFICATION_ONLY)
+    eligible=set(sources)-{sid for sid in candidates if sid in times}
+    pools={"core":eligible&set(GREENHOUSE_CORE),"other":eligible-set(GREENHOUSE_CORE)}
     chosen=None
     if available:
         pool=pools["core" if slot==0 else "other"] or pools["core"]
@@ -64,6 +74,7 @@ def make_plan(sources, history, pauses, stamp):
     reason="greenhouse_provider_cooldown" if family else "greenhouse_scheduled_deferred"
     plan={"schema":PLAN,"created_at":stamp.isoformat(),"source_hosts":sources,
           "allowed_sources":selected,"deferred_sources":{sid:reason for sid in sources if sid!=chosen},
+          "qualification_only_sources":sorted(candidates),
           "provider_pause_until":family.isoformat() if family else None,
           "max_employers_per_window":1,"window_minutes":60,"minimum_request_spacing_seconds":2}
     return plan,{"schema":SCHEMA,"last_reserved":dict(last,**({chosen:stamp.isoformat()} if chosen else {})),"next_slot":slot}

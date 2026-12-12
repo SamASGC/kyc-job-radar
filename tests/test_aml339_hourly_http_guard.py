@@ -70,6 +70,15 @@ class HourlyHTTPGuardTests(unittest.TestCase):
         self.assertIn('cron: "23 0-6,8-23 * * *"',s)
         self.assertIn('cron: "23 7 * * *"',s)
         self.assertIn('"$SOURCE" == "payabl" && "$EVENT_SCHEDULE" != "23 7 * * *"',s)
-        self.assertEqual(s.count('hourly_http_guard.py" run'),12)
+        self.assertEqual(s.count('hourly_http_guard.py" run'),13)
+        # Nasdaq uses an exclusive branch in the existing catalog worker,
+        # not a new job or a second call for that employer.
+        start=s.index('if [[ "$SOURCE" == "nasdaq" ]]; then')
+        end=s.index('elif [[ "$DRIVER" == "next" ]]; then',start)
+        branch=s[start:end]
+        self.assertEqual(branch.count('hourly_http_guard.py" run'),1)
+        self.assertIn('live_nasdaq_migration.py',branch)
+        self.assertIn('--out migration_nasdaq.json',branch)
+        self.assertNotIn('candidate_',branch)
         self.assertIn("needs.persist_cooldowns.result == 'success'",s)
         self.assertIn("always() && needs.prepare_cooldowns.result == 'success'",s)

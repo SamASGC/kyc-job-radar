@@ -1,0 +1,37 @@
+name: AML339 wave62 migration reservation regression
+on:
+  push:
+    branches: [aml339/wave62-nasdaq-migration-canary-20261212]
+    paths: [.github/workflows/aml339_wave62_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_nasdaq_migration.py' -v
+      - name: Replay latest reservation state without contacting employers
+        run: |
+          python3 - <<'PY'
+          import json,datetime as dt
+          from pathlib import Path
+          from scripts.aml339_greenhouse_schedule import inventory,make_plan
+          from scripts.aml339_workday_schedule import inventory as wd_inventory
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          state=json.loads(Path("data/aml339_greenhouse_schedule.json").read_text())
+          pauses=json.loads(Path("data/aml339_http_cooldowns.json").read_text())["hosts"]
+          plan,_=make_plan(inventory(),state,pauses,dt.datetime.now(dt.timezone.utc))
+          assert len(CORE+OPTIONAL)==357 and len(wd_inventory())==57 and len(plan["allowed_sources"])<=1
+          print("MIGRATION_RESERVATION_REPLAY",plan["allowed_sources"],"qualification-only",plan["qualification_only_sources"],"configured",len(CORE+OPTIONAL),"workday suspended inventory",len(wd_inventory()))
+          PY
+
+# Revalidate exclusive guarded branch assertion.
