@@ -34,3 +34,13 @@ class SecondLook(unittest.TestCase):
         sid,r=self.row(publication_status="old")
         r["url"]="https://user:password@example.org/job"
         self.assertEqual(review([(sid,r)]),[])
+
+    def test_danske_certificate_issuer_not_language(self):
+        from quality_audit import evaluate
+        job={"title":"AML Officer","location":"Vilnius, Lithuania (Hybrid)","description":"""Responsibilities
+Review sanctions screening alerts and investigate financial crime cases.
+Requirements
+For this position, it is mandatory to present criminal record certificate(s) issued by Lithuanian or foreign authorities to be eligible for hire. For more information, please refer to Hiring Process."""}
+        self.assertNotIn("Idioma adicional obligatorio no acreditado",evaluate(job,True)["barriers"])
+        job["description"]+=" Fluent Lithuanian is required."
+        self.assertIn("Idioma adicional obligatorio no acreditado",evaluate(job,True)["barriers"])
