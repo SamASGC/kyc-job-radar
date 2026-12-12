@@ -54,3 +54,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=5" --jq '.workflow_runs[] | {id,status,conclusion,created_at}'
+      - name: Inspect final publication gate of previous failed run (read only)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/48890725337/jobs?per_page=100" --jq '.jobs[] | select(.name | test("publish|cooldowns";"i")) | {id,name,status,conclusion,steps}'
