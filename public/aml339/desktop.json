@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-12T18:45:54+00:00",
+  "checked_at_utc": "2026-12-12T20:45:51+00:00",
   "sources_expected": 357,
   "sources_complete": 232,
-  "roles_evaluated": 811,
+  "roles_evaluated": 785,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -71,7 +71,7 @@
       "name": "wise",
       "status": "verified",
       "reason": null,
-      "listed": 373,
+      "listed": 374,
       "relevant": 97
     },
     {
@@ -365,10 +365,10 @@
     {
       "id": "gocardless",
       "name": "gocardless",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 28,
+      "relevant": 3
     },
     {
       "id": "inbank",
@@ -885,10 +885,10 @@
     {
       "id": "adyen",
       "name": "adyen",
-      "status": "verified",
-      "reason": null,
-      "listed": 239,
-      "relevant": 31
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "fimbank-malta",
@@ -1583,7 +1583,7 @@
       "name": "external-talan",
       "status": "verified",
       "reason": null,
-      "listed": 449,
+      "listed": 450,
       "relevant": 2
     },
     {
@@ -1671,8 +1671,8 @@
       "name": "external-market-pay",
       "status": "verified",
       "reason": null,
-      "listed": 13,
-      "relevant": 13
+      "listed": 15,
+      "relevant": 15
     },
     {
       "id": "external-fair-play",
@@ -3007,7 +3007,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T18:37:44.907887+00:00",
+    "created_at": "2026-12-12T20:37:49.185787+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3138,32 +3138,33 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T18:37:44.977714+00:00",
-      "checked_at_utc": "2026-12-12T18:38:20.501203+00:00"
+      "plan_created_at": "2026-12-12T20:37:49.271546+00:00",
+      "checked_at_utc": "2026-12-12T20:38:35.383835+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T18:37:44.977714+00:00",
-      "checked_at_utc": "2026-12-12T18:38:45.194890+00:00"
+      "plan_created_at": "2026-12-12T20:37:49.271546+00:00",
+      "checked_at_utc": "2026-12-12T20:39:03.483004+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T18:37:44.977714+00:00",
-      "checked_at_utc": "2026-12-12T18:38:47.752616+00:00"
+      "plan_created_at": "2026-12-12T20:37:49.271546+00:00",
+      "checked_at_utc": "2026-12-12T20:39:01.813026+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "adyen"
+      "gocardless"
     ],
-    "created_at": "2026-12-12T18:37:44.977714+00:00",
+    "created_at": "2026-12-12T20:37:49.271546+00:00",
     "deferred_sources": {
+      "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
       "b2c2": "greenhouse_scheduled_deferred",
       "betsson": "greenhouse_scheduled_deferred",
@@ -3191,7 +3192,6 @@
       "flowtraders": "greenhouse_scheduled_deferred",
       "forter": "greenhouse_scheduled_deferred",
       "fourthline": "greenhouse_scheduled_deferred",
-      "gocardless": "greenhouse_scheduled_deferred",
       "imc": "greenhouse_scheduled_deferred",
       "inbank": "greenhouse_scheduled_deferred",
       "infront": "greenhouse_scheduled_deferred",
