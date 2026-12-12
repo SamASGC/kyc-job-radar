@@ -1,15 +1,15 @@
 {
-  "checked_at_utc": "2026-12-12T09:16:17+00:00",
-  "sources_complete": 231,
-  "source_count": 231,
+  "checked_at_utc": "2026-12-12T11:15:55+00:00",
+  "sources_complete": 230,
+  "source_count": 230,
   "sources_expected": 357,
   "catalog_live_expected": 137,
   "catalog_live_verified": 67,
   "external50_research_leads": 50,
   "external50_live_expected": 73,
-  "external50_live_verified": 50,
+  "external50_live_verified": 49,
   "growth50_expected": 50,
-  "growth50_verified": 35,
+  "growth50_verified": 36,
   "reg100_research_leads": 100,
   "reg100_live_expected": 2,
   "reg100_live_verified": 2,
@@ -27,14 +27,15 @@
     "emi-paydo-mt"
   ],
   "external_regulated_sources_verified": 4,
-  "core_sources_complete": 14,
+  "core_sources_complete": 13,
   "core_sources_expected": 18,
-  "strict_core_sources_complete": 14,
+  "strict_core_sources_complete": 13,
   "strict_core_sources_expected": 16,
   "missing_or_failed_core": {
     "n26": "greenhouse_scheduled_deferred",
     "corpay": "workday_scheduled_deferred",
     "transfergo": "greenhouse_scheduled_deferred",
+    "bvnk": "greenhouse_scheduled_deferred",
     "payabl": "payabl_scheduled_deferred"
   },
   "provider_deferred_core": {
@@ -43,23 +44,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T09:07:51.104284+00:00",
-      "checked_at_utc": "2026-12-12T09:08:30.036649+00:00"
+      "plan_created_at": "2026-12-12T11:07:49.274271+00:00",
+      "checked_at_utc": "2026-12-12T11:08:22.271811+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T09:07:51.104284+00:00",
-      "checked_at_utc": "2026-12-12T09:08:51.454972+00:00"
+      "plan_created_at": "2026-12-12T11:07:49.274271+00:00",
+      "checked_at_utc": "2026-12-12T11:08:43.639320+00:00"
+    },
+    "bvnk": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-12T11:07:49.274271+00:00",
+      "checked_at_utc": "2026-12-12T11:08:50.048298+00:00"
     }
   },
   "workday_schedule": {
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T09:07:51.023653+00:00",
+    "created_at": "2026-12-12T11:07:49.205339+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -186,9 +195,9 @@
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "bvnk"
+      "payhawk"
     ],
-    "created_at": "2026-12-12T09:07:51.104284+00:00",
+    "created_at": "2026-12-12T11:07:49.274271+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -199,6 +208,7 @@
       "blockchain-com": "greenhouse_scheduled_deferred",
       "boku": "greenhouse_scheduled_deferred",
       "bondora": "greenhouse_scheduled_deferred",
+      "bvnk": "greenhouse_scheduled_deferred",
       "bybit": "greenhouse_scheduled_deferred",
       "capco": "greenhouse_scheduled_deferred",
       "capitalontap": "greenhouse_scheduled_deferred",
@@ -232,7 +242,6 @@
       "monzo": "greenhouse_scheduled_deferred",
       "n26": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
-      "payhawk": "greenhouse_scheduled_deferred",
       "payoneer": "greenhouse_scheduled_deferred",
       "primexbt": "greenhouse_scheduled_deferred",
       "raisin": "greenhouse_scheduled_deferred",
@@ -357,7 +366,6 @@
     "etoroltd": "greenhouse_scheduled_deferred",
     "remitly": "workday_scheduled_deferred",
     "raisin": "greenhouse_scheduled_deferred",
-    "payhawk": "greenhouse_scheduled_deferred",
     "lhv-uk": "greenhouse_scheduled_deferred",
     "solarisbank": "greenhouse_scheduled_deferred",
     "tide": "greenhouse_scheduled_deferred",
@@ -387,6 +395,7 @@
     "external-light-wonder": "workday_scheduled_deferred",
     "external-us-bank": "workday_scheduled_deferred",
     "external-betway": "workday_scheduled_deferred",
+    "external-danske-bank": "no_live_source_evidence",
     "external-ssctech": "workday_scheduled_deferred",
     "b2c2": "greenhouse_scheduled_deferred",
     "bitgo": "greenhouse_scheduled_deferred",
@@ -459,34 +468,34 @@
     "rushstreetinteractive": "greenhouse_scheduled_deferred",
     "primexbt": "greenhouse_scheduled_deferred"
   },
-  "roles_evaluated": 789,
-  "current_qualifying": 8,
+  "roles_evaluated": 762,
+  "current_qualifying": 7,
   "quality_diagnostics": {
     "schema": "aml339_quality_diagnostics_v1",
-    "evaluated_rows": 789,
+    "evaluated_rows": 762,
     "qualified_rows_by_lane": {
-      "promising_date_unconfirmed": 8
+      "promising_date_unconfirmed": 7
     },
     "rejected_rows_by_reason": {
-      "explicit_barrier": 613,
-      "no_incremental_aml_content": 43,
-      "target_functions_not_in_job_duties": 35,
-      "not_eligible_for_either_lane": 16,
-      "unconfirmed_or_outside_geography": 74
+      "explicit_barrier": 594,
+      "no_incremental_aml_content": 41,
+      "target_functions_not_in_job_duties": 30,
+      "not_eligible_for_either_lane": 15,
+      "unconfirmed_or_outside_geography": 75
     },
     "fresh_untrusted_date_review_rows": 0,
     "fresh_known_date_uncertain_rejected_rows": 1
   },
   "current_lanes": {
     "confirmed_recent": 0,
-    "promising_date_unconfirmed": 8
+    "promising_date_unconfirmed": 7
   },
   "new_counts": {
     "confirmed_recent": 0,
     "promising_date_unconfirmed": 0
   },
   "novelty_guard_enabled": true,
-  "listing_ids_added_to_tracking_index_not_new_publications": 0,
+  "listing_ids_added_to_tracking_index_not_new_publications": 10,
   "sources_previously_baselined": 357,
   "limitations": [
     "Source discovery does not imply all 50 regulated companies have viable official job boards",
