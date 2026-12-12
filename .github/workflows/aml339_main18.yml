@@ -8,6 +8,8 @@ on:
     # Hourly production scans, with a separate daily slot for Workable/Payabl.
     - cron: "23 0-6,8-23 * * *"
     - cron: "23 7 * * *"
+    # Backup activation only: durable admission prevents an extra hourly scan.
+    - cron: "53 * * * *"
 
 env:
   AML339_WORKDAY_PLAN_REQUIRED: "1"
@@ -27,28 +29,57 @@ concurrency:
 
 jobs:
   prepare_cooldowns:
+    if: ${{ github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
-    permissions: {contents: read}
+    timeout-minutes: 5
+    permissions: {contents: write}
+    outputs:
+      scan_due: ${{ steps.admission.outputs.scan_due }}
+      payabl_due: ${{ steps.admission.outputs.payabl_due }}
+    env:
+      EVENT_SCHEDULE: ${{ github.event.schedule }}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main, fetch-depth: 0, persist-credentials: false}
+        with: {ref: main, fetch-depth: 0}
       - name: Confirm scan contract still matches the triggering revision
         env:
           SCAN_SHA: ${{ github.sha }}
         run: python3 scripts/aml339_publication_revision.py "$SCAN_SHA"
-      - name: Load latest persistent provider pause ledger
+      - name: Admit and durably reserve one full scan before any source worker
+        id: admission
         run: |
+          set -euo pipefail
           mkdir -p cooldown
+          python3 scripts/aml339_scan_cadence.py --state data/aml339_scan_cadence.json --desktop public/aml339/desktop.json --greenhouse-state data/aml339_greenhouse_schedule.json --workday-state data/aml339_workday_schedule.json --run-id "$GITHUB_RUN_ID" --schedule "$EVENT_SCHEDULE" --out cooldown
+          if [[ ! -f cooldown/scan_cadence_next.json ]]; then
+            echo "scan_due=false" >> "$GITHUB_OUTPUT"
+            echo "payabl_due=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           python3 experiments/aml339/hourly_http_guard.py merge --prior data/aml339_http_cooldowns.json --receipts cooldown --out cooldown/prior.json
           python3 scripts/aml339_workday_schedule.py --prior cooldown/prior.json --state data/aml339_workday_schedule.json --out cooldown
           python3 scripts/aml339_greenhouse_schedule.py --prior cooldown/prior.json --state data/aml339_greenhouse_schedule.json --out cooldown
+          # Durable before network: failure/cancellation consumes the reserved slot.
+          cp cooldown/scan_cadence_next.json data/aml339_scan_cadence.json
+          cp cooldown/greenhouse_next.json data/aml339_greenhouse_schedule.json
+          cp cooldown/workday_next.json data/aml339_workday_schedule.json
+          git config user.name "kyc-radar-bot"
+          git config user.email "kyc-radar-bot@users.noreply.github.com"
+          git add data/aml339_scan_cadence.json data/aml339_greenhouse_schedule.json data/aml339_workday_schedule.json
+          git commit -m "aml339: reserve guarded scan before provider access [skip ci]"
+          # Do not rebase or retry an admission decided from an older ledger.
+          git push origin HEAD:main
+          echo "scan_due=true" >> "$GITHUB_OUTPUT"
+          echo "payabl_due=$(cat cooldown/payabl_due.txt)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        if: steps.admission.outputs.scan_due == 'true'
         with:
           name: aml339-http-cooldown-prior
           path: cooldown/
           retention-days: 2
   scan:
     needs: prepare_cooldowns
+    if: ${{ needs.prepare_cooldowns.outputs.scan_due == 'true' && github.run_attempt == 1 }}
     name: Verify ${{ matrix.source }}
     runs-on: ubuntu-latest
     timeout-minutes: 9
@@ -98,11 +129,11 @@ jobs:
         shell: bash
         env:
           SOURCE: ${{ matrix.source }}
-          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          PAYABL_DUE: ${{ needs.prepare_cooldowns.outputs.payabl_due }}
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/aml339"
-          if [[ "$SOURCE" == "payabl" && "$EVENT_SCHEDULE" != "23 7 * * *" ]]; then
+          if [[ "$SOURCE" == "payabl" && "$PAYABL_DUE" != "true" ]]; then
             echo "Payabl reserved for daily scheduled audit; no network request"
             exit 0
           fi
@@ -120,6 +151,7 @@ jobs:
 
   expansion:
     needs: prepare_cooldowns
+    if: ${{ needs.prepare_cooldowns.outputs.scan_due == 'true' && github.run_attempt == 1 }}
     name: Verify added ${{ matrix.source }}
     runs-on: ubuntu-latest
     timeout-minutes: 9
@@ -185,6 +217,7 @@ jobs:
 
   regulated:
     needs: prepare_cooldowns
+    if: ${{ needs.prepare_cooldowns.outputs.scan_due == 'true' && github.run_attempt == 1 }}
     name: Verify new regulated EMI ${{ matrix.source }}
     runs-on: ubuntu-latest
     timeout-minutes: 9
@@ -252,6 +285,7 @@ jobs:
           if-no-files-found: warn
   wave50:
     needs: prepare_cooldowns
+    if: ${{ needs.prepare_cooldowns.outputs.scan_due == 'true' && github.run_attempt == 1 }}
     name: Verify wave50 ${{ matrix.source }}
     runs-on: ubuntu-latest
     timeout-minutes: 9
@@ -316,6 +350,7 @@ jobs:
 
   growth50:
     needs: prepare_cooldowns
+    if: ${{ needs.prepare_cooldowns.outputs.scan_due == 'true' && github.run_attempt == 1 }}
     name: Verify growth50 ${{ matrix.source }}
     runs-on: ubuntu-latest
     timeout-minutes: 9
@@ -380,6 +415,7 @@ jobs:
 
   regulator50:
     needs: prepare_cooldowns
+    if: ${{ needs.prepare_cooldowns.outputs.scan_due == 'true' && github.run_attempt == 1 }}
     name: Verify real new employer ${{ matrix.source }}
     runs-on: ubuntu-latest
     timeout-minutes: 9
@@ -444,6 +480,7 @@ jobs:
           if-no-files-found: warn
   reg100_live:
     needs: prepare_cooldowns
+    if: ${{ needs.prepare_cooldowns.outputs.scan_due == 'true' && github.run_attempt == 1 }}
     name: Verify regulated EMI reg100 official ATS ${{ matrix.source }}
     runs-on: ubuntu-latest
     timeout-minutes: 9
@@ -508,6 +545,8 @@ jobs:
           if-no-files-found: warn
 
   prepare_external:
+    needs: prepare_cooldowns
+    if: ${{ needs.prepare_cooldowns.outputs.scan_due == 'true' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     permissions: {contents: read}
     outputs:
@@ -520,6 +559,7 @@ jobs:
 
   external50_live:
     needs: [prepare_external, prepare_cooldowns]
+    if: ${{ needs.prepare_cooldowns.outputs.scan_due == 'true' && github.run_attempt == 1 }}
     name: Verify dynamically enrolled employer ${{ matrix.source }}
     runs-on: ${{ matrix.driver == 'oracle' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     timeout-minutes: ${{ matrix.driver == 'oracle' && 12 || 9 }}
@@ -607,7 +647,7 @@ jobs:
 
   persist_cooldowns:
     needs: [prepare_cooldowns, scan, expansion, regulated, wave50, growth50, regulator50, reg100_live, external50_live]
-    if: ${{ always() && needs.prepare_cooldowns.result == 'success' }}
+    if: ${{ always() && needs.prepare_cooldowns.result == 'success' && needs.prepare_cooldowns.outputs.scan_due == 'true' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     permissions: {contents: write}
     steps:
@@ -634,9 +674,9 @@ jobs:
 
   publish:
     name: Audit complete scan, preserve history and publish independent page
-    needs: [scan, expansion, regulated, wave50, growth50, regulator50, reg100_live, external50_live, persist_cooldowns]
+    needs: [prepare_cooldowns, scan, expansion, regulated, wave50, growth50, regulator50, reg100_live, external50_live, persist_cooldowns]
     # The manifest still requires every mandatory source unless exact Greenhouse cooldown proof exists.
-    if: ${{ always() && needs.scan.result == 'success' && needs.persist_cooldowns.result == 'success' }}
+    if: ${{ always() && needs.scan.result == 'success' && needs.persist_cooldowns.result == 'success' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     environment:
@@ -711,12 +751,12 @@ jobs:
       - name: Verify core 18 and accept only fully audited optional sources
         shell: bash
         env:
-          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          PAYABL_DUE: ${{ needs.prepare_cooldowns.outputs.payabl_due }}
         run: |
           set -euo pipefail
           mkdir -p extras
           payabl_schedule_args=()
-          if [[ "$EVENT_SCHEDULE" != "23 7 * * *" ]]; then
+          if [[ "$PAYABL_DUE" != "true" ]]; then
             payabl_schedule_args+=(--payabl-scheduled-deferred)
           fi
           python3 scripts/aml339_source_manifest.py \
