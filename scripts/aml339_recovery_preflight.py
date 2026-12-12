@@ -28,9 +28,27 @@ def validate_snapshot(summary, desktop, state, now):
     require(proof==desktop.get("provider_deferred_core",{}),
             "Desktop and summary deferral proof mismatch")
     required_strict=validate_core_deferrals(excluded,proof)
-    for record in proof.values():
+    require(required_strict<=complete,"Insufficient verified sources")
+    require(summary.get("greenhouse_schedule")==desktop.get("greenhouse_schedule"),
+            "Desktop and summary Greenhouse plan mismatch")
+    plan=summary.get("greenhouse_schedule") or {}
+    for sid,record in proof.items():
         observed=dt.datetime.fromisoformat(record["checked_at_utc"])
         require(observed<=checked,"Core deferral proof postdates snapshot")
+        if record.get("kind") in ("reservation","observed_http_limit"):
+            require(plan.get("schema")=="aml339_greenhouse_plan_v1" and
+                    record["plan_created_at"]==plan.get("created_at"),
+                    "Core deferral proof lacks matching published plan")
+            if record["kind"]=="reservation":
+                require(plan.get("deferred_sources",{}).get(sid)==record["reason"] and
+                        plan.get("source_hosts",{}).get(sid)==record["host"] and
+                        record["until"]==plan.get("provider_pause_until") and
+                        sid not in plan.get("allowed_sources",[]),
+                        "Core reservation disagrees with published plan")
+            else:
+                require(sid in plan.get("allowed_sources",[]) and
+                        sid not in plan.get("deferred_sources",{}),
+                        "Observed HTTP limit lacks source reservation")
     require(summary["core_sources_expected"]==len(CORE) and
             summary["core_sources_complete"]==len(CORE)-len(excluded) and
             summary["strict_core_sources_expected"]==len(STRICT_CORE) and
