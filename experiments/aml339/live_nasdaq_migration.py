@@ -8,6 +8,10 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
+import urllib.request as ur
+from urllib.parse import urlsplit
+from unittest.mock import patch
 from pathlib import Path
 from urllib.robotparser import RobotFileParser
 from live_external50_wave02 import read_page
@@ -42,12 +46,29 @@ def check_plan(plan,workday):
 
 def check_robots():
     ua="AML339-source-audit/1.0"
+    policies={}
     for host,target in (("job-boards.greenhouse.io",BOARD),(HOST,API)):
         raw=read_page("https://"+host+"/robots.txt")
         if "user-agent:" not in raw.casefold():raise PermissionError("Unreadable robots policy")
         policy=RobotFileParser();policy.parse(raw.splitlines())
         if not policy.can_fetch(ua,target) or policy.crawl_delay(ua) or policy.request_rate(ua):
             raise PermissionError("Robots policy requires explicit review")
+        policies[host]=policy
+    return policies
+
+def approved_request(url,policies,data=None):
+    raw=url.full_url if hasattr(url,"full_url") else str(url)
+    u=urlsplit(raw)
+    if u.scheme!="https" or u.netloc not in policies or u.fragment or data is not None or getattr(url,"data",None) is not None:
+        raise PermissionError("Outside reviewed read-only Nasdaq route")
+    if u.netloc==HOST:
+        valid=(u.path=="/v1/boards/nasdaq/jobs" and u.query=="content=false" or re.fullmatch(r"/v1/boards/nasdaq/jobs/[0-9]+",u.path) and u.query in ("","questions=true"))
+    else:
+        valid=bool(re.fullmatch(r"/nasdaq(?:/jobs/[0-9]+)?/?",u.path)) and not u.query
+    ua=url.get_header("User-agent","AML339-source-audit/1.0") if hasattr(url,"get_header") else "AML339-source-audit/1.0"
+    policy=policies[u.netloc]
+    if not valid or not policy.can_fetch(ua,raw) or policy.crawl_delay(ua) or policy.request_rate(ua):
+        raise PermissionError("Outside permitted Nasdaq GET scope")
 
 def qualify(old,plan,workday):
     check_plan(plan,workday)
@@ -55,8 +76,13 @@ def qualify(old,plan,workday):
         raise ValueError("Existing Nasdaq catalog identity required")
     result=None;verified=False;error=None
     try:
-        check_robots()
-        result,verified=audit_greenhouse({"id":SOURCE,"name":old["name"],"careers_url":BOARD,"route":ROUTE})
+        policies=check_robots()
+        original=ur.OpenerDirector.open
+        def restricted(opener,url,data=None,*args,**kwargs):
+            approved_request(url,policies,data)
+            return original(opener,url,data,*args,**kwargs)
+        with patch.object(ur.OpenerDirector,"open",restricted):
+            result,verified=audit_greenhouse({"id":SOURCE,"name":old["name"],"careers_url":BOARD,"route":ROUTE})
     except Exception as exc:
         error=type(exc).__name__+": "+str(exc)[:220]
     return {"schema":"aml339_nasdaq_migration_canary_v1","checked_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
