@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-12T07:16:18+00:00",
+  "checked_at_utc": "2026-12-12T09:16:17+00:00",
   "sources_expected": 357,
-  "sources_complete": 232,
-  "roles_evaluated": 794,
+  "sources_complete": 231,
+  "roles_evaluated": 789,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -101,10 +101,10 @@
     {
       "id": "bvnk",
       "name": "bvnk",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 46,
+      "relevant": 8
     },
     {
       "id": "bnf-bank-malta",
@@ -173,10 +173,10 @@
     {
       "id": "ebury",
       "name": "ebury",
-      "status": "verified",
-      "reason": null,
-      "listed": 176,
-      "relevant": 12
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "nexpay",
@@ -637,10 +637,10 @@
     {
       "id": "bigbank",
       "name": "bigbank",
-      "status": "verified",
-      "reason": null,
-      "listed": 9,
-      "relevant": 1
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "lightspark",
@@ -863,7 +863,7 @@
       "name": "upvest",
       "status": "verified",
       "reason": null,
-      "listed": 35,
+      "listed": 34,
       "relevant": 1
     },
     {
@@ -3007,7 +3007,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T07:07:50.066393+00:00",
+    "created_at": "2026-12-12T09:07:51.023653+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3138,31 +3138,23 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T07:07:50.153516+00:00",
-      "checked_at_utc": "2026-12-12T07:08:17.611838+00:00"
+      "plan_created_at": "2026-12-12T09:07:51.104284+00:00",
+      "checked_at_utc": "2026-12-12T09:08:30.036649+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T07:07:50.153516+00:00",
-      "checked_at_utc": "2026-12-12T07:08:46.819072+00:00"
-    },
-    "bvnk": {
-      "kind": "reservation",
-      "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_scheduled_deferred",
-      "until": null,
-      "plan_created_at": "2026-12-12T07:07:50.153516+00:00",
-      "checked_at_utc": "2026-12-12T07:08:51.192791+00:00"
+      "plan_created_at": "2026-12-12T09:07:51.104284+00:00",
+      "checked_at_utc": "2026-12-12T09:08:51.454972+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "ebury"
+      "bvnk"
     ],
-    "created_at": "2026-12-12T07:07:50.153516+00:00",
+    "created_at": "2026-12-12T09:07:51.104284+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3173,7 +3165,6 @@
       "blockchain-com": "greenhouse_scheduled_deferred",
       "boku": "greenhouse_scheduled_deferred",
       "bondora": "greenhouse_scheduled_deferred",
-      "bvnk": "greenhouse_scheduled_deferred",
       "bybit": "greenhouse_scheduled_deferred",
       "capco": "greenhouse_scheduled_deferred",
       "capitalontap": "greenhouse_scheduled_deferred",
@@ -3183,6 +3174,7 @@
       "consensys": "greenhouse_scheduled_deferred",
       "convera": "greenhouse_scheduled_deferred",
       "dojo": "greenhouse_scheduled_deferred",
+      "ebury": "greenhouse_scheduled_deferred",
       "emi-trumia-mt": "greenhouse_scheduled_deferred",
       "etoroltd": "greenhouse_scheduled_deferred",
       "external-exante": "greenhouse_scheduled_deferred",
