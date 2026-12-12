@@ -1,13 +1,13 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-11T20:16:28+00:00",
+  "checked_at_utc": "2026-12-12T00:45:55+00:00",
   "sources_expected": 357,
   "sources_complete": 231,
-  "roles_evaluated": 783,
+  "roles_evaluated": 780,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
-    "promising_date_unconfirmed": 1
+    "promising_date_unconfirmed": 0
   },
   "sources": [
     {
@@ -47,15 +47,15 @@
       "name": "swedbank",
       "status": "verified",
       "reason": null,
-      "listed": 68,
-      "relevant": 3
+      "listed": 63,
+      "relevant": 2
     },
     {
       "id": "luminor",
       "name": "luminor",
       "status": "verified",
       "reason": null,
-      "listed": 65,
+      "listed": 59,
       "relevant": 8
     },
     {
@@ -135,8 +135,8 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 528,
-      "relevant": 56
+      "listed": 526,
+      "relevant": 55
     },
     {
       "id": "mollie",
@@ -159,7 +159,7 @@
       "name": "iq-eq",
       "status": "verified",
       "reason": null,
-      "listed": 102,
+      "listed": 100,
       "relevant": 9
     },
     {
@@ -639,7 +639,7 @@
       "name": "bigbank",
       "status": "verified",
       "reason": null,
-      "listed": 10,
+      "listed": 9,
       "relevant": 1
     },
     {
@@ -847,7 +847,7 @@
       "name": "aps-bank",
       "status": "verified",
       "reason": null,
-      "listed": 13,
+      "listed": 12,
       "relevant": 5
     },
     {
@@ -879,8 +879,8 @@
       "name": "seb",
       "status": "verified",
       "reason": null,
-      "listed": 139,
-      "relevant": 14
+      "listed": 126,
+      "relevant": 10
     },
     {
       "id": "adyen",
@@ -1447,7 +1447,7 @@
       "name": "external-bet365",
       "status": "verified",
       "reason": null,
-      "listed": 69,
+      "listed": 71,
       "relevant": 4
     },
     {
@@ -1511,7 +1511,7 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 133,
+      "listed": 127,
       "relevant": 21
     },
     {
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1039,
+      "listed": 1033,
       "relevant": 37
     },
     {
@@ -1671,8 +1671,8 @@
       "name": "external-market-pay",
       "status": "verified",
       "reason": null,
-      "listed": 12,
-      "relevant": 12
+      "listed": 13,
+      "relevant": 13
     },
     {
       "id": "external-fair-play",
@@ -1775,7 +1775,7 @@
       "name": "allica-bank",
       "status": "verified",
       "reason": null,
-      "listed": 31,
+      "listed": 29,
       "relevant": 2
     },
     {
@@ -1935,8 +1935,8 @@
       "name": "marqeta-inc",
       "status": "verified",
       "reason": null,
-      "listed": 21,
-      "relevant": 2
+      "listed": 22,
+      "relevant": 3
     },
     {
       "id": "mergemoney",
@@ -2079,7 +2079,7 @@
       "name": "trm-labs",
       "status": "verified",
       "reason": null,
-      "listed": 112,
+      "listed": 107,
       "relevant": 3
     },
     {
@@ -2359,7 +2359,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 418,
+      "listed": 419,
       "relevant": 9
     },
     {
@@ -2567,7 +2567,7 @@
       "name": "ramp",
       "status": "verified",
       "reason": null,
-      "listed": 184,
+      "listed": 185,
       "relevant": 8
     },
     {
@@ -2663,8 +2663,8 @@
       "name": "trulioo",
       "status": "verified",
       "reason": null,
-      "listed": 20,
-      "relevant": 0
+      "listed": 22,
+      "relevant": 1
     },
     {
       "id": "unit",
@@ -2863,7 +2863,7 @@
       "name": "nubank",
       "status": "verified",
       "reason": null,
-      "listed": 98,
+      "listed": 99,
       "relevant": 6
     }
   ],
@@ -2903,7 +2903,7 @@
       ],
       "geography": "target",
       "first_seen": "2026-12-11T20:16:28+00:00",
-      "new_in_scan": true
+      "new_in_scan": false
     },
     {
       "role_key": "1d72a92836c459efcfd222d5",
@@ -2992,7 +2992,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-11T20:07:53.145646+00:00",
+    "created_at": "2026-12-12T00:37:50.943897+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3123,29 +3123,29 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_provider_cooldown",
       "until": "2026-12-12T00:49:37.583208+00:00",
-      "plan_created_at": "2026-12-11T20:07:53.229468+00:00",
-      "checked_at_utc": "2026-12-11T20:08:30.709390+00:00"
+      "plan_created_at": "2026-12-12T00:37:51.008230+00:00",
+      "checked_at_utc": "2026-12-12T00:38:20.380217+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_provider_cooldown",
       "until": "2026-12-12T00:49:37.583208+00:00",
-      "plan_created_at": "2026-12-11T20:07:53.229468+00:00",
-      "checked_at_utc": "2026-12-11T20:08:53.021376+00:00"
+      "plan_created_at": "2026-12-12T00:37:51.008230+00:00",
+      "checked_at_utc": "2026-12-12T00:38:50.752589+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_provider_cooldown",
       "until": "2026-12-12T00:49:37.583208+00:00",
-      "plan_created_at": "2026-12-11T20:07:53.229468+00:00",
-      "checked_at_utc": "2026-12-11T20:08:57.156807+00:00"
+      "plan_created_at": "2026-12-12T00:37:51.008230+00:00",
+      "checked_at_utc": "2026-12-12T00:38:49.173994+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-11T20:07:53.229468+00:00",
+    "created_at": "2026-12-12T00:37:51.008230+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_provider_cooldown",
       "alpaca": "greenhouse_provider_cooldown",
