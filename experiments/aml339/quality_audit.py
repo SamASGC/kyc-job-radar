@@ -158,8 +158,8 @@ def evaluate(job, application_verified:bool):
         # language qualification. Observed in Danske Bank AML Officer 25149.
         # Remove only the exact issuing-authority phrase when certificate context
         # is explicit; preserve any independent language clause on the same line.
-        if re.search(r"\\bcriminal record certificates?\\b|\\bcriminal record certificate\\(s\\)",line,re.I):
-            language_line=re.sub(r"\\bissued by Lithuanian or foreign authorities\\b","",language_line,flags=re.I)
+        if re.search(r"\bcriminal record certificates?\b|\bcriminal record certificate\(s\)",line,re.I):
+            language_line=re.sub(r"\bissued by Lithuanian or foreign authorities\b","",language_line,flags=re.I)
         if UNSUPPORTED_LANGUAGE.search(language_line) and MANDATORY_WORDS.search(line):
             language_alternative=bool(re.search(
                 r"\b(?:English|Spanish|French)\s*(?:and\s*/\s*or|or|/)\s*(?:Maltese|Lithuanian|Estonian|Latvian|German|Russian|Italian|Polish|Dutch|Portuguese)\b|"
