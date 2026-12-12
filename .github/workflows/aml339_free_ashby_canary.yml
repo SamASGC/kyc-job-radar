@@ -1,0 +1,69 @@
+name: AML339 free public Ashby qualification
+on:
+  pull_request:
+    paths:
+      - 'experiments/aml339/free_ashby_canary.py'
+      - '.github/workflows/aml339_free_ashby_canary.yml'
+permissions:
+  contents: read
+concurrency:
+  group: aml339-free-ashby-canary
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.head_ref == 'aml339/free-ashby-canary' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: current-main
+          sparse-checkout: |
+            data/aml339_http_cooldowns.json
+            public/aml339/desktop.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare isolated pinned parser
+        run: |
+          set -euo pipefail
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/aml339"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              assert sum(f.file_size for f in z.infolist())<800_000
+              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
+          PY
+          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,free_ashby_canary.py} "$RUNNER_TEMP/aml339/"
+          cd "$RUNNER_TEMP/aml339"
+          python3 repair_sources_20261121.py
+      - name: Audit public Ashby boards sequentially, respecting current pauses
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/aml339"
+          test -f "$GITHUB_WORKSPACE/current-main/data/aml339_http_cooldowns.json"
+          cp "$GITHUB_WORKSPACE/current-main/data/aml339_http_cooldowns.json" prior.json
+          mkdir -p evidence
+          # Doit exceeded the bounded payload size; no retries until scope review.
+          for SOURCE in b2spin; do
+            python3 "$GITHUB_WORKSPACE/experiments/aml339/hourly_http_guard.py" run --prior prior.json --receipt "evidence/http_pause_$SOURCE.json" free_ashby_canary.py --source "$SOURCE" --active "$GITHUB_WORKSPACE/current-main/public/aml339/desktop.json" --out "evidence/candidate_$SOURCE.json"
+            python3 "$GITHUB_WORKSPACE/experiments/aml339/hourly_http_guard.py" merge --prior prior.json --receipts evidence --out next.json
+            mv next.json prior.json
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-free-ashby-qualification
+          path: ${{ runner.temp }}/aml339/evidence/
+          if-no-files-found: warn
+          retention-days: 7
