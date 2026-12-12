@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-12T02:24:49+00:00",
+  "checked_at_utc": "2026-12-12T04:16:05+00:00",
   "sources_expected": 357,
-  "sources_complete": 230,
-  "roles_evaluated": 774,
+  "sources_complete": 232,
+  "roles_evaluated": 781,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -61,10 +61,10 @@
     {
       "id": "n26",
       "name": "n26",
-      "status": "verified",
-      "reason": null,
-      "listed": 27,
-      "relevant": 8
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "wise",
@@ -637,10 +637,10 @@
     {
       "id": "bigbank",
       "name": "bigbank",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 9,
+      "relevant": 1
     },
     {
       "id": "lightspark",
@@ -1117,10 +1117,10 @@
     {
       "id": "emi-trumia-mt",
       "name": "emi-trumia-mt",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 8,
+      "relevant": 1
     },
     {
       "id": "emi-zen-lt",
@@ -1669,10 +1669,10 @@
     {
       "id": "external-market-pay",
       "name": "external-market-pay",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 13,
+      "relevant": 13
     },
     {
       "id": "external-fair-play",
@@ -2863,7 +2863,7 @@
       "name": "nubank",
       "status": "verified",
       "reason": null,
-      "listed": 99,
+      "listed": 98,
       "relevant": 6
     }
   ],
@@ -3007,7 +3007,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T02:16:06.068293+00:00",
+    "created_at": "2026-12-12T04:07:43.842531+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3133,28 +3133,36 @@
     }
   },
   "provider_deferred_core": {
+    "n26": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-12T04:07:43.927136+00:00",
+      "checked_at_utc": "2026-12-12T04:08:23.018632+00:00"
+    },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T02:16:06.159048+00:00",
-      "checked_at_utc": "2026-12-12T02:17:12.376831+00:00"
+      "plan_created_at": "2026-12-12T04:07:43.927136+00:00",
+      "checked_at_utc": "2026-12-12T04:08:56.733988+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T02:16:06.159048+00:00",
-      "checked_at_utc": "2026-12-12T02:17:16.283925+00:00"
+      "plan_created_at": "2026-12-12T04:07:43.927136+00:00",
+      "checked_at_utc": "2026-12-12T04:08:56.708487+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "n26"
+      "emi-trumia-mt"
     ],
-    "created_at": "2026-12-12T02:16:06.159048+00:00",
+    "created_at": "2026-12-12T04:07:43.927136+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3176,7 +3184,6 @@
       "convera": "greenhouse_scheduled_deferred",
       "dojo": "greenhouse_scheduled_deferred",
       "ebury": "greenhouse_scheduled_deferred",
-      "emi-trumia-mt": "greenhouse_scheduled_deferred",
       "etoroltd": "greenhouse_scheduled_deferred",
       "external-exante": "greenhouse_scheduled_deferred",
       "falconx": "greenhouse_scheduled_deferred",
@@ -3197,6 +3204,7 @@
       "modulr": "greenhouse_scheduled_deferred",
       "moniepoint": "greenhouse_scheduled_deferred",
       "monzo": "greenhouse_scheduled_deferred",
+      "n26": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
       "payhawk": "greenhouse_scheduled_deferred",
       "payoneer": "greenhouse_scheduled_deferred",
