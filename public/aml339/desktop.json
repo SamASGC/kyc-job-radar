@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-12T22:18:47+00:00",
+  "checked_at_utc": "2026-12-12T23:22:27+00:00",
   "sources_expected": 357,
   "sources_complete": 232,
-  "roles_evaluated": 786,
+  "roles_evaluated": 787,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -61,10 +61,10 @@
     {
       "id": "n26",
       "name": "n26",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 27,
+      "relevant": 8
     },
     {
       "id": "wise",
@@ -813,10 +813,10 @@
     {
       "id": "sumup",
       "name": "sumup",
-      "status": "verified",
-      "reason": null,
-      "listed": 340,
-      "relevant": 5
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "artea",
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1033,
+      "listed": 1031,
       "relevant": 37
     },
     {
@@ -1671,8 +1671,8 @@
       "name": "external-market-pay",
       "status": "verified",
       "reason": null,
-      "listed": 15,
-      "relevant": 15
+      "listed": 13,
+      "relevant": 13
     },
     {
       "id": "external-fair-play",
@@ -3007,7 +3007,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T22:10:37.573503+00:00",
+    "created_at": "2026-12-12T23:14:07.537713+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3133,36 +3133,28 @@
     }
   },
   "provider_deferred_core": {
-    "n26": {
-      "kind": "reservation",
-      "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_scheduled_deferred",
-      "until": null,
-      "plan_created_at": "2026-12-12T22:10:37.637484+00:00",
-      "checked_at_utc": "2026-12-12T22:11:10.729294+00:00"
-    },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T22:10:37.637484+00:00",
-      "checked_at_utc": "2026-12-12T22:11:41.303017+00:00"
+      "plan_created_at": "2026-12-12T23:14:07.597317+00:00",
+      "checked_at_utc": "2026-12-12T23:15:14.781399+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T22:10:37.637484+00:00",
-      "checked_at_utc": "2026-12-12T22:11:41.644281+00:00"
+      "plan_created_at": "2026-12-12T23:14:07.597317+00:00",
+      "checked_at_utc": "2026-12-12T23:15:23.143699+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "sumup"
+      "n26"
     ],
-    "created_at": "2026-12-12T22:10:37.637484+00:00",
+    "created_at": "2026-12-12T23:14:07.597317+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3205,7 +3197,6 @@
       "modulr": "greenhouse_scheduled_deferred",
       "moniepoint": "greenhouse_scheduled_deferred",
       "monzo": "greenhouse_scheduled_deferred",
-      "n26": "greenhouse_scheduled_deferred",
       "nasdaq": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
       "payhawk": "greenhouse_scheduled_deferred",
@@ -3222,6 +3213,7 @@
       "sonata-one": "greenhouse_scheduled_deferred",
       "strike": "greenhouse_scheduled_deferred",
       "stripe": "greenhouse_scheduled_deferred",
+      "sumup": "greenhouse_scheduled_deferred",
       "taxbit": "greenhouse_scheduled_deferred",
       "telcoin": "greenhouse_scheduled_deferred",
       "thunes": "greenhouse_scheduled_deferred",
