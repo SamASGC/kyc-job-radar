@@ -1,0 +1,31 @@
+name: AML339 wave55 archived recovery diagnosis
+on:
+  push:
+    branches: [aml339/wave55-recovery-conversion-20261212]
+    paths: [.github/workflows/aml339_wave55_diagnosis.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Review latest production runs and archived Sparkasse evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml --jq '{state,path}'
+          gh api 'repos/'"$GITHUB_REPOSITORY"'/actions/workflows/aml339_main18.yml/runs?per_page=5' --jq '.workflow_runs[] | {id,status,conclusion,created_at}'
+          gh run download 48784665623 --name wave26-sparkasse-evidence-direct --dir "$RUNNER_TEMP/sparkasse"
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=list(pathlib.Path(os.environ['RUNNER_TEMP'],'sparkasse').rglob('external-sparkasse-malta.json'))
+          assert len(p)==1
+          d=json.loads(p[0].read_text())
+          for source in d["sources"]:
+              for r in source["audited"]:
+                  print("SPARKASSE_DETAIL",json.dumps({k:r.get(k) for k in ("title","url","location","verification_error","description_length","evaluation")},ensure_ascii=False))
+          PY

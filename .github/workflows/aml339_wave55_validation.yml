@@ -1,0 +1,35 @@
+name: AML339 wave55 offline validation and scoped candidate diagnosis
+on:
+  push:
+    branches: [aml339/wave55-recovery-conversion-20261212]
+    paths: [.github/workflows/aml339_wave55_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Read-only preflight for Camilleri Galea
+        run: |
+          python3 - <<'PY'
+          import json, datetime as dt
+          from pathlib import Path
+          from scripts.aml339_research_preflight import build, assess
+          root=Path.cwd()
+          idx,stats=build(root)
+          row={"id":"external-camilleri-galea","name":"Camilleri Galea","aliases":["Camilleri Galea Ltd","CG Audit Ltd"],"careers_url":"https://cg.com.mt/careers/"}
+          pauses=json.loads((root/"data/aml339_http_cooldowns.json").read_text())["hosts"]
+          result=assess(row,idx,pauses,dt.datetime.now(dt.timezone.utc))
+          print("CAMILLERI_PREFLIGHT",json.dumps(result,ensure_ascii=False))
+          assert result["status"]=="prior_research_review_required"
+          assert not result["provider_hold"]
+          print("HOLD: role location not explicitly verified; no polling or admission.")
+          PY
