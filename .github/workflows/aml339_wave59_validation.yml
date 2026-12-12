@@ -44,3 +44,5 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p 'test_aml339_second_look.py'
           git diff --exit-code
+
+# Revalidate corrected certificate regex.
