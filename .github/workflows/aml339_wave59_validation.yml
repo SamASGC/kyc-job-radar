@@ -1,0 +1,24 @@
+name: AML339 wave59 second-look full regression
+on:
+  push:
+    branches: [aml339/wave59-recall-audit-20261212]
+    paths: [.github/workflows/aml339_wave59_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Confirm independent review does not modify existing feeds or history
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_second_look.py'
+          git diff --exit-code
