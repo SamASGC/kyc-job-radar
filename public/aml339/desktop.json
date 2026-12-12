@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-12T00:45:55+00:00",
+  "checked_at_utc": "2026-12-12T00:54:28+00:00",
   "sources_expected": 357,
-  "sources_complete": 231,
-  "roles_evaluated": 780,
+  "sources_complete": 232,
+  "roles_evaluated": 784,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -125,10 +125,10 @@
     {
       "id": "payabl",
       "name": "payabl",
-      "status": "failed",
-      "reason": "payabl_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 22,
+      "relevant": 2
     },
     {
       "id": "airwallex",
@@ -1671,8 +1671,8 @@
       "name": "external-market-pay",
       "status": "verified",
       "reason": null,
-      "listed": 13,
-      "relevant": 13
+      "listed": 15,
+      "relevant": 15
     },
     {
       "id": "external-fair-play",
@@ -2992,7 +2992,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T00:37:50.943897+00:00",
+    "created_at": "2026-12-12T00:46:13.028207+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3123,29 +3123,29 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_provider_cooldown",
       "until": "2026-12-12T00:49:37.583208+00:00",
-      "plan_created_at": "2026-12-12T00:37:51.008230+00:00",
-      "checked_at_utc": "2026-12-12T00:38:20.380217+00:00"
+      "plan_created_at": "2026-12-12T00:46:13.079823+00:00",
+      "checked_at_utc": "2026-12-12T00:46:48.680121+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_provider_cooldown",
       "until": "2026-12-12T00:49:37.583208+00:00",
-      "plan_created_at": "2026-12-12T00:37:51.008230+00:00",
-      "checked_at_utc": "2026-12-12T00:38:50.752589+00:00"
+      "plan_created_at": "2026-12-12T00:46:13.079823+00:00",
+      "checked_at_utc": "2026-12-12T00:47:11.008891+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_provider_cooldown",
       "until": "2026-12-12T00:49:37.583208+00:00",
-      "plan_created_at": "2026-12-12T00:37:51.008230+00:00",
-      "checked_at_utc": "2026-12-12T00:38:49.173994+00:00"
+      "plan_created_at": "2026-12-12T00:46:13.079823+00:00",
+      "checked_at_utc": "2026-12-12T00:47:12.184701+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-12T00:37:51.008230+00:00",
+    "created_at": "2026-12-12T00:46:13.079823+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_provider_cooldown",
       "alpaca": "greenhouse_provider_cooldown",
