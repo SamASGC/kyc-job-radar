@@ -76,7 +76,7 @@ def greenhouse_deferral(envelope, sid, prior):
 
 def validate_greenhouse_plan(plan, prior):
     from hourly_http_guard import greenhouse_pause_until
-    from scripts.aml339_greenhouse_schedule import inventory
+    from scripts.aml339_greenhouse_schedule import inventory, QUALIFICATION_ONLY
     if not isinstance(plan,dict) or plan.get("schema")!="aml339_greenhouse_plan_v1":
         raise ValueError("Invalid Greenhouse plan")
     hosts=plan.get("source_hosts")
@@ -86,6 +86,7 @@ def validate_greenhouse_plan(plan, prior):
     if (hosts!=inventory() or not isinstance(selected,list) or len(selected)>1
         or not set(selected)<=set(hosts) or not isinstance(deferred,dict)
         or set(deferred)!=set(hosts)-set(selected)
+        or plan.get("qualification_only_sources",[])!=sorted(set(hosts)&set(QUALIFICATION_ONLY))
         or created>dt.datetime.now(dt.timezone.utc)):
         raise ValueError("Invalid Greenhouse plan coverage")
     family=greenhouse_pause_until(prior or {},created)
@@ -302,6 +303,8 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
                 obj=dict(obj,state="listing_failed",list_complete=False)
             if sid in EXPANSION+BATCH50+WAVE50_B+CATALOG_LIVE and data.get("source_registry") not in (None,"original_339"):
                 raise ValueError("Unexpected or mismatched source identifier")
+            if sid in (greenhouse_plan or {}).get("qualification_only_sources",[]):
+                raise ValueError("Qualification-only source supplied production evidence")
             if sid in by_id:
                 raise ValueError("Duplicate source evidence")
             by_id[sid] = (path, obj, None)
