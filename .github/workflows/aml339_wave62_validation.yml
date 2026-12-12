@@ -33,3 +33,5 @@ jobs:
           assert len(CORE+OPTIONAL)==357 and len(wd_inventory())==57 and len(plan["allowed_sources"])<=1
           print("MIGRATION_RESERVATION_REPLAY",plan["allowed_sources"],"qualification-only",plan["qualification_only_sources"],"configured",len(CORE+OPTIONAL),"workday suspended inventory",len(wd_inventory()))
           PY
+
+# Revalidate exclusive guarded branch assertion.
