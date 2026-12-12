@@ -1,0 +1,23 @@
+name: AML339 wave60 shared qualification regression
+on:
+  push:
+    branches: [aml339/wave60-shared-qualification-20261212]
+    paths: [.github/workflows/aml339_wave60_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_shared_qualification.py' -v
+      - name: Current promotion readiness without any provider requests
+        run: python3 -m scripts.aml339_promotion_readiness --out "$RUNNER_TEMP/readiness.json"
