@@ -22,6 +22,10 @@ PRIORITY_RANK={sid:i for i,sid in enumerate(PRIORITY)}
 # A distinct employer-published ATS is a migration candidate, not an admission.
 # Retain the old Workday suspension and use at most one existing noncore slot.
 QUALIFICATION_ONLY={"nasdaq":"boards-api.greenhouse.io"}
+# Explicit review of run 48986518974: inventory mismatch, no recorded provider pause.
+# Exactly one second qualification, at least 24h after that reservation.
+NASDAQ_REVIEWED_RESERVATION="2026-12-12T14:37:54.435634+00:00"
+NASDAQ_RETRY_MINIMUM=dt.timedelta(hours=24)
 def inventory(root=ROOT):
     archive=root/"experiments/aml339/full_original_339_sources.zip"
     if hashlib.sha256(archive.read_bytes()).hexdigest()!="e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02":
@@ -64,11 +68,14 @@ def make_plan(sources, history, pauses, stamp):
     # An attempted migration stays held pending human review; no automatic retry.
     candidates=set(sources)&set(QUALIFICATION_ONLY)
     eligible=set(sources)-{sid for sid in candidates if sid in times}
+    reviewed_retry=("nasdaq" in candidates and last.get("nasdaq")==NASDAQ_REVIEWED_RESERVATION
+        and times["nasdaq"]<=stamp-NASDAQ_RETRY_MINIMUM)
+    if reviewed_retry:eligible.add("nasdaq")
     pools={"core":eligible&set(GREENHOUSE_CORE),"other":eligible-set(GREENHOUSE_CORE)}
     chosen=None
     if available:
         pool=pools["core" if slot==0 else "other"] or pools["core"]
-        chosen=min(pool,key=lambda sid:(times.get(sid,EARLIEST),PRIORITY_RANK.get(sid,len(PRIORITY)),sid))
+        chosen=min(pool,key=lambda sid:(0 if reviewed_retry and sid=="nasdaq" else 1,times.get(sid,EARLIEST),PRIORITY_RANK.get(sid,len(PRIORITY)),sid))
         slot=(slot+1)%4
     selected=[chosen] if chosen else []
     reason="greenhouse_provider_cooldown" if family else "greenhouse_scheduled_deferred"
