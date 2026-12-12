@@ -31,6 +31,24 @@ jobs:
               row=r["candidate"]
               print("WAVE54_ID",json.dumps({"id":row["id"],"name":row["name"],"status":r["status"],"matches":[{"category":m["category"],"id":m["id"],"name":m["name"],"origin":m["origin"],"decision":m["decision"]} for m in r["matches"]],"provider_hold":r["provider_hold"]},ensure_ascii=False))
           PY
+      - name: Validate archived crosswalk receipt
+        run: |
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          root=Path("docs/aml339")
+          ledger=json.loads((root/"research_ledger_wave54_20261212.json").read_text())
+          candidates=json.loads((root/"wave54_regulated_roster_candidates.json").read_text())["candidates"]
+          rows=ledger["crosswalk_results"]
+          assert len(rows)==len(candidates)==55
+          assert len({r["id"] for r in rows})==55
+          assert {r["id"]:r["name"] for r in rows}=={r["id"]:r["name"] for r in candidates}
+          assert Counter(r["status"] for r in rows)==ledger["counts"]
+          assert len({r["id"] for r in ledger["reviews"]})==len(ledger["reviews"])==9
+          assert ledger["admissions"]==0 and ledger["regression_tests_passed"]==451
+          print("Historical receipt integrity verified; fresh preflight may differ after indexing reviewed entries.")
+          PY
       - name: Inspect production runs and publication gate (read only)
         if: always()
         env:
