@@ -42,7 +42,16 @@ jobs:
           PY
       - name: Confirm independent review does not modify existing feeds or history
         run: |
-          python3 -m unittest discover -s tests -p 'test_aml339_second_look.py'
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import os
+          with ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              for name in ("amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py"):
+                  z.extract(name,Path(os.environ["RUNNER_TEMP"])/"pinned-parser")
+          PY
+          PYTHONPATH="$RUNNER_TEMP/pinned-parser:experiments/aml339:scripts:." python3 -m unittest discover -s tests -p 'test_aml339_second_look.py'
           git diff --exit-code
 
 # Revalidate corrected certificate regex.
