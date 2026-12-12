@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
       - run: python3 -m unittest discover -s tests -p 'test_aml339_scan_cadence.py' -v
       - name: Execute actual admission shell against isolated local Git remote
@@ -31,7 +32,10 @@ jobs:
           assert match,"Cannot locate exact production admission shell"
           shell="\n".join(line[10:] for line in match.group(1).splitlines())
           def run(args,cwd=None,env=None):
-              return subprocess.run(args,cwd=cwd,env=env,check=True,text=True,capture_output=True).stdout
+              result=subprocess.run(args,cwd=cwd,env=env,text=True,capture_output=True)
+              if result.returncode:
+                  print(result.stdout);print(result.stderr);result.check_returncode()
+              return result.stdout
           with tempfile.TemporaryDirectory() as tmp:
               base=Path(tmp);remote=base/"remote.git";seed=base/"seed"
               run(["git","init","--bare","--initial-branch=main",str(remote)])
@@ -42,7 +46,7 @@ jobs:
               now=dt.datetime.now(dt.timezone.utc)
               p=seed/"public/aml339/desktop.json";d=json.loads(p.read_text());d["checked_at_utc"]=(now-dt.timedelta(hours=2)).isoformat();p.write_text(json.dumps(d))
               for name,doc in (
-                ("aml339_scan_cadence.json",{"schema":"aml339_scan_cadence_v1","last_started_at":None,"last_run_id":None}),
+                ("aml339_scan_cadence.json",{"schema":"aml339_scan_cadence_v1","last_started_at":None,"last_run_id":None,"last_payabl_started_at":(now-dt.timedelta(days=2)).isoformat()}),
                 ("aml339_greenhouse_schedule.json",{"schema":"aml339_greenhouse_schedule_v1","last_reserved":{},"next_slot":0}),
                 ("aml339_workday_schedule.json",{"schema":"aml339_workday_schedule_v1","last_reserved":{},"last_source_reserved":{}}),
                 ("aml339_http_cooldowns.json",{"schema":"aml339_http_pause_v1","hosts":{}})):
@@ -53,19 +57,19 @@ jobs:
               def invoke(name,runid):
                   path=base/name;out=base/(name+".out");out.touch()
                   run(["git","clone",str(remote),str(path)])
-                  env=dict(os.environ,GITHUB_RUN_ID=runid,GITHUB_OUTPUT=str(out))
+                  env=dict(os.environ,GITHUB_RUN_ID=runid,GITHUB_OUTPUT=str(out),EVENT_SCHEDULE="")
                   result=run(["bash","-e","-c",shell],path,env)
                   print(result)
                   return path,out.read_text()
               first,output=invoke("primary","123456789")
-              assert output.strip()=="scan_due=true",output
+              assert output.splitlines()==["scan_due=true","payabl_due=false"],output
               admitted=json.loads((first/"data/aml339_scan_cadence.json").read_text())
               assert admitted["last_run_id"]=="123456789"
               gh=json.loads((first/"data/aml339_greenhouse_schedule.json").read_text())
               assert len(gh["last_reserved"])==1
               assert not json.loads((first/"cooldown/workday_plan.json").read_text())["allowed_hosts"]
               backup,output=invoke("backup","123456790")
-              assert output.strip()=="scan_due=false",output
+              assert output.splitlines()==["scan_due=false","payabl_due=false"],output
               assert json.loads((backup/"data/aml339_scan_cadence.json").read_text())==admitted
               assert json.loads((backup/"data/aml339_greenhouse_schedule.json").read_text())==gh
               assert not (backup/"cooldown/greenhouse_plan.json").exists()
