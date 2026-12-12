@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-12T14:46:07+00:00",
+  "checked_at_utc": "2026-12-12T16:46:12+00:00",
   "sources_expected": 357,
-  "sources_complete": 230,
-  "roles_evaluated": 781,
+  "sources_complete": 232,
+  "roles_evaluated": 782,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -93,10 +93,10 @@
     {
       "id": "transfergo",
       "name": "transfergo",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 16,
+      "relevant": 0
     },
     {
       "id": "bvnk",
@@ -637,10 +637,10 @@
     {
       "id": "bigbank",
       "name": "bigbank",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 9,
+      "relevant": 1
     },
     {
       "id": "lightspark",
@@ -3007,7 +3007,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-12T14:37:54.370278+00:00",
+    "created_at": "2026-12-12T16:37:47.921030+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3138,31 +3138,23 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T14:37:54.435634+00:00",
-      "checked_at_utc": "2026-12-12T14:38:30.057716+00:00"
-    },
-    "transfergo": {
-      "kind": "reservation",
-      "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_scheduled_deferred",
-      "until": null,
-      "plan_created_at": "2026-12-12T14:37:54.435634+00:00",
-      "checked_at_utc": "2026-12-12T14:38:53.886593+00:00"
+      "plan_created_at": "2026-12-12T16:37:47.981351+00:00",
+      "checked_at_utc": "2026-12-12T16:38:25.081339+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-12T14:37:54.435634+00:00",
-      "checked_at_utc": "2026-12-12T14:38:57.688203+00:00"
+      "plan_created_at": "2026-12-12T16:37:47.981351+00:00",
+      "checked_at_utc": "2026-12-12T16:38:58.413930+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "nasdaq"
+      "transfergo"
     ],
-    "created_at": "2026-12-12T14:37:54.435634+00:00",
+    "created_at": "2026-12-12T16:37:47.981351+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3206,6 +3198,7 @@
       "moniepoint": "greenhouse_scheduled_deferred",
       "monzo": "greenhouse_scheduled_deferred",
       "n26": "greenhouse_scheduled_deferred",
+      "nasdaq": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
       "payhawk": "greenhouse_scheduled_deferred",
       "payoneer": "greenhouse_scheduled_deferred",
@@ -3226,7 +3219,6 @@
       "telcoin": "greenhouse_scheduled_deferred",
       "thunes": "greenhouse_scheduled_deferred",
       "tide": "greenhouse_scheduled_deferred",
-      "transfergo": "greenhouse_scheduled_deferred",
       "verifone": "greenhouse_scheduled_deferred",
       "whitetech": "greenhouse_scheduled_deferred",
       "wolt": "greenhouse_scheduled_deferred",
