@@ -54,3 +54,57 @@ class RecoveryWave19Tests(unittest.TestCase):
         self.assertIn('147+d.sources.length',page)
         self.assertIn('put("publishedConfigured",n)',page)
         self.assertIn('main/data/aml339_http_cooldowns.json',page)
+
+    def with_core_reservation(self):
+        # Construct a consistent reservation from the current snapshot,
+        # independent of whether the latest production scan queried N26.
+        sid="n26";host="boards-api.greenhouse.io"
+        checked=dt.datetime.fromisoformat(self.summary["checked_at_utc"])
+        created=(checked-dt.timedelta(minutes=5)).isoformat()
+        observed=(checked-dt.timedelta(minutes=1)).isoformat()
+        until=(checked+dt.timedelta(hours=1)).isoformat()
+        proof=copy.deepcopy(self.summary.get("provider_deferred_core",{}))
+        # Restore other deferred Greenhouse core sources to a verified state
+        # for this controlled fixture, then add exactly one reservation.
+        for old_sid in list(proof):
+            if old_sid==sid:continue
+            self.summary["missing_or_failed_core"].pop(old_sid)
+            row=next(r for r in self.desktop["sources"] if r["id"]==old_sid)
+            row.update(status="verified",reason=None)
+        reason="greenhouse_provider_cooldown"
+        self.summary["missing_or_failed_core"][sid]=reason
+        next(r for r in self.desktop["sources"] if r["id"]==sid).update(status="failed",reason=reason)
+        proof={sid:{"kind":"reservation","host":host,"reason":reason,"until":until,"plan_created_at":created,"checked_at_utc":observed}}
+        plan={"schema":"aml339_greenhouse_plan_v1","created_at":created,"source_hosts":{sid:host},"allowed_sources":[],"deferred_sources":{sid:reason},"provider_pause_until":until}
+        for doc in (self.summary,self.desktop):
+            doc["provider_deferred_core"]=copy.deepcopy(proof)
+            doc["greenhouse_schedule"]=copy.deepcopy(plan)
+            doc["sources_complete"]=sum(r["status"]=="verified" for r in self.desktop["sources"])
+        self.summary["core_sources_complete"]=len(CORE)-len(self.summary["missing_or_failed_core"])
+        self.summary["strict_core_sources_complete"]=len(STRICT_CORE)-1
+    def test_evidenced_reservation_is_not_a_verified_source(self):
+        self.with_core_reservation()
+        r=self.validate()
+        self.assertEqual(r["strict_core"],len(STRICT_CORE)-1)
+        self.assertEqual(r["provider_deferred_core"],1)
+    def test_reservation_without_proof_rejected(self):
+        self.with_core_reservation()
+        for d in (self.summary,self.desktop):d["provider_deferred_core"]={}
+        with self.assertRaises(ValueError):self.validate()
+    def test_reservation_wrong_plan_rejected(self):
+        self.with_core_reservation()
+        for d in (self.summary,self.desktop):d["greenhouse_schedule"]["deferred_sources"]={}
+        with self.assertRaises(ValueError):self.validate()
+    def test_reservation_proof_mismatch_rejected(self):
+        self.with_core_reservation()
+        self.desktop["provider_deferred_core"]={}
+        with self.assertRaises(ValueError):self.validate()
+    def test_reservation_future_to_snapshot_rejected(self):
+        self.with_core_reservation()
+        for d in (self.summary,self.desktop):
+            d["provider_deferred_core"]["n26"]["checked_at_utc"]=(dt.datetime.fromisoformat(self.summary["checked_at_utc"])+dt.timedelta(seconds=1)).isoformat()
+        with self.assertRaises(ValueError):self.validate()
+    def test_reservation_does_not_allow_unrelated_mandatory_failure(self):
+        self.with_core_reservation()
+        self.summary["missing_or_failed_core"]["wise"]="listing_failed"
+        with self.assertRaises(ValueError):self.validate()
