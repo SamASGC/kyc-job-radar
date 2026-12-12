@@ -21,6 +21,7 @@ PATHS = (
     "scripts/aml339_last_verified.py",
     "scripts/aml339_workday_schedule.py",
     "scripts/aml339_greenhouse_schedule.py",
+    "scripts/aml339_scan_cadence.py",
     "scripts/aml339_manual_review.py",
     "scripts/aml339_publication_revision.py",
 )
