@@ -1,0 +1,65 @@
+name: AML339 wave64 read-only coverage and cadence
+on:
+  push:
+    branches: [aml339/wave64-coverage-cadence-20261212]
+    paths: [.github/workflows/aml339_wave64_cadence.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Inspect exact workflow status and trigger history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml" --jq '{id,name,path,state}'
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=40" --jq '[.workflow_runs[]|{id,event,status,conclusion,created_at,run_started_at,updated_at,head_sha}]' > "$RUNNER_TEMP/runs.json"
+          python3 - <<'PY'
+          import json,os,datetime as dt
+          from collections import Counter
+          from pathlib import Path
+          rows=json.loads((Path(os.environ["RUNNER_TEMP"])/"runs.json").read_text())
+          now=dt.datetime.now(dt.timezone.utc)
+          recent=[r for r in rows if now-dt.datetime.fromisoformat(r["created_at"])<=dt.timedelta(hours=24)]
+          print("CADENCE_24H",json.dumps({"at":now.isoformat(),"counts":dict(Counter((r["event"]+":"+str(r["conclusion"])) for r in recent)),"runs":recent}))
+          PY
+      - name: Measure distinct successfully verified sources over real rolling windows
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime as dt,json,subprocess
+          from collections import Counter
+          from pathlib import Path
+          now=dt.datetime.now(dt.timezone.utc)
+          current=json.loads(Path("public/aml339/desktop.json").read_text())
+          configured={s["id"] for s in current["sources"]}
+          path="public/aml339/desktop.json"
+          refs=subprocess.check_output(["git","log","--since="+(now-dt.timedelta(hours=80)).isoformat(),"--format=%H","--",path],text=True).splitlines()
+          observations={}
+          for ref in refs:
+              d=json.loads(subprocess.check_output(["git","show",ref+":"+path],text=True))
+              if d.get("schema")!="aml339_desktop_v1" or not d.get("novelty_guard_enabled"):continue
+              t=dt.datetime.fromisoformat(d["checked_at_utc"])
+              verified={s["id"] for s in d["sources"] if s["status"]=="verified"}
+              assert len(verified)==d["sources_complete"] and len({s["id"] for s in d["sources"]})==d["sources_expected"]
+              if t>now:raise ValueError("Future observation")
+              if t in observations and observations[t][0]!=verified:raise ValueError("Conflicting publication")
+              observations[t]=(verified & configured,d.get("greenhouse_schedule") or {})
+          windows={}
+          for hours in (24,72):
+              rows=[(t,v,p) for t,(v,p) in observations.items() if now-t<=dt.timedelta(hours=hours)]
+              seen=set().union(*(v for _,v,_ in rows))
+              gh=set((current.get("greenhouse_schedule") or {}).get("source_hosts",{}))-set((current.get("greenhouse_schedule") or {}).get("qualification_only_sources",[]))
+              wd=set((current.get("workday_schedule") or {}).get("source_hosts",{}))
+              windows[str(hours)]={"distinct":len(seen),"snapshots":len(rows),"greenhouse_distinct":len(seen&gh),"workday_distinct":len(seen&wd),"oldest":min((t.isoformat() for t,_,_ in rows),default=None),"latest":max((t.isoformat() for t,_,_ in rows),default=None),"selected_verified":[{"at":t.isoformat(),"ids":sorted(v&set(p.get("allowed_sources",[])))} for t,v,p in sorted(rows)]}
+          print("EXACT_COVERAGE",json.dumps({"as_of":now.isoformat(),"latest":current["checked_at_utc"],"latest_verified":current["sources_complete"],"configured":len(configured),"windows":windows}))
+          PY
