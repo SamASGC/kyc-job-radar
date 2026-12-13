@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-13T09:45:59+00:00",
+  "checked_at_utc": "2026-12-13T11:46:14+00:00",
   "sources_complete": 232,
   "source_count": 232,
   "sources_expected": 357,
@@ -44,31 +44,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T09:37:59.190300+00:00",
-      "checked_at_utc": "2026-12-13T09:38:31.496586+00:00"
+      "plan_created_at": "2026-12-13T11:37:58.592203+00:00",
+      "checked_at_utc": "2026-12-13T11:38:29.057117+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T09:37:59.190300+00:00",
-      "checked_at_utc": "2026-12-13T09:39:15.487484+00:00"
+      "plan_created_at": "2026-12-13T11:37:58.592203+00:00",
+      "checked_at_utc": "2026-12-13T11:38:50.945080+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T09:37:59.190300+00:00",
-      "checked_at_utc": "2026-12-13T09:39:02.720976+00:00"
+      "plan_created_at": "2026-12-13T11:37:58.592203+00:00",
+      "checked_at_utc": "2026-12-13T11:38:57.085732+00:00"
     }
   },
   "workday_schedule": {
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-13T09:37:59.133388+00:00",
+    "created_at": "2026-12-13T11:37:58.532798+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -195,9 +195,9 @@
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "coinbase"
+      "monzo"
     ],
-    "created_at": "2026-12-13T09:37:59.190300+00:00",
+    "created_at": "2026-12-13T11:37:58.592203+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -213,6 +213,7 @@
       "capco": "greenhouse_scheduled_deferred",
       "capitalontap": "greenhouse_scheduled_deferred",
       "carta": "greenhouse_scheduled_deferred",
+      "coinbase": "greenhouse_scheduled_deferred",
       "complyadvantage": "greenhouse_scheduled_deferred",
       "consensys": "greenhouse_scheduled_deferred",
       "convera": "greenhouse_scheduled_deferred",
@@ -238,7 +239,6 @@
       "lynxtech": "greenhouse_scheduled_deferred",
       "modulr": "greenhouse_scheduled_deferred",
       "moniepoint": "greenhouse_scheduled_deferred",
-      "monzo": "greenhouse_scheduled_deferred",
       "n26": "greenhouse_scheduled_deferred",
       "nasdaq": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
@@ -410,7 +410,6 @@
     "fourthline": "greenhouse_scheduled_deferred",
     "luno": "greenhouse_scheduled_deferred",
     "moniepoint": "greenhouse_scheduled_deferred",
-    "monzo": "greenhouse_scheduled_deferred",
     "planet": "workday_scheduled_deferred",
     "strike": "greenhouse_scheduled_deferred",
     "taxbit": "greenhouse_scheduled_deferred",
@@ -431,6 +430,7 @@
     "brown-brothers-harriman": "workday_scheduled_deferred",
     "carlyle": "workday_scheduled_deferred",
     "carta": "greenhouse_scheduled_deferred",
+    "coinbase": "greenhouse_scheduled_deferred",
     "infront": "greenhouse_scheduled_deferred",
     "forvis-mazars": "workday_scheduled_deferred",
     "alpaca": "greenhouse_scheduled_deferred",
@@ -471,18 +471,18 @@
     "rushstreetinteractive": "greenhouse_scheduled_deferred",
     "primexbt": "greenhouse_scheduled_deferred"
   },
-  "roles_evaluated": 811,
+  "roles_evaluated": 790,
   "current_qualifying": 9,
   "quality_diagnostics": {
     "schema": "aml339_quality_diagnostics_v1",
-    "evaluated_rows": 811,
+    "evaluated_rows": 790,
     "qualified_rows_by_lane": {
       "promising_date_unconfirmed": 9
     },
     "rejected_rows_by_reason": {
-      "explicit_barrier": 636,
-      "no_incremental_aml_content": 45,
-      "target_functions_not_in_job_duties": 32,
+      "explicit_barrier": 618,
+      "no_incremental_aml_content": 43,
+      "target_functions_not_in_job_duties": 31,
       "not_eligible_for_either_lane": 16,
       "unconfirmed_or_outside_geography": 73
     },
@@ -498,7 +498,7 @@
     "promising_date_unconfirmed": 0
   },
   "novelty_guard_enabled": true,
-  "listing_ids_added_to_tracking_index_not_new_publications": 5,
+  "listing_ids_added_to_tracking_index_not_new_publications": 1,
   "sources_previously_baselined": 357,
   "limitations": [
     "Source discovery does not imply all 50 regulated companies have viable official job boards",
