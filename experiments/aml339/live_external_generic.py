@@ -512,7 +512,11 @@ def teamtailor_inventory(page,sitemap,host):
             if not self.hidden:self.text.append(data)
     p=Visible();p.feed(page)
     s=Visible();s.feed(sitemap)
-    counts={int(x) for x in re.findall(r"\b([0-9]+)\s+jobs\b"," ".join(" ".join(p.text).split()),re.I)}
+    # The reviewed Spanish May portal explicitly labels its total "vacantes".
+    # Keep English-only matching for every other employer; all independent
+    # sitemap identity/count and application checks remain mandatory.
+    count_label=r"(?:jobs|vacantes)" if host=="jobs.mayconsulting.es" else r"jobs"
+    counts={int(x) for x in re.findall(r"\b([0-9]+)\s+"+count_label+r"\b"," ".join(" ".join(p.text).split()),re.I)}
     if len(counts)!=1 or counts!={len(s.keys)} or not 0<len(s.keys)<=100 or not p.keys or not p.keys<=s.keys:
         raise ValueError("Teamtailor full inventory not established")
     if "job openings" not in " ".join(s.text).casefold():raise ValueError("Teamtailor sitemap marker absent")
