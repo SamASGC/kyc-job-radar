@@ -1,0 +1,13 @@
+# Wave 67 — corporate portal evidence and access review
+
+Research-only. No production changes, no direct Workday requests, no new employers or subscriptions. Do not equate public search snapshots with live inventory or an automated-access permission.
+
+| Existing source | Evidence | Disposition |
+|---|---|---|
+| fdj-united | Official careers launch 2026-03-09: https://www.fdjunited.com/2026/03/launch-of-the-new-fdj-united-careersite-supporting-the-groups-transformation/ . Search page https://careers.fdjunited.com/EN/search-jobs exposed an old 82-result snapshot (six pages). Following page 2 and a sample detail did not resolve through the research interface; robots policy was not retrievable there. Legal notice linked from the careers site https://www.fdjunited.com/legal-notice/ restricts reuse of protected material and requests prior written authorization. | Hold for scope/permission review; not a migration or proof of current vacancies. |
+| external-flutter-international | Official FAQ https://careers.flutterinternational.com/faqs/ directs applicants to the full opportunity list. Research snapshots of https://careers.flutterinternational.com/jobs/ and its linked https://careers.flutterinternational.com/jobs/?page=2 both reported results 1–10 of 33 with identical ten titles. This is a research-interface observation, not proof of a server defect. Sample job detail was not retrievable through that interface. Robots policy unavailable through research interface. Group terms https://flutter.com/terms-of-use/ restrict reproduction; applicability to separate careers domain needs review. | Hold; pagination and live application evidence incomplete, permission unconfirmed. |
+| external-lgt-bank | Corporate careers list https://www.lgt.com/global-en/career/jobs exposed historical 54 results. Global terms https://www.lgt.com/global-en/terms-of-use-and-legal-notice-20256 sections 7 and 10 request prior written consent for third-party linking and public reproduction/use. Robots policy unavailable through research interface. | Hold for permission review; no public redistribution or automated scan admitted. |
+
+None has passed current complete inventory, stable IDs, scope, permitted collection and active-application verification. No source added to coverage. Do not rerun equivalent investigations merely because a different search snapshot reports a different count.
+
+Next useful gates are the existing reserved Greenhouse rotation, Nasdaq's single reviewed qualification, and the shared complementary qualification already prepared in wave 60. Reopen these corporate portal reviews only on materially new evidence of permitted access/syndication or an independently validated replacement channel.
