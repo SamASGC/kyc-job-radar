@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-13T00:46:15+00:00",
+  "checked_at_utc": "2026-12-13T02:46:31+00:00",
   "sources_expected": 357,
-  "sources_complete": 232,
-  "roles_evaluated": 810,
+  "sources_complete": 231,
+  "roles_evaluated": 766,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -373,10 +373,10 @@
     {
       "id": "inbank",
       "name": "inbank",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 13,
+      "relevant": 0
     },
     {
       "id": "juni",
@@ -1669,10 +1669,10 @@
     {
       "id": "external-market-pay",
       "name": "external-market-pay",
-      "status": "verified",
-      "reason": null,
-      "listed": 15,
-      "relevant": 15
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-fair-play",
@@ -2581,10 +2581,10 @@
     {
       "id": "stripe",
       "name": "stripe",
-      "status": "verified",
-      "reason": null,
-      "listed": 732,
-      "relevant": 29
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "swissquote",
@@ -2957,6 +2957,21 @@
       "new_in_scan": false
     },
     {
+      "role_key": "adaf0038007d740c819ed616",
+      "employer_id": "external-novicap",
+      "title": "Operations Specialist",
+      "url": "https://novicap.jobs.personio.com/job/2704102",
+      "location": "Madrid",
+      "lane": "promising_date_unconfirmed",
+      "original_date": null,
+      "confirmed_job_duties": [
+        "CDD/EDD/KYB"
+      ],
+      "geography": "target",
+      "first_seen": "2026-12-13T02:46:31+00:00",
+      "new_in_scan": false
+    },
+    {
       "role_key": "3a433c6d6868e3fbf106f4a9",
       "employer_id": "verifo-lithuania",
       "title": "AML Specialist",
@@ -3007,7 +3022,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-13T00:37:49.228905+00:00",
+    "created_at": "2026-12-13T02:37:58.462975+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3138,31 +3153,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T00:37:49.283616+00:00",
-      "checked_at_utc": "2026-12-13T00:38:24.934059+00:00"
+      "plan_created_at": "2026-12-13T02:37:58.523599+00:00",
+      "checked_at_utc": "2026-12-13T02:38:33.883472+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T00:37:49.283616+00:00",
-      "checked_at_utc": "2026-12-13T00:38:48.219279+00:00"
+      "plan_created_at": "2026-12-13T02:37:58.523599+00:00",
+      "checked_at_utc": "2026-12-13T02:39:02.661901+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T00:37:49.283616+00:00",
-      "checked_at_utc": "2026-12-13T00:38:53.670081+00:00"
+      "plan_created_at": "2026-12-13T02:37:58.523599+00:00",
+      "checked_at_utc": "2026-12-13T02:39:08.426071+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "stripe"
+      "inbank"
     ],
-    "created_at": "2026-12-13T00:37:49.283616+00:00",
+    "created_at": "2026-12-13T02:37:58.523599+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3194,7 +3209,6 @@
       "fourthline": "greenhouse_scheduled_deferred",
       "gocardless": "greenhouse_scheduled_deferred",
       "imc": "greenhouse_scheduled_deferred",
-      "inbank": "greenhouse_scheduled_deferred",
       "infront": "greenhouse_scheduled_deferred",
       "jumio": "greenhouse_scheduled_deferred",
       "justmarkets": "greenhouse_scheduled_deferred",
@@ -3221,6 +3235,7 @@
       "solarisbank": "greenhouse_scheduled_deferred",
       "sonata-one": "greenhouse_scheduled_deferred",
       "strike": "greenhouse_scheduled_deferred",
+      "stripe": "greenhouse_scheduled_deferred",
       "sumup": "greenhouse_scheduled_deferred",
       "taxbit": "greenhouse_scheduled_deferred",
       "telcoin": "greenhouse_scheduled_deferred",

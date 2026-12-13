@@ -1,11 +1,11 @@
 {
   "schema": "aml339_last_verified_v1",
-  "generated_at": "2026-12-13T00:46:15+00:00",
+  "generated_at": "2026-12-13T02:46:31+00:00",
   "retention_days": 7,
   "historical_only_count": 0,
   "snapshots": {
     "aps-bank": {
-      "observed_at": "2026-12-13T00:46:15+00:00",
+      "observed_at": "2026-12-13T02:46:31+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -63,7 +63,7 @@
       ]
     },
     "demivolt-lithuania": {
-      "observed_at": "2026-12-13T00:46:15+00:00",
+      "observed_at": "2026-12-13T02:46:31+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -86,7 +86,7 @@
       ]
     },
     "external-danske-bank": {
-      "observed_at": "2026-12-13T00:46:15+00:00",
+      "observed_at": "2026-12-13T02:46:31+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -105,8 +105,28 @@
         }
       ]
     },
+    "external-novicap": {
+      "observed_at": "2026-12-13T02:46:31+00:00",
+      "basis": "complete_source_audit",
+      "jobs": [
+        {
+          "role_key": "adaf0038007d740c819ed616",
+          "employer_id": "external-novicap",
+          "title": "Operations Specialist",
+          "url": "https://novicap.jobs.personio.com/job/2704102",
+          "location": "Madrid",
+          "lane": "promising_date_unconfirmed",
+          "original_date": null,
+          "confirmed_job_duties": [
+            "CDD/EDD/KYB"
+          ],
+          "geography": "target",
+          "first_seen": "2026-12-13T02:46:31+00:00"
+        }
+      ]
+    },
     "verifo-lithuania": {
-      "observed_at": "2026-12-13T00:46:15+00:00",
+      "observed_at": "2026-12-13T02:46:31+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
