@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-13T20:46:31+00:00",
+  "checked_at_utc": "2026-12-13T22:46:28+00:00",
   "sources_expected": 357,
-  "sources_complete": 231,
-  "roles_evaluated": 775,
+  "sources_complete": 232,
+  "roles_evaluated": 776,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -55,16 +55,16 @@
       "name": "luminor",
       "status": "verified",
       "reason": null,
-      "listed": 59,
-      "relevant": 8
+      "listed": 53,
+      "relevant": 2
     },
     {
       "id": "n26",
       "name": "n26",
-      "status": "verified",
-      "reason": null,
-      "listed": 27,
-      "relevant": 8
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "wise",
@@ -823,7 +823,7 @@
       "name": "artea",
       "status": "verified",
       "reason": null,
-      "listed": 80,
+      "listed": 79,
       "relevant": 14
     },
     {
@@ -1669,10 +1669,10 @@
     {
       "id": "external-market-pay",
       "name": "external-market-pay",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 15,
+      "relevant": 15
     },
     {
       "id": "external-fair-play",
@@ -1789,10 +1789,10 @@
     {
       "id": "b2c2",
       "name": "b2c2",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 3,
+      "relevant": 0
     },
     {
       "id": "bitgo",
@@ -2359,7 +2359,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 418,
+      "listed": 419,
       "relevant": 9
     },
     {
@@ -2527,7 +2527,7 @@
       "name": "paddle",
       "status": "verified",
       "reason": null,
-      "listed": 12,
+      "listed": 13,
       "relevant": 0
     },
     {
@@ -3022,7 +3022,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-13T20:38:14.760943+00:00",
+    "created_at": "2026-12-13T22:37:59.968980+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3148,32 +3148,39 @@
     }
   },
   "provider_deferred_core": {
+    "n26": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-13T22:38:00.052502+00:00",
+      "checked_at_utc": "2026-12-13T22:38:33.489386+00:00"
+    },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T20:38:14.825384+00:00",
-      "checked_at_utc": "2026-12-13T20:39:18.801563+00:00"
+      "plan_created_at": "2026-12-13T22:38:00.052502+00:00",
+      "checked_at_utc": "2026-12-13T22:39:01.398732+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T20:38:14.825384+00:00",
-      "checked_at_utc": "2026-12-13T20:39:25.430820+00:00"
+      "plan_created_at": "2026-12-13T22:38:00.052502+00:00",
+      "checked_at_utc": "2026-12-13T22:39:02.377970+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "n26"
+      "b2c2"
     ],
-    "created_at": "2026-12-13T20:38:14.825384+00:00",
+    "created_at": "2026-12-13T22:38:00.052502+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
-      "b2c2": "greenhouse_scheduled_deferred",
       "betsson": "greenhouse_scheduled_deferred",
       "bitgo": "greenhouse_scheduled_deferred",
       "bitpanda": "greenhouse_scheduled_deferred",
@@ -3212,6 +3219,7 @@
       "modulr": "greenhouse_scheduled_deferred",
       "moniepoint": "greenhouse_scheduled_deferred",
       "monzo": "greenhouse_scheduled_deferred",
+      "n26": "greenhouse_scheduled_deferred",
       "nasdaq": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
       "payhawk": "greenhouse_scheduled_deferred",
