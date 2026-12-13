@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-13T16:46:27+00:00",
+  "checked_at_utc": "2026-12-13T18:39:46+00:00",
   "sources_expected": 357,
   "sources_complete": 232,
-  "roles_evaluated": 780,
+  "roles_evaluated": 782,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -1109,10 +1109,10 @@
     {
       "id": "xapo-bank",
       "name": "xapo-bank",
-      "status": "verified",
-      "reason": null,
-      "listed": 2,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "emi-trumia-mt",
@@ -1511,7 +1511,7 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 127,
+      "listed": 126,
       "relevant": 21
     },
     {
@@ -2301,10 +2301,10 @@
     {
       "id": "alpaca",
       "name": "alpaca",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 68,
+      "relevant": 2
     },
     {
       "id": "amadeus-fincrime",
@@ -3022,7 +3022,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-13T16:38:04.587922+00:00",
+    "created_at": "2026-12-13T18:31:02.383112+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3153,34 +3153,33 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T16:38:04.640947+00:00",
-      "checked_at_utc": "2026-12-13T16:38:43.971776+00:00"
+      "plan_created_at": "2026-12-13T18:31:02.446457+00:00",
+      "checked_at_utc": "2026-12-13T18:31:33.375906+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T16:38:04.640947+00:00",
-      "checked_at_utc": "2026-12-13T16:39:06.833231+00:00"
+      "plan_created_at": "2026-12-13T18:31:02.446457+00:00",
+      "checked_at_utc": "2026-12-13T18:32:05.939327+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T16:38:04.640947+00:00",
-      "checked_at_utc": "2026-12-13T16:39:12.447844+00:00"
+      "plan_created_at": "2026-12-13T18:31:02.446457+00:00",
+      "checked_at_utc": "2026-12-13T18:32:09.294607+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "xapo-bank"
+      "alpaca"
     ],
-    "created_at": "2026-12-13T16:38:04.640947+00:00",
+    "created_at": "2026-12-13T18:31:02.446457+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
-      "alpaca": "greenhouse_scheduled_deferred",
       "b2c2": "greenhouse_scheduled_deferred",
       "betsson": "greenhouse_scheduled_deferred",
       "bitgo": "greenhouse_scheduled_deferred",
@@ -3246,6 +3245,7 @@
       "verifone": "greenhouse_scheduled_deferred",
       "whitetech": "greenhouse_scheduled_deferred",
       "wolt": "greenhouse_scheduled_deferred",
+      "xapo-bank": "greenhouse_scheduled_deferred",
       "xendit": "greenhouse_scheduled_deferred"
     },
     "max_employers_per_window": 1,
