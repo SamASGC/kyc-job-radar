@@ -124,8 +124,8 @@ def sections(description):
     h_optional=re.compile(r"^(?:desirable|nice to have|preferred(?: skills| qualifications)?|additional qualifications?|bonus points)\s*:?$",re.I)
     # Exact additional labels observed on public FYST, LeoVegas and Spanish
     # employer adverts. Recognize headings, not ordinary duty sentences.
-    extra_duty=re.compile(r"^(?:your mission|role expectations and responsibilities|what you will be responsible for|you will be responsible for|responsabilidades(?: principales)?|funciones(?: principales)?|tus funciones|tu misi[oó]n)\s*:?$",re.I)
-    extra_req=re.compile(r"^(?:what makes you a great fit|what we.re looking for|our successful candidate will have the following|education\s*,\s*skills\s*(?:&|and)\s*experience|what you need to succeed|(?:qu[eé] )?buscamos(?: en ti)?|requisitos(?: imprescindibles)?|perfil(?: requerido)?|formaci[oó]n y experiencia)\s*[:?]?$",re.I)
+    extra_duty=re.compile(r"^(?:your mission|role expectations and responsibilities|what you will be responsible for|you will be responsible for|responsabilidades(?: principales)?|funciones(?: principales)?|tus funciones|tus tareas|tu misi[oó]n)\s*:?$",re.I)
+    extra_req=re.compile(r"^(?:what makes you a great fit|what we.re looking for|our successful candidate will have the following|education\s*,\s*skills\s*(?:&|and)\s*experience|what you need to succeed|(?:qu[eé] )?buscamos(?: en ti)?|requisitos(?: imprescindibles)?|(?:tu )?perfil(?: requerido)?|tus requisitos|formaci[oó]n y experiencia)\s*[:?]?$",re.I)
     extra_optional=re.compile(r"^(?:se valorar[aá]|requisitos deseables|valoramos|deseable)\s*:?$",re.I)
     extra_other=re.compile(r"^(?:why you.ll love it here|our values|our culture|lo que ofrecemos|qu[eé] ofrecemos|beneficios)\s*:?$",re.I)
     h_other=re.compile(r"^(?:what (?:you can expect|we offer)|we offer|our benefits|benefits|perks|about us|why join)\s*:?$",re.I)
@@ -137,6 +137,26 @@ def sections(description):
         elif len(heading)<110 and (h_other.fullmatch(heading) or extra_other.fullmatch(heading)):mode="other"
         parsed.append((mode,line))
     return parsed
+
+def missing_duty_diagnostics(evidence, missing):
+    """Bounded lexical evidence for offline review, never a duty or admission.
+    
+    Include the parsed section and preceding short line to investigate heading
+    mismatches. A mention, even with an action verb, does not prove a duty.
+    """
+    out=[]
+    previous=""
+    for mode,line in evidence:
+        if mode!="duties":
+            tags=sorted(k for k in missing if RX[k].search(line) or
+                        (k==RETURN_TAG and RETURN_DIRECT.search(line)))
+            if tags:
+                out.append({"section":mode,"skills":tags,"action_word":bool(RETURN_ACTION.search(line)),
+                            "text":short_sentence(line),
+                            "previous_short_line":short_sentence(previous) if len(previous)<=80 else ""})
+                if len(out)>=6:break
+        previous=line
+    return out
 
 # An explicit country-only list is a set of advertised alternatives, not an
 # inferred remote-work permission. Reject city/country ambiguity, Barcelona,
@@ -306,6 +326,10 @@ def evaluate(job, application_verified:bool):
         "uncertainties":list(dict.fromkeys(flags)),
         "requirement_evidence":traces[:7],
         "duty_evidence":([{"skill":k,"text":short_sentence(line)} for mode,line in evidence if mode=="duties" for k,rx in RX.items() if rx.search(line) and k in MAIN]+[{"skill":RETURN_TAG,"text":short_sentence(line)} for line in return_lines])[:8],
+        # Diagnostic only, retained in per-source evidence artifacts; never
+        # read by triage or used to claim job duties.
+        "missing_duty_diagnostics":missing_duty_diagnostics(evidence,skills-duties)
+            if application_verified and geo in ("target","swiss_future") and not barriers and skills-duties else [],
         "publication_status":recency,"original_posting_date":job.get("date"),
         "date_field":job.get("date_field"),"application_verified":application_verified,
         "training_mentioned":bool(role_training),"training_evidence":role_training,
