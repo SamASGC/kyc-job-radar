@@ -94,6 +94,23 @@ def explicit_transferable_alternative(line):
     items=[x.strip() for x in re.split(r",\s*(?:or\s+)?|\s+or\s+",options)]
     return len(items)>=2 and all(x in EXPERIENCE_OPTIONS for x in items) and bool(set(items)&TRANSFERABLE_EXPERIENCE)
 
+# Exact standalone credential alternatives. Do not waive unrelated
+# requirements on the same line, or a quantified experience minimum.
+DEGREE_SUBJECT=r"(?:a\s+)?(?:(?:bachelor(?:['’]s)?|master(?:['’]s)?|university|law)\s+)?degree(?:\s+in\s+(?:law|business(?: administration)?|finance|economics|accounting|banking)(?:(?:,\s*(?:or\s+)?|\s+or\s+|\s+and\s+)(?:law|business(?: administration)?|finance|economics|accounting|banking))*)?"
+CAMS_SUBJECT=r"(?:a\s+)?CAMS(?:\s+certification)?"
+
+def optional_credential_clause(clause):
+    """Recognize the observed Alter Domus wording and bounded equivalents."""
+    s=clause.strip().rstrip(".").strip()
+    if re.fullmatch(DEGREE_SUBJECT+r"\s+or\s+equivalent\s+(?:(?:professional|work|relevant)\s+)?experience(?:\s+(?:is\s+)?required)?",s,re.I):
+        return True
+    optional=r"(?:preferable but not essential|preferred but not essential|not essential|not required|preferred|desirable|is an advantage|is a plus)"
+    return bool(re.fullmatch(r"(?:"+DEGREE_SUBJECT+"|"+CAMS_SUBJECT+r")\s+(?:\("+optional+r"\)|"+optional+r")",s,re.I))
+
+def mandatory_cams_clause(clause):
+    """Only explicit standalone mandatory CAMS, never a preferred credential."""
+    return bool(re.fullmatch(r"(?:"+CAMS_SUBJECT+r"\s+(?:is\s+)?(?:required|mandatory|essential)|must (?:hold|have|possess)\s+"+CAMS_SUBJECT+r")[.!]?",clause.strip(),re.I))
+
 def short_sentence(line:str)->str:
     return clean(line)[:230]
 
@@ -188,8 +205,17 @@ def evaluate(job, application_verified:bool):
     if not body or len(body)<120:flags.append("Descripción insuficiente; responsabilidades y requisitos no comprobados")
     # Read mandatory requirements as distinct from job duties and desirable qualifications.
     for mode,line in evidence:
-        if mode!="requirements" or OPTIONAL.search(line):continue
-        if len(line)>500:continue
+        if mode!="requirements" or len(line)>500:continue
+        # Independently delimited optional credential clauses cannot waive
+        # remaining language, tenure or practical-experience requirements.
+        clauses=line.split(";")
+        line=";".join(x for x in clauses if not optional_credential_clause(x))
+        if not line.strip():continue
+        for clause in line.split(";"):
+            if mandatory_cams_clause(clause):
+                barriers.append("Certificación CAMS obligatoria no acreditada")
+                traces.append({"kind":"cams_requirement","text":short_sentence(clause)})
+        if OPTIONAL.search(line):continue
         # A nationality adjective in a regulatory requirement is not by itself
         # a language requirement. Remove only explicitly non-language phrases;
         # any remaining unsupported language is still assessed conservatively.
