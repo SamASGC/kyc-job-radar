@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-13T02:46:31+00:00",
+  "checked_at_utc": "2026-12-13T04:16:34+00:00",
   "sources_expected": 357,
-  "sources_complete": 231,
-  "roles_evaluated": 766,
+  "sources_complete": 232,
+  "roles_evaluated": 783,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -72,7 +72,7 @@
       "status": "verified",
       "reason": null,
       "listed": 375,
-      "relevant": 97
+      "relevant": 98
     },
     {
       "id": "corpay",
@@ -373,10 +373,10 @@
     {
       "id": "inbank",
       "name": "inbank",
-      "status": "verified",
-      "reason": null,
-      "listed": 13,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "juni",
@@ -653,10 +653,10 @@
     {
       "id": "lhv-ee",
       "name": "lhv-ee",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 2,
+      "relevant": 1
     },
     {
       "id": "walletto",
@@ -1669,10 +1669,10 @@
     {
       "id": "external-market-pay",
       "name": "external-market-pay",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 15,
+      "relevant": 15
     },
     {
       "id": "external-fair-play",
@@ -2359,7 +2359,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 419,
+      "listed": 418,
       "relevant": 9
     },
     {
@@ -3022,7 +3022,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-13T02:37:58.462975+00:00",
+    "created_at": "2026-12-13T04:08:07.864801+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3153,31 +3153,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T02:37:58.523599+00:00",
-      "checked_at_utc": "2026-12-13T02:38:33.883472+00:00"
+      "plan_created_at": "2026-12-13T04:08:07.945591+00:00",
+      "checked_at_utc": "2026-12-13T04:08:40.232341+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T02:37:58.523599+00:00",
-      "checked_at_utc": "2026-12-13T02:39:02.661901+00:00"
+      "plan_created_at": "2026-12-13T04:08:07.945591+00:00",
+      "checked_at_utc": "2026-12-13T04:09:05.788330+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T02:37:58.523599+00:00",
-      "checked_at_utc": "2026-12-13T02:39:08.426071+00:00"
+      "plan_created_at": "2026-12-13T04:08:07.945591+00:00",
+      "checked_at_utc": "2026-12-13T04:09:24.480130+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "inbank"
+      "lhv-ee"
     ],
-    "created_at": "2026-12-13T02:37:58.523599+00:00",
+    "created_at": "2026-12-13T04:08:07.945591+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3209,10 +3209,10 @@
       "fourthline": "greenhouse_scheduled_deferred",
       "gocardless": "greenhouse_scheduled_deferred",
       "imc": "greenhouse_scheduled_deferred",
+      "inbank": "greenhouse_scheduled_deferred",
       "infront": "greenhouse_scheduled_deferred",
       "jumio": "greenhouse_scheduled_deferred",
       "justmarkets": "greenhouse_scheduled_deferred",
-      "lhv-ee": "greenhouse_scheduled_deferred",
       "lhv-uk": "greenhouse_scheduled_deferred",
       "luno": "greenhouse_scheduled_deferred",
       "lynxtech": "greenhouse_scheduled_deferred",
