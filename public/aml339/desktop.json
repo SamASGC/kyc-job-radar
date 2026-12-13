@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-13T08:16:23+00:00",
+  "checked_at_utc": "2026-12-13T09:45:59+00:00",
   "sources_expected": 357,
-  "sources_complete": 231,
-  "roles_evaluated": 767,
+  "sources_complete": 232,
+  "roles_evaluated": 811,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -1669,10 +1669,10 @@
     {
       "id": "external-market-pay",
       "name": "external-market-pay",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 13,
+      "relevant": 13
     },
     {
       "id": "external-fair-play",
@@ -1805,10 +1805,10 @@
     {
       "id": "bitpanda",
       "name": "bitpanda",
-      "status": "verified",
-      "reason": null,
-      "listed": 26,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bitvavo",
@@ -2277,10 +2277,10 @@
     {
       "id": "coinbase",
       "name": "coinbase",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 245,
+      "relevant": 31
     },
     {
       "id": "infront",
@@ -3022,7 +3022,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-13T08:08:11.954923+00:00",
+    "created_at": "2026-12-13T09:37:59.133388+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3153,37 +3153,38 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T08:08:12.020342+00:00",
-      "checked_at_utc": "2026-12-13T08:08:42.830783+00:00"
+      "plan_created_at": "2026-12-13T09:37:59.190300+00:00",
+      "checked_at_utc": "2026-12-13T09:38:31.496586+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T08:08:12.020342+00:00",
-      "checked_at_utc": "2026-12-13T08:09:14.779705+00:00"
+      "plan_created_at": "2026-12-13T09:37:59.190300+00:00",
+      "checked_at_utc": "2026-12-13T09:39:15.487484+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T08:08:12.020342+00:00",
-      "checked_at_utc": "2026-12-13T08:09:15.027767+00:00"
+      "plan_created_at": "2026-12-13T09:37:59.190300+00:00",
+      "checked_at_utc": "2026-12-13T09:39:02.720976+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "bitpanda"
+      "coinbase"
     ],
-    "created_at": "2026-12-13T08:08:12.020342+00:00",
+    "created_at": "2026-12-13T09:37:59.190300+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
       "b2c2": "greenhouse_scheduled_deferred",
       "betsson": "greenhouse_scheduled_deferred",
       "bitgo": "greenhouse_scheduled_deferred",
+      "bitpanda": "greenhouse_scheduled_deferred",
       "blockchain-com": "greenhouse_scheduled_deferred",
       "boku": "greenhouse_scheduled_deferred",
       "bondora": "greenhouse_scheduled_deferred",
@@ -3192,7 +3193,6 @@
       "capco": "greenhouse_scheduled_deferred",
       "capitalontap": "greenhouse_scheduled_deferred",
       "carta": "greenhouse_scheduled_deferred",
-      "coinbase": "greenhouse_scheduled_deferred",
       "complyadvantage": "greenhouse_scheduled_deferred",
       "consensys": "greenhouse_scheduled_deferred",
       "convera": "greenhouse_scheduled_deferred",
