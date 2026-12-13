@@ -172,6 +172,15 @@ def evaluate(job, application_verified:bool):
         # is explicit; preserve any independent language clause on the same line.
         if re.search(r"\bcriminal record certificates?\b|\bcriminal record certificate\(s\)",line,re.I):
             language_line=re.sub(r"\bissued by Lithuanian or foreign authorities\b","",language_line,flags=re.I)
+        # Swissquote: "Proficiency in French and English, written and spoken;
+        # German is an advantage". Remove only an independently delimited,
+        # exact optional-language clause from language matching; never waive
+        # a mandatory mention of that language in another clause.
+        def optional_language_clause(clause):
+            match=re.fullmatch(r"\s*([A-Za-z]+)\s+is an advantage[.!]?\s*",clause,re.I)
+            return bool(match and UNSUPPORTED_LANGUAGE.fullmatch(match.group(1)))
+        language_line=";".join(clause for clause in language_line.split(";")
+                               if not optional_language_clause(clause))
         if UNSUPPORTED_LANGUAGE.search(language_line) and MANDATORY_WORDS.search(line):
             language_alternative=bool(re.search(
                 r"\b(?:English|Spanish|French)\s*(?:and\s*/\s*or|or|/)\s*(?:Maltese|Lithuanian|Estonian|Latvian|German|Russian|Italian|Polish|Dutch|Portuguese)\b|"
