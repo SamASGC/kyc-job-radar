@@ -54,6 +54,18 @@ DUTY=re.compile(r"\b(?:responsibilit\w*|key responsibilities|your role|what you(
 REQ=re.compile(r"\b(?:requirements?|qualifications?|what (?:you'll|you will) bring|what we look for|must have|your profile|experience & skills|about you|essential skills|criteria|competenc(?:y|ies)\s*(?:&|and)\s*experience|your qualifications)\b",re.I)
 OPTIONAL=re.compile(r"\b(?:nice to have|preferred|desirable|would be a plus|advantageous|not required|or equivalent experience)\b",re.I)
 
+def standalone_advantage(line):
+    """Recognize only a standalone optional experience statement.
+    
+    Wallester /careers/96: "... financial crime operations is an advantage".
+    Do not waive a separate or compound mandatory clause, or other barriers.
+    """
+    if re.search(r"\b(?:must|required|mandatory|essential|minimum|at least|need to|non[- ]negotiable|shall|necessary|compulsory|but|however|although|while|whereas|provided|except|unless)\b",line,re.I):
+        return False
+    return bool(re.fullmatch(
+        r"(?:[-•]\s*)?(?:(?:prior|previous|hands[- ]on|proven|practical|demonstrated)\s+)?experience\s+(?:in|with)\s+[^;:.!?()\n]+?\s+is an advantage[.!]?",
+        line.strip(),re.I))
+
 def short_sentence(line:str)->str:
     return clean(line)[:230]
 
@@ -181,7 +193,7 @@ def evaluate(job, application_verified:bool):
             if not re.search(r"\bC1\s*(?:[/–-]|or|to)\s*C2\b",line,re.I):
                 barriers.append("Inglés C2 obligatorio no acreditado")
                 traces.append({"kind":"english_c2_requirement","text":short_sentence(line)})
-        if PRACTICAL.search(line) and PRIORITY_SKILLS.search(line):
+        if PRACTICAL.search(line) and PRIORITY_SKILLS.search(line) and not standalone_advantage(line):
             # A sentence offering KYB/KYC as an alternative is not a hard technical requirement.
             alternatives=bool(re.search(r"\b(?:KYC|KYB|CDD)\b",line,re.I) and re.search(r"\bor\b|such as|e\.g\.",line,re.I))
             if alternatives:
