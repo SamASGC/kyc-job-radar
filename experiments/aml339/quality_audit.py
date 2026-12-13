@@ -66,6 +66,34 @@ def standalone_advantage(line):
         r"(?:[-•]\s*)?(?:(?:prior|previous|hands[- ]on|proven|practical|demonstrated)\s+)?experience\s+(?:in|with)\s+[^;:.!?()\n]+?\s+is an advantage[.!]?",
         line.strip(),re.I))
 
+# Explicit alternative lists only: never infer that a conjunction or a
+# separate mandatory screening clause can be satisfied by generic AML work.
+TRANSFERABLE_EXPERIENCE=frozenset(("kyc","kyb","cdd","edd","aml","aml/kyc","kyc/aml","kyc/kyb","aml operations","financial crime operations","anti-money laundering"))
+EXPERIENCE_OPTIONS=TRANSFERABLE_EXPERIENCE|frozenset(("transaction monitoring","screening","sanctions screening","sanctions compliance","pep","pep screening","adverse media","source of funds","source of wealth","aml investigations","fraud investigations","financial crime investigations","risk monitoring","fraud operations","credit risk","disputes","payments operations","case management","comparable environment"))
+YEAR_WORDS={word:str(i) for i,word in enumerate(("zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"))}
+YEAR_WORD_PATTERN="(?:"+"|".join(YEAR_WORDS)+")"
+
+def numeric_experience_years(line):
+    """Normalize number words only in a years expression, including ranges."""
+    pattern=r"\b"+YEAR_WORD_PATTERN+r"\b(?=\s*(?:\+?\s*(?:years?|yrs?)\b|(?:[-–—]|to)\s*(?:\d+|"+YEAR_WORD_PATTERN+r")\s*\+?\s*(?:years?|yrs?)\b))"
+    return re.sub(pattern,lambda m:YEAR_WORDS[m.group(0).casefold()],line,flags=re.I)
+
+def explicit_transferable_alternative(line):
+    """Require a complete, bounded experience list with an explicit OR.
+    
+    No waiver for vendor expertise, mixed mandatory clauses, or examples
+    that do not establish an independent alternative.
+    """
+    s=numeric_experience_years(line.strip().casefold())
+    match=re.fullmatch(
+        r"(?:[-•]\s*)?(?:(?:minimum(?: of)?|at least|over|more than)\s+)?(?:\d+\s*(?:(?:[-–—]|to)\s*\d+|\+)?\s*(?:years?|yrs?)\s+(?:of\s+)?)?(?:(?:relevant|prior|previous|hands[- ]on|proven|practical|demonstrated)\s+)*experience\s+(?:in|with)\s+(.+?)(?:\s+(?:is\s+)?(?:required|mandatory))?[.!]?",
+        s)
+    if not match:return False
+    options=match.group(1).replace("a comparable analytical or operational environment","comparable environment")
+    if not re.search(r"\bor\b",options):return False
+    items=[x.strip() for x in re.split(r",\s*(?:or\s+)?|\s+or\s+",options)]
+    return len(items)>=2 and all(x in EXPERIENCE_OPTIONS for x in items) and bool(set(items)&TRANSFERABLE_EXPERIENCE)
+
 def short_sentence(line:str)->str:
     return clean(line)[:230]
 
@@ -193,7 +221,7 @@ def evaluate(job, application_verified:bool):
             traces.append({"kind":"degree_requirement","text":short_sentence(line)})
         # A range (e.g. 2–4 years) is not a four-year minimum.
         # Remove the range upper bound before existing minimum checks.
-        minimum_line=re.sub(r"\b(\d+)\s*(?:[-–—]|to)\s*\d+\s*\+?\s*(years?|yrs?)\b",r"\1 \2",line,flags=re.I)
+        minimum_line=re.sub(r"\b(\d+)\s*(?:[-–—]|to)\s*\d+\s*\+?\s*(years?|yrs?)\b",r"\1 \2",numeric_experience_years(line),flags=re.I)
         n=[int(m.group(1)) for m in YEAR_REQUIREMENT.finditer(minimum_line)]
         if n and max(n)>3 and re.search(r"\bexperience\b",line,re.I) and not OPTIONAL.search(line):
             barriers.append("Exige más de tres años de experiencia")
@@ -203,13 +231,10 @@ def evaluate(job, application_verified:bool):
                 barriers.append("Inglés C2 obligatorio no acreditado")
                 traces.append({"kind":"english_c2_requirement","text":short_sentence(line)})
         if PRACTICAL.search(line) and PRIORITY_SKILLS.search(line) and not standalone_advantage(line):
-            # A sentence offering KYB/KYC as an alternative is not a hard technical requirement.
-            alternatives=bool(re.search(r"\b(?:KYC|KYB|CDD)\b",line,re.I) and re.search(r"\bor\b|such as|e\.g\.",line,re.I))
-            if alternatives:
-                flags.append("Experiencia descrita con alternativas; confirmar que KYB es suficiente")
-            else:
+            alternatives=explicit_transferable_alternative(line)
+            if not alternatives:
                 barriers.append("Experiencia práctica previa en funciones objetivo aparentemente requerida")
-            traces.append({"kind":"prior_skill_requirement","text":short_sentence(line)})
+            traces.append({"kind":"prior_skill_alternative" if alternatives else "prior_skill_requirement","text":short_sentence(line)})
         if re.search(r"\b(?:banking|bank)\s+experience\b",line,re.I) and MANDATORY_WORDS.search(line):
             flags.append("Experiencia bancaria específica: comprobar si pagos/KYB es válida")
             traces.append({"kind":"banking_requirement","text":short_sentence(line)})
