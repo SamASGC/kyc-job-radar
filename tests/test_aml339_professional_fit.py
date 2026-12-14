@@ -97,3 +97,22 @@ class ProfessionalFitTests(unittest.TestCase):
         self.assertIn(("optional","Experience in source of funds and source of wealth assessments."),rows)
         self.assertFalse(any(mode=="duties" and "screening" in line for mode,line in rows))
         self.assertEqual(self.qa.sections("Key Responsibilities\nReview preferred experience notes in customer files.")[-1][0],"duties")
+
+    def test_exact_zen_poland_remote_titles_do_not_leak_into_review(self):
+        from scripts.aml339_second_look import review
+        samples=(
+            ("Onboarding & ODD Senior Specialist (Poland/Remote)","b13e628ff2ee643abef62ef15dc8c60047795855"),
+            ("Specialist in Onboarding & Due Diligence (Poland / Remote)","2276f89b88afd1bd3c43c00c9ecc344139694f50"),
+            ("Team Leader - Onboarding & Due Diligence (Poland / Remote)","002c42a7f50ce346d652d66cc72dc83f642f4672"),
+        )
+        for title,path in samples:
+            job={"title":title,"url":"https://zen.traffit.com/public/an/"+path+"?source=career_page",
+                 "location":"","date":None,"description":"Key Responsibilities\nConduct customer due diligence reviews and evaluate KYC documentation.\nRequirements\nFluent English."}
+            job["evaluation"]=self.qa.evaluate(job,True)
+            self.assertEqual(job["evaluation"]["geography"],"outside_scope")
+            self.assertIsNone(self.policy.triage("emi-zen-lt",job)[0])
+            self.assertEqual(review([("emi-zen-lt",job)]),[])
+            self.assertFalse(self.qa.explicit_zen_poland_remote(dict(job,location="Vilnius, Lithuania")))
+            self.assertFalse(self.qa.explicit_zen_poland_remote(dict(job,url="https://other.example/public/an/"+path)))
+            self.assertFalse(self.qa.explicit_zen_poland_remote(dict(job,title=title.replace("Poland","Lithuania"))))
+        self.assertEqual(self.qa.evaluate(dict(job,title="AML Specialist (Lithuania/Remote)"),True)["geography"],"unknown")
