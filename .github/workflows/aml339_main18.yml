@@ -14,6 +14,7 @@ on:
 env:
   AML339_WORKDAY_PLAN_REQUIRED: "1"
   AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+  AML339_PROMOTED_PLAN_REQUIRED: "1"
 
 permissions:
   contents: write
@@ -56,16 +57,20 @@ jobs:
             echo "payabl_due=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # Respect any still-active observer cooldowns during the handover.
+          cp data/aml339_manual_review_pauses.json cooldown/http_pause_manual_prior.json
           python3 experiments/aml339/hourly_http_guard.py merge --prior data/aml339_http_cooldowns.json --receipts cooldown --out cooldown/prior.json
+          python3 experiments/aml339/promoted_daily_schedule.py --state data/aml339_promoted_schedule.json --prior cooldown/prior.json --out cooldown --run-id "$GITHUB_RUN_ID"
           python3 scripts/aml339_workday_schedule.py --prior cooldown/prior.json --state data/aml339_workday_schedule.json --out cooldown
           python3 scripts/aml339_greenhouse_schedule.py --prior cooldown/prior.json --state data/aml339_greenhouse_schedule.json --out cooldown
           # Durable before network: failure/cancellation consumes the reserved slot.
           cp cooldown/scan_cadence_next.json data/aml339_scan_cadence.json
           cp cooldown/greenhouse_next.json data/aml339_greenhouse_schedule.json
           cp cooldown/workday_next.json data/aml339_workday_schedule.json
+          cp cooldown/promoted_next.json data/aml339_promoted_schedule.json
           git config user.name "kyc-radar-bot"
           git config user.email "kyc-radar-bot@users.noreply.github.com"
-          git add data/aml339_scan_cadence.json data/aml339_greenhouse_schedule.json data/aml339_workday_schedule.json
+          git add data/aml339_scan_cadence.json data/aml339_greenhouse_schedule.json data/aml339_workday_schedule.json data/aml339_promoted_schedule.json
           git commit -m "aml339: reserve guarded scan before provider access [skip ci]"
           # Do not rebase or retry an admission decided from an older ledger.
           git push origin HEAD:main
@@ -762,7 +767,7 @@ jobs:
           python3 scripts/aml339_source_manifest.py \
             --core-dir sources --expansion-dir extras \
             --paths-out source_paths.txt --ids-out source_ids.txt \
-            --manifest-out coverage_manifest.json --workday-plan source-plan/workday_plan.json --prior-pauses source-plan/prior.json --greenhouse-plan source-plan/greenhouse_plan.json "${payabl_schedule_args[@]}"
+            --manifest-out coverage_manifest.json --workday-plan source-plan/workday_plan.json --prior-pauses source-plan/prior.json --greenhouse-plan source-plan/greenhouse_plan.json --promoted-plan source-plan/promoted_plan.json "${payabl_schedule_args[@]}"
       - name: Reject a silent history reset when main state is unexpectedly absent
         if: ${{ hashFiles('data/aml339_main18_state.json') == '' }}
         shell: bash
