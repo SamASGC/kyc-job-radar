@@ -1,0 +1,41 @@
+name: AML339 wave84 reviewed promotion regression
+on:
+  push:
+    branches: [aml339/wave84-reviewed-promotion-20261214]
+    paths: [.github/workflows/aml339_wave84_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_reviewed_promotion.py' -v
+      - name: Check production and observer roster with original qualification timestamps
+        run: |
+          python3 - <<'PY'
+          import json, datetime as dt
+          from pathlib import Path
+          from scripts.aml339_source_manifest import CORE, OPTIONAL
+          from scripts.aml339_manual_review import ACTIVE_SOURCE_URLS, RETIRED_PRIMARY
+          from promoted_daily_schedule import decide
+          from external_live_registry import load_registry
+          state=json.loads(Path("data/aml339_promoted_schedule.json").read_text())
+          p,n=decide(state,{},dt.datetime.fromisoformat("2026-12-14T11:55:00+00:00"),"123")
+          assert p["allowed_sources"]==[] and n==state
+          p,n=decide(state,{},dt.datetime.fromisoformat("2026-12-15T09:10:00+00:00"),"124")
+          assert set(p["allowed_sources"])==set(RETIRED_PRIMARY.values())
+          assert len(CORE+OPTIONAL)==360 and len(load_registry())==213
+          print("WAVE84_CONFIGURED",len(CORE+OPTIONAL),"COMPLEMENTARY",len(ACTIVE_SOURCE_URLS),"FIRST_RESERVATION",p)
+          PY
+
+# Revalidate after replacing stale fixed Nasdaq roster count with uniqueness checks.

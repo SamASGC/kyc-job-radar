@@ -105,7 +105,7 @@ def assess(row,index,pauses,now):
 def read(path):return json.loads(path.read_text(encoding="utf-8"))
 
 def build(root):
-    from scripts.aml339_manual_review import SOURCE_URLS
+    from scripts.aml339_manual_review import ACTIVE_SOURCE_URLS as SOURCE_URLS
     from scripts.aml339_source_manifest import CORE,OPTIONAL
     index=Index()
     archive=root/"experiments/aml339/full_original_339_sources.zip"

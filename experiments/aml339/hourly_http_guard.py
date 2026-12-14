@@ -178,6 +178,16 @@ def main():
                 out.write_text(json.dumps(doc,indent=2)+"\n")
             print("GREENHOUSE_RESERVATION_DEFERRED",source,deferred[source],flush=True)
             return
+    from promoted_daily_schedule import HOSTS as promoted_hosts, validate as validate_promoted
+    if a.args.count("--source")==1 and a.args.index("--source")+1<len(a.args):
+        source=a.args[a.args.index("--source")+1]
+        if source in promoted_hosts and ("--production" in a.args or os.environ.get("AML339_PROMOTED_PLAN_REQUIRED")=="1"):
+            plan=json.loads(a.prior.with_name("promoted_plan.json").read_text())
+            deferred=validate_promoted(plan,load(a.prior),now(),os.environ.get("GITHUB_RUN_ID"))
+            if source in deferred:
+                save(a.receipt,{})
+                print("PROMOTED_RESERVATION_DEFERRED",source,deferred[source],flush=True)
+                return
     guard=Guard(load(a.prior),a.receipt,allowed,gh_allowed)
     save(a.receipt,{})
     original=ur.urlopen
