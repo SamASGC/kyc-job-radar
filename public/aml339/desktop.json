@@ -1,6 +1,6 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-13T22:46:28+00:00",
+  "checked_at_utc": "2026-12-14T00:46:36+00:00",
   "sources_expected": 357,
   "sources_complete": 232,
   "roles_evaluated": 776,
@@ -47,7 +47,7 @@
       "name": "swedbank",
       "status": "verified",
       "reason": null,
-      "listed": 63,
+      "listed": 56,
       "relevant": 2
     },
     {
@@ -847,7 +847,7 @@
       "name": "aps-bank",
       "status": "verified",
       "reason": null,
-      "listed": 12,
+      "listed": 10,
       "relevant": 5
     },
     {
@@ -879,7 +879,7 @@
       "name": "seb",
       "status": "verified",
       "reason": null,
-      "listed": 126,
+      "listed": 122,
       "relevant": 10
     },
     {
@@ -1447,8 +1447,8 @@
       "name": "external-bet365",
       "status": "verified",
       "reason": null,
-      "listed": 71,
-      "relevant": 4
+      "listed": 70,
+      "relevant": 3
     },
     {
       "id": "external-playtech",
@@ -1511,8 +1511,8 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 126,
-      "relevant": 21
+      "listed": 121,
+      "relevant": 19
     },
     {
       "id": "external-ssctech",
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1028,
+      "listed": 1023,
       "relevant": 37
     },
     {
@@ -1789,10 +1789,10 @@
     {
       "id": "b2c2",
       "name": "b2c2",
-      "status": "verified",
-      "reason": null,
-      "listed": 3,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bitgo",
@@ -1919,7 +1919,7 @@
       "name": "lemfi",
       "status": "verified",
       "reason": null,
-      "listed": 32,
+      "listed": 31,
       "relevant": 4
     },
     {
@@ -2749,10 +2749,10 @@
     {
       "id": "betsson",
       "name": "betsson",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 71,
+      "relevant": 3
     },
     {
       "id": "leovegasgroup",
@@ -3022,7 +3022,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-13T22:37:59.968980+00:00",
+    "created_at": "2026-12-14T00:37:57.719592+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3153,35 +3153,35 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T22:38:00.052502+00:00",
-      "checked_at_utc": "2026-12-13T22:38:33.489386+00:00"
+      "plan_created_at": "2026-12-14T00:37:57.789502+00:00",
+      "checked_at_utc": "2026-12-14T00:38:38.511959+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T22:38:00.052502+00:00",
-      "checked_at_utc": "2026-12-13T22:39:01.398732+00:00"
+      "plan_created_at": "2026-12-14T00:37:57.789502+00:00",
+      "checked_at_utc": "2026-12-14T00:38:54.732243+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-13T22:38:00.052502+00:00",
-      "checked_at_utc": "2026-12-13T22:39:02.377970+00:00"
+      "plan_created_at": "2026-12-14T00:37:57.789502+00:00",
+      "checked_at_utc": "2026-12-14T00:38:57.548037+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "b2c2"
+      "betsson"
     ],
-    "created_at": "2026-12-13T22:38:00.052502+00:00",
+    "created_at": "2026-12-14T00:37:57.789502+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
-      "betsson": "greenhouse_scheduled_deferred",
+      "b2c2": "greenhouse_scheduled_deferred",
       "bitgo": "greenhouse_scheduled_deferred",
       "bitpanda": "greenhouse_scheduled_deferred",
       "blockchain-com": "greenhouse_scheduled_deferred",
