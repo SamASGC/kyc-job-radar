@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-14T02:10:15+00:00",
+  "checked_at_utc": "2026-12-14T03:46:27+00:00",
   "sources_expected": 357,
-  "sources_complete": 231,
-  "roles_evaluated": 759,
+  "sources_complete": 232,
+  "roles_evaluated": 780,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -101,10 +101,10 @@
     {
       "id": "bvnk",
       "name": "bvnk",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 46,
+      "relevant": 8
     },
     {
       "id": "bnf-bank-malta",
@@ -135,8 +135,8 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 526,
-      "relevant": 55
+      "listed": 523,
+      "relevant": 54
     },
     {
       "id": "mollie",
@@ -1669,10 +1669,10 @@
     {
       "id": "external-market-pay",
       "name": "external-market-pay",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 15,
+      "relevant": 15
     },
     {
       "id": "external-fair-play",
@@ -1797,10 +1797,10 @@
     {
       "id": "bitgo",
       "name": "bitgo",
-      "status": "verified",
-      "reason": null,
-      "listed": 52,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bitpanda",
@@ -2359,7 +2359,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 419,
+      "listed": 418,
       "relevant": 9
     },
     {
@@ -2527,7 +2527,7 @@
       "name": "paddle",
       "status": "verified",
       "reason": null,
-      "listed": 13,
+      "listed": 12,
       "relevant": 0
     },
     {
@@ -2863,7 +2863,7 @@
       "name": "nubank",
       "status": "verified",
       "reason": null,
-      "listed": 98,
+      "listed": 99,
       "relevant": 6
     }
   ],
@@ -2932,6 +2932,7 @@
       "lane": "promising_date_unconfirmed",
       "original_date": null,
       "confirmed_job_duties": [
+        "Adverse media",
         "CDD/EDD/KYB",
         "PEP",
         "Sanctions screening",
@@ -2954,6 +2955,24 @@
       ],
       "geography": "target",
       "first_seen": "2026-12-12T02:24:49+00:00",
+      "new_in_scan": false
+    },
+    {
+      "role_key": "7f86f59728a8492c94e613d6",
+      "employer_id": "external-ganado",
+      "title": "AML Screening Support Officer",
+      "url": "https://ganado.com/vacancy/aml-screening-support-officer",
+      "location": "Malta",
+      "lane": "promising_date_unconfirmed",
+      "original_date": null,
+      "confirmed_job_duties": [
+        "Adverse media",
+        "CDD/EDD/KYB",
+        "PEP",
+        "Sanctions screening"
+      ],
+      "geography": "target",
+      "first_seen": "2026-12-14T03:46:27+00:00",
       "new_in_scan": false
     },
     {
@@ -3022,7 +3041,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-14T02:02:09.815472+00:00",
+    "created_at": "2026-12-14T03:38:08.072701+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3153,41 +3172,33 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T02:02:09.896426+00:00",
-      "checked_at_utc": "2026-12-14T02:02:45.884361+00:00"
+      "plan_created_at": "2026-12-14T03:38:08.132543+00:00",
+      "checked_at_utc": "2026-12-14T03:38:46.848883+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T02:02:09.896426+00:00",
-      "checked_at_utc": "2026-12-14T02:03:00.907962+00:00"
-    },
-    "bvnk": {
-      "kind": "reservation",
-      "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_scheduled_deferred",
-      "until": null,
-      "plan_created_at": "2026-12-14T02:02:09.896426+00:00",
-      "checked_at_utc": "2026-12-14T02:03:08.854854+00:00"
+      "plan_created_at": "2026-12-14T03:38:08.132543+00:00",
+      "checked_at_utc": "2026-12-14T03:39:05.496364+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "bitgo"
+      "bvnk"
     ],
-    "created_at": "2026-12-14T02:02:09.896426+00:00",
+    "created_at": "2026-12-14T03:38:08.132543+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
       "b2c2": "greenhouse_scheduled_deferred",
       "betsson": "greenhouse_scheduled_deferred",
+      "bitgo": "greenhouse_scheduled_deferred",
       "bitpanda": "greenhouse_scheduled_deferred",
       "blockchain-com": "greenhouse_scheduled_deferred",
       "boku": "greenhouse_scheduled_deferred",
       "bondora": "greenhouse_scheduled_deferred",
-      "bvnk": "greenhouse_scheduled_deferred",
       "bybit": "greenhouse_scheduled_deferred",
       "capco": "greenhouse_scheduled_deferred",
       "capitalontap": "greenhouse_scheduled_deferred",

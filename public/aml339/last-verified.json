@@ -1,11 +1,11 @@
 {
   "schema": "aml339_last_verified_v1",
-  "generated_at": "2026-12-14T02:10:15+00:00",
+  "generated_at": "2026-12-14T03:46:27+00:00",
   "retention_days": 7,
   "historical_only_count": 0,
   "snapshots": {
     "aps-bank": {
-      "observed_at": "2026-12-14T02:10:15+00:00",
+      "observed_at": "2026-12-14T03:46:27+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -63,7 +63,7 @@
       ]
     },
     "demivolt-lithuania": {
-      "observed_at": "2026-12-14T02:10:15+00:00",
+      "observed_at": "2026-12-14T03:46:27+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -75,6 +75,7 @@
           "lane": "promising_date_unconfirmed",
           "original_date": null,
           "confirmed_job_duties": [
+            "Adverse media",
             "CDD/EDD/KYB",
             "PEP",
             "Sanctions screening",
@@ -86,7 +87,7 @@
       ]
     },
     "external-danske-bank": {
-      "observed_at": "2026-12-14T02:10:15+00:00",
+      "observed_at": "2026-12-14T03:46:27+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -105,8 +106,31 @@
         }
       ]
     },
+    "external-ganado": {
+      "observed_at": "2026-12-14T03:46:27+00:00",
+      "basis": "complete_source_audit",
+      "jobs": [
+        {
+          "role_key": "7f86f59728a8492c94e613d6",
+          "employer_id": "external-ganado",
+          "title": "AML Screening Support Officer",
+          "url": "https://ganado.com/vacancy/aml-screening-support-officer",
+          "location": "Malta",
+          "lane": "promising_date_unconfirmed",
+          "original_date": null,
+          "confirmed_job_duties": [
+            "Adverse media",
+            "CDD/EDD/KYB",
+            "PEP",
+            "Sanctions screening"
+          ],
+          "geography": "target",
+          "first_seen": "2026-12-14T03:46:27+00:00"
+        }
+      ]
+    },
     "external-novicap": {
-      "observed_at": "2026-12-14T02:10:15+00:00",
+      "observed_at": "2026-12-14T03:46:27+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -126,7 +150,7 @@
       ]
     },
     "verifo-lithuania": {
-      "observed_at": "2026-12-14T02:10:15+00:00",
+      "observed_at": "2026-12-14T03:46:27+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
