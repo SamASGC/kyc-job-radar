@@ -542,7 +542,7 @@ def shine_inventory(page,sitemap):
 TEAMTAILOR_REVIEWED={"external-shine":"careers.shine.co",
     "external-iute-group":"careers.iute.com","external-nordplay":"careers.nordplay.com",
     "external-may-business-consulting":"jobs.mayconsulting.es",
-    "external-eeze":"careers.eeze.com"}
+    "external-eeze":"careers.eeze.com","external-wildz-group":"careers.wildz.group"}
 
 def audit_teamtailor_reviewed(row):
     from urllib.robotparser import RobotFileParser
