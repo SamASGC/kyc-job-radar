@@ -17,11 +17,29 @@
         "careers.wildz.group",
         ""
       ],
-      "decision": "reviewed_one_shot_qualification_only_if_no_prior_hold",
+      "decision": "hold_failed_exact_inventory_no_retry",
       "reason": "One visible official role, Finnish-speaking Customer Support Agent in Malta. Historical employer recruitment for German-speaking AML Analyst and payments/fraud positions, not current openings. Official career page references Rootz; privacy notice names Granturo Services Limited as controller, not an asserted legal merger. MGA register identifies Rootz Ltd. Sitemap/robots not retrievable via public web tool. Require actual readable policy and exact independent inventory; no fallback or retry.",
       "hiring_reference": "https://careers.wildz.group/jobs/3557791-finnish-speaking-customer-support-agent",
       "historical_reference": "https://mt.linkedin.com/in/victoria-cauchi-37183414a",
-      "regulator_reference": "https://authorisation.mga.org.mt/verification.aspx?company=77287cdc-8cdd-478a-9980-797640f1f3dd&details=1&lang=EN"
+      "regulator_reference": "https://authorisation.mga.org.mt/verification.aspx?company=77287cdc-8cdd-478a-9980-797640f1f3dd&details=1&lang=EN",
+      "qualification": {
+        "run_id": 49408033407,
+        "artifact_id": 16816481797,
+        "artifact_sha256": "cd9269d4f55031a3f968c0911b3223375ac0deb0168ed3b18f90f4e4cf4ccb37",
+        "checked_at_utc": "2026-12-14T22:23:54.202731+00:00",
+        "verified": false,
+        "production_admitted": false,
+        "request_count": 3,
+        "requests": [
+          "https://careers.wildz.group/robots.txt",
+          "https://careers.wildz.group/jobs",
+          "https://careers.wildz.group/sitemap"
+        ],
+        "error": "ValueError: Teamtailor full inventory not established",
+        "evidence": null,
+        "cooldown_receipt_hosts": {},
+        "retry_authorized": false
+      }
     },
     {
       "id": "external-skillonnet",
@@ -93,6 +111,7 @@
     }
   ],
   "notes": [
-    "No original posting date or eligibility inferred. Separate public observations, not live qualification."
+    "No original posting date or eligibility inferred. Separate public observations, not live qualification.",
+    "Completed one-shot qualification: preflight matched only this ledger; 3 GETs; inventory reconciliation failed. Original artifact inspected. No retry or enrollment. Other four employers have existing research records. 663 general and 25 isolated tests passed before receipt-only documentation update; rolling 241 at 22:23:54 UTC."
   ]
 }
