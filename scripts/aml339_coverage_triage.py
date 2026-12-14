@@ -68,13 +68,20 @@ def audit(summary,desktop,configured,now):
     require(known<=configured,"Published source absent from configured registry")
     verified={s for s,r in by.items() if r.get("status")=="verified"}
     require(type(summary["sources_complete"]) is int and len(verified)==summary["sources_complete"],"Verified count mismatch")
-    gh,wd=(partition(summary[f"{p}_schedule"],p,checked,known) for p in ("greenhouse","workday"))
-    # A migration-only reservation is not a second production source.
+    # A qualification-only reservation is not a second production source.
     qualifications=summary["greenhouse_schedule"].get("qualification_only_sources",[])
+    synthetic="noah-greenhouse-qualification"
     require(isinstance(qualifications,list) and len(qualifications)==len(set(qualifications))
-            and set(qualifications)<= {"nasdaq"},"Unknown qualification-only migration")
-    require(set(qualifications)==set(gh[0])&set(wd[0]),"Overlapping provider plans")
-    require(set(qualifications)<=set(wd[2]),"Migration requires deferred original route")
+            and set(qualifications)<= {"nasdaq",synthetic},"Unknown qualification-only migration")
+    if synthetic in qualifications:
+        require(synthetic not in configured and "external50b-lv-noah" in known
+                and summary["greenhouse_schedule"]["source_hosts"].get(synthetic)=="boards-api.eu.greenhouse.io",
+                "Invalid Noah qualification identity")
+    gh=partition(summary["greenhouse_schedule"],"greenhouse",checked,known|(set(qualifications)-{"nasdaq"}))
+    wd=partition(summary["workday_schedule"],"workday",checked,known)
+    require(set(qualifications)<=set(gh[0]),"Missing qualification-only reservation")
+    require((set(qualifications)&known)==set(gh[0])&set(wd[0]),"Overlapping provider plans")
+    require((set(qualifications)&known)<=set(wd[2]),"Migration requires deferred original route")
     gh_production_deferred={k:v for k,v in gh[2].items() if k not in qualifications}
     # Older snapshots lack daily reservation proof. Report that separately,
     # never silently infer it from today's reservation ledger.
