@@ -1,0 +1,38 @@
+name: AML339 wave87 selective research preflight
+on:
+  push:
+    branches: [aml339/wave87-selective-expansion-20261214]
+    paths: [.github/workflows/aml339_wave87_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Cross-check research identities without provider requests
+        run: |
+          python3 scripts/aml339_research_preflight.py --candidates docs/aml339/research_candidates_wave87_20261214.json --out "$RUNNER_TEMP/wave87.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=json.loads((Path(os.environ["RUNNER_TEMP"])/"wave87.json").read_text())
+          assert len(p["results"])==16 and p["network_requests"]==p["admissions"]==0
+          for r in p["results"]:
+              print("WAVE87",json.dumps({"id":r["candidate"]["id"],"status":r["status"],"provider_hold":r["provider_hold"],"matches":[{"category":m["category"],"name":m["name"],"origin":m["origin"],"decision":m["decision"]} for m in r["matches"]]},ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave87-preflight
+          path: ${{ runner.temp }}/wave87.json
+          retention-days: 30
+
+# Recheck expanded identities after official brand and company cross-references.
