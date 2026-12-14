@@ -37,3 +37,5 @@ jobs:
           assert len(CORE+OPTIONAL)==360 and len(load_registry())==213
           print("WAVE84_CONFIGURED",len(CORE+OPTIONAL),"COMPLEMENTARY",len(ACTIVE_SOURCE_URLS),"FIRST_RESERVATION",p)
           PY
+
+# Revalidate after replacing stale fixed Nasdaq roster count with uniqueness checks.
