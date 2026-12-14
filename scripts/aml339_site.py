@@ -67,6 +67,24 @@ def display_title(item):
         r"Full-time\s*\|\s*Hybrid\s+\2\s*",title)
     return match.group(1).strip() if match else title
 
+def scope_discrepancies(manifest):
+    """Reviewed route scope warnings, never additional verification or alerts."""
+    sid="external50b-lv-noah"
+    if manifest is None or sid not in set(CORE+OPTIONAL):
+        return []
+    return [{
+        "source_id":sid,"employer":"Noah","reviewed_on":"2026-12-14",
+        "status":"alternate_board_scope_unresolved",
+        "current_route":"https://noah.com/careers",
+        "alternate_route":"https://job-boards.eu.greenhouse.io/noahhqltd",
+        "corporate_observed_count":9,"alternate_observed_count":11,
+        "alternate_compliance_titles_absent_from_corporate":2,
+        "observation_type":"separate_public_snapshots_not_exact_identity_reconciliation",
+        "current_route_verified":sid in set(manifest.get("verified_source_ids",[])),
+        "alternate_automated_qualification":False,
+        "counts_as_additional_source":False,
+    }]
+
 def render_card(item, first_seen, new_keys):
     esc = lambda v: html.escape(str(v or ""), quote=True)
     key = item["role_key"]
@@ -157,6 +175,12 @@ def render_html(roles, history, report, manifest=None, manual_review=None, secon
         coverage_note+=f"<p><strong>Greenhouse: {count_deferred} fuentes aplazadas por presupuesto o pausa.</strong> No equivale a vacantes cerradas.</p>"
     if gh.get("qualification_only_sources"):
         coverage_note+="<p>Nasdaq: candidato a migración, prueba separada en una reserva existente; sigue sin verificarse en Workday y no cuenta dos veces.</p>"
+    for warning in scope_discrepancies(manifest):
+        coverage_note+=("<p><strong>"+esc(warning["employer"])+": alcance del portal pendiente de reconciliación.</strong> "
+                        "La observación pública del "+esc(warning["reviewed_on"])+" mostró dos puestos de Compliance en el "
+                        "<a href='"+esc(warning["alternate_route"])+"' rel='noopener noreferrer'>portal alternativo</a> "
+                        "ausentes del corporativo. Verificar una ruta no acredita todas las vacantes de la empresa; "
+                        "el portal alternativo no cuenta como otra fuente.</p>")
     quality=report.get("quality_diagnostics") or {}
     quality_note=""
     if quality.get("schema")=="aml339_quality_diagnostics_v1":
@@ -356,6 +380,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
         "workday_schedule":(manifest or {}).get("workday_schedule"),
         "greenhouse_schedule":(manifest or {}).get("greenhouse_schedule"),
         "promoted_schedule":(manifest or {}).get("promoted_schedule"),
+        "known_scope_discrepancies":scope_discrepancies(manifest),
         "expanded_sources_complete": count - (manifest or {}).get("core_verified",18),
         "missing_or_failed_expansion": (manifest or {}).get("missing_or_failed_expansion", {}),
         "roles_evaluated": report["roles_evaluated"],
@@ -414,7 +439,8 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
             "roles_evaluated":report["roles_evaluated"], "novelty_guard_enabled":True,
             "new_counts":report["new_counts"], "sources":desktop_sources,"jobs":desktop_jobs,
             "workday_schedule":manifest.get("workday_schedule"),"provider_deferred_core":manifest.get("provider_deferred_core",{}),
-             "greenhouse_schedule":manifest.get("greenhouse_schedule"),"promoted_schedule":manifest.get("promoted_schedule")}
+             "greenhouse_schedule":manifest.get("greenhouse_schedule"),"promoted_schedule":manifest.get("promoted_schedule"),
+             "known_scope_discrepancies":scope_discrepancies(manifest)}
         (output / "desktop.json").write_text(json.dumps(desktop, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
     print("AML339_PUBLIC_SITE_BUILT", json.dumps({
         "current": len(roles), "new": report["new_counts"]
