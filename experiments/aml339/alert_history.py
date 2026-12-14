@@ -13,7 +13,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from two_lane_alert_preview import triage, read_evidence, role_template, listing_identity, KNOWN_FIRST_POSTING
+from two_lane_alert_preview import triage, read_evidence, role_template, listing_identity, KNOWN_FIRST_POSTING, career_sort_key
 
 STATE_VERSION=1
 LANES=("confirmed_recent","promising_date_unconfirmed")
@@ -226,11 +226,7 @@ def select_and_merge(records,history,run_id=None,configured_sources=None,
     state["updated_at"]=now
     state["prior_run_id"]=str(run_id) if run_id else state.get("prior_run_id")
     check_history(state)
-    def sort_score(x):
-        v=set(x.get("confirmed_job_duties",[]))
-        score=sum(4 if i in {"PEP","Sanctions screening","Adverse media","SoF","SoW"} else 2 for i in v)
-        return (-score,x["employer_id"],x["title"] or "")
-    for lane in LANES:new_items[lane].sort(key=sort_score)
+    for lane in LANES:new_items[lane].sort(key=career_sort_key)
     return state,{
         "checked_at_utc":now,
         "mode":RUN_MODE,
