@@ -10,6 +10,17 @@ from growth_wave50_sources import WAVE50_B
 from alert_history import blank_history, select_and_merge, read_evidence
 
 
+def synthetic_regulator50_receipt(sid, envelope, failed=False):
+    """Explicit test fixture, reconstructed from historical public identities."""
+    from regulator50_inventory import inventory_proof
+    urls=next(r["public_observed_urls"] for r in json.loads(Path("docs/aml339/production_reconciliation_wave102_20261214.json").read_text())["observations"] if r["source_id"]==sid)
+    proof=inventory_proof(sid,urls)
+    envelope.update(verified=not failed,sources_requested=[sid])
+    if not failed:
+        envelope["sources"][0].update(total_listed=proof["expected_count"],listing_role_keys=proof["expected_listing_role_keys"],inventory_reconciliation=proof,errors=[])
+    return envelope
+
+
 def evidence(sid, *, registry=None, failed=False):
     data={"mode":"READ_ONLY_ISOLATED_NO_PRODUCTION_DATA",
           "total_configured_sources":339,
@@ -22,6 +33,8 @@ def evidence(sid, *, registry=None, failed=False):
           }]}
     if registry:
         data.update(source_registry=registry, original_catalog_sources=339)
+    if registry=="regulated_employer_sidecar_v2" and sid in REGULATOR50:
+        return synthetic_regulator50_receipt(sid,data,failed)
     return data
 
 
