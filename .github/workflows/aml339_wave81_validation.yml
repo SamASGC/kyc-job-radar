@@ -19,3 +19,5 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
       - run: python3 -m unittest discover -s tests -p 'test_aml339_professional_fit.py' -v
+
+# Revalidate exact Verifo optional bullet preservation.
