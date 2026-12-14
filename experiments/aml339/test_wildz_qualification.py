@@ -22,5 +22,6 @@ class WildzQualificationTests(unittest.TestCase):
             self.assertFalse(r["verified"])
             self.assertFalse(r["production_admitted"])
             self.assertIn("PausedHost",r["error"])
+            self.assertEqual(r["request_count"],0)
 
 if __name__=="__main__":unittest.main()
