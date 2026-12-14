@@ -1,0 +1,42 @@
+name: AML339 wave95 rolling publication coverage
+on:
+  push:
+    branches: [aml339/wave95-rolling-coverage-20261214]
+    paths: [.github/workflows/aml339_wave95_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Reproduce actual historical 24h coverage and calculate current coverage
+        run: |
+          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/rolling.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"rolling.json").read_text())
+          assert r["latest_publication"]=="2026-12-14T17:47:04+00:00"
+          assert r["anchored_at_publication"]["verified_distinct"]==241,r["anchored_at_publication"]["verified_distinct"]
+          assert r["latest_snapshot_verified"]==232 and r["configured"]==361
+          assert r["network_requests"]==r["admissions"]==0
+          assert r["trailing_24h"]["verified_distinct"]<=241
+          changed=subprocess.check_output(["git","diff","--name-only","a7c632c931da4fea616dba9e806334e883d483db","HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) for x in changed)
+          print("WAVE95_GAP_IDS",json.dumps(r["trailing_24h"]["configured_without_verification"]),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave95-rolling-coverage
+          path: ${{ runner.temp }}/rolling.json
+          retention-days: 30
