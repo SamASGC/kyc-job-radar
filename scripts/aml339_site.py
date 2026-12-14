@@ -18,7 +18,7 @@ from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "aml339"))
-from two_lane_alert_preview import triage, read_evidence
+from two_lane_alert_preview import triage, read_evidence, listing_identity
 from alert_history import check_history
 from scripts import aml339_manual_review, aml339_second_look, aml339_blocked_observations
 from scripts.aml339_source_manifest import CORE, OPTIONAL, EXTERNAL50_LIVE, CATALOG_LIVE, STRICT_CORE, QUARANTINABLE_CORE, GREENHOUSE_CORE, core_manifest_valid
@@ -35,14 +35,14 @@ FEED_FILES = {
 }
 
 
-def live_roles(records):
+def live_roles(records, strict_novelty=False):
     """Only still-qualifying live roles; prefer fully confirmed evidence."""
     current = {}
     for employer_id, role in records:
         item, reason = triage(employer_id, role)
         if item is None:
             continue
-        key = item["role_key"]
+        key = listing_identity(employer_id,item) if strict_novelty else item["role_key"]
         prev = current.get(key)
         if prev is None or (
             item["lane"] == "confirmed_recent"
@@ -284,7 +284,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
         raise ValueError("Missing both alert lanes")
     history = check_history(state)
     evidence_records = list(read_evidence(evidence_paths))
-    roles = live_roles(evidence_records)
+    roles = live_roles(evidence_records, strict_novelty=bool(report.get("strict_novelty")))
     if len(roles) != report.get("qualifying_distinct_roles"):
         raise ValueError("Mismatch between published live jobs and audited history")
     if any(item["role_key"] not in history["records"] for item in roles):
