@@ -13,7 +13,6 @@ import re
 import time
 from pathlib import Path
 from collections import Counter
-from urllib.parse import urlsplit
 from amlradar.sources import Board, relevant
 from amlradar.net import Client
 from amlradar.model import clean, plain, freshness, date_interval, safe_url
@@ -311,8 +310,11 @@ def explicit_zen_poland_remote(job):
     Never infer a target country or remote eligibility from a job title.
     A contradictory concrete location remains subject to ordinary review.
     """
-    u=urlsplit(str(job.get("url") or ""))
+    from urllib.parse import urlsplit
     loc=clean(job.get("location"))
+    if loc.casefold() not in ("","remote","remote work"):return False
+    try:u=urlsplit(str(job.get("url") or ""))
+    except ValueError:return False
     return (u.scheme=="https" and u.netloc=="zen.traffit.com"
             and bool(re.fullmatch(r"/public/an/[a-f0-9]{20,128}/?",u.path))
             and loc.casefold() in ("","remote","remote work")
