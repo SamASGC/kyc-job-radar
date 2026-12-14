@@ -68,3 +68,32 @@ class ProfessionalFitTests(unittest.TestCase):
         self.assertEqual(self.policy.triage("sample",job)[0]["lane"],"promising_date_unconfirmed")
         other="Introduction\nThe overall purpose of the position is to support Transaction Monitoring.\nRequirements\nTransaction monitoring experience."
         self.assertFalse(any(mode=="duties" for mode,line in self.qa.sections(other)))
+
+    def test_noah_experience_headings_distinguish_essential_and_desirable(self):
+        text=("Key Responsibilities\nConduct comprehensive Source of Funds and Source of Wealth assessments.\n"
+              "Investigate sanctions, PEP and adverse media screening alerts.\n"
+              "Essential Experience & Skills\n4+ years of experience in corporate KYC/KYB or AML compliance.\n"
+              "Desirable Experience\nExperience in cross-border payments and stablecoins.\n"
+              "Preferred Experience\nExperience using blockchain analytics tools.\n"
+              "Requirements\nFluent English.")
+        rows=self.qa.sections(text)
+        for expected in (("requirements","4+ years of experience in corporate KYC/KYB or AML compliance."),
+                         ("optional","Experience in cross-border payments and stablecoins."),
+                         ("optional","Experience using blockchain analytics tools."),
+                         ("requirements","Fluent English.")):
+            self.assertIn(expected,rows)
+        job={"title":"Senior Onboarding Analyst","url":"https://job-boards.eu.greenhouse.io/noahhqltd/jobs/5044546101",
+             "location":"Malta","date":None,"description":text}
+        job["evaluation"]=self.qa.evaluate(job,True)
+        self.assertIn(YEARS,job["evaluation"]["barriers"])
+        self.assertIsNone(self.policy.triage("sample",job)[0])
+
+    def test_noah_optional_experience_never_becomes_confirmed_duties(self):
+        text=("Key Responsibilities\nMaintain operational documentation and customer records.\n"
+              "Preferred Experience\nExperience in transaction monitoring and sanctions screening.\n"
+              "Desirable Experience\nExperience in source of funds and source of wealth assessments.")
+        rows=self.qa.sections(text)
+        self.assertIn(("optional","Experience in transaction monitoring and sanctions screening."),rows)
+        self.assertIn(("optional","Experience in source of funds and source of wealth assessments."),rows)
+        self.assertFalse(any(mode=="duties" and "screening" in line for mode,line in rows))
+        self.assertEqual(self.qa.sections("Key Responsibilities\nReview preferred experience notes in customer files.")[-1][0],"duties")
