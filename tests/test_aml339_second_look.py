@@ -44,3 +44,28 @@ For this position, it is mandatory to present criminal record certificate(s) iss
         self.assertNotIn("Idioma adicional obligatorio no acreditado",evaluate(job,True)["barriers"])
         job["description"]+=" Fluent Lithuanian is required."
         self.assertIn("Idioma adicional obligatorio no acreditado",evaluate(job,True)["barriers"])
+
+    def test_priority_uses_primary_duties_before_secondary_count(self):
+        sid,a=self.row(publication_status="old",functions=["SoF"],explicit_duties=["SoF"])
+        sid,b=self.row(publication_status="old",functions=["TM","SAR/STR","Financial crime investigations"],
+                       explicit_duties=["TM","SAR/STR","Financial crime investigations"])
+        a["title"]="Source of Funds Analyst";a["url"]="https://example.org/jobs/111"
+        b["title"]="Financial Crime Investigator";b["url"]="https://example.org/jobs/222"
+        rows=review([(sid,b),(sid,a)])
+        self.assertEqual([r["career_priority"] for r in rows],["A","B"])
+        self.assertIn("Prioridad profesional A",render(rows))
+        self.assertFalse(any(r["new_in_scan"] for r in rows))
+
+    def test_title_drift_does_not_duplicate_a_primary_listing(self):
+        sid,old=self.row(publication_status="old")
+        _,live=self.row()
+        old["url"]=live["url"]="https://example.org/jobs/123456"
+        old["title"]="AML Analyst";live["title"]="AML Analyst - updated title"
+        self.assertEqual(review([(sid,old),(sid,live)]),[])
+        self.assertEqual(review([(sid,live),(sid,old)]),[])
+        _,old2=self.row(publication_status="old")
+        old2["url"]=old["url"];old2["title"]="AML Analyst - corrected title"
+        self.assertEqual(len(review([(sid,old),(sid,old2)])),1)
+        # Shared general careers URLs still preserve genuinely distinct roles.
+        old["url"]=old2["url"]="https://example.org/careers"
+        self.assertEqual(len(review([(sid,old),(sid,old2)])),2)

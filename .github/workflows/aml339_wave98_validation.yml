@@ -1,0 +1,53 @@
+name: AML339 wave98 second look precision
+on:
+  push:
+    branches: [aml339/wave98-second-look-20261214]
+    paths: [.github/workflows/aml339_wave98_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Clean production regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Replay published second-look evidence and current coverage offline
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/rolling.json"
+          python3 - <<'PY'
+          import html,json,os,re,subprocess
+          from pathlib import Path
+          ref="bbe788c200a285ffbca4213dbb0e16564b1a1741"
+          raw=subprocess.check_output(["git","show",ref+":public/aml339/index.html"],text=True)
+          section=raw.split("id='second-look'>",1)[1].split("</section>",1)[0]
+          cards=section.split("<article class='job'>")[1:]
+          assert len(cards)==36
+          zen=[html.unescape(re.search(r"<h3><a [^>]+>(.*?)</a></h3>",c).group(1)) for c in cards if "zen.traffit.com/public/an/" in c and re.search(r"Poland\s*/\s*Remote",c)]
+          assert len(zen)==3 and all("Poland" in x for x in zen)
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"rolling.json").read_text())
+          assert r["configured"]==361
+          assert r["network_requests"]==r["admissions"]==0
+          changed=subprocess.check_output(["git","diff","--name-only","e8ae653ef06dca889056747d2e74c7e6daabc396","HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) for x in changed)
+          print("WAVE98_REAL",json.dumps({"published_second_look":len(cards),"observed_poland_titles":zen,"actual_24h":r["trailing_24h"]["verified_distinct"],"history_files_changed":0,"network_requests":0}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave98-rolling
+          path: ${{ runner.temp }}/rolling.json
+
+# Revalidate after fixing isolated evaluator import.

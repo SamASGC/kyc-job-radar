@@ -305,6 +305,21 @@ def role_geography(loc):
     if re.search(r"\b(?:remote|hybrid|EMEA|Europe|worldwide)\b",loc,re.I):return "remote_location_review"
     return "unknown"
 
+def explicit_zen_poland_remote(job):
+    """Exact employer-published country restriction when Traffit location is empty.
+    Never infer a target country or remote eligibility from a job title.
+    A contradictory concrete location remains subject to ordinary review.
+    """
+    from urllib.parse import urlsplit
+    loc=clean(job.get("location"))
+    if loc.casefold() not in ("","remote","remote work"):return False
+    try:u=urlsplit(str(job.get("url") or ""))
+    except ValueError:return False
+    return (u.scheme=="https" and u.netloc=="zen.traffit.com"
+            and bool(re.fullmatch(r"/public/an/[a-f0-9]{20,128}/?",u.path))
+            and loc.casefold() in ("","remote","remote work")
+            and bool(re.search(r"\(Poland\s*/\s*Remote\)\s*$",clean(job.get("title")),re.I)))
+
 def evaluate(job, application_verified:bool):
     title=strip_contract_cdd(clean(job.get("title")))
     body=strip_contract_cdd(plain(job.get("description")))
@@ -326,6 +341,7 @@ def evaluate(job, application_verified:bool):
         duties.discard(RETURN_TAG)
     flags=[]; barriers=[]; traces=[]
     geo=role_geography(loc)
+    if explicit_zen_poland_remote(job):geo="outside_scope"
     if geo=="excluded_barcelona":barriers.append("Solo Barcelona")
     if geo=="outside_scope":barriers.append("Ubicación publicada fuera de países objetivo")
     if explicit_target_country_options(loc):flags.append("Varios países anunciados; confirmar sede concreta y condiciones de contratación")
