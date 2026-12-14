@@ -1,0 +1,46 @@
+name: AML339 wave93 Eeze reviewed enrollment
+on:
+  push:
+    branches: [aml339/wave93-eeze-admission-20261214]
+    paths: [.github/workflows/aml339_wave93_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Confirm exact roster addition and history preservation without network
+        run: |
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          from scripts.aml339_research_preflight import ROOT,build,assess,UTC,dt
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          from promoted_daily_schedule import decide,HOSTS
+          path="experiments/aml339/external_live_registry.json"
+          before=json.loads(subprocess.check_output(["git","show","981d53c056fc8f0047a5eea32a5429a260d6ee92:"+path]))["sources"]
+          after=json.loads(Path(path).read_text())["sources"]
+          assert len(before)==213 and len(after)==214 and after[:-1]==before
+          assert after[-1]["id"]=="external-eeze"
+          assert len(CORE+OPTIONAL)==361==len(set(CORE+OPTIONAL))
+          state=json.loads(Path("data/aml339_promoted_schedule.json").read_text())
+          previous=json.loads(subprocess.check_output(["git","show","981d53c056fc8f0047a5eea32a5429a260d6ee92:data/aml339_promoted_schedule.json"]))
+          assert {k:v for k,v in state["last_reserved"].items() if k!="external-eeze"}==previous["last_reserved"]
+          assert set(HOSTS)==set(state["last_reserved"])
+          ix,stats=build(ROOT)
+          r=assess({"id":"external-eeze","name":"Tain","careers_url":"https://careers.eeze.com/jobs"},ix,{},dt.datetime.now(UTC))
+          assert r["status"]=="already_primary"
+          changed=subprocess.check_output(["git","diff","--name-only","981d53c056fc8f0047a5eea32a5429a260d6ee92","HEAD"],text=True).splitlines()
+          assert all(not x.startswith(("public/","data/")) or x=="data/aml339_promoted_schedule.json" for x in changed)
+          print("WAVE93_OFFLINE",json.dumps({"configured":361,"dynamic":214,"source":after[-1]["id"],"reserved":state["last_reserved"]["external-eeze"],"history_files_changed":0,"network_requests":0}),flush=True)
+          PY
