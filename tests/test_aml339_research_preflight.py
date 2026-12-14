@@ -62,3 +62,22 @@ class PreflightTests(unittest.TestCase):
         held=assess(candidate,index,{"boards-api.greenhouse.io":{"until":"2026-12-12T00:00:00+00:00"}},NOW)
         self.assertEqual(held["provider_hold"],"active_provider_family_pause")
         self.assertEqual(held["status"],"already_primary")
+
+    def test_historical_discovery_queues_are_indexed_by_legal_and_trading_name(self):
+        index,stats=build(ROOT)
+        self.assertEqual(stats["discovery_queue_records"],200)
+        for candidate in ({"name":"BENKER UAB"},{"name":"BEM Europe"}):
+            result=assess(candidate,index,{},NOW)
+            self.assertTrue(any(x["id"]=="reg100-lt-benker-uab" and x["category"]=="research" for x in result["matches"]))
+            self.assertNotEqual(result["status"],"new_identity_requires_qualification")
+        r=assess({"name":"UAB NomuPay Europe"},index,{},NOW)
+        self.assertEqual(r["status"],"already_primary")
+        self.assertTrue(any(x["id"]=="reg50-nomupay-europe" and x["category"]=="active" for x in r["matches"]))
+        # Historic queue records alone never become active or authorize access.
+        r=assess({"name":"BEM Europe","route":["workable","apply.workable.com","bem"]},index,{},NOW)
+        self.assertEqual(r["provider_hold"],"provider_suspended")
+
+    def test_exact_legal_name_not_generic_suffix_merging(self):
+        self.i.add({"legal_name":"Example Payments UAB","trading_name":"Example Pay","id":"discovery-1"},"research","queue")
+        self.assertEqual(self.check({"name":"Example Pay"}),"prior_research_review_required")
+        self.assertEqual(self.check({"name":"Example Payments"}),"new_identity_missing_board_proof")
