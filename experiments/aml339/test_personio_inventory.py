@@ -78,4 +78,53 @@ class PersonioLocalizationTests(unittest.TestCase):
         job["_parser"].links=[{"url":BASE+"job/999/apply?language=es"}]
         with self.assertRaises(ValueError):g.personio_confirm_detail(job,HOST,"123","Operations Specialist")
 
+class Regulator50AdapterTests(unittest.TestCase):
+    def test_nomupay_exact_html_xml_current_identities(self):
+        from regulator50_inventory import inventory_proof
+        sid="reg50-nomupay-europe";base="https://nomupay.jobs.personio.com/"
+        row={"id":sid,"name":"NomuPay","careers_url":base,"route":["personio","nomupay.jobs.personio.com",""]}
+        urls=[base+"job/2867287",base+"job/2888667"]
+        titles=["Head of Relationship Management","Senior Analyst / Assistant Manager - General Ledger"]
+        feed="<workzag-jobs>"+''.join("<position><id>"+u.split("/")[-1]+"</id><name>"+t+"</name></position>" for u,t in zip(urls,titles))+"</workzag-jobs>"
+        html=''.join('<a href="'+u+'">'+t+'</a>' for u,t in zip(urls,titles))
+        jobs=[{"url":u,"title":t} for u,t in zip(urls,titles)]
+        expected=inventory_proof(sid,urls)
+        def run(*a,**k):
+            parsed=g.Board.listing(object())
+            self.assertEqual(len(parsed),2)
+            return {"source_id":sid,"state":"listing_extracted","list_complete":True,
+                    "total_listed":2,"listing_role_keys":expected["expected_listing_role_keys"],
+                    "relevant_leads":0,"audited":[],"unverified_in_scope":0,
+                    "listing_untrackable_count":0,"errors":[]}
+        with patch.object(g,"read_page",side_effect=["User-agent: *\nAllow: /",feed,html]),patch.object(g.Board,"listing",return_value=jobs),patch.object(g,"audit_one",side_effect=run):
+            role,ok=g.audit_config(row)
+        self.assertTrue(ok)
+        self.assertEqual(role["inventory_reconciliation"],expected)
+        with patch.object(g,"read_page",side_effect=["User-agent: *\nAllow: /",feed,html.replace(urls[0],base+"job/999")]),patch.object(g,"audit_one") as audit:
+            with self.assertRaises(ValueError):g.audit_config(row)
+            audit.assert_not_called()
+
+    def test_mifinity_exact_section_and_board_identity(self):
+        from regulator50_inventory import inventory_proof
+        sid="reg50-mifinity-malta";base="https://mifinity.com"
+        pattern=r"^/career/[a-z0-9-]+/?$"
+        row={"id":sid,"name":"MiFinity","careers_url":base+"/careers/","route":["site_jobs","mifinity.com",pattern],"job_pattern":pattern}
+        urls=[base+"/career/qa-engineer/",base+"/career/marketing-lead-belfast/",base+"/career/marketing-lead-dublin/"]
+        titles=["QA Engineer","Marketing Lead","Marketing Lead"]
+        html="<h2>Open roles</h2>"+''.join('<h2><a href="'+u+'">'+t+'</a></h2>' for u,t in zip(urls,titles))+"<h2>Benefits That Support Your Life</h2>"
+        jobs=[{"url":u,"title":t} for u,t in zip(urls,titles)]
+        expected=inventory_proof(sid,urls)
+        def run(*a,**k):
+            self.assertEqual(len(g.Board.listing(object())),3)
+            return {"source_id":sid,"state":"listing_extracted","list_complete":True,
+                    "total_listed":3,"listing_role_keys":expected["expected_listing_role_keys"],
+                    "relevant_leads":0,"audited":[],"unverified_in_scope":0,
+                    "listing_untrackable_count":0,"errors":[]}
+        with patch.object(g,"read_page",side_effect=["User-agent: *\nAllow: /",html]),patch.object(g.Board,"listing",return_value=jobs),patch.object(g,"audit_one",side_effect=run):
+            role,ok=g.audit_config(row)
+        self.assertTrue(ok)
+        self.assertEqual(role["inventory_reconciliation"],expected)
+        with patch.object(g,"read_page",side_effect=["User-agent: *\nAllow: /",html]),patch.object(g.Board,"listing",return_value=jobs[:2]),patch.object(g,"audit_one",side_effect=lambda *a,**k:g.Board.listing(object())):
+            with self.assertRaises(ValueError):g.audit_config(row)
+
 if __name__=="__main__":unittest.main()

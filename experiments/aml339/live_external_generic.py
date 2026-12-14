@@ -230,6 +230,7 @@ def audit_ashby(row):
 # Explicit direct employer boards reviewed in the December scale wave.
 # Exact same-origin inventory, not merely a subset of visible links.
 SCALE_DIRECT={
+    "reg50-mifinity-malta":("https://mifinity.com/careers/",r"^/career/[a-z0-9-]+/?$","open roles"),
     "external-onelife":("https://www.onelife.com/en/join-us",r"^/en/join-us/[a-z0-9]+(?:-[a-z0-9]+)*/?$","current career opportunities with onelife"),
     "external-finco-trust":("https://fincotrust.com/careers/",r"^/careers/[a-z0-9]+(?:-[a-z0-9]+)*/?$","open roles"),
     "external-izola-bank":("https://www.izolabank.com/mt-en/who-we-are/join-our-team",r"^/mt-en/jobs/details/[0-9]+/?$","join the izola bank team"),
@@ -408,7 +409,11 @@ def audit_exact_direct(row):
         u=urlsplit(urljoin(url,str(href or "")))
         return u.path.rstrip("/") if u.scheme=="https" and u.netloc==host and re.fullmatch(pattern,u.path) and not u.query and not u.fragment else None
     html=read_page(url);p=Inventory();p.feed(html);visible=" ".join(" ".join(p.visible).split()).casefold()
-    expected=sms_visible_inventory(html,url,pattern) if sid=="external-sms-group" else {key(h) for h in p.links if key(h)}
+    mifinity_titles=None
+    if sid=="reg50-mifinity-malta":
+        from regulator50_inventory import mifinity_open_roles
+        mifinity_titles=mifinity_open_roles(html)
+    expected=set(mifinity_titles) if mifinity_titles is not None else sms_visible_inventory(html,url,pattern) if sid=="external-sms-group" else {key(h) for h in p.links if key(h)}
     if marker not in visible or not 0<len(expected)<=(100 if sid=="external-betclic" else 25) or p.pagination or re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible):
         raise ValueError("Single complete public listing not established")
     card_titles=onelife_cards(html,url,pattern) if sid=="external-onelife" else None
@@ -440,6 +445,11 @@ def audit_exact_direct(row):
         # eligibility decision or fabricated job title.
         if card_titles is not None:
             for j,k in zip(jobs,keys):j["title"]=card_titles[k]
+        if mifinity_titles is not None:
+            for j,k in zip(jobs,keys):
+                # Prefer actual visible role-card title, not a generic link label.
+                if candidate({"title":mifinity_titles[k]}) or not str(j.get("title","")).strip():
+                    j["title"]=mifinity_titles[k]
         return jobs
     def select(job):
         k=key(job.get("url")) or ""
@@ -455,6 +465,10 @@ def audit_exact_direct(row):
     try:result=audit_one(row,minutes=4)
     finally:Board.listing=original;audit.candidate=previous;Board.verify=original_verify
     ok=positive_inventory(result,expected)
+    if mifinity_titles is not None:
+        from regulator50_inventory import inventory_proof,reconciled
+        result["inventory_reconciliation"]=inventory_proof(sid,["https://"+host+k for k in sorted(expected)])
+        ok=ok and reconciled(sid,result)
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
 
@@ -655,6 +669,7 @@ def audit_recruitee(row):
 # Documented public Personio XML, enabled by the employer. Never use private
 # recruiting API credentials or substitute another tenant/domain on failure.
 PERSONIO_REVIEWED={
+    "reg50-nomupay-europe":("nomupay.jobs.personio.com","en"),
     "external-novicap":("novicap.jobs.personio.com","es"),
     "external-monument-re":("monument-re-insurance.jobs.personio.de","en"),
 }
@@ -799,10 +814,14 @@ def audit_personio(row):
             raise PermissionError("Personio application access disallowed")
         return result
     Board.listing=checked;Board.read_post=checked_read
-    audit.candidate=lambda j:not j.get("_general_interest_only") and (len(expected)<=25 or candidate(j))
+    audit.candidate=lambda j:not j.get("_general_interest_only") and ((row["id"]!="reg50-nomupay-europe" and len(expected)<=25) or candidate(j))
     try:result=audit_one(row,minutes=4)
     finally:Board.listing=original;Board.read_post=original_read;audit.candidate=previous
     ok=positive_inventory(result,expected)
+    if row["id"]=="reg50-nomupay-europe":
+        from regulator50_inventory import inventory_proof,reconciled
+        result["inventory_reconciliation"]=inventory_proof(row["id"],[base+"job/"+k for k in sorted(expected)])
+        ok=ok and reconciled(row["id"],result)
     if not ok:result.update(state="listing_failed",list_complete=False)
     return result,ok
 

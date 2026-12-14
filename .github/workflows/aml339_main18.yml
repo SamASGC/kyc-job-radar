@@ -465,7 +465,7 @@ jobs:
               assert all(not x.filename.startswith("/") and ".." not in Path(x.filename).parts for x in z.infolist())
               z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
           PY
-          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,live_regulator50_canary.py} "$RUNNER_TEMP/aml339/"
+          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,live_regulator50_canary.py,live_external50_wave02.py,live_external_generic.py,regulator50_inventory.py} "$RUNNER_TEMP/aml339/"
           mkdir -p "$RUNNER_TEMP/aml339/experiments/aml339"
           cp experiments/aml339/regulator50_external_candidates.json "$RUNNER_TEMP/aml339/experiments/aml339/"
           cd "$RUNNER_TEMP/aml339"

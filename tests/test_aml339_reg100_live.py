@@ -24,6 +24,9 @@ def evidence(sid, registry=None, failed=False):
          }]}
     if registry:
         obj.update(source_registry=registry,original_catalog_sources=339)
+    if registry=="regulated_employer_sidecar_v2" and sid in REGULATOR50:
+        from test_aml339_regulator50 import synthetic_regulator50_receipt
+        return synthetic_regulator50_receipt(sid,obj,failed)
     return obj
 
 class Reg100LiveTests(unittest.TestCase):

@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "experiments" / "aml339"))
 from alert_history import verify_input_coverage
+from regulator50_inventory import envelope_verified as regulator50_verified
 from batch50_sources import BATCH50
 from growth_wave50_sources import WAVE50_B
 
@@ -292,6 +293,10 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
             if sid in REGULATOR50 and (data.get("source_registry") != "regulated_employer_sidecar_v2"
                                        or data.get("original_catalog_sources") != 339):
                 raise ValueError("Missing verifiable newly discovered regulated employer registry")
+            if sid in REGULATOR50 and not regulator50_verified(sid,data):
+                # Reject failed, legacy, missing or contradictory proof without
+                # blocking publication of independently verified employers.
+                obj=dict(obj,state="listing_failed",list_complete=False)
             if sid in REG100_LIVE and (data.get("source_registry") != "regulated_emi_reg100_live_v1"
                                        or data.get("original_catalog_sources") != 339):
                 raise ValueError("Missing verified regulator100 official ATS source registry")
