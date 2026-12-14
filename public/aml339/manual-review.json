@@ -1,6 +1,6 @@
 {
   "schema": "aml339_manual_review_v1",
-  "generated_at_utc": "2026-12-14T11:16:50.524780+00:00",
+  "generated_at_utc": "2026-12-14T17:47:05.496558+00:00",
   "refresh_mode": "daily_official_listing",
   "source_status": {
     "Bit2Me": {
@@ -37,25 +37,33 @@
       "attempted_at": "2026-12-14T09:08:52.969767+00:00",
       "state": "listing_observed",
       "listed": 6,
-      "leads": 1
+      "leads": 1,
+      "listing_scope": "enlaces externos observados, no detalles verificados",
+      "complete_inventory_verified": false
     },
     "Hub88": {
       "attempted_at": "2026-12-14T09:08:52.969767+00:00",
       "state": "listing_observed",
       "listed": 1,
-      "leads": 1
+      "leads": 1,
+      "listing_scope": "vacantes de Legal Assistant de alcance revisado",
+      "complete_inventory_verified": false
     },
     "Baker Tilly Malta": {
       "attempted_at": "2026-12-14T09:08:52.969767+00:00",
       "state": "listing_observed",
       "listed": 2,
-      "leads": 2
+      "leads": 2,
+      "listing_scope": "vacantes CDD de alcance revisado",
+      "complete_inventory_verified": false
     },
     "Zerafa": {
       "attempted_at": "2026-12-14T09:08:52.969767+00:00",
       "state": "listing_observed",
       "listed": 1,
-      "leads": 1
+      "leads": 1,
+      "listing_scope": "puestos de alcance revisado en página compartida",
+      "complete_inventory_verified": false
     },
     "GVZH": {
       "attempted_at": "2026-12-14T09:08:52.969767+00:00",
@@ -86,38 +94,6 @@
       "state": "access_review_required",
       "reason": "HTTP 410"
     },
-    "VCFC": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
-      "qualification": {
-        "source_id": "external-vcfc",
-        "checked_at_utc": "2026-12-14T09:09:26.769688+00:00",
-        "verified": true,
-        "admitted": false,
-        "manual_listed": 6,
-        "extra_gets": 2,
-        "access_review_required": false,
-        "error": null
-      },
-      "state": "listing_observed",
-      "listed": 6,
-      "leads": 1
-    },
-    "Iute Group": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
-      "qualification": {
-        "source_id": "external-iute-group",
-        "checked_at_utc": "2026-12-14T09:09:30.895263+00:00",
-        "verified": true,
-        "admitted": false,
-        "manual_listed": 2,
-        "extra_gets": 1,
-        "access_review_required": false,
-        "error": null
-      },
-      "state": "listing_observed",
-      "listed": 2,
-      "leads": 0
-    },
     "JobMatchingPartner (agencia)": {
       "attempted_at": "2026-12-14T09:08:52.969767+00:00",
       "state": "listing_observed",
@@ -138,22 +114,6 @@
       },
       "state": "listing_observed",
       "listed": 8,
-      "leads": 0
-    },
-    "Nordplay": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
-      "qualification": {
-        "source_id": "external-nordplay",
-        "checked_at_utc": "2026-12-14T09:09:47.316459+00:00",
-        "verified": true,
-        "admitted": false,
-        "manual_listed": 7,
-        "extra_gets": 1,
-        "access_review_required": false,
-        "error": null
-      },
-      "state": "listing_observed",
-      "listed": 7,
       "leads": 0
     },
     "HHHub (agencia)": {
@@ -316,21 +276,6 @@
       "observed_at": "2026-12-14T09:08:52.969767+00:00",
       "requirements_status": "not_available",
       "reason": "Detectada en el listado oficial. Comprobar funciones, experiencia, idioma, fecha original y candidatura; no se ha verificado el anuncio de destino.",
-      "status": "manual_verification_required",
-      "application_verified": false,
-      "original_date": null,
-      "expires_at": "2026-12-17T09:08:52.969767+00:00"
-    },
-    {
-      "id": "vcfc-transaction-monitoring-payments-analyst-3",
-      "employer": "VCFC",
-      "title": "Transaction Monitoring & Payments Analyst",
-      "location": "Birkirkara, Malta",
-      "source_url": "https://vcfc.recruitee.com/",
-      "review_url": "https://vcfc.recruitee.com/o/transaction-monitoring-payments-analyst-3",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
-      "requirements_status": "reviewed_with_gaps",
-      "reason": "Ficha del portal empresarial observada; revisar experiencia exigida, especialmente herramientas de TM, fecha original y candidatura.",
       "status": "manual_verification_required",
       "application_verified": false,
       "original_date": null,
