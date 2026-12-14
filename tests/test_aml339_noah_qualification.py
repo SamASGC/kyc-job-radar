@@ -135,6 +135,14 @@ class NoahQualification(unittest.TestCase):
         s=json.loads((ROOT/"public/aml339/summary.json").read_text())
         d=json.loads((ROOT/"public/aml339/desktop.json").read_text())
         now=dt.datetime.now(dt.timezone.utc)
+        # Once the qualification plan has actually been published, derive
+        # the historical no-qualification control without duplicating its ID.
+        for obj in (s,d):
+            plan=obj["greenhouse_schedule"]
+            plan["source_hosts"].pop(NOAH_QUALIFICATION,None)
+            plan["qualification_only_sources"]=[x for x in plan["qualification_only_sources"] if x!=NOAH_QUALIFICATION]
+            plan["allowed_sources"]=[x for x in plan["allowed_sources"] if x!=NOAH_QUALIFICATION]
+            plan["deferred_sources"].pop(NOAH_QUALIFICATION,None)
         before=audit(s,d,set(CORE+OPTIONAL),now)
         for obj in (s,d):
             plan=obj["greenhouse_schedule"]
