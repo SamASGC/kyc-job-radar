@@ -52,7 +52,7 @@ def inventory(root=ROOT):
         if sid==NOAH_QUALIFICATION:
             # This reservation identity is not a configured employer. Preserve
             # the existing independently audited corporate route and history.
-            old=rows.get(NOAH_SOURCE,{})
+            old=next((r for r in external if r["id"]==NOAH_SOURCE),{})
             if (sid in set(CORE+OPTIONAL) or sid in result or NOAH_SOURCE not in OPTIONAL
                 or NOAH_SOURCE in result or old.get("driver")!="wave02"
                 or old.get("careers_url")!="https://noah.com/careers"):
