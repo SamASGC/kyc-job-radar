@@ -22,7 +22,7 @@ TARGET = {
     "SoW":r"\b(?:source of wealth|SoW\b|origen del patrimonio)\b",
     "PEP":r"\b(?:PEPs?|politically exposed persons?)\b",
     "Sanctions screening":r"\b(?:sanctions?|sanctioned (?:entities|individuals))\b",
-    "Adverse media":r"\b(?:adverse media|negative media|negative news)\b",
+    "Adverse media":r"\b(?:adverse[ \-‐‑–—]+media|negative[ \-‐‑–—]+(?:media|news))\b",
     "TM":r"\b(?:transaction(?:al)? monitoring|monitoring (?:of )?transactions|transaction alerts?|suspicious transactions?)\b",
     "SAR/STR":r"\b(?:SARs?|STRs?|suspicious (?:activity|transaction) reports?)\b",
     "CDD/EDD/KYB":r"\b(?:CDD|EDD|KYB|KYC|due diligence|customer onboarding)\b",
@@ -48,7 +48,7 @@ MANDATORY_WORDS=re.compile(r"\b(?:must|required|mandatory|essential|need to|mini
 SENIOR_TITLE=re.compile(r"\b(?:head of|director|chief|deputy mlro|mlro|vice president|vp\b|senior manager|assistant manager|manager|team lead|principal|staff (?:officer|analyst)|global head)\b",re.I)
 TECH_TITLE=re.compile(r"\b(?:IT compliance|IT risk|engineer|engineering|developer|architect|product owner|product\s*(?:&|and)\s*delivery(?: specialist)?|product delivery (?:specialist|lead|analyst)|(?:IT|technology|technical) delivery (?:specialist|lead|analyst)|(?:IT|technology|technical) business analyst|KYC (?:platform|systems) (?:specialist|analyst)|account executive|sales|devops|data scientist|designer|cybersecurity)\b",re.I)
 PRACTICAL=re.compile(r"\b(?:hands[- ]on|proven|previous|prior|demonstrated|practical|track record|experience (?:in|with|handling|conducting|performing|investigating))\b",re.I)
-PRIORITY_SKILLS=re.compile(r"\b(?:screening|sanctions?|PEP|adverse media|source of (?:funds|wealth)|SoF|SoW|transaction monitoring|SAR|STR)\b",re.I)
+PRIORITY_SKILLS=re.compile(r"\b(?:screening|sanctions?|PEP|adverse[ \-‐‑–—]+media|negative[ \-‐‑–—]+(?:media|news)|source of (?:funds|wealth)|SoF|SoW|transaction monitoring|SAR|STR)\b",re.I)
 YEAR_REQUIREMENT=re.compile(r"\b(?:minimum(?: of)?|at least|over|more than|requires?|must have)?\s*(\d+)\s*\+?\s*(?:years?|yrs?)\b",re.I)
 DUTY=re.compile(r"\b(?:responsibilit\w*|key responsibilities|your role|what you(?:'ll| will)(?: be doing| do)|key duties|day.to.day|main tasks|functions)\b",re.I)
 REQ=re.compile(r"\b(?:requirements?|qualifications?|what (?:you'll|you will) bring|what we look for|must have|your profile|experience & skills|about you|essential skills|criteria|competenc(?:y|ies)\s*(?:&|and)\s*experience|your qualifications)\b",re.I)
@@ -114,6 +114,22 @@ def mandatory_cams_clause(clause):
 def short_sentence(line:str)->str:
     return clean(line)[:230]
 
+def standalone_qualification_line(line):
+    """Recognize bounded qualification wording, not a heading or a duty.
+
+    Archived Ganado and Paynovate excerpts; mixed duty/qualification
+    statements must not be reclassified wholesale.
+    """
+    s=line.strip().lstrip("•*- ").strip()
+    if re.search(r"\b(?:must|required|mandatory|essential|minimum|at least|but|however|unless|whereas|provided)\b",s,re.I):
+        return None
+    if re.fullmatch(r"knowledge of [^;:!?\n]+? will be considered an asset[.]?",s,re.I):
+        return "optional"
+    if re.fullmatch(r"demonstrates a strong understanding of [^;:!?\n]+?[.]?",s,re.I):
+        if not re.search(r"\b(?:conducts?|performs?|reviews?|investigates?|assesses?|screens?|analyses|analyzes?|escalates?|verifies|monitors?|handles?|files?|drafts?)\b",s,re.I):
+            return "requirements"
+    return None
+
 def sections(description):
     lines=[clean(x) for x in plain(description).splitlines() if clean(x)]
     mode="unknown"; parsed=[]
@@ -131,6 +147,13 @@ def sections(description):
     h_other=re.compile(r"^(?:what (?:you can expect|we offer)|we offer|our benefits|benefits|perks|about us|why join)\s*:?$",re.I)
     for line in lines:
         heading=line.strip()
+        # A standalone qualification is not evidence of practical duties,
+        # and must not consume the section state of the following line.
+        if mode=="duties":
+            qualified=standalone_qualification_line(heading)
+            if qualified:
+                parsed.append((qualified,line))
+                continue
         if len(heading)<110 and (h_optional.fullmatch(heading) or extra_optional.fullmatch(heading)):mode="optional"
         elif len(heading)<110 and (h_req.fullmatch(heading) or extra_req.fullmatch(heading) or REQ.search(heading)):mode="requirements"
         elif len(heading)<110 and (extra_duty.fullmatch(heading) or DUTY.search(heading)):mode="duties"
