@@ -1,0 +1,68 @@
+"""One-shot reviewed Eeze qualification; never a production receipt."""
+import argparse,json,re,time
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
+from urllib import request
+from unittest.mock import patch
+from hourly_http_guard import Guard,load,save,now
+from live_external_generic import audit_teamtailor_reviewed
+
+HOST="careers.eeze.com"
+BASE="https://"+HOST
+ROW={"id":"external-eeze","name":"Eeze","careers_url":BASE+"/jobs","route":["teamtailor",HOST,""]}
+UA="AML339-source-audit/1.0"
+def allowed(url,data=None):
+    raw=url.full_url if hasattr(url,"full_url") else str(url)
+    u=urlsplit(raw)
+    if (u.scheme!="https" or u.netloc!=HOST or u.fragment or data is not None
+        or getattr(url,"data",None) is not None or
+        (hasattr(url,"get_method") and url.get_method()!="GET")):
+        return False
+    if u.path in ("/robots.txt","/sitemap"):return not u.query
+    if u.path in ("/jobs","/jobs/"):return not u.query or bool(re.fullmatch(r"page=[1-9][0-9]*",u.query))
+    return not u.query and bool(re.fullmatch(r"/jobs/[0-9]+-[a-z0-9-]+(?:/applications/new)?/?",u.path))
+
+def qualify(prior,receipt):
+    guard=Guard(load(prior),receipt,set(),False)
+    save(receipt,{})
+    calls=[];policy=None;last=None
+    original=request.OpenerDirector.open
+    def restricted(opener,url,data=None,*args,**kwargs):
+        nonlocal last,policy
+        raw=url.full_url if hasattr(url,"full_url") else str(url)
+        if not allowed(url,data):raise PermissionError("Outside reviewed Eeze GET scope")
+        if len(calls)>=16:raise PermissionError("Eeze request budget exhausted")
+        if raw!=BASE+"/robots.txt":
+            if policy is None:raise PermissionError("No reviewed robots policy")
+            ua=url.get_header("User-agent",UA) if hasattr(url,"get_header") else UA
+            if not policy.can_fetch(ua,raw) or policy.crawl_delay(ua) or policy.request_rate(ua):
+                raise PermissionError("Robots restriction")
+        if last is not None:time.sleep(max(0,2-(time.monotonic()-last)))
+        last=time.monotonic();calls.append(raw)
+        return guard.request(lambda u,*a,**k:original(opener,u,*a,**k),url,data,*args,**kwargs)
+    result=None;verified=False;error=None
+    try:
+        with patch.object(request.OpenerDirector,"open",restricted):
+            with request.urlopen(request.Request(BASE+"/robots.txt",headers={"User-Agent":UA}),timeout=15) as response:
+                raw=response.read(65537)
+            if len(raw)>65536:raise ValueError("Oversized robots policy")
+            text=raw.decode("utf-8","replace")
+            if not re.search(r"(?im)^\s*user-agent\s*:",text):raise ValueError("Unreadable robots policy")
+            policy=RobotFileParser();policy.parse(text.splitlines())
+            result,verified=audit_teamtailor_reviewed(ROW)
+    except Exception as exc:error=type(exc).__name__+": "+str(exc)[:300]
+    return {"schema":"aml339_eeze_qualification_v1","checked_at_utc":now().isoformat(),
+            "id":ROW["id"],"verified":bool(verified),"production_admitted":False,
+            "request_count":len(calls),"requests":calls,"error":error,"evidence":result}
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("--prior",type=Path,required=True)
+    p.add_argument("--receipt",type=Path,required=True)
+    p.add_argument("--out",type=Path,required=True)
+    a=p.parse_args()
+    result=qualify(a.prior,a.receipt)
+    a.out.write_text(json.dumps(result,indent=2)+"\n")
+    print("EEZE_QUALIFICATION",json.dumps({k:v for k,v in result.items() if k!="evidence"}),flush=True)
+    if not result["verified"]:raise SystemExit("Eeze not independently qualified")
