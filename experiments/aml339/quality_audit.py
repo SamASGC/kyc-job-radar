@@ -161,6 +161,54 @@ def sections(description):
         parsed.append((mode,line))
     return parsed
 
+def strip_contract_cdd(text):
+    """Exclude explicit French fixed-term contract labels, not AML CDD.
+
+    Observed Banque de Luxembourg 1265: title suffix "-CDD 24 mois"
+    and standalone CDD immediately after "Type de contrat".
+    Preserve line boundaries, genuine AML acronyms and original job identity.
+    """
+    lines=[]
+    previous=""
+    for line in text.splitlines():
+        stripped=line.strip()
+        if re.fullmatch(r"CDD[.]?",stripped,re.I) and re.fullmatch(r"type de contrat\s*:?",previous,re.I):
+            line=""
+        else:
+            line=re.sub(r"(?im)(^\s*type de contrat\s*:\s*)CDD(?=\s*(?:$|[.;]))",r"\1",line)
+            line=re.sub(r"(?i)(^|[-–—]\s*|\(\s*)CDD\s+(?:de\s+)?\d{1,2}\s+mois(?=\s*(?:$|[).;]))",r"\1",line)
+            line=re.sub(r"(?i)(contrat\s+[àa]\s+durée\s+déterminée)\s*\(\s*CDD\s*\)",r"\1",line)
+        lines.append(line)
+        if stripped:previous=stripped
+    return "\n".join(lines)
+
+def localized_review_evidence(evidence):
+    """Exact localized lexical cues for human review, never admission.
+
+    These observed excerpts do not establish the entire role, mandatory
+    requirements, or actual applicant eligibility. A team remit is not an
+    individual responsibility. Sanctions risk assessment is not necessarily
+    name screening.
+    """
+    out=[]
+    for mode,line in evidence:
+        if re.search(r"\batlikti sustiprinto klientų tapatybės nustatymo\s*\(EDD\)\s*analizes\b",line,re.I):
+            kind="possible_edd_duty_lt"
+            cues=["EDD"]
+            if re.search(r"\btarptautinių sankcijų rizikas\b",line,re.I):
+                cues.append("sanctions risk assessment")
+        elif re.search(r"\bvous avez une très bonne connaissance des r[ée]glementations AML/KYC\b",line,re.I):
+            kind="qualification_only_fr"
+            cues=["AML/KYC knowledge"]
+        elif re.search(r"\béquipe\s*[«\"]?\s*Sanctions Financières Internationales\s*\(SFI\)",line,re.I):
+            kind="team_scope_fr"
+            cues=["international financial sanctions"]
+        else:
+            continue
+        out.append({"kind":kind,"section":mode,"cues":cues,"text":short_sentence(line)})
+        if len(out)>=6:break
+    return out
+
 def missing_duty_diagnostics(evidence, missing):
     """Bounded lexical evidence for offline review, never a duty or admission.
     
@@ -214,8 +262,8 @@ def role_geography(loc):
     return "unknown"
 
 def evaluate(job, application_verified:bool):
-    title=clean(job.get("title"))
-    body=plain(job.get("description"))
+    title=strip_contract_cdd(clean(job.get("title")))
+    body=strip_contract_cdd(plain(job.get("description")))
     loc=clean(job.get("location"))
     evidence=sections(body)
     skills={k for k,r in RX.items() if r.search(body)}
@@ -351,6 +399,8 @@ def evaluate(job, application_verified:bool):
         "duty_evidence":([{"skill":k,"text":short_sentence(line)} for mode,line in evidence if mode=="duties" for k,rx in RX.items() if rx.search(line) and k in MAIN]+[{"skill":RETURN_TAG,"text":short_sentence(line)} for line in return_lines])[:8],
         # Diagnostic only, retained in per-source evidence artifacts; never
         # read by triage or used to claim job duties.
+        "localized_review_evidence":localized_review_evidence(evidence)
+            if application_verified and geo in ("target","swiss_future") and not barriers else [],
         "missing_duty_diagnostics":missing_duty_diagnostics(evidence,skills-duties)
             if application_verified and geo in ("target","swiss_future") and not barriers and skills-duties else [],
         "publication_status":recency,"original_posting_date":job.get("date"),
