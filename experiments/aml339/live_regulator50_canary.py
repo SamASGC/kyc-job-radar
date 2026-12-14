@@ -7,7 +7,8 @@ identity, jobs-by-country and relevant role details verify in production.
 """
 import argparse,datetime as dt,json
 from pathlib import Path
-from live_e2e18_full import audit_one
+from live_external_generic import audit_config
+from regulator50_inventory import reconciled
 from two_lane_alert_preview import triage
 
 SOURCES={
@@ -21,12 +22,36 @@ SOURCES={
  "reg50-mifinity-malta":{
    "id":"reg50-mifinity-malta","name":"MiFinity Malta Limited",
    "route":["site_jobs","mifinity.com","^/career/[a-z0-9-]+/?$"],
+   "job_pattern":"^/career/[a-z0-9-]+/?$",
    "careers_url":"https://mifinity.com/careers/",
    "default_location":"Malta/UK/Ireland (confirm EACH listing)",
    "regulatory_reference":"https://fsr.mfsa.mt/Licences/",
    "review_undated":True,
  },
 }
+
+def audit_current(source):
+    """One current independently reconciled inventory, no historical floor.
+
+    Always return a failed receipt if a parser, policy or consistency check
+    fails, including failures before the underlying Board listing starts.
+    """
+    sid=source["id"]
+    try:
+        role,ok=audit_config(source)
+        verified=ok is True and reconciled(sid,role)
+        if not isinstance(role,dict) or role.get("source_id")!=sid:
+            raise ValueError("Mismatched regulator50 audit identity")
+        if not verified:
+            role=dict(role,state="listing_failed",list_complete=False)
+            role["errors"]=list(role.get("errors") or [])+["Current regulator50 inventory or role evidence incomplete"]
+    except Exception as exc:
+        verified=False
+        role={"source_id":sid,"employer":source["name"],"state":"listing_failed","list_complete":False,
+              "total_listed":None,"relevant_leads":None,"audited":[],"warnings":[],
+              "listing_role_keys":[],"listing_untrackable_count":0,"unverified_in_scope":0,
+              "errors":[type(exc).__name__+": "+str(exc)[:220]]}
+    return role,verified
 
 def main():
     p=argparse.ArgumentParser()
@@ -39,7 +64,8 @@ def main():
     originals={c["id"]:c for c in data["candidates"]}
     assert a.source in originals
     assert originals[a.source]["careers_url"]==SOURCES[a.source]["careers_url"]
-    role=evaluate=audit_one(SOURCES[a.source],minutes=a.minutes)
+    if a.minutes!=4:raise ValueError("Regulator50 current-inventory audit uses the reviewed four-minute bound")
+    role,verified=audit_current(SOURCES[a.source])
     for row in role.get("audited",[]):
        item,reason=triage(a.source,row)
        print("REG50_EVALUATED_JOB",json.dumps({
@@ -52,6 +78,7 @@ def main():
        "checked_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
        "mode":"READ_ONLY_ISOLATED_NO_PRODUCTION_DATA",
        "source_registry":"regulated_employer_sidecar_v2",
+       "verified":verified,
        "original_catalog_sources":339,
        "total_configured_sources":339,
        "sources_requested":[a.source],
@@ -60,6 +87,7 @@ def main():
     Path(a.out).write_text(json.dumps(envelope,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("REG50_LIVE_SOURCE",json.dumps({
         "id":a.source,
+        "verified":verified,
         "state":role.get("state"),"list_complete":role.get("list_complete"),
         "total_listed":role.get("total_listed"),
         "title_matched":role.get("relevant_leads"),
@@ -67,13 +95,6 @@ def main():
         "unverified_in_scope":role.get("unverified_in_scope"),
         "errors":role.get("errors"),"warnings":role.get("warnings")
     },ensure_ascii=False),flush=True)
-    # Independent positive-control against actual employer pages: three
-    # Personio and six MiFinity cards in the previous direct source inspection.
-    if role.get("state")!="listing_extracted" or role.get("list_complete") is not True:
-        raise SystemExit("Live original job listing NOT fully verified: "+a.source)
-    if role.get("total_listed",0) < (3 if a.source=="reg50-nomupay-europe" else 6):
-        raise SystemExit("Parser missed known active jobs; cannot promote "+a.source)
-    if role.get("unverified_in_scope",0)!=0:
-        raise SystemExit("In-scope job verification incomplete; cannot promote "+a.source)
+    if not verified:raise SystemExit("Current regulator50 inventory NOT fully verified: "+a.source)
 
 if __name__=="__main__":main()
