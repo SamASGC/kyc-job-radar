@@ -132,3 +132,45 @@ class ProfessionalFitTests(unittest.TestCase):
               "Who we are looking for:\nNative Italian or Portuguese speaker with excellent written and verbal communication skills in English.")
         ev=self.qa.evaluate(dict(job,title="AML Officer (IT-ES-PT)",location="Malta",description=text),True)
         self.assertIn("Idioma adicional obligatorio no acreditado",ev["barriers"])
+
+    def test_may_spanish_mandatory_screening_and_optional_sections(self):
+        for req in ("Experiencia específica en AML Screening, análisis de alertas y prevención del crimen financiero.",
+                    "Experiencia en AML Screening, Sanctions Screening y Financial Crime Operations."):
+            desc=("Funciones:\nAnalizar alertas de screening de clientes y revisar posibles sanciones internacionales.\n"
+                  "Investigar coincidencias mediante Sanctions Screening.\nRequisitos:\n"+req+
+                  "\nMejor si tienes:\nExperiencia en Transaction Monitoring.\nOfrecemos:\nFormación gratuita.")
+            job={"title":"Analista AML Screening","url":"https://jobs.mayconsulting.es/jobs/8662512-analista-aml-screening-banca-internacional","location":"Madrid","date":None,"description":desc}
+            ev=self.qa.evaluate(job,True)
+            self.assertIn(boundary.BARRIER,ev["barriers"])
+            self.assertIn("Sanctions screening",ev["explicit_duties"])
+            self.assertNotIn("TM",ev["explicit_duties"])
+            self.assertIn(("optional","Experiencia en Transaction Monitoring."),self.qa.sections(desc))
+            self.assertIn(("other","Formación gratuita."),self.qa.sections(desc))
+            self.assertIsNone(self.policy.triage("sample",dict(job,evaluation=ev))[0])
+
+    def test_spanish_degree_years_and_transferable_experience_are_distinct(self):
+        self.assertEqual(self.qa.spanish_requirement_evidence("Mínimo 4 años de experiencia en KYC."),["years"])
+        self.assertEqual(self.qa.spanish_requirement_evidence("Más de 3 años de experiencia en KYC."),["years"])
+        self.assertEqual(self.qa.spanish_requirement_evidence("Mínimo 2–4 años de experiencia en KYC."),[])
+        self.assertEqual(self.qa.spanish_requirement_evidence("Mínimo 2 años de experiencia en funciones de KYC, onboarding de clientes o áreas relacionadas dentro del sector financiero."),[])
+        self.assertEqual(self.qa.spanish_requirement_evidence("Titulación universitaria."),["degree"])
+        self.assertEqual(self.qa.spanish_requirement_evidence("Formación universitaria en ADE, Economía, Derecho, Finanzas o titulaciones similares."),["degree"])
+        self.assertEqual(self.qa.spanish_requirement_evidence("Se valorará positivamente experiencia en AML Screening."),[])
+        self.assertEqual(self.qa.spanish_requirement_evidence("Experiencia en KYC o Transaction Monitoring."),[])
+        self.assertEqual(self.qa.spanish_requirement_evidence("Conocimiento de herramientas de monitorización y screening."),[])
+        job={"title":"Analista de Transaction Monitoring","url":"https://jobs.mayconsulting.es/jobs/8640549-analista-de-transaction-monitoring","location":"Madrid","date":None,"description":"Funciones:\nMonitor transaction alerts and review source of funds.\nRequisitos:\nTitulación universitaria.\nExperiencia en procesos de evaluación de riesgos, gestión de clientes de alto riesgo y análisis de operaciones sospechosas."}
+        ev=self.qa.evaluate(job,True)
+        self.assertIn(boundary.BARRIER,ev["barriers"])
+        self.assertTrue(any("Titulación universitaria" in x for x in ev["uncertainties"]))
+
+    def test_actual_evoke_requirements_boundary(self):
+        heading="We are committed to responsible gambling, and we are looking for people who can support our ethos. To apply to this post, you should demonstrate the following characteristics:"
+        desc=("What you'll be doing:\nReview customer documents for Source of Funds.\n"+heading+
+              "\nAt least 4 years of experience in AML.\nPrior experience in transaction monitoring required.\nWhat we offer:\nTraining.")
+        rows=self.qa.sections(desc)
+        self.assertIn(("requirements","At least 4 years of experience in AML."),rows)
+        job={"title":"AML Officer","url":"https://careers.evokeplc.com/en/jobs/42111/aml-officer-row/","location":"Malta","date":None,"description":desc}
+        ev=self.qa.evaluate(job,True)
+        self.assertIn(YEARS,ev["barriers"])
+        self.assertIn(boundary.BARRIER,ev["barriers"])
+        self.assertNotIn("TM",ev["explicit_duties"])

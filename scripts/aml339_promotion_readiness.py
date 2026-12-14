@@ -47,7 +47,29 @@ def plan(rows,manual,pauses,index,now,source_urls):
             last=stamp(state["attempted_at"])
             if last>now:raise ValueError("Future observation")
             earliest=last+dt.timedelta(hours=24)
+            qualification=state.get("qualification")
             if hold:reason=hold
+            elif state.get("state")=="access_review_required":reason="observer_access_review_required"
+            elif qualification is not None:
+                # The daily observer already refuses a second qualification
+                # when a receipt exists. Reflect this in readiness, rather
+                # than advertising an available retry after 24 hours.
+                if (not isinstance(qualification,dict) or qualification.get("source_id")!=r["id"]
+                    or type(qualification.get("verified")) is not bool
+                    or qualification.get("admitted") is not False
+                    or type(qualification.get("access_review_required")) is not bool):
+                    reason="invalid_qualification_receipt_review_required"
+                else:
+                    try:completed=stamp(qualification["checked_at_utc"])
+                    except (ValueError,TypeError,KeyError):completed=None
+                    if completed is None or completed>now:
+                        reason="invalid_qualification_receipt_review_required"
+                    elif qualification["access_review_required"]:
+                        reason="qualification_access_review_required"
+                    elif qualification["verified"]:
+                        reason="qualification_verified_pending_reviewed_admission"
+                    else:
+                        reason="qualification_failed_review_required"
             elif now<earliest:reason="minimum_24h_interval"
         out.append({"id":r["id"],"manual_name":name,"status":reason,
                     "earliest_from_observer":earliest.isoformat() if earliest else None,

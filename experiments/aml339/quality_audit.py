@@ -123,6 +123,36 @@ def mandatory_cams_clause(clause):
 def short_sentence(line:str)->str:
     return clean(line)[:230]
 
+def spanish_requirement_evidence(line):
+    """Bounded Spanish mandatory wording; called only inside requirements.
+
+    May 8662512/8640678: explicit screening experience independent of
+    general AML tenure. Do not infer direct experience from knowledge or
+    waive a compound mandatory clause merely because it contains 'ideal'.
+    """
+    s=line.strip().lstrip("•*- ").strip()
+    out=[]
+    # Standalone requirement clauses; an explicit preference is not a gate.
+    if re.fullmatch(r"(?:se valorar[aá](?: positivamente)?|deseable|valorable|preferiblemente)\s+[^;!?]+[.]?",s,re.I):
+        return out
+    # The observed May requirements identify a completed degree as a
+    # possible barrier, using the same flag as English degree evidence.
+    if re.fullmatch(r"titulaci[oó]n universitaria[.]?",s,re.I) or re.fullmatch(
+        r"formaci[oó]n universitaria en (?:ADE|Econom[ií]a|Derecho|Finanzas)(?:[, ]+(?:ADE|Econom[ií]a|Derecho|Finanzas|o titulaciones similares))*[.]?",s,re.I):
+        out.append("degree")
+    m=re.match(r"^(?:(m[ií]nimo(?: de)?|al menos|m[aá]s de)\s+)?(\d+)\s*(?:[-–—]\s*(\d+))?\s*años de experiencia\b",s,re.I)
+    if m and not re.search(r"\b(?:deseable|valorable|preferiblemente|se valorar[aá])\b",s,re.I):
+        n=int(m[2])
+        if n>3 or (n==3 and m[1] and re.fullmatch(r"m[aá]s de",m[1],re.I)):
+            out.append("years")
+    # Require explicit prior experience in a narrowly named target skill.
+    # A list with an OR is not assumed to require every component.
+    m=re.fullmatch(r"experiencia(?: espec[ií]fica| previa| pr[aá]ctica| demostrable)? en ([^;:!?]+?)[.]?",s,re.I)
+    if m and not re.search(r"\b(?:o|deseable|valorable|preferiblemente|se valorar[aá]|no imprescindible)\b",m[1],re.I):
+        if re.search(r"\b(?:AML Screening|Sanctions Screening|screening de sanciones|an[aá]lisis de alertas de screening|Transaction Monitoring|monitorizaci[oó]n de transacciones|an[aá]lisis de operaciones sospechosas|origen de (?:los )?fondos|origen del patrimonio|PEP|adverse media)\b",m[1],re.I):
+            out.append("prior_skill")
+    return out
+
 def standalone_qualification_line(line):
     """Recognize bounded qualification wording, not a heading or a duty.
 
@@ -163,9 +193,9 @@ def sections(description):
     # Exact additional labels observed on public FYST, LeoVegas and Spanish
     # employer adverts. Recognize headings, not ordinary duty sentences.
     extra_duty=re.compile(r"^(?:overall purpose of the position|your mission|role expectations and responsibilities|what you will be responsible for|you will be responsible for|responsabilidades(?: principales)?|funciones(?: principales)?|tus funciones|tus tareas|tu misi[oó]n)\s*:?$",re.I)
-    extra_req=re.compile(r"^(?:what makes you a great fit|what we.re looking for|our successful candidate will have the following|education\s*,\s*skills\s*(?:&|and)\s*experience|what you need to succeed|(?:qu[eé] )?buscamos(?: en ti)?|requisitos(?: imprescindibles)?|(?:tu )?perfil(?: requerido)?|tus requisitos|formaci[oó]n y experiencia|skills\s*/\s*expectations|skills and capabilities required|the applicant should|the candidate should|eres quien estamos buscando si|we are looking for someone who is passionate about fighting financial crime, and can demonstrate the following key attributes)\s*[:?]?$",re.I)
-    extra_optional=re.compile(r"^(?:se valorar[aá]|requisitos deseables|valoramos|deseable|puntos extra si)\s*:?$",re.I)
-    extra_other=re.compile(r"^(?:why you.ll love it here|our values|our culture|lo que ofrecemos|qu[eé] ofrecemos|beneficios|we will offer the successful applicant|¿?c[oó]mo lo har[aá]s|¿?con qui[eé]n trabajar[aá]s|additional information)\s*:?$",re.I)
+    extra_req=re.compile(r"^(?:we are committed to responsible gambling, and we are looking for people who can support our ethos\. to apply to this post, you should demonstrate the following characteristics|sobre el perfil|what makes you a great fit|what we.re looking for|our successful candidate will have the following|education\s*,\s*skills\s*(?:&|and)\s*experience|what you need to succeed|(?:qu[eé] )?buscamos(?: en ti)?|requisitos(?: imprescindibles)?|(?:tu )?perfil(?: requerido)?|tus requisitos|formaci[oó]n y experiencia|skills\s*/\s*expectations|skills and capabilities required|the applicant should|the candidate should|eres quien estamos buscando si|we are looking for someone who is passionate about fighting financial crime, and can demonstrate the following key attributes)\s*[:?]?$",re.I)
+    extra_optional=re.compile(r"^(?:mejor si tienes|se valorar[aá]|requisitos deseables|valoramos|deseable|puntos extra si)\s*:?$",re.I)
+    extra_other=re.compile(r"^(?:ofrecemos|why you.ll love it here|our values|our culture|lo que ofrecemos|qu[eé] ofrecemos|beneficios|we will offer the successful applicant|¿?c[oó]mo lo har[aá]s|¿?con qui[eé]n trabajar[aá]s|additional information)\s*:?$",re.I)
     h_other=re.compile(r"^(?:what (?:you can expect|we offer)|we offer|our benefits|benefits|perks|about us|why join)\s*:?$",re.I)
     for line in lines:
         heading=line.strip()
@@ -374,6 +404,16 @@ def evaluate(job, application_verified:bool):
                 barriers.append("Certificación CAMS obligatoria no acreditada")
                 traces.append({"kind":"cams_requirement","text":short_sentence(clause)})
         if OPTIONAL.search(line):continue
+        for kind in spanish_requirement_evidence(line):
+            if kind=="degree":
+                flags.append("Titulación universitaria terminada posiblemente obligatoria (Derecho en curso)")
+                traces.append({"kind":"degree_requirement","text":short_sentence(line)})
+            elif kind=="years":
+                barriers.append("Exige más de tres años de experiencia")
+                traces.append({"kind":"years_requirement","text":short_sentence(line)})
+            elif kind=="prior_skill":
+                barriers.append("Experiencia práctica previa en funciones objetivo aparentemente requerida")
+                traces.append({"kind":"prior_skill_requirement","text":short_sentence(line)})
         # A nationality adjective in a regulatory requirement is not by itself
         # a language requirement. Remove only explicitly non-language phrases;
         # any remaining unsupported language is still assessed conservatively.
