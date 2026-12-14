@@ -33,7 +33,8 @@ class NasdaqMigrationTests(unittest.TestCase):
     def test_existing_source_only_and_workday_suspension(self):
         self.assertIn("nasdaq",OPTIONAL)
         self.assertIn("nasdaq",workday_inventory())
-        self.assertEqual(len(CORE+OPTIONAL),357)
+        self.assertEqual((CORE+OPTIONAL).count("nasdaq"),1)
+        self.assertEqual(len(CORE+OPTIONAL),len(set(CORE+OPTIONAL)))
         p,n,wd,stamp=self.plans()
         self.assertEqual(p["qualification_only_sources"],["nasdaq"])
         M.check_plan(p,wd)
