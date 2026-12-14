@@ -56,11 +56,44 @@ class HourlyHTTPGuardTests(unittest.TestCase):
             env=dict(os.environ)
             env.pop("AML339_WORKDAY_PLAN_REQUIRED",None)
             env.pop("AML339_GREENHOUSE_PLAN_REQUIRED",None)
+            # Reproduce the actual production subprocess, not CI-only paths.
+            env.pop("PYTHONPATH",None)
+            env.pop("AML339_PROMOTED_PLAN_REQUIRED",None)
             result=subprocess.run([sys.executable,"-c",harness,str(guard),"run",
                 "--prior",str(prior),"--receipt",str(root/"receipt.json"),str(script)],
                 env=env,capture_output=True,text=True,timeout=10)
             self.assertEqual(result.returncode,0,result.stderr)
 
+    def test_clean_runpy_promoted_plan_remains_mandatory(self):
+        import json, os, subprocess, sys
+        guard=Path("experiments/aml339/hourly_http_guard.py").resolve()
+        from promoted_daily_schedule import decide, HOSTS, SCHEMA
+        now=dt.datetime.now(UTC)
+        state={"schema":SCHEMA,"last_reserved":{s:now.isoformat() for s in HOSTS}}
+        plan,_=decide(state,{},now,"123")
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            prior=root/"prior.json"
+            prior.write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":{}}))
+            script=root/"probe.py"
+            script.write_text("raise AssertionError('Promoted worker must not start')\n")
+            harness="import sys,runpy; sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name='__main__')"
+            env=dict(os.environ)
+            for name in ("PYTHONPATH","AML339_WORKDAY_PLAN_REQUIRED","AML339_GREENHOUSE_PLAN_REQUIRED"):
+                env.pop(name,None)
+            env.update(AML339_PROMOTED_PLAN_REQUIRED="1",GITHUB_RUN_ID="123")
+            args=[sys.executable,"-c",harness,str(guard),"run","--prior",str(prior),
+                  "--receipt",str(root/"receipt.json"),str(script),"--source","external-vcfc"]
+            missing=subprocess.run(args,env=env,cwd=root,capture_output=True,text=True,timeout=10)
+            self.assertNotEqual(missing.returncode,0)
+            self.assertIn("promoted_plan.json",missing.stderr)
+            self.assertNotIn("ModuleNotFoundError",missing.stderr)
+            self.assertFalse((root/"receipt.json").exists())
+            (root/"promoted_plan.json").write_text(json.dumps(plan))
+            deferred=subprocess.run(args,env=env,cwd=root,capture_output=True,text=True,timeout=10)
+            self.assertEqual(deferred.returncode,0,deferred.stderr)
+            self.assertIn("PROMOTED_RESERVATION_DEFERRED",deferred.stdout)
+            self.assertEqual(load(root/"receipt.json"),{})
     def test_merge_keeps_longest_future_deadline(self):
         def rec(h):return {"until":(STAMP+dt.timedelta(hours=h)).isoformat(),"status":429}
         data=merge({"a":rec(4),"b":rec(-1)},[{"a":rec(2),"c":rec(3)},{"a":rec(6)}],STAMP)
@@ -80,5 +113,13 @@ class HourlyHTTPGuardTests(unittest.TestCase):
         self.assertIn('live_nasdaq_migration.py',branch)
         self.assertIn('--out migration_nasdaq.json',branch)
         self.assertNotIn('candidate_',branch)
+        # Run the identical clean-environment suite before any provider
+        # reservation is persisted or any worker may fetch.
+        prepare=s[s.index("  prepare_cooldowns:"):s.index("  scan:")]
+        preflight=prepare.index("unset PYTHONPATH; python -m unittest discover")
+        self.assertLess(prepare.index("scan_cadence_next.json"),preflight)
+        self.assertLess(preflight,prepare.index("promoted_daily_schedule.py --state"))
+        self.assertLess(preflight,prepare.index("git push origin HEAD:main"))
+        self.assertIn('python-version: "3.12"',prepare)
         self.assertIn("needs.persist_cooldowns.result == 'success'",s)
         self.assertIn("always() && needs.prepare_cooldowns.result == 'success'",s)

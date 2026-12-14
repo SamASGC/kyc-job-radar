@@ -1,0 +1,29 @@
+{
+  "artifact_id": 16778957804,
+  "run_id": 49334493516,
+  "source_files": [
+    "promoted_plan.json",
+    "prior.json"
+  ],
+  "plan": {
+    "schema": "aml339_promoted_plan_v1",
+    "allowed_sources": [],
+    "created_at": "2026-12-14T16:25:31.266944+00:00",
+    "deferred_sources": {
+      "external-iute-group": "promoted_scheduled_deferred",
+      "external-nordplay": "promoted_scheduled_deferred",
+      "external-vcfc": "promoted_scheduled_deferred"
+    },
+    "minimum_interval_hours": 24,
+    "previous_reserved": {
+      "external-iute-group": "2026-12-14T09:09:30.895263+00:00",
+      "external-nordplay": "2026-12-14T09:09:47.316459+00:00",
+      "external-vcfc": "2026-12-14T09:09:26.769688+00:00"
+    },
+    "run_id": "49334493516"
+  },
+  "prior": {
+    "schema": "aml339_http_pause_v1",
+    "hosts": {}
+  }
+}

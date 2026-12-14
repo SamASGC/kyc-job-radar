@@ -1,0 +1,45 @@
+name: AML339 wave89 production environment replay
+on:
+  push:
+    branches: [aml339/wave89-publication-recovery-20261214]
+    paths: [.github/workflows/aml339_wave89_validation.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact production publication test command in clean environment
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          python -m unittest discover -s tests -p 'test_aml339_*.py' -v
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Replay original promoted-source reservation receipt without downloads
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime as dt,json,sys
+          from pathlib import Path
+          sys.path.insert(0,"experiments/aml339")
+          from promoted_daily_schedule import validate
+          receipt=json.loads(Path("docs/aml339/wave89_original_reservation_20261214.json").read_text())
+          p=receipt["plan"]
+          deferred=validate(p,receipt["prior"]["hosts"],dt.datetime.fromisoformat(p["created_at"]),str(receipt["run_id"]))
+          assert p["allowed_sources"]==[]
+          assert len(deferred)==3 and set(deferred.values())=={"promoted_scheduled_deferred"}
+          print("WAVE89_REAL_RESERVATION_REPLAY",json.dumps(deferred),flush=True)
+          PY
+          git diff --exit-code -- data/ public/
