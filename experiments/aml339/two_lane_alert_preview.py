@@ -13,6 +13,31 @@ PRIMARY={"SoF","SoW","PEP","Sanctions screening","Adverse media"}
 SECONDARY={"TM","SAR/STR","Financial crime investigations"}
 RETURN_TO_MARKET={"CDD/EDD/KYB"}
 PURPOSE=PRIMARY|SECONDARY|RETURN_TO_MARKET
+
+CAREER_PRIORITY_LABELS={
+    "A":"Especialización: screening / SoF / SoW",
+    "B":"Ampliación AML: TM / SAR / investigaciones",
+    "C":"Reincorporación: KYC / KYB / CDD / EDD",
+    "unknown":"Valor profesional no acreditado",
+}
+
+def career_priority(item):
+    """Value of evidenced duties only, independent of date and eligibility."""
+    duties=set(item.get("confirmed_job_duties") or [])
+    if duties & PRIMARY:return "A"
+    if duties & SECONDARY:return "B"
+    if duties & RETURN_TO_MARKET:return "C"
+    return "unknown"
+
+def career_sort_key(item):
+    # Explicit tier precedence; count distinct target skills only within tier.
+    # Do not let several secondary skills outweigh one primary skill.
+    duties=set(item.get("confirmed_job_duties") or [])
+    return ({"A":0,"B":1,"C":2,"unknown":3}[career_priority(item)],
+            -len(duties & PRIMARY),-len(duties & SECONDARY),
+            str(item.get("employer_id") or ""),str(item.get("title") or "").casefold(),
+            str(item.get("role_key") or ""))
+
 KNOWN_FIRST_POSTING={"Vinted.GH.first_published","Greenhouse.first_published",
     "JSON-LD.datePosted","RSS.pubDate","Official employer detail: publication date"}
 REQUIRED_FIELDS={"original_posting_date","publication_status","application_verified",
@@ -109,10 +134,8 @@ def preview(records,limit_recent=12,limit_unknown=12):
             suppressed["duplicate_role_key"]+=1;continue
         fingerprints.add(item["role_key"])
         lanes[item["lane"]].append(item)
-    weight=lambda it:(len(set(it.get("confirmed_job_duties") or []) & PRIMARY)*4 +
-                      len(set(it.get("confirmed_job_duties") or []) & (SECONDARY|RETURN_TO_MARKET))*2)
     for lane in lanes:
-        lanes[lane].sort(key=lambda it:(-weight(it),it["employer_id"],it["title"] or ""))
+        lanes[lane].sort(key=career_sort_key)
     included={"confirmed_recent":lanes["confirmed_recent"][:limit_recent],
               "promising_date_unconfirmed":lanes["promising_date_unconfirmed"][:limit_unknown]}
     return {

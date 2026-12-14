@@ -18,7 +18,8 @@ from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "aml339"))
-from two_lane_alert_preview import triage, read_evidence, listing_identity
+from two_lane_alert_preview import (triage, read_evidence, listing_identity, career_priority,
+                                    career_sort_key, CAREER_PRIORITY_LABELS)
 from alert_history import check_history
 from scripts import aml339_manual_review, aml339_second_look, aml339_blocked_observations
 from scripts.aml339_source_manifest import CORE, OPTIONAL, EXTERNAL50_LIVE, CATALOG_LIVE, STRICT_CORE, QUARANTINABLE_CORE, GREENHOUSE_CORE, core_manifest_valid
@@ -49,7 +50,7 @@ def live_roles(records, strict_novelty=False):
             and prev["lane"] != "confirmed_recent"
         ):
             current[key] = item
-    return sorted(current.values(), key=lambda x: (x["lane"], x["employer_id"], x["title"] or ""))
+    return sorted(current.values(), key=lambda x: (LANES.index(x["lane"]), career_sort_key(x)))
 
 
 def render_card(item, first_seen, new_keys):
@@ -61,6 +62,8 @@ def render_card(item, first_seen, new_keys):
               if item["lane"] == "confirmed_recent"
               else "Fecha original no acreditada. NO significa que sea una vacante nueva.")
     duties = ", ".join(item.get("confirmed_job_duties") or [])
+    priority=career_priority(item)
+    priority_label=CAREER_PRIORITY_LABELS[priority]
     swiss_note = (
         "<p><strong>Suiza:</strong> elegibilidad para trabajar, permiso y "
         "aceptación de la candidatura sin confirmar.</p>"
@@ -70,6 +73,7 @@ def render_card(item, first_seen, new_keys):
         f"<article class='job'><h3><a rel='noopener noreferrer' target='_blank' href='{esc(item['url'])}'>"
         f"{esc(item['title'])}</a>{flag}</h3>"
         f"<p>{esc(item['employer_id'])} · {esc(item['location'])}</p>"
+        f"<p><strong>Prioridad profesional {esc(priority)}:</strong> {esc(priority_label)}</p>"
         f"<p>Funciones expresas: {esc(duties)}</p><p>{posted}</p>{swiss_note}"
         f"<small>Detectada en el historial: {esc(first_seen or 'desconocido')}. "
         "Revisar personalmente requisitos y disponibilidad antes de solicitar.</small></article>"
@@ -88,13 +92,14 @@ def render_html(roles, history, report, manifest=None, manual_review=None, secon
     sections = []
     for lane in LANES:
         chunks = []
-        for item in recent[lane]:
+        for item in sorted(recent[lane],key=career_sort_key):
             seen = history["records"].get(item["role_key"], {}).get("first_seen")
             chunks.append(render_card(item, seen, new_keys))
         sections.append(
             f"<section id='{lane}'><h2>{esc(LANE_NAMES[lane])}</h2>"
             f"<p>{len(recent[lane])} oportunidades verificadas en esta categoría; "
             f"{len(new_keys[lane])} incorporadas al historial en este escaneo.</p>"
+            + "<p>Orden A → B → C por funciones acreditadas; no garantiza encaje, formación ni contratación.</p>"
             + ("".join(chunks) if chunks else "<p>No hay ofertas verificadas en esta categoría.</p>")
             + "</section>"
         )
@@ -202,7 +207,7 @@ def render_rss(items, history, lane, checked, source_count=18):
         ("lastBuildDate", format_datetime(dt.datetime.now(dt.timezone.utc), usegmt=True)),
     ]:
         ET.SubElement(channel, name).text = text
-    for entry in items:
+    for entry in sorted(items,key=career_sort_key):
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = str(entry["title"] or "")
         ET.SubElement(item, "link").text = entry["url"]
@@ -228,6 +233,7 @@ def render_rss(items, history, lane, checked, source_count=18):
         )
         ET.SubElement(item, "description").text = (
             f"{entry['employer_id']} · {entry['location']} · {note}{swiss_note}"
+            f"Prioridad profesional {career_priority(entry)}: {CAREER_PRIORITY_LABELS[career_priority(entry)]}. "
             f"Funciones expresas: {duty}. Detección en radar: {seen}."
         )
     return ET.tostring(channel_root, encoding="unicode", xml_declaration=True)
@@ -376,6 +382,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
                 "title": item["title"], "url": item["url"], "location": item["location"],
                 "lane": item["lane"], "original_date": item.get("original_date"),
                 "confirmed_job_duties": item.get("confirmed_job_duties") or [],
+                "career_priority": career_priority(item),
                 "geography": item.get("geography"),
                 "first_seen": history["records"][item["role_key"]].get("first_seen"),
                 "new_in_scan": item["role_key"] in new_keys[item["lane"]],
