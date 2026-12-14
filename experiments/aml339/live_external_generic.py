@@ -201,6 +201,27 @@ def ashby_job_key(url,slug):
         return None
     return parts[1].lower()
 
+def ashby_inventory_comparison(expected,jobs,slug):
+    """Diagnose exact public-ID mismatch without disclosing nonlisted job IDs."""
+    from collections import Counter
+    from hashlib import sha256
+    keys=[ashby_job_key(j.get("url"),slug) if isinstance(j,dict) else None for j in jobs]
+    counts=Counter(k for k in keys if k)
+    actual=set(counts)
+    missing=sorted(expected-actual);extra=sorted(actual-expected)
+    duplicates=sorted(k for k,n in counts.items() if n>1)
+    digest=lambda k:sha256(k.encode("ascii")).hexdigest()
+    return {"schema":"aml339_ashby_inventory_comparison_v1",
+            "expected_listed_count":len(expected),"extractor_count":len(keys),
+            "extractor_unique_count":len(actual),"invalid_identity_count":keys.count(None),
+            "missing_listed_count":len(missing),"unexpected_identity_count":len(extra),
+            "duplicate_identity_count":len(duplicates),
+            "missing_listed_ids":missing[:1000],
+            "unexpected_identity_hashes":[digest(k) for k in extra[:1000]],
+            "duplicate_identity_hashes":[digest(k) for k in duplicates[:1000]],
+            "truncated":max(len(missing),len(extra),len(duplicates))>1000,
+            "exact_match":not (None in keys or duplicates or missing or extra)}
+
 def audit_ashby(row):
     # Explicit employer board, not arbitrary tenant discovery.
     slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent","external-patrianna":"patrianna","external-polar-software":"polar","external-bitstack":"bitstack"}.get(row["id"])
@@ -209,15 +230,18 @@ def audit_ashby(row):
         raise ValueError("Unreviewed external Ashby route")
     expected=ashby_public_keys(json.loads(read_page("https://api.ashbyhq.com/posting-api/job-board/"+slug)),slug)
     original=Board.listing; previous=audit.candidate
+    comparison=None
     def checked(board):
+        nonlocal comparison
         jobs=original(board)
-        keys=[ashby_job_key(j.get("url"),slug) for j in jobs]
-        if None in keys or len(keys)!=len(set(keys)) or set(keys)!=expected:
+        comparison=ashby_inventory_comparison(expected,jobs,slug)
+        if not comparison["exact_match"]:
             raise ValueError("Ashby extractor differs from public listed identities")
         return jobs
     Board.listing=checked; audit.candidate=candidate
     try:result=audit_one(row,minutes=4)
     finally:Board.listing=original; audit.candidate=previous
+    if comparison is not None:result["ashby_inventory_comparison"]=comparison
     n=result.get("total_listed")
     ok=(result.get("state")=="listing_extracted" and result.get("list_complete") is True
         and n==len(expected) and result.get("relevant_leads")==len(result.get("audited",[]))

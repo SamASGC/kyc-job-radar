@@ -25,5 +25,6 @@ class PrimaryWave2Tests(unittest.TestCase):
         self.assertIn("unverified_in_scope",p)
         c=Path("experiments/aml339/live_catalog_registry.py").read_text()
         self.assertIn('WAVE2_PUBLIC_IDS=frozenset(("nubank",))',c)
-        self.assertIn("set(keys)!=expected",c)
+        self.assertIn("comparison=ashby_inventory_comparison(expected,jobs,slug)",c)
+        self.assertIn('if not comparison["exact_match"]:',c)
         self.assertIn("finally:Board.listing=original;audit.candidate=previous",c)

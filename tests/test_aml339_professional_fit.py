@@ -197,3 +197,19 @@ class ProfessionalFitTests(unittest.TestCase):
         self.assertFalse(result["audited"][0]["evaluation"]["application_verified"])
         board.hydrate.assert_not_called()
         board.verify.assert_not_called()
+
+    def test_alter_domus_explicit_completed_degree_not_a_confirmed_fit(self):
+        import datetime as dt
+        base=("Your responsibilities:\nReviewing KYC documents for existing investors;\n"
+              "Maintaining the KYC information in the investors database.\nYour profile:\n")
+        job={"title":"Junior AML/KYC Officer","url":"https://careers.alterdomus.com/en/job/vilnius/junior-aml-kyc-officer/38735/47775855872",
+             "location":"Vilnius, Lithuania","date":dt.datetime.now(dt.timezone.utc).date().isoformat(),
+             "date_field":"JSON-LD.datePosted","description":base+"You hold a University degree;\nExperience in Compliance and/or a strong AML/KYC background, preferably in Legal or Financial Services environment;\nWhat we offer\nFlexible arrangements and support for development."}
+        ev=self.qa.evaluate(job,True)
+        self.assertIn("Titulación universitaria terminada obligatoria no acreditada",ev["barriers"])
+        self.assertTrue(any(x["kind"]=="explicit_degree_requirement" for x in ev["requirement_evidence"]))
+        self.assertIsNone(self.policy.triage("alter-domus",dict(job,evaluation=ev))[0])
+        self.assertIn("CDD/EDD/KYB",ev["explicit_duties"])
+        for text in ("You hold a University degree or equivalent experience;","A University degree would be a plus;","Nice to have:\nYou hold a University degree;"):
+            ev=self.qa.evaluate(dict(job,description=base+text+"\nWhat we offer\nFlexible working."),True)
+            self.assertNotIn("Titulación universitaria terminada obligatoria no acreditada",ev["barriers"])
