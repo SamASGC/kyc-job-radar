@@ -103,7 +103,14 @@ class HourlyHTTPGuardTests(unittest.TestCase):
         self.assertIn('cron: "23 0-6,8-23 * * *"',s)
         self.assertIn('cron: "23 7 * * *"',s)
         self.assertIn('"$SOURCE" == "payabl" && "$PAYABL_DUE" != "true"',s)
-        self.assertEqual(s.count('hourly_http_guard.py" run'),13)
+        self.assertEqual(s.count('hourly_http_guard.py" run'),14)
+        # One additional guarded branch, never a production candidate.
+        noah=s.split('elif [[ "$DRIVER" == "qualification" && "$SOURCE" == "noah-greenhouse-qualification" ]]; then',1)[1].split("          else",1)[0]
+        self.assertEqual(noah.count('hourly_http_guard.py" run'),1)
+        self.assertIn('live_noah_qualification.py',noah)
+        self.assertIn('--out qualification_noah.json',noah)
+        self.assertNotIn('candidate_',noah)
+        self.assertIn('--greenhouse-plan "$RUNNER_TEMP/aml339-cooldown/greenhouse_plan.json"',s)
         # Nasdaq uses an exclusive branch in the existing catalog worker,
         # not a new job or a second call for that employer.
         start=s.index('if [[ "$SOURCE" == "nasdaq" ]]; then')

@@ -17,11 +17,13 @@ PLAN="aml339_greenhouse_plan_v1"
 WINDOW=dt.timedelta(minutes=60)
 EARLIEST=dt.datetime.min.replace(tzinfo=dt.timezone.utc)
 # No priority starvation: this ordering only breaks equal/never-reserved timestamps.
-PRIORITY=("n26","bvnk","transfergo","emi-trumia-mt","fourthline","ebury","payhawk","modulr","nasdaq","adyen","gocardless","sumup","stripe","inbank","lhv-ee","bitpanda","coinbase","monzo","xapo-bank")
+PRIORITY=("n26","bvnk","transfergo","emi-trumia-mt","fourthline","ebury","payhawk","modulr","nasdaq","adyen","gocardless","sumup","stripe","inbank","lhv-ee","bitpanda","coinbase","monzo","xapo-bank","noah-greenhouse-qualification")
 PRIORITY_RANK={sid:i for i,sid in enumerate(PRIORITY)}
 # A distinct employer-published ATS is a migration candidate, not an admission.
 # Retain the old Workday suspension and use at most one existing noncore slot.
-QUALIFICATION_ONLY={"nasdaq":"boards-api.greenhouse.io"}
+NOAH_SOURCE="external50b-lv-noah"
+NOAH_QUALIFICATION="noah-greenhouse-qualification"
+QUALIFICATION_ONLY={"nasdaq":"boards-api.greenhouse.io",NOAH_QUALIFICATION:"boards-api.eu.greenhouse.io"}
 # Explicit review of run 48986518974: inventory mismatch, no recorded provider pause.
 # Exactly one second qualification, at least 24h after that reservation.
 NASDAQ_REVIEWED_RESERVATION="2026-12-12T14:37:54.435634+00:00"
@@ -47,7 +49,15 @@ def inventory(root=ROOT):
             result[sid]=host if is_greenhouse(host) else career_host
             if not is_greenhouse(result[sid]):raise ValueError("Unrecognized Greenhouse host: "+sid)
     for sid,host in QUALIFICATION_ONLY.items():
-        if sid not in set(OPTIONAL) or sid in result or rows[sid]["route"][0]!="workday":
+        if sid==NOAH_QUALIFICATION:
+            # This reservation identity is not a configured employer. Preserve
+            # the existing independently audited corporate route and history.
+            old=next((r for r in external if r["id"]==NOAH_SOURCE),{})
+            if (sid in set(CORE+OPTIONAL) or sid in result or NOAH_SOURCE not in OPTIONAL
+                or NOAH_SOURCE in result or old.get("driver")!="wave02"
+                or old.get("careers_url")!="https://noah.com/careers"):
+                raise ValueError("Unexpected Noah corporate source identity")
+        elif sid not in set(OPTIONAL) or sid in result or rows[sid]["route"][0]!="workday":
             raise ValueError("Unexpected migration candidate identity: "+sid)
         result[sid]=host
     if set(result)&set(CORE)!=set(GREENHOUSE_CORE):

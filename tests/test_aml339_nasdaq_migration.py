@@ -36,7 +36,7 @@ class NasdaqMigrationTests(unittest.TestCase):
         self.assertEqual((CORE+OPTIONAL).count("nasdaq"),1)
         self.assertEqual(len(CORE+OPTIONAL),len(set(CORE+OPTIONAL)))
         p,n,wd,stamp=self.plans()
-        self.assertEqual(p["qualification_only_sources"],["nasdaq"])
+        self.assertEqual(p["qualification_only_sources"],["nasdaq","noah-greenhouse-qualification"])
         M.check_plan(p,wd)
         with self.assertRaises(ValueError):M.check_plan(p,dict(wd,direct_polling_enabled=True))
         with self.assertRaises(ValueError):M.check_plan(dict(p,allowed_sources=["adyen"]),wd)

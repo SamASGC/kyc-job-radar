@@ -40,7 +40,7 @@ class GreenhouseBudget(unittest.TestCase):
         self.assertEqual(seen[:4],["n26","emi-trumia-mt","fourthline","ebury"])
         self.assertTrue(all(s in GREENHOUSE_CORE for s in seen[::4]))
         self.assertTrue(all(s not in GREENHOUSE_CORE for i,s in enumerate(seen) if i%4))
-        self.assertLessEqual(next(i+1 for i in range(len(seen)) if len(set(seen[:i+1]))==len(inv)),88)
+        self.assertLessEqual(next(i+1 for i in range(len(seen)) if len(set(seen[:i+1]))==len(inv)),90) # one extra one-shot noncore reservation
     def test_family_block_all_hosts(self):
         with tempfile.TemporaryDirectory() as tmp:
             g=Guard(PAUSE,Path(tmp)/"r.json",allowed_greenhouse=True)
@@ -82,7 +82,8 @@ class GreenhouseBudget(unittest.TestCase):
             self.assertEqual(m["core_verified"],15)
             self.assertEqual(set(m["provider_deferred_core"]),set(GREENHOUSE_CORE))
             self.assertEqual(set(ids)&set(inv),set())
-            for sid in set(inv)-set(CORE):self.assertEqual(m["missing_or_failed_expansion"][sid],"greenhouse_provider_cooldown")
+            for sid in set(inv)-set(CORE)-{"noah-greenhouse-qualification"}:self.assertEqual(m["missing_or_failed_expansion"][sid],"greenhouse_provider_cooldown")
+            self.assertNotIn("noah-greenhouse-qualification",m["missing_or_failed_expansion"])
             with self.assertRaises(ValueError):collect(core,extra,prior_pauses={},greenhouse_plan=p)
             (core/"source_n26.json").unlink()
             with self.assertRaises(ValueError):collect(core,extra,prior_pauses=PAUSE,greenhouse_plan=p)

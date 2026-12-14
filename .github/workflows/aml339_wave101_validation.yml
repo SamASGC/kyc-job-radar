@@ -1,0 +1,69 @@
+name: AML339 wave101 Noah reserved qualification
+on:
+  push:
+    branches: [aml339/wave101-noah-qualification-20261214]
+    paths: [.github/workflows/aml339_wave101_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Exact clean production regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Replay actual ledger and future one-shot reservation offline
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/rolling.json"
+          python3 scripts/aml339_coverage_triage.py --out "$RUNNER_TEMP/triage.json"
+          python3 - <<'PY'
+          import json,os,subprocess,datetime as dt
+          from pathlib import Path
+          from scripts.aml339_greenhouse_schedule import inventory,make_plan,NOAH_QUALIFICATION,NOAH_SOURCE
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          from external_live_registry import matrix
+          from hourly_http_guard import load
+          read=lambda p:json.loads(Path(p).read_text())
+          inv=inventory()
+          state=read("data/aml339_greenhouse_schedule.json")
+          now=dt.datetime.now(dt.timezone.utc)
+          pauses=load(Path("data/aml339_http_cooldowns.json"))
+          selected=[]
+          for i in range(150):
+              p,state=make_plan(inv,state,pauses,now+dt.timedelta(hours=i))
+              assert len(p["allowed_sources"])<=1
+              if NOAH_QUALIFICATION in p["allowed_sources"]:
+                  selected.append(i)
+                  assert len(matrix(qualification_plan=p)["include"])==len(matrix()["include"])+1
+              else:
+                  assert matrix(qualification_plan=p)==matrix()
+          assert len(selected)==1,selected
+          assert NOAH_SOURCE in OPTIONAL and NOAH_QUALIFICATION not in CORE+OPTIONAL
+          assert len(CORE+OPTIONAL)==len(set(CORE+OPTIONAL))==361
+          assert len(matrix()["include"])==214
+          changed=subprocess.check_output(["git","diff","--name-only","24c34c6998af89b01fa68f70042a57508a46176d","HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) or x.endswith("external_live_registry.json") for x in changed)
+          r=read(Path(os.environ["RUNNER_TEMP"])/"rolling.json")
+          print("WAVE101_REAL",json.dumps({"configured":361,"dynamic":214,"noah_simulated_slot_offset":selected[0],"synthetic_not_roster":True,"actual_24h":r["trailing_24h"]["verified_distinct"],"network_requests":0,"admissions":0}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave101-offline
+          path: |
+            ${{ runner.temp }}/rolling.json
+            ${{ runner.temp }}/triage.json
+
+# Revalidate explicit new qualification-only guard branch.

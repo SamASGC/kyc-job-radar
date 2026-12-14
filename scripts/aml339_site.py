@@ -173,8 +173,10 @@ def render_html(roles, history, report, manifest=None, manual_review=None, secon
     if gh.get("deferred_sources"):
         count_deferred=len(set(gh["deferred_sources"])-set(gh.get("qualification_only_sources",[])))
         coverage_note+=f"<p><strong>Greenhouse: {count_deferred} fuentes aplazadas por presupuesto o pausa.</strong> No equivale a vacantes cerradas.</p>"
-    if gh.get("qualification_only_sources"):
+    if "nasdaq" in gh.get("qualification_only_sources",[]):
         coverage_note+="<p>Nasdaq: candidato a migración, prueba separada en una reserva existente; sigue sin verificarse en Workday y no cuenta dos veces.</p>"
+    if "noah-greenhouse-qualification" in gh.get("qualification_only_sources",[]):
+        coverage_note+="<p>Noah: reserva de cualificación separada para el portal alternativo de Greenhouse; no acredita cobertura adicional ni sustituye la web corporativa.</p>"
     for warning in scope_discrepancies(manifest):
         coverage_note+=("<p><strong>"+esc(warning["employer"])+": alcance del portal pendiente de reconciliación.</strong> "
                         "La observación pública del "+esc(warning["reviewed_on"])+" mostró dos puestos de Compliance en el "
