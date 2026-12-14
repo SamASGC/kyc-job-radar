@@ -14,8 +14,14 @@ from urllib.parse import urlsplit
 UTC=dt.timezone.utc
 TTL=dt.timedelta(hours=72)
 SCHEMA="aml339_blocked_source_observations_v1"
-# Exact employer-owned public page shape established in wave61.
-ROUTES={"western-union":("careers.westernunion.com",r"/job-details/[0-9]+/[a-z0-9]+(?:-[a-z0-9]+)*/")}
+# Exact reviewed public page shapes. Guidehouse pages link to Workday;
+# their alternate host is employer-branded, not independently qualified.
+ROUTES={"western-union":("careers.westernunion.com",r"/job-details/[0-9]+/[a-z0-9]+(?:-[a-z0-9]+)*/"),
+        "guidehouse":("guidehouse.searchgreatcareers.com",r"/job/vilnius/[a-z0-9]+(?:-[a-z0-9]+)*/25181/[0-9]+")}
+NAMES={"western-union":"Western Union","guidehouse":"Guidehouse"}
+# Only the two individually reviewed alternate pages, not an unrestricted route.
+GUIDEHOUSE_REVIEWED={"47428":"/job/vilnius/junior-analyst-politically-exposed-persons-screening/25181/104417440672",
+                     "47108":"/job/vilnius/analyst-sar-filing/25181/104293574256"}
 FIELDS={"source_id","requisition_id","title","location","url","listed_posted_date","observed_at","note","estimated_end_date"}
 
 def timestamp(value):
@@ -42,7 +48,8 @@ def select(doc,manifest,checked,roles=()):
     seen=set();links=set();out=[]
     for r in rows:
         if not isinstance(r,dict) or set(r)!=FIELDS:raise ValueError("Invalid observation fields")
-        if any(not isinstance(v,str) or not v.strip() or len(v)>1000 for v in r.values()):
+        if any(not isinstance(v,str) or not v.strip() or len(v)>1000 for k,v in r.items()
+               if not (k=="estimated_end_date" and v is None and r["source_id"]=="guidehouse")):
             raise ValueError("Invalid observation text")
         sid=r["source_id"]
         if sid not in ROUTES:raise ValueError("Unreviewed source")
@@ -51,15 +58,16 @@ def select(doc,manifest,checked,roles=()):
         if u.scheme!="https" or u.netloc!=host or u.query or u.fragment or not re.fullmatch(pattern,u.path):
             raise ValueError("Unreviewed employer role link")
         ident=(sid,r["requisition_id"])
-        if not re.fullmatch(r"JR[0-9]+",ident[1]) or ident in seen or r["url"] in links:
+        valid_id=(bool(re.fullmatch(r"JR[0-9]+",ident[1])) if sid=="western-union" else GUIDEHOUSE_REVIEWED.get(ident[1])==u.path)
+        if not valid_id or ident in seen or r["url"] in links:
             raise ValueError("Duplicate or invalid requisition")
         seen.add(ident);links.add(r["url"])
         observed=timestamp(r["observed_at"])
-        posted=date(r["listed_posted_date"]);end=date(r["estimated_end_date"])
-        if posted>observed.date() or end<posted or end<observed.date():raise ValueError("Inconsistent employer dates")
+        posted=date(r["listed_posted_date"]);end=date(r["estimated_end_date"] or "no indicado") if r["estimated_end_date"] is not None else None
+        if posted>observed.date() or (end is not None and (end<posted or end<observed.date())):raise ValueError("Inconsistent employer dates")
         if r["location"]!="Vilnius, Lithuania":raise ValueError("Unreviewed geography")
         # A scan may have started before this manual observation. Never backdate it.
-        if observed>at or at>=observed+TTL or at.date()>end:continue
+        if observed>at or at>=observed+TTL or (end is not None and at.date()>end):continue
         if plan.get("direct_polling_enabled") is not False or sid in verified or sid not in deferred or failures.get(sid)!=deferred[sid]:
             continue
         if r["url"].rstrip("/") in urls:continue
@@ -80,7 +88,7 @@ def render(rows):
     cards=[]
     for r in rows:
         cards.append("<article class='job'><h3><a target='_blank' rel='noopener noreferrer' href='"+e(r["url"])+"'>"+e(r["title"])+"</a></h3>"
-            +"<p>Western Union · "+e(r["location"])+" · "+e(r["requisition_id"])+"</p>"
+            +"<p>"+e(NAMES[r["source_id"]])+" · "+e(r["location"])+" · "+e(r["requisition_id"])+"</p>"
             +"<p>Fecha indicada por el empleador: "+e(r["listed_posted_date"])+" · Cierre estimado: "+e(r["estimated_end_date"])+"</p>"
             +"<p>"+e(r["note"])+"</p><p><strong>Observación manual; candidatura y disponibilidad actual no verificadas.</strong></p>"
             +"<small>Observada: "+e(r["observed_at"])+" · Caduca como observación: "+e(r["expires_at"])+"</small></article>")
