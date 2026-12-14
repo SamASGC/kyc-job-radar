@@ -6,7 +6,7 @@ from urllib.robotparser import RobotFileParser
 from urllib import request
 from unittest.mock import patch
 from hourly_http_guard import Guard,load,save,now
-from live_external_generic import audit_teamtailor_reviewed
+import live_external_generic as generic
 
 HOST="careers.eeze.com"
 BASE="https://"+HOST
@@ -50,7 +50,10 @@ def qualify(prior,receipt):
             text=raw.decode("utf-8","replace")
             if not re.search(r"(?im)^\s*user-agent\s*:",text):raise ValueError("Unreadable robots policy")
             policy=RobotFileParser();policy.parse(text.splitlines())
-            result,verified=audit_teamtailor_reviewed(ROW)
+            # Reuse the already fetched robots policy in the shared auditor.
+            read=generic.read_page
+            with patch.object(generic,"read_page",side_effect=lambda u: text if u==BASE+"/robots.txt" else read(u)):
+                result,verified=generic.audit_teamtailor_reviewed(ROW)
     except Exception as exc:error=type(exc).__name__+": "+str(exc)[:300]
     return {"schema":"aml339_eeze_qualification_v1","checked_at_utc":now().isoformat(),
             "id":ROW["id"],"verified":bool(verified),"production_admitted":False,
