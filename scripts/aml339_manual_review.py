@@ -37,6 +37,9 @@ SOURCE_URLS={
     "Depa":"https://depa.finance/careers",
     "Bit2Me":"https://empleo.bit2me.com/jobs",
 }
+# Retain historical source validators, but never schedule promoted employers.
+RETIRED_PRIMARY={"VCFC":"external-vcfc","Iute Group":"external-iute-group","Nordplay":"external-nordplay"}
+ACTIVE_SOURCE_URLS={name:url for name,url in SOURCE_URLS.items() if name not in RETIRED_PRIMARY}
 REQUIRED={"id","employer","title","location","source_url","review_url",
           "observed_at","requirements_status","reason"}
 STATUSES={"reviewed_with_gaps","not_available"}
@@ -145,7 +148,7 @@ def select(doc,verified_roles=(),now=None):
         if entry["id"] in ids or listing_identity in identities:raise ValueError("Duplicate manual lead")
         ids.add(entry["id"]);identities.add(listing_identity)
         if seen>now:raise ValueError("Future observation")
-        if now>=seen+TTL or identity in existing:continue
+        if entry["employer"] in RETIRED_PRIMARY or now>=seen+TTL or identity in existing:continue
         current.append({**entry,"status":"manual_verification_required",
                         "application_verified":False,"original_date":None,
                         "expires_at":(seen+TTL).isoformat()})
@@ -157,7 +160,7 @@ def select(doc,verified_roles=(),now=None):
         if not isinstance(state,dict) or state.get("state") not in ("listing_observed","unavailable","access_review_required") or timestamp(state["attempted_at"])>now:
             raise ValueError("Invalid source observation status")
     return {"schema":"aml339_manual_review_v1","generated_at_utc":now.isoformat(),
-            "refresh_mode":mode,"source_status":states,"status":"ok","entries":current}
+            "refresh_mode":mode,"source_status":{k:v for k,v in states.items() if k not in RETIRED_PRIMARY},"status":"ok","entries":current}
 
 def load(path,verified_roles=(),now=None):
     """Fail closed for optional manual section, without interrupting audited feeds."""
