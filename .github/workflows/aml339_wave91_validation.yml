@@ -1,0 +1,34 @@
+name: AML339 wave91 offline identity validation
+on:
+  push:
+    branches: [aml339/wave91-noah-identity-coverage-20261214]
+    paths: [.github/workflows/aml339_wave91_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Confirm exact source identity and unchanged enrollment
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.aml339_research_preflight import ROOT,build,assess,UTC,dt
+          ix,stats=build(ROOT)
+          assert stats["configured_primary"]==360
+          c={"id":"external-noah","name":"Noah HQ Ltd","route":["greenhouse","boards-api.eu.greenhouse.io","noahhqltd"]}
+          r=assess(c,ix,{},dt.datetime.now(UTC))
+          assert r["status"]=="already_primary"
+          assert any(m["id"]=="external50b-lv-noah" and m["category"]=="active" for m in r["matches"])
+          print("WAVE91_OFFLINE",json.dumps({"stats":stats,"result":r},ensure_ascii=False),flush=True)
+          PY

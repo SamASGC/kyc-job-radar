@@ -49,3 +49,16 @@ class PreflightTests(unittest.TestCase):
         self.assertGreaterEqual(stats["configured_primary"],352)
         self.assertLessEqual(stats["configured_primary"],400)
         self.assertGreaterEqual(stats["research_files"],20)
+
+    def test_existing_noah_group_is_not_new_greenhouse_employer(self):
+        index,_=build(ROOT)
+        candidate={"id":"external-noah","name":"Noah HQ Ltd","aliases":["Noah HQ","Noah"],
+                   "careers_url":"https://job-boards.eu.greenhouse.io/noahhqltd",
+                   "route":["greenhouse","boards-api.eu.greenhouse.io","noahhqltd"]}
+        result=assess(candidate,index,{},NOW)
+        self.assertEqual(result["status"],"already_primary")
+        self.assertTrue(any(m["category"]=="active" and m["id"]=="external50b-lv-noah"
+                            for m in result["matches"]))
+        held=assess(candidate,index,{"boards-api.greenhouse.io":{"until":"2026-12-12T00:00:00+00:00"}},NOW)
+        self.assertEqual(held["provider_hold"],"active_provider_family_pause")
+        self.assertEqual(held["status"],"already_primary")

@@ -1,0 +1,69 @@
+{
+  "schema": "aml339_research_ledger_v1",
+  "reviewed_on": "2026-12-14",
+  "purpose": "Public employer-page review, not live technical qualification; no new source admission or alternate-provider access.",
+  "reviews": [
+    {
+      "id": "external50b-lv-noah",
+      "name": "Noah",
+      "aliases": [
+        "Noah HQ",
+        "Noah HQ Ltd",
+        "Noah HQ Limited",
+        "Noah LV SIA"
+      ],
+      "careers_url": "https://noah.com/careers",
+      "hiring_reference": "https://job-boards.eu.greenhouse.io/noahhqltd/jobs/5044546101",
+      "alternate_board": "https://job-boards.eu.greenhouse.io/noahhqltd",
+      "alternate_route": [
+        "greenhouse",
+        "boards-api.eu.greenhouse.io",
+        "noahhqltd"
+      ],
+      "decision": "already_primary_coverage_discrepancy",
+      "reason": "Corporate board public snapshot shows nine titles and no compliance title; official Greenhouse snapshot shows eleven titles including two Compliance roles. Counts are separate browser snapshots, not a simultaneous audited inventory. Senior onboarding role demands 4+ years and practical SoF/SoW assessment; region European Union alone is insufficient proof of eligible remote country. TM role is South America. Existing registry driver wave02 and source ID preserved; no new Greenhouse polling, no migration without identity reconciliation and authorized reservation.",
+      "reference_commit": "317566e4ca734caf8c2a63c61cd52ea5a9a92c2d",
+      "secondary_role": "https://job-boards.eu.greenhouse.io/noahhqltd/jobs/5044496101"
+    },
+    {
+      "id": "external-eeze",
+      "name": "Eeze",
+      "aliases": [
+        "Tain",
+        "Tain Ltd",
+        "Tain Betting Promotion Limited",
+        "Eeze Entertainment"
+      ],
+      "careers_url": "https://careers.eeze.com/jobs",
+      "route": [
+        "teamtailor",
+        "careers.eeze.com",
+        ""
+      ],
+      "hiring_reference": "https://mt.linkedin.com/jobs/view/aml-due-diligence-officer-at-eeze-4403954446",
+      "decision": "hold_independent_inventory_qualification",
+      "reason": "Public Teamtailor listing snapshot contains seven titles, none AML; separate indexed board snapshot mentions eight in Malta and a new Quality Officer. Historical employer-named AML due diligence evidence only. Tain aliases retained from wave87; no ATS qualification receipt, no admission."
+    },
+    {
+      "id": "external-langham-hall",
+      "name": "Langham Hall",
+      "aliases": [
+        "Langham Hall Luxembourg",
+        "Langham Hall Management"
+      ],
+      "careers_url": "https://careers.langhamhall.com/",
+      "route": [
+        "pinpoint",
+        "careers.langhamhall.com",
+        ""
+      ],
+      "hiring_reference": "https://careers.langhamhall.com/postings/3c6230e1-d674-4521-befb-697ee54ea6a1",
+      "decision": "hold_missing_inventory_and_detail",
+      "reason": "Public Pinpoint board retrieval exposes no job list or explicit verified zero. Role detail exposes title, Luxembourg onsite, Apply action and section headings, but not actual duties or education requirements; previous syndicated evidence indicates degree and local AML experience. Do not treat blank extraction as zero or complete."
+    }
+  ],
+  "notes": [
+    "Published production summary remains anchored to 17:47:04 UTC: 360 configured, 232 verified, 773 evaluated, nine review roles. Swissquote fix merged but no subsequent published snapshot observed. 241 distinct verified sources in prior 24h window ending at that anchor, not a current rolling count.",
+    "No history edits, registry ID/driver changes, admission, automated provider requests or forced production scan. Noah alias metadata is not new coverage."
+  ]
+}
