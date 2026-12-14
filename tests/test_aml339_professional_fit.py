@@ -174,3 +174,26 @@ class ProfessionalFitTests(unittest.TestCase):
         self.assertIn(YEARS,ev["barriers"])
         self.assertIn(boundary.BARRIER,ev["barriers"])
         self.assertNotIn("TM",ev["explicit_duties"])
+
+    def test_zen_kyiv_listing_is_outside_scope_before_detail(self):
+        import importlib
+        from unittest.mock import patch,Mock
+        full=importlib.import_module("live_e2e18_full")
+        job={"title":"Chief Risk Officer (CRO) in Ukraine",
+             "url":"https://zen.traffit.com/public/an/d0ddb82e2625dc3676974576e72935af38695741?source=career_page",
+             "location":"Kyiv, Ukraine","date":None,"description":""}
+        self.assertEqual(self.qa.role_geography(job["location"]),"outside_scope")
+        self.assertEqual(self.qa.role_geography("Kiev, Ukraine"),"outside_scope")
+        self.assertEqual(self.qa.role_geography("Ukraine"),"outside_scope")
+        self.assertNotEqual(self.qa.role_geography("Vilnius, Lithuania / Kyiv, Ukraine"),"outside_scope")
+        self.assertNotEqual(self.qa.role_geography("Remote in Europe except Ukraine"),"outside_scope")
+        board=Mock();board.listing.return_value=[job];board.complete=True;board.warnings=[]
+        with patch.object(full,"Board",return_value=board),patch.object(full,"Client"),patch.object(full,"candidate",return_value=True):
+            result=full.audit_one({"id":"emi-zen-lt","name":"ZEN.COM"})
+        self.assertEqual(result["state"],"listing_extracted")
+        self.assertEqual(result["skipped_details_outside_geo"],1)
+        self.assertEqual(result["unverified_in_scope"],0)
+        self.assertTrue(result["audited"][0]["detail_skipped_outside_geo"])
+        self.assertFalse(result["audited"][0]["evaluation"]["application_verified"])
+        board.hydrate.assert_not_called()
+        board.verify.assert_not_called()
