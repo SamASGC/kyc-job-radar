@@ -52,3 +52,5 @@ jobs:
           r=json.loads((Path(os.environ["RUNNER_TEMP"])/"rolling.json").read_text())
           print("WAVE99_REAL",json.dumps({"new_manual_observations":len(gh),"historical_observations_preserved":len(old["observations"]),"identity_results":[{"id":x["candidate"]["id"],"status":x["status"],"matches":x["matches"]} for x in results],"actual_24h":r["trailing_24h"]["verified_distinct"],"network_requests":0,"admissions":0}),flush=True)
           PY
+
+# Revalidate corrected unknown deadline rendering.
