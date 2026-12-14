@@ -1,0 +1,74 @@
+name: AML339 wave92 Eeze independent qualification
+on:
+  push:
+    branches: [aml339/wave92-eeze-qualification-20261214]
+    paths: [.github/workflows/aml339_wave92_validation.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline preflight before any employer access
+        env:
+          AML339_WORKDAY_PLAN_REQUIRED: "1"
+          AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 - <<'PY'
+          import json,os,datetime as dt
+          from pathlib import Path
+          from scripts.aml339_research_preflight import ROOT,build,assess
+          assert os.environ["GITHUB_RUN_ATTEMPT"]=="1", "No automatic or manual retry"
+          doc=json.loads(Path("docs/aml339/research_ledger_wave87_20261214.json").read_text())
+          row=next(r for r in doc["reviews"] if r["id"]=="external-eeze")
+          ix,stats=build(ROOT)
+          pauses=json.loads(Path("data/aml339_http_cooldowns.json").read_text())["hosts"]
+          r=assess(row,ix,pauses,dt.datetime.now(dt.timezone.utc))
+          assert stats["configured_primary"]==360 and stats["original_count"]==339
+          assert r["status"]=="prior_research_review_required" and not r["provider_hold"], r
+          assert {m["category"] for m in r["matches"]}=={"research"}, r
+          print("EEZE_OFFLINE_PREFLIGHT",json.dumps(r),flush=True)
+          PY
+      - name: Extract immutable original and test shared adapter
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/aml339/evidence"
+          python3 - <<'PY'
+          import os,zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              assert sum(f.file_size for f in z.infolist())<800000
+              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
+          PY
+          cp experiments/aml339/*.py "$RUNNER_TEMP/aml339/"
+          cp data/aml339_http_cooldowns.json "$RUNNER_TEMP/aml339/prior.json"
+          cd "$RUNNER_TEMP/aml339"
+          python3 repair_sources_20261121.py
+          python3 -m unittest -v test_reusable_ats_families test_eeze_qualification
+      - name: Single bounded independent employer qualification
+        run: |
+          cd "$RUNNER_TEMP/aml339"
+          python3 live_eeze_qualification.py --prior prior.json --receipt evidence/http_pause_eeze.json --out evidence/eeze.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("evidence/eeze.json").read_text())
+          s=r["evidence"];n=s["total_listed"]
+          assert r["verified"] and not r["production_admitted"] and 0<r["request_count"]<=16
+          assert n>0 and len(set(s["listing_role_keys"]))==n
+          assert s["list_complete"] and s["unverified_in_scope"]==s["listing_untrackable_count"]==0
+          print("EEZE_EXACT_RECEIPT",json.dumps({"listed":n,"relevant":s["relevant_leads"],"requests":r["request_count"]}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave92-eeze-evidence
+          path: ${{ runner.temp }}/aml339/evidence/
+          if-no-files-found: warn
