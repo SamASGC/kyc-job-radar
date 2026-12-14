@@ -25,7 +25,8 @@ class PrimaryPublicBatchTests(unittest.TestCase):
     def test_source_specific_audit_does_not_change_default(self):
         p=Path("experiments/aml339/live_catalog_registry.py").read_text()
         self.assertIn('PUBLIC_BATCH_IDS=frozenset(("finary","dourolabs","rushstreetinteractive"))',p)
-        self.assertIn("set(keys)!=expected",p)
-        self.assertIn("len(keys)!=len(set(keys))",p)
+        self.assertIn("comparison=ashby_inventory_comparison(expected,jobs,slug)",p)
+        self.assertIn('if not comparison["exact_match"]:',p)
+        self.assertIn('r["ashby_inventory_comparison"]=comparison',p)
         self.assertIn("finally:Board.listing=original;audit.candidate=previous",p)
         self.assertIn("if catalog.read_bytes()!=original",p)
