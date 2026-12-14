@@ -42,7 +42,7 @@ WEIGHT={"SoF":20,"SoW":20,"PEP":13,"Sanctions screening":16,"Adverse media":16,
         "TM":9,"SAR/STR":7,"CDD/EDD/KYB":3,"Financial crime investigations":8}
 COUNTRY=re.compile(r"\b(?:Spain|España|Madrid|Lithuania|Lietuva|Vilnius|Kaunas|Estonia|Tallinn|Malta|Luxembourg)\b",re.I)
 SWISS=re.compile(r"\b(?:Switzerland|Swiss|Zurich|Zürich|Geneva|Genève|Basel|Lugano)\b",re.I)
-OUTSIDE=re.compile(r"\b(?:United States|USA|Canada|Toronto|Swindon|Birmingham|UK|United Kingdom|India|Singapore|Australia|Brazil|Mexico|Hong Kong|China|Japan|Philippines|Pakistan|Bangladesh|UAE|Dubai|South Africa|New York|London|Berlin|Paris|Bangalore|Bengaluru|Mumbai|Chennai|Malaysia|Kuala Lumpur|Hungary|Budapest|Thailand|Bangkok|New Zealand|Auckland|Turkey|Istanbul|Indonesia|Jakarta|Delhi|Hyderabad|Manila|Sydney)\b",re.I)
+OUTSIDE=re.compile(r"\b(?:United States|USA|Canada|Toronto|Swindon|Birmingham|UK|United Kingdom|India|Singapore|Australia|Brazil|Mexico|Hong Kong|China|Japan|Philippines|Pakistan|Bangladesh|UAE|Dubai|South Africa|New York|London|Berlin|Paris|Bangalore|Bengaluru|Mumbai|Chennai|Malaysia|Kuala Lumpur|Hungary|Budapest|Thailand|Bangkok|New Zealand|Auckland|Turkey|Istanbul|Indonesia|Jakarta|Delhi|Hyderabad|Manila|Sydney|South Korea|Mauritius)\b",re.I)
 UNSUPPORTED_LANGUAGE=re.compile(r"\b(?:Maltese|Lithuanian|Estonian|Latvian|German|Deutsch|Dutch|Italian|Polish|Portuguese|Russian|Swedish|Finnish|Danish)\b",re.I)
 MANDATORY_WORDS=re.compile(r"\b(?:must|required|mandatory|essential|need to|minimum|at least|fluen\w*|native|proficien\w*|excellent|C1\b|C2\b)\b",re.I)
 SENIOR_TITLE=re.compile(r"\b(?:head of|director|chief|deputy mlro|mlro|vice president|vp\b|senior manager|assistant manager|manager|team lead|principal|staff (?:officer|analyst)|global head)\b",re.I)
@@ -130,6 +130,14 @@ def standalone_qualification_line(line):
     statements must not be reclassified wholesale.
     """
     s=line.strip().lstrip("•*- ").strip()
+    # Checkout.com archived qualification bullets inside a duty section.
+    # Require explicit labels and qualification wording; do not treat a
+    # genuine experience-related operational responsibility as a requirement.
+    if re.fullmatch(r"experience:\s*(?:minimum|at least)\s+\d+\+?\s+years?\s+of\s+hands[- ]on experience[^;!?\n]+[.]?",s,re.I):
+        if not re.search(r"\b(?:preferred|desirable|optional|advantage|but|however|unless)\b",s,re.I):
+            return "requirements"
+    if re.fullmatch(r"technical savvy:\s*proficiency in using [^;!?\n]+[.]?",s,re.I):
+        return "requirements"
     if re.search(r"\b(?:must|required|mandatory|essential|minimum|at least|but|however|unless|whereas|provided)\b",s,re.I):
         return None
     if re.fullmatch(r"knowledge of [^;:!?\n]+? will be considered an asset[.]?",s,re.I):
@@ -172,6 +180,11 @@ def sections(description):
         # Mark this individual sentence only; the next section remains independent.
         if re.match(r"^working within the compliance team,\s*the AML Screening Support Officer will be tasked with screening against\s+",heading,re.I):
             parsed.append(("duties",line))
+            continue
+        # Observed Checkout.com process automation role: shadowing analysts
+        # to understand their workflow does not establish doing their tasks.
+        if mode=="duties" and re.fullmatch(r"embed with disputes, CDD, periodic review, and transaction monitoring to learn how analysts actually work\s*[-–—]\s*not how the process doc says they do[.]?",heading,re.I):
+            parsed.append(("other",line))
             continue
         # A standalone qualification is not evidence of practical duties,
         # and must not consume the section state of the following line.
