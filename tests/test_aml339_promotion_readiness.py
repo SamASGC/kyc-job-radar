@@ -43,3 +43,22 @@ class PromotionReadinessTests(unittest.TestCase):
     def test_wrong_roster(self):
         self.rows.pop()
         with self.assertRaises(ValueError):self.run_plan()
+
+    def test_existing_failed_qualification_does_not_authorise_retry(self):
+        state=self.manual["source_status"]["May Business Consulting"]
+        state["qualification"]={"source_id":"external-may-business-consulting",
+            "checked_at_utc":"2026-12-11T10:38:00+00:00","verified":False,"admitted":False,
+            "access_review_required":False,"error":"ValueError: Teamtailor sitemap marker absent"}
+        row=next(x for x in self.run_plan()["results"] if x["manual_name"]=="May Business Consulting")
+        self.assertEqual(row["status"],"qualification_failed_review_required")
+        self.assertFalse(row["network_authorised"])
+        state["qualification"]["verified"]=True
+        self.assertEqual(next(x for x in self.run_plan()["results"] if x["manual_name"]=="May Business Consulting")["status"],"qualification_verified_pending_reviewed_admission")
+        state["qualification"]["access_review_required"]=True
+        self.assertEqual(next(x for x in self.run_plan()["results"] if x["manual_name"]=="May Business Consulting")["status"],"qualification_access_review_required")
+        state["qualification"]["source_id"]="wrong"
+        self.assertEqual(next(x for x in self.run_plan()["results"] if x["manual_name"]=="May Business Consulting")["status"],"invalid_qualification_receipt_review_required")
+
+    def test_observer_access_review_remains_held_after_interval(self):
+        self.manual["source_status"]["VCFC"]["state"]="access_review_required"
+        self.assertEqual(self.run_plan()["results"][0]["status"],"observer_access_review_required")
