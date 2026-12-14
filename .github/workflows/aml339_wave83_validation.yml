@@ -20,6 +20,7 @@ jobs:
           fetch-depth: 0
       - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
       - run: python3 -m unittest discover -s tests -p 'test_aml339_source_productivity.py' -v
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_vcfc_alternatives.py' -v
       - name: Analyse actual immutable published snapshots over 21 days
         run: |
           python3 scripts/aml339_source_productivity.py --revision 662f4ddb7905807e279bedb7cc1598580fc98be4 --days 21 --out "$RUNNER_TEMP/aml339_source_productivity.json"
