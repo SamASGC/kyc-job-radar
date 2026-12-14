@@ -197,7 +197,7 @@ if len(CORE+OPTIONAL)-len(DYNAMIC_LIVE)+MAX_DYNAMIC_SOURCES!=MAX_CONFIGURED_SOUR
     raise ValueError("Fixed inventory and dynamic source ceiling disagree")
 
 
-def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_scheduled_deferred=False, prior_pauses=None, greenhouse_plan=None):
+def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_scheduled_deferred=False, prior_pauses=None, greenhouse_plan=None, promoted_plan=None):
     # Isolate the two known intermittent core providers; other core evidence
     # remains mandatory. Malformed or mismatched artifacts still fail closed.
     gh_deferred=validate_greenhouse_plan(greenhouse_plan,prior_pauses) if greenhouse_plan is not None else {}
@@ -351,6 +351,12 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
             raise ValueError("Invalid Workday deferral reason")
         for sid,reason in deferred.items():
             (excluded_core if sid in excluded_core else skipped)[sid]=reason
+    if promoted_plan is not None:
+        from promoted_daily_schedule import validate
+        promoted_deferred=validate(promoted_plan,prior_pauses or {},dt.datetime.now(dt.timezone.utc))
+        if not set(promoted_deferred)<=set(skipped) or set(promoted_deferred)&set(by_id):
+            raise ValueError("Unreserved promoted source supplied production evidence")
+        for sid,reason in promoted_deferred.items():skipped[sid]=reason
     paths = core_paths + accepted
     ids = tuple(core_ids) + tuple(sid for sid in OPTIONAL if sid not in skipped)
     verify_input_coverage(paths, ids, require_complete=True)
@@ -399,6 +405,7 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
         "quarantined_provider_role_count":0,
         "workday_schedule":workday_plan,
         "greenhouse_schedule":greenhouse_plan,
+        "promoted_schedule":promoted_plan,
     }
     if not core_manifest_valid(manifest):raise ValueError("Invalid core deferral contract")
     return paths, ids, manifest
@@ -415,13 +422,14 @@ def main():
     p.add_argument("--payabl-scheduled-deferred",action="store_true")
     p.add_argument("--prior-pauses",type=Path)
     p.add_argument("--greenhouse-plan",type=Path)
+    p.add_argument("--promoted-plan",type=Path)
     a = p.parse_args()
     plan=json.loads(a.workday_plan.read_text()) if a.workday_plan else None
     pauses=None
     if a.prior_pauses:
         from hourly_http_guard import load
         pauses=load(a.prior_pauses)
-    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan,payabl_scheduled_deferred=a.payabl_scheduled_deferred,prior_pauses=pauses,greenhouse_plan=json.loads(a.greenhouse_plan.read_text()) if a.greenhouse_plan else None)
+    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan,payabl_scheduled_deferred=a.payabl_scheduled_deferred,prior_pauses=pauses,greenhouse_plan=json.loads(a.greenhouse_plan.read_text()) if a.greenhouse_plan else None,promoted_plan=json.loads(a.promoted_plan.read_text()) if a.promoted_plan else None)
     Path(a.paths_out).write_text("\n".join(map(str, paths)) + "\n", encoding="utf-8")
     Path(a.ids_out).write_text(",".join(ids) + "\n", encoding="utf-8")
     Path(a.manifest_out).write_text(
