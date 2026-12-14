@@ -1,0 +1,35 @@
+name: AML339 wave85 scoped source proof
+on:
+  push:
+    branches: [aml339/wave85-scoped-proof-20261214]
+    paths: [.github/workflows/aml339_wave85_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_scoped_observation_proof.py' -v
+      - name: Replay real manual input without provider requests
+        run: |
+          python3 - <<'PY'
+          import json, datetime as dt
+          from pathlib import Path
+          from scripts.aml339_manual_review import select, SCOPED_LISTING_LABELS
+          d=json.loads(Path("data/aml339_manual_review.json").read_text())
+          p=select(d,now=dt.datetime.fromisoformat("2026-12-14T12:39:00+00:00"))
+          leads=[x for x in p["entries"] if x["employer"] in SCOPED_LISTING_LABELS]
+          assert len(leads)==5
+          assert all(not x["application_verified"] and x["original_date"] is None for x in leads)
+          assert all(not p["source_status"][k]["complete_inventory_verified"] for k in SCOPED_LISTING_LABELS)
+          print("WAVE85_SCOPED_LEADS",len(leads),"VERIFIED_PRIMARY",0)
+          PY
