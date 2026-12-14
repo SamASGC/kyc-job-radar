@@ -481,6 +481,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False,qualification_dir=
         candidates={r["manual_name"]:r for r in rows if r["id"] in eligible and not old.get(r["manual_name"],{}).get("qualification")}
     entries=[];statuses={}
     for employer,parser in PARSERS:
+        if employer in manual.RETIRED_PRIMARY:continue
         prev=old.get(employer,{})
         last=prev.get("attempted_at")
         if prev.get("state")=="access_review_required" or (
