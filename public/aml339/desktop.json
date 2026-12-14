@@ -1,13 +1,13 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-14T17:47:04+00:00",
-  "sources_expected": 360,
+  "checked_at_utc": "2026-12-14T19:48:13+00:00",
+  "sources_expected": 361,
   "sources_complete": 232,
-  "roles_evaluated": 773,
+  "roles_evaluated": 775,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
-    "promising_date_unconfirmed": 1
+    "promising_date_unconfirmed": 0
   },
   "sources": [
     {
@@ -61,10 +61,10 @@
     {
       "id": "n26",
       "name": "n26",
-      "status": "verified",
-      "reason": null,
-      "listed": 24,
-      "relevant": 6
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "wise",
@@ -967,7 +967,7 @@
       "name": "checkout-com",
       "status": "verified",
       "reason": null,
-      "listed": 157,
+      "listed": 158,
       "relevant": 19
     },
     {
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1018,
+      "listed": 1017,
       "relevant": 37
     },
     {
@@ -1631,7 +1631,7 @@
       "name": "external-inetum",
       "status": "verified",
       "reason": null,
-      "listed": 1682,
+      "listed": 1683,
       "relevant": 16
     },
     {
@@ -1795,6 +1795,14 @@
       "relevant": null
     },
     {
+      "id": "external-eeze",
+      "name": "external-eeze",
+      "status": "failed",
+      "reason": "promoted_scheduled_deferred",
+      "listed": null,
+      "relevant": null
+    },
+    {
       "id": "allica-bank",
       "name": "allica-bank",
       "status": "verified",
@@ -1863,8 +1871,8 @@
       "name": "coinflow",
       "status": "verified",
       "reason": null,
-      "listed": 16,
-      "relevant": 3
+      "listed": 14,
+      "relevant": 2
     },
     {
       "id": "coinspaid",
@@ -2103,7 +2111,7 @@
       "name": "trm-labs",
       "status": "verified",
       "reason": null,
-      "listed": 108,
+      "listed": 105,
       "relevant": 3
     },
     {
@@ -2293,10 +2301,10 @@
     {
       "id": "carta",
       "name": "carta",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 65,
+      "relevant": 9
     },
     {
       "id": "coinbase",
@@ -2383,7 +2391,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 420,
+      "listed": 423,
       "relevant": 9
     },
     {
@@ -2591,7 +2599,7 @@
       "name": "ramp",
       "status": "verified",
       "reason": null,
-      "listed": 186,
+      "listed": 187,
       "relevant": 8
     },
     {
@@ -2631,7 +2639,7 @@
       "name": "quantexa",
       "status": "verified",
       "reason": null,
-      "listed": 60,
+      "listed": 63,
       "relevant": 2
     },
     {
@@ -2663,7 +2671,7 @@
       "name": "socure",
       "status": "verified",
       "reason": null,
-      "listed": 72,
+      "listed": 70,
       "relevant": 0
     },
     {
@@ -2887,7 +2895,7 @@
       "name": "nubank",
       "status": "verified",
       "reason": null,
-      "listed": 98,
+      "listed": 97,
       "relevant": 6
     }
   ],
@@ -2934,7 +2942,7 @@
     {
       "role_key": "50461feae57f728d65181791",
       "employer_id": "aps-bank",
-      "title": "APS.106.26 - Account Activity Analyst\n \n \n \n Birkirkara\n \n \n \n \n\n \n \n \n \n Dec. 31, 2026\n \n \n \n \n\n\n\n \n \n \n Transaction Monitoring\n \n \n \n \n Full-time\n \n | \n Hybrid\n \n \n \n \n \n \n\n \n \n \n \n Dec. 31, 2026",
+      "title": "APS.106.26 - Account Activity Analyst",
       "url": "https://apsbank.hire.trakstar.com/jobs/fk0z4zz",
       "location": "Birkirkara, Malta",
       "lane": "promising_date_unconfirmed",
@@ -2965,23 +2973,6 @@
       "geography": "target",
       "first_seen": "2026-12-12T02:24:49+00:00",
       "new_in_scan": false
-    },
-    {
-      "role_key": "46d525e2f629b477fcabe4d4",
-      "employer_id": "swissquote",
-      "title": "Compliance Officer – Onboarding, Reviews and Advisory Team",
-      "url": "https://jobs.smartrecruiters.com/Swissquote/744000166960245-compliance-officer-onboarding-reviews-and-advisory-team",
-      "location": "Gland, VD, Switzerland",
-      "lane": "promising_date_unconfirmed",
-      "original_date": "2026-12-14T14:26:19.410Z",
-      "confirmed_job_duties": [
-        "CDD/EDD/KYB",
-        "PEP"
-      ],
-      "career_priority": "A",
-      "geography": "swiss_future",
-      "first_seen": "2026-12-14T17:47:04+00:00",
-      "new_in_scan": true
     },
     {
       "role_key": "3a433c6d6868e3fbf106f4a9",
@@ -3053,7 +3044,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-14T17:38:17.329158+00:00",
+    "created_at": "2026-12-14T19:38:14.658956+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3179,28 +3170,36 @@
     }
   },
   "provider_deferred_core": {
+    "n26": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-14T19:38:14.743103+00:00",
+      "checked_at_utc": "2026-12-14T19:38:54.516251+00:00"
+    },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T17:38:17.403630+00:00",
-      "checked_at_utc": "2026-12-14T17:39:29.042558+00:00"
+      "plan_created_at": "2026-12-14T19:38:14.743103+00:00",
+      "checked_at_utc": "2026-12-14T19:39:17.028565+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T17:38:17.403630+00:00",
-      "checked_at_utc": "2026-12-14T17:39:30.481878+00:00"
+      "plan_created_at": "2026-12-14T19:38:14.743103+00:00",
+      "checked_at_utc": "2026-12-14T19:39:29.117457+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "n26"
+      "carta"
     ],
-    "created_at": "2026-12-14T17:38:17.403630+00:00",
+    "created_at": "2026-12-14T19:38:14.743103+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3215,7 +3214,6 @@
       "bybit": "greenhouse_scheduled_deferred",
       "capco": "greenhouse_scheduled_deferred",
       "capitalontap": "greenhouse_scheduled_deferred",
-      "carta": "greenhouse_scheduled_deferred",
       "coinbase": "greenhouse_scheduled_deferred",
       "complyadvantage": "greenhouse_scheduled_deferred",
       "consensys": "greenhouse_scheduled_deferred",
@@ -3243,6 +3241,7 @@
       "modulr": "greenhouse_scheduled_deferred",
       "moniepoint": "greenhouse_scheduled_deferred",
       "monzo": "greenhouse_scheduled_deferred",
+      "n26": "greenhouse_scheduled_deferred",
       "nasdaq": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
       "payhawk": "greenhouse_scheduled_deferred",
@@ -3350,5 +3349,24 @@
       "xendit": "boards-api.greenhouse.io"
     },
     "window_minutes": 60
+  },
+  "promoted_schedule": {
+    "allowed_sources": [],
+    "created_at": "2026-12-14T19:38:14.581628+00:00",
+    "deferred_sources": {
+      "external-eeze": "promoted_scheduled_deferred",
+      "external-iute-group": "promoted_scheduled_deferred",
+      "external-nordplay": "promoted_scheduled_deferred",
+      "external-vcfc": "promoted_scheduled_deferred"
+    },
+    "minimum_interval_hours": 24,
+    "previous_reserved": {
+      "external-eeze": "2026-12-14T18:46:27.048076+00:00",
+      "external-iute-group": "2026-12-14T09:09:30.895263+00:00",
+      "external-nordplay": "2026-12-14T09:09:47.316459+00:00",
+      "external-vcfc": "2026-12-14T09:09:26.769688+00:00"
+    },
+    "run_id": "49374918531",
+    "schema": "aml339_promoted_plan_v1"
   }
 }
