@@ -89,7 +89,7 @@ def render(rows):
     for r in rows:
         cards.append("<article class='job'><h3><a target='_blank' rel='noopener noreferrer' href='"+e(r["url"])+"'>"+e(r["title"])+"</a></h3>"
             +"<p>"+e(NAMES[r["source_id"]])+" · "+e(r["location"])+" · "+e(r["requisition_id"])+"</p>"
-            +"<p>Fecha indicada por el empleador: "+e(r["listed_posted_date"])+" · Cierre estimado: "+e(r["estimated_end_date"])+"</p>"
+            +"<p>Fecha indicada por el empleador: "+e(r["listed_posted_date"])+" · Cierre estimado: "+e(r["estimated_end_date"] or "no indicado")+"</p>"
             +"<p>"+e(r["note"])+"</p><p><strong>Observación manual; candidatura y disponibilidad actual no verificadas.</strong></p>"
             +"<small>Observada: "+e(r["observed_at"])+" · Caduca como observación: "+e(r["expires_at"])+"</small></article>")
     return ("<section id='blocked-source-observations'><h2>Vacantes observadas manualmente en fuentes bloqueadas</h2>"
