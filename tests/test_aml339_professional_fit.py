@@ -49,3 +49,22 @@ class ProfessionalFitTests(unittest.TestCase):
         self.assertIn(("optional","ACAMS or similar qualification would be a strong benefit."),rows)
         self.assertIn(("requirements","Minimum 1 year of experience in KYC."),rows)
         self.assertIn(("other","Development opportunities."),rows)
+
+    def test_aps_overall_purpose_exact_heading_recovers_tm(self):
+        text=("Birkirkara\nTransaction Monitoring\nOverall Purpose of the Position\n"
+              "Evaluate 1st Level Transaction Monitoring Alerts and obtain documentary evidence from customers.\n"
+              "Refer completed alerts to the senior analyst for quality assurance.\n"
+              "Operational Responsibilities\nAnalyse source of funds and source of wealth and document findings.\n"
+              "Qualifications, Skills & Competencies\nMandatory\nExperience\nA minimum of twoyears previous Compliance experience.\n"
+              "Desirable\nSkill\nBe fluent in Maltese and English language.")
+        job={"title":"Account Activity Analyst","url":"https://apsbank.hire.trakstar.com/jobs/fk0z4zz/",
+             "location":"Malta","date":None,"description":text}
+        job["evaluation"]=self.qa.evaluate(job,True)
+        self.assertIn("TM",job["evaluation"]["explicit_duties"])
+        self.assertIn("SoF",job["evaluation"]["explicit_duties"])
+        self.assertIn("SoW",job["evaluation"]["explicit_duties"])
+        self.assertEqual(job["evaluation"]["barriers"],[])
+        self.assertIn(("optional","Be fluent in Maltese and English language."),self.qa.sections(text))
+        self.assertEqual(self.policy.triage("sample",job)[0]["lane"],"promising_date_unconfirmed")
+        other="Introduction\nThe overall purpose of the position is to support Transaction Monitoring.\nRequirements\nTransaction monitoring experience."
+        self.assertFalse(any(mode=="duties" for mode,line in self.qa.sections(other)))

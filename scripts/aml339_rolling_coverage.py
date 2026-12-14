@@ -40,12 +40,16 @@ def validate(summary,desktop):
 def report(snapshots,configured,now,target=250):
     if now.tzinfo is None or type(target) is not int or target<=0:raise ValueError("Invalid report context")
     by_time={}
+    reasons_by_time={}
     for summary,desktop in snapshots:
         t,roster,verified=validate(summary,desktop)
         if t>now:raise ValueError("Future snapshot")
         payload=(roster,verified)
         if t in by_time and by_time[t]!=payload:raise ValueError("Conflicting snapshot timestamp")
+        reasons={r["id"]:r.get("reason") for r in desktop["sources"]}
+        if t in reasons_by_time and reasons_by_time[t]!=reasons:raise ValueError("Conflicting snapshot failure reasons")
         by_time[t]=payload
+        reasons_by_time[t]=reasons
     if not by_time:raise ValueError("No published snapshots")
     latest=max(by_time)
     def window(anchor):
@@ -54,12 +58,20 @@ def report(snapshots,configured,now,target=250):
         observed={}
         for t,verified in sorted(included):
             for sid in verified:observed[sid]=t
+        gaps=configured-set(observed)
+        reasons=reasons_by_time[latest]
+        # Latest published labels, not a new verification or access permission.
+        gap_reasons={sid:("not_in_latest_snapshot" if sid not in reasons else
+                         reasons[sid] or ("last_verified_outside_window" if sid in by_time[latest][1] else "unexplained_unverified"))
+                     for sid in sorted(gaps)}
         return {"anchor":anchor.isoformat(),"cutoff_exclusive":cutoff.isoformat(),
                 "snapshots":len(included),"verified_distinct":len(observed),
                 "configured_verified_distinct":len(set(observed)&configured),
                 "gap_to_target":max(0,target-len(set(observed)&configured)),
                 "verified_ids":sorted(observed),
-                "configured_without_verification":sorted(configured-set(observed)),
+                "configured_without_verification":sorted(gaps),
+                "gap_reasons_latest_snapshot":gap_reasons,
+                "gap_reason_counts":dict(sorted(Counter(gap_reasons.values()).items())),
                 "last_verified":{sid:t.isoformat() for sid,t in sorted(observed.items())}}
     return {"schema":"aml339_rolling_coverage_v1","report_at":now.isoformat(),
             "target":target,"configured":len(configured),
@@ -106,6 +118,6 @@ def main():
     r=report(read_history(a.ref,now),set(CORE+OPTIONAL),now)
     a.out.write_text(json.dumps(r,indent=2)+"\n")
     print("ROLLING_COVERAGE",json.dumps({**{k:v for k,v in r.items() if k not in ("anchored_at_publication","trailing_24h")},
-          **{k:{a:b for a,b in r[k].items() if a not in ("verified_ids","configured_without_verification","last_verified")} for k in ("anchored_at_publication","trailing_24h")}}),flush=True)
+          **{k:{a:b for a,b in r[k].items() if a not in ("verified_ids","configured_without_verification","last_verified","gap_reasons_latest_snapshot")} for k in ("anchored_at_publication","trailing_24h")}}),flush=True)
 
 if __name__=="__main__":main()
