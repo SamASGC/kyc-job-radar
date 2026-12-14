@@ -1,0 +1,100 @@
+name: AML339 wave105 Wildz independent qualification
+on:
+  push:
+    branches: [aml339/wave105-wildz-qualification-20261214]
+    paths: [.github/workflows/aml339_wave105_validation.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Clean production regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Exact identity preflight (no access if prior match)
+        id: preflight
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          mkdir -p "$RUNNER_TEMP/aml339/evidence"
+          python3 - <<'PY'
+          import json,os,datetime as dt,subprocess
+          from pathlib import Path
+          from scripts.aml339_research_preflight import ROOT,build,assess
+          d=json.loads(Path("docs/aml339/research_ledger_wave105_20261214.json").read_text())
+          ix,stats=build(ROOT)
+          pauses=json.loads(Path("data/aml339_http_cooldowns.json").read_text())["hosts"]
+          rows=[assess(row,ix,pauses,dt.datetime.now(dt.timezone.utc)) for row in d["reviews"]]
+          r=rows[0]
+          eligible=(os.environ["GITHUB_RUN_ATTEMPT"]=="1"
+             and subprocess.check_output(["git","rev-parse","origin/main"],text=True).strip()=="c9cd1afc7b096e249e9ed7b906e1570e4046ec61"
+             and not r["provider_hold"] and bool(r["matches"])
+             and all(m["category"]=="research" and m["origin"]=="docs/aml339/research_ledger_wave105_20261214.json" for m in r["matches"]))
+          out={"eligible_for_single_qualification":eligible,"index":stats,"results":rows}
+          Path(os.environ["RUNNER_TEMP"],"aml339/evidence/preflight.json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
+          print("WILDZ_PREFLIGHT",json.dumps(out,ensure_ascii=False),flush=True)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("eligible="+str(eligible).lower()+"\n")
+          PY
+      - name: Immutable original and adapter tests
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import os,zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              assert sum(f.file_size for f in z.infolist())<800000
+              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
+          PY
+          cp experiments/aml339/*.py "$RUNNER_TEMP/aml339/"
+          cp data/aml339_http_cooldowns.json "$RUNNER_TEMP/aml339/prior.json"
+          cd "$RUNNER_TEMP/aml339"
+          python3 repair_sources_20261121.py
+          python3 -m unittest test_reusable_ats_families test_wildz_qualification
+      - name: One bounded independent qualification
+        if: steps.preflight.outputs.eligible == 'true'
+        run: |
+          cd "$RUNNER_TEMP/aml339"
+          status=0
+          python3 live_wildz_qualification.py --prior prior.json --receipt evidence/http_pause_wildz.json --out evidence/wildz.json || status=$?
+          python3 - "$status" <<'PY'
+          import json,sys
+          from pathlib import Path
+          r=json.loads(Path("evidence/wildz.json").read_text())
+          assert r["id"]=="external-wildz-group" and not r["production_admitted"]
+          assert 0<=r["request_count"]<=16 and r["request_count"]==len(r["requests"])
+          assert (int(sys.argv[1])==0)==r["verified"]
+          if r["verified"]:
+              s=r["evidence"];n=s["total_listed"]
+              assert n>0 and len(set(s["listing_role_keys"]))==n
+              assert s["list_complete"] and s["unverified_in_scope"]==s["listing_untrackable_count"]==0 and not s["errors"]
+          print("WILDZ_EXACT_RECEIPT",json.dumps(r,ensure_ascii=False),flush=True)
+          PY
+      - name: Rolling coverage and preservation
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/aml339/evidence/rolling.json"
+          python3 - <<'PY'
+          import subprocess
+          changed=subprocess.check_output(["git","diff","--name-only","c9cd1afc7b096e249e9ed7b906e1570e4046ec61","HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) or x.endswith("external_live_registry.json") for x in changed)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-wave105-evidence
+          path: ${{ runner.temp }}/aml339/evidence/
+          if-no-files-found: warn
