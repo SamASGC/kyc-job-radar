@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-14T03:46:27+00:00",
+  "checked_at_utc": "2026-12-14T05:46:25+00:00",
   "sources_expected": 357,
-  "sources_complete": 232,
-  "roles_evaluated": 780,
+  "sources_complete": 231,
+  "roles_evaluated": 772,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -72,7 +72,7 @@
       "status": "verified",
       "reason": null,
       "listed": 375,
-      "relevant": 98
+      "relevant": 99
     },
     {
       "id": "corpay",
@@ -101,10 +101,10 @@
     {
       "id": "bvnk",
       "name": "bvnk",
-      "status": "verified",
-      "reason": null,
-      "listed": 46,
-      "relevant": 8
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bnf-bank-malta",
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 523,
+      "listed": 524,
       "relevant": 54
     },
     {
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1023,
+      "listed": 1022,
       "relevant": 37
     },
     {
@@ -1733,10 +1733,10 @@
     {
       "id": "external-izola-bank",
       "name": "external-izola-bank",
-      "status": "verified",
-      "reason": null,
-      "listed": 9,
-      "relevant": 9
+      "status": "failed",
+      "reason": "no_live_source_evidence",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-finco-trust",
@@ -2151,7 +2151,7 @@
       "name": "crypto-com",
       "status": "verified",
       "reason": null,
-      "listed": 99,
+      "listed": 100,
       "relevant": 13
     },
     {
@@ -2237,10 +2237,10 @@
     {
       "id": "blockchain-com",
       "name": "blockchain-com",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 44,
+      "relevant": 8
     },
     {
       "id": "brown-brothers-harriman",
@@ -2359,7 +2359,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 418,
+      "listed": 419,
       "relevant": 9
     },
     {
@@ -3041,7 +3041,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-14T03:38:08.072701+00:00",
+    "created_at": "2026-12-14T05:38:06.701897+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3172,23 +3172,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T03:38:08.132543+00:00",
-      "checked_at_utc": "2026-12-14T03:38:46.848883+00:00"
+      "plan_created_at": "2026-12-14T05:38:06.768032+00:00",
+      "checked_at_utc": "2026-12-14T05:38:41.624646+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T03:38:08.132543+00:00",
-      "checked_at_utc": "2026-12-14T03:39:05.496364+00:00"
+      "plan_created_at": "2026-12-14T05:38:06.768032+00:00",
+      "checked_at_utc": "2026-12-14T05:39:00.423841+00:00"
+    },
+    "bvnk": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-14T05:38:06.768032+00:00",
+      "checked_at_utc": "2026-12-14T05:39:17.192127+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "bvnk"
+      "blockchain-com"
     ],
-    "created_at": "2026-12-14T03:38:08.132543+00:00",
+    "created_at": "2026-12-14T05:38:06.768032+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3196,9 +3204,9 @@
       "betsson": "greenhouse_scheduled_deferred",
       "bitgo": "greenhouse_scheduled_deferred",
       "bitpanda": "greenhouse_scheduled_deferred",
-      "blockchain-com": "greenhouse_scheduled_deferred",
       "boku": "greenhouse_scheduled_deferred",
       "bondora": "greenhouse_scheduled_deferred",
+      "bvnk": "greenhouse_scheduled_deferred",
       "bybit": "greenhouse_scheduled_deferred",
       "capco": "greenhouse_scheduled_deferred",
       "capitalontap": "greenhouse_scheduled_deferred",
