@@ -197,7 +197,7 @@ def localized_review_evidence(evidence):
             cues=["EDD"]
             if re.search(r"\btarptautinių sankcijų rizikas\b",line,re.I):
                 cues.append("sanctions risk assessment")
-        elif re.search(r"\bvous avez une très bonne connaissance des r[ée]glementations AML/KYC\b",line,re.I):
+        elif re.search(r"\bvous avez une très bonne connaissance des r[èée]glementations AML/KYC\b",line,re.I):
             kind="qualification_only_fr"
             cues=["AML/KYC knowledge"]
         elif re.search(r"\béquipe\s*[«\"]?\s*Sanctions Financières Internationales\s*\(SFI\)",line,re.I):
