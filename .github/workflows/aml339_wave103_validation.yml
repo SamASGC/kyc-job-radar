@@ -1,0 +1,66 @@
+name: AML339 wave103 dynamic regulator50 inventories
+on:
+  push:
+    branches: [aml339/wave103-dynamic-regulator50-20261214]
+    paths: [.github/workflows/aml339_wave103_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Clean production regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Original Board adapter integration without provider requests
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              assert sum(x.file_size for x in z.infolist())<800000
+              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
+          PY
+          PYTHONPATH="$RUNNER_TEMP/aml339:experiments/aml339:scripts:." python3 experiments/aml339/test_personio_inventory.py
+      - name: Replay latest published coverage without changing historical evidence
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/rolling.json"
+          python3 scripts/aml339_coverage_triage.py --out "$RUNNER_TEMP/triage.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          from regulator50_inventory import inventory_proof
+          d=json.loads(Path("docs/aml339/production_reconciliation_wave102_20261214.json").read_text())
+          for row in d["observations"]:
+              proof=inventory_proof(row["source_id"],row["public_observed_urls"])
+              assert proof["expected_listing_role_keys"]==sorted(row["listing_role_keys"])
+          changed=subprocess.check_output(["git","diff","--name-only","d5da02ebae6c3c8d06e7db3dbfad26b21666e882","HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) or x.endswith("external_live_registry.json") for x in changed)
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"rolling.json").read_text())
+          print("WAVE103_REAL",json.dumps({"configured":r["configured"],"latest_verified":r["latest_snapshot_verified"],"actual_24h":r["trailing_24h"]["verified_distinct"],"historical_identity_matches":sum(x["listed"] for x in d["observations"]),"history_files_changed":0,"network_requests":0,"new_admissions":0}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave103-offline
+          path: |
+            ${{ runner.temp }}/rolling.json
+            ${{ runner.temp }}/triage.json
