@@ -1,12 +1,12 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-14T21:47:18+00:00",
+  "checked_at_utc": "2026-12-14T23:34:17+00:00",
   "sources_expected": 361,
-  "sources_complete": 230,
-  "roles_evaluated": 756,
+  "sources_complete": 231,
+  "roles_evaluated": 762,
   "novelty_guard_enabled": true,
   "new_counts": {
-    "confirmed_recent": 0,
+    "confirmed_recent": 1,
     "promising_date_unconfirmed": 0
   },
   "sources": [
@@ -47,7 +47,7 @@
       "name": "swedbank",
       "status": "verified",
       "reason": null,
-      "listed": 61,
+      "listed": 59,
       "relevant": 2
     },
     {
@@ -221,10 +221,10 @@
     {
       "id": "complyadvantage",
       "name": "complyadvantage",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 24,
+      "relevant": 1
     },
     {
       "id": "hawk",
@@ -279,8 +279,8 @@
       "name": "moonpay",
       "status": "verified",
       "reason": null,
-      "listed": 22,
-      "relevant": 5
+      "listed": 23,
+      "relevant": 6
     },
     {
       "id": "genome",
@@ -535,7 +535,7 @@
       "name": "teya",
       "status": "verified",
       "reason": null,
-      "listed": 105,
+      "listed": 106,
       "relevant": 3
     },
     {
@@ -639,7 +639,7 @@
       "name": "bigbank",
       "status": "verified",
       "reason": null,
-      "listed": 10,
+      "listed": 9,
       "relevant": 1
     },
     {
@@ -839,15 +839,15 @@
       "name": "alter-domus",
       "status": "verified",
       "reason": null,
-      "listed": 222,
-      "relevant": 26
+      "listed": 218,
+      "relevant": 27
     },
     {
       "id": "aps-bank",
       "name": "aps-bank",
       "status": "verified",
       "reason": null,
-      "listed": 13,
+      "listed": 12,
       "relevant": 5
     },
     {
@@ -855,8 +855,8 @@
       "name": "vivid-money",
       "status": "verified",
       "reason": null,
-      "listed": 18,
-      "relevant": 4
+      "listed": 19,
+      "relevant": 5
     },
     {
       "id": "upvest",
@@ -1125,10 +1125,10 @@
     {
       "id": "emi-zen-lt",
       "name": "emi-zen-lt",
-      "status": "failed",
-      "reason": "unverified_in_scope_details",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 19,
+      "relevant": 10
     },
     {
       "id": "emi-andaria-mt",
@@ -1511,8 +1511,8 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 135,
-      "relevant": 19
+      "listed": 131,
+      "relevant": 18
     },
     {
       "id": "external-ssctech",
@@ -1591,8 +1591,8 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1016,
-      "relevant": 37
+      "listed": 1015,
+      "relevant": 36
     },
     {
       "id": "external-abound",
@@ -2111,7 +2111,7 @@
       "name": "trm-labs",
       "status": "verified",
       "reason": null,
-      "listed": 104,
+      "listed": 103,
       "relevant": 3
     },
     {
@@ -2391,7 +2391,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 424,
+      "listed": 423,
       "relevant": 9
     },
     {
@@ -2847,7 +2847,7 @@
       "name": "dourolabs",
       "status": "verified",
       "reason": null,
-      "listed": 3,
+      "listed": 2,
       "relevant": 0
     },
     {
@@ -2893,13 +2893,29 @@
     {
       "id": "nubank",
       "name": "nubank",
-      "status": "verified",
-      "reason": null,
-      "listed": 98,
-      "relevant": 6
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     }
   ],
   "jobs": [
+    {
+      "role_key": "578b1f5baf010dd1ed3fd824",
+      "employer_id": "alter-domus",
+      "title": "Junior AML/KYC Officer",
+      "url": "https://careers.alterdomus.com/en/job/vilnius/junior-aml-kyc-officer/38735/47775855872",
+      "location": "Vilnius, Lithuania",
+      "lane": "confirmed_recent",
+      "original_date": "2026-12-14",
+      "confirmed_job_duties": [
+        "CDD/EDD/KYB"
+      ],
+      "career_priority": "C",
+      "geography": "target",
+      "first_seen": "2026-12-14T23:34:17+00:00",
+      "new_in_scan": true
+    },
     {
       "role_key": "f074273b2f4a9170e4f15796",
       "employer_id": "demivolt-lithuania",
@@ -3045,7 +3061,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-14T21:38:19.115164+00:00",
+    "created_at": "2026-12-14T23:25:21.339705+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3176,31 +3192,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T21:38:19.179566+00:00",
-      "checked_at_utc": "2026-12-14T21:38:55.531934+00:00"
+      "plan_created_at": "2026-12-14T23:25:21.401264+00:00",
+      "checked_at_utc": "2026-12-14T23:25:59.106354+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T21:38:19.179566+00:00",
-      "checked_at_utc": "2026-12-14T21:39:33.045167+00:00"
+      "plan_created_at": "2026-12-14T23:25:21.401264+00:00",
+      "checked_at_utc": "2026-12-14T23:26:24.965926+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T21:38:19.179566+00:00",
-      "checked_at_utc": "2026-12-14T21:39:22.665988+00:00"
+      "plan_created_at": "2026-12-14T23:25:21.401264+00:00",
+      "checked_at_utc": "2026-12-14T23:26:30.023928+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "noah-greenhouse-qualification"
+      "complyadvantage"
     ],
-    "created_at": "2026-12-14T21:38:19.179566+00:00",
+    "created_at": "2026-12-14T23:25:21.401264+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3217,7 +3233,6 @@
       "capitalontap": "greenhouse_scheduled_deferred",
       "carta": "greenhouse_scheduled_deferred",
       "coinbase": "greenhouse_scheduled_deferred",
-      "complyadvantage": "greenhouse_scheduled_deferred",
       "consensys": "greenhouse_scheduled_deferred",
       "convera": "greenhouse_scheduled_deferred",
       "dojo": "greenhouse_scheduled_deferred",
@@ -3245,6 +3260,7 @@
       "monzo": "greenhouse_scheduled_deferred",
       "n26": "greenhouse_scheduled_deferred",
       "nasdaq": "greenhouse_scheduled_deferred",
+      "noah-greenhouse-qualification": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
       "payhawk": "greenhouse_scheduled_deferred",
       "payoneer": "greenhouse_scheduled_deferred",
@@ -3356,7 +3372,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-14T21:38:19.050320+00:00",
+    "created_at": "2026-12-14T23:25:21.280772+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3370,7 +3386,7 @@
       "external-nordplay": "2026-12-14T09:09:47.316459+00:00",
       "external-vcfc": "2026-12-14T09:09:26.769688+00:00"
     },
-    "run_id": "49399202288",
+    "run_id": "49419103898",
     "schema": "aml339_promoted_plan_v1"
   },
   "known_scope_discrepancies": [
