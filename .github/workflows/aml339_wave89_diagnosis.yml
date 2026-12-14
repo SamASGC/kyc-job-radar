@@ -20,7 +20,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=100" --jq '.workflow_runs[] | select(.created_at >= "2026-12-14T11:00:00Z") | [.id,.head_sha,.created_at,.status,.conclusion] | @tsv' > "$RUNNER_TEMP/runs.tsv"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/aml339_main18.yml/runs?per_page=100&created=%3E%3D2026-12-14T11%3A00%3A00Z" --jq '.workflow_runs[] | select(.created_at >= "2026-12-14T11:00:00Z") | [.id,.head_sha,.created_at,.status,.conclusion] | @tsv' > "$RUNNER_TEMP/runs.tsv"
           cat "$RUNNER_TEMP/runs.tsv"
           while IFS=$'\t' read -r id sha created status conclusion; do
             if [[ "$status" != "completed" ]]; then continue; fi
