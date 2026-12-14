@@ -147,6 +147,11 @@ def sections(description):
     h_other=re.compile(r"^(?:what (?:you can expect|we offer)|we offer|our benefits|benefits|perks|about us|why join)\s*:?$",re.I)
     for line in lines:
         heading=line.strip()
+        # Observed Ganado role assignment, not a generic description of a team.
+        # Mark this individual sentence only; the next section remains independent.
+        if re.match(r"^working within the compliance team,\s*the AML Screening Support Officer will be tasked with screening against\s+",heading,re.I):
+            parsed.append(("duties",line))
+            continue
         # A standalone qualification is not evidence of practical duties,
         # and must not consume the section state of the following line.
         if mode=="duties":
@@ -352,6 +357,9 @@ def evaluate(job, application_verified:bool):
             if not alternatives:
                 barriers.append("Experiencia práctica previa en funciones objetivo aparentemente requerida")
             traces.append({"kind":"prior_skill_alternative" if alternatives else "prior_skill_requirement","text":short_sentence(line)})
+        if re.search(r"\bexperience working in a local bank\b",line,re.I) and MANDATORY_WORDS.search(line):
+            barriers.append("Experiencia obligatoria en un banco local no acreditada")
+            traces.append({"kind":"local_bank_requirement","text":short_sentence(line)})
         if re.search(r"\b(?:banking|bank)\s+experience\b",line,re.I) and MANDATORY_WORDS.search(line):
             flags.append("Experiencia bancaria específica: comprobar si pagos/KYB es válida")
             traces.append({"kind":"banking_requirement","text":short_sentence(line)})
