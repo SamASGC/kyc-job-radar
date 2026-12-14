@@ -155,10 +155,21 @@ def main():
         source=a.args[a.args.index("--source")+1]
         gh_allowed=source in selected
         qualifications=plan.get("qualification_only_sources",[])
-        if qualifications!=(["nasdaq"] if "nasdaq" in hosts else []):
+        reviewed_qualifications={"nasdaq":("boards-api.greenhouse.io","live_nasdaq_migration.py","migration_nasdaq.json"),
+                                 "noah-greenhouse-qualification":("boards-api.eu.greenhouse.io","live_noah_qualification.py","qualification_noah.json")}
+        expected=sorted(set(hosts)&set(reviewed_qualifications))
+        if qualifications!=expected or any(hosts[sid]!=reviewed_qualifications[sid][0] for sid in expected):
             raise ValueError("Invalid qualification-only reservation inventory")
-        if source in qualifications and (Path(a.script).name!="live_nasdaq_migration.py" or a.args.count("--out")!=1 or a.args.index("--out")+1>=len(a.args) or Path(a.args[a.args.index("--out")+1]).name!="migration_nasdaq.json" or allowed):
-            raise ValueError("Qualification-only source cannot supply production evidence")
+        if source in reviewed_qualifications:
+            _,script_name,output_name=reviewed_qualifications[source]
+            if (source not in qualifications or Path(a.script).name!=script_name
+                or a.args.count("--out")!=1 or a.args.index("--out")+1>=len(a.args)
+                or Path(a.args[a.args.index("--out")+1]).name!=output_name or allowed):
+                raise ValueError("Qualification-only source cannot supply production evidence")
+            if source=="noah-greenhouse-qualification" and (a.args.count("--plan")!=1
+                or a.args.index("--plan")+1>=len(a.args)
+                or Path(a.args[a.args.index("--plan")+1]).resolve()!=a.prior.with_name("greenhouse_plan.json").resolve()):
+                raise ValueError("Noah qualification requires the same durable reservation plan")
         deferred=plan.get("deferred_sources")
         if (not isinstance(deferred,dict) or set(deferred)!=set(hosts)-set(selected)
             or any(v not in ("greenhouse_provider_cooldown","greenhouse_scheduled_deferred") for v in deferred.values())):
