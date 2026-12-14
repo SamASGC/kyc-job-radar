@@ -14,7 +14,7 @@ def normalize(s):
 
 def identities(row):
     # No fuzzy auto-merging or stripping group/company suffixes.
-    values=[row.get(k) for k in ("id","name","employer")]
+    values=[row.get(k) for k in ("id","name","employer","legal_name","trading_name")]
     aliases=row.get("aliases",[])
     if isinstance(aliases,list):values.extend(aliases)
     return {normalize(x) for x in values if isinstance(x,str) and x and normalize(x)}
@@ -54,7 +54,7 @@ class Index:
         for field in ("careers_url","url","source_url"):
             k=urlkey(row.get(field))
             if k:keys.add(("url",k))
-        record={"category":category,"origin":origin,"id":row.get("id"),"name":row.get("name") or row.get("employer") or row.get("id"),"decision":row.get("decision") or row.get("disposition")}
+        record={"category":category,"origin":origin,"id":row.get("id"),"name":row.get("name") or row.get("employer") or row.get("legal_name") or row.get("id"),"decision":row.get("decision") or row.get("disposition")}
         if not keys:return
         self.counts[category]+=1
         for key in keys:self.by_key[key].append(record)
@@ -104,6 +104,26 @@ def assess(row,index,pauses,now):
 
 def read(path):return json.loads(path.read_text(encoding="utf-8"))
 
+# Historical discovery queues were not included by the ledger glob. Their
+# legal/trading names are identity evidence, never licence or access proof.
+DISCOVERY_QUEUES={
+    "regulator50_external_candidates.json":50,
+    "regulator100_discovery_queue.json":100,
+    "external_regulated50_wave02.json":50,
+}
+
+def discovery_rows(root):
+    for filename,count in DISCOVERY_QUEUES.items():
+        path=root/"experiments/aml339"/filename
+        rows=read(path).get("candidates")
+        if (not isinstance(rows,list) or len(rows)!=count
+            or any(not isinstance(r,dict) or not isinstance(r.get("id"),str)
+                   or not str(r.get("legal_name") or "").strip() for r in rows)
+            or len({r["id"] for r in rows})!=count):
+            raise ValueError("Invalid historical discovery inventory: "+filename)
+        for row in rows:
+            yield row,str(path.relative_to(root))
+
 def build(root):
     from scripts.aml339_manual_review import ACTIVE_SOURCE_URLS as SOURCE_URLS
     from scripts.aml339_source_manifest import CORE,OPTIONAL
@@ -132,11 +152,16 @@ def build(root):
         if r["id"] in active:index.add(r,"active","last published roster")
     for name,url in SOURCE_URLS.items():
         index.add({"name":name,"careers_url":url},"manual","manual source registry")
+    discovery_count=0
+    for row,origin in discovery_rows(root):
+        discovery_count+=1
+        index.add(row,"research",origin)
+        if row["id"] in active:index.add(row,"active",origin+" (configured identity only)")
     paths=sorted((root/"docs/aml339").glob("research_ledger_wave*.json"))+sorted((root/"experiments/aml339").glob("primary_*.json"))
     for path in paths:
         for r in records(read(path)):
             index.add(r,"research",str(path.relative_to(root)))
-    return index,{"original_count":len(original),"configured_primary":len(active),"configured_manual":len(SOURCE_URLS),"last_published":published["sources_expected"],"research_files":len(paths),"indexed_records":dict(index.counts)}
+    return index,{"original_count":len(original),"configured_primary":len(active),"configured_manual":len(SOURCE_URLS),"last_published":published["sources_expected"],"research_files":len(paths),"discovery_queue_records":discovery_count,"indexed_records":dict(index.counts)}
 
 def main():
     p=argparse.ArgumentParser()
