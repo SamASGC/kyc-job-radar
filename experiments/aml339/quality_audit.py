@@ -166,7 +166,7 @@ def sections(description):
                 parsed.append((qualified,line))
                 continue
         if len(heading)<110 and (h_optional.fullmatch(heading) or extra_optional.fullmatch(heading)):mode="optional"
-        elif len(heading)<110 and (h_req.fullmatch(heading) or extra_req.fullmatch(heading) or REQ.search(heading)):mode="requirements"
+        elif h_req.fullmatch(heading) or extra_req.fullmatch(heading) or (len(heading)<110 and REQ.search(heading)):mode="requirements"
         elif len(heading)<110 and (extra_duty.fullmatch(heading) or DUTY.search(heading)):mode="duties"
         elif len(heading)<110 and (h_other.fullmatch(heading) or extra_other.fullmatch(heading)):mode="other"
         parsed.append((mode,line))
