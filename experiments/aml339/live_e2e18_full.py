@@ -69,6 +69,35 @@ def mangopay_detail_outside(source,listed_title,listed_url,job):
         if role_geography(city+", France")!="outside_scope":return False
     return True
 
+def recover_ganado_screening_location(source,job,listed_url):
+    """Recover the observed role-specific Malta header, not company domicile.
+
+    Only this exact reviewed requisition; same original and final HTTPS URL,
+    unique matching H1, explicit adjacent country/title in visible detail.
+    Never overwrite an existing location, guess remote eligibility, or fetch.
+    """
+    if source.get("id")!="external-ganado" or source.get("route",[])[:2]!=["site_jobs","ganado.com"]:
+        return None
+    if clean(job.get("location")) or job.get("remote") is True:return None
+    expected="/vacancy/aml-screening-support-officer"
+    for value in (listed_url,job.get("url"),job.get("_page",{}).get("final_url")):
+        u=urlsplit(str(value or ""))
+        if u.scheme!="https" or u.netloc!="ganado.com" or u.path.rstrip("/")!=expected or u.query or u.fragment:
+            return None
+    title="AML Screening Support Officer"
+    norm=lambda x:" ".join(str(x or "").split()).casefold()
+    parser=job.get("_parser")
+    if parser is None or norm(job.get("title"))!=norm(title):return None
+    headings=[norm(x) for x in parser.h1 if norm(x)]
+    if headings!=[norm(title)]:return None
+    visible=" ".join(parser.visible().split())
+    # The official detail has position category Other, country Malta,
+    # then its unique title. Reject a conflicting country-title block.
+    matches=re.findall(r"\bOther\s+(Malta|Luxembourg)\s+AML Screening Support Officer\b",visible,re.I)
+    if [m.casefold() for m in matches]!=["malta"]:return None
+    return {"location":"Malta","kind":"same_role_explicit_country_header",
+            "url":"https://ganado.com"+expected+"/","text":"Other / Malta / AML Screening Support Officer"}
+
 # Shadow selection audit: these title families are leads for offline review,
 # not a second candidate selector and never a reason to fetch a detail.
 # All original candidate decisions, including source-specific overrides,
@@ -184,8 +213,12 @@ def audit_one(source,minutes=4):
                         result["skipped_application_after_detail_geo"]+=1
                         error="LOCATION_OUTSIDE_SCOPE: same-job French detail; application not checked"
                     else:
+                        location_evidence=recover_ganado_screening_location(source,job,listed_url)
                         board.verify(job)
                         verified=True
+                        if location_evidence and not clean(job.get("location")):
+                            job["location"]=location_evidence["location"]
+                            job["_location_evidence"]=location_evidence
                 except Exception as exc:
                     error=type(exc).__name__+": "+str(exc)[:190]
                     result["unverified_in_scope"]+=1
@@ -193,6 +226,7 @@ def audit_one(source,minutes=4):
             result["audited"].append({"title":clean(job.get("title")),
                 "url":job.get("url"),"apply_url":job.get("apply_url") if verified else None,
                 "location":clean(job.get("location")),
+                "location_evidence":job.get("_location_evidence") if verified else None,
                 "hiring_organization":clean(job.get("hiring_organization")),
                 "description_length":len(plain(job.get("description"))),
                 "verification_error":error or "",

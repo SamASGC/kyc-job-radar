@@ -63,7 +63,7 @@ def standalone_advantage(line):
     if re.search(r"\b(?:must|required|mandatory|essential|minimum|at least|need to|non[- ]negotiable|shall|necessary|compulsory|but|however|although|while|whereas|provided|except|unless)\b",line,re.I):
         return False
     return bool(re.fullmatch(
-        r"(?:[-•]\s*)?(?:(?:prior|previous|hands[- ]on|proven|practical|demonstrated)\s+)?experience\s+(?:in|with)\s+[^;:.!?()\n]+?\s+is an advantage[.!]?",
+        r"(?:[-•]\s*)?(?:(?:prior|previous|hands[- ]on|proven|practical|demonstrated)\s+)?experience\s+(?:in|with)\s+[^;:.!?()\n]+?\s+(?:is an advantage|will be considered an asset)[.!]?",
         line.strip(),re.I))
 
 # Explicit alternative lists only: never infer that a conjunction or a
@@ -141,12 +141,17 @@ def sections(description):
     # Exact additional labels observed on public FYST, LeoVegas and Spanish
     # employer adverts. Recognize headings, not ordinary duty sentences.
     extra_duty=re.compile(r"^(?:your mission|role expectations and responsibilities|what you will be responsible for|you will be responsible for|responsabilidades(?: principales)?|funciones(?: principales)?|tus funciones|tus tareas|tu misi[oó]n)\s*:?$",re.I)
-    extra_req=re.compile(r"^(?:what makes you a great fit|what we.re looking for|our successful candidate will have the following|education\s*,\s*skills\s*(?:&|and)\s*experience|what you need to succeed|(?:qu[eé] )?buscamos(?: en ti)?|requisitos(?: imprescindibles)?|(?:tu )?perfil(?: requerido)?|tus requisitos|formaci[oó]n y experiencia)\s*[:?]?$",re.I)
+    extra_req=re.compile(r"^(?:what makes you a great fit|what we.re looking for|our successful candidate will have the following|education\s*,\s*skills\s*(?:&|and)\s*experience|what you need to succeed|(?:qu[eé] )?buscamos(?: en ti)?|requisitos(?: imprescindibles)?|(?:tu )?perfil(?: requerido)?|tus requisitos|formaci[oó]n y experiencia|skills\s*/\s*expectations|skills and capabilities required|the applicant should|the candidate should)\s*[:?]?$",re.I)
     extra_optional=re.compile(r"^(?:se valorar[aá]|requisitos deseables|valoramos|deseable)\s*:?$",re.I)
-    extra_other=re.compile(r"^(?:why you.ll love it here|our values|our culture|lo que ofrecemos|qu[eé] ofrecemos|beneficios)\s*:?$",re.I)
+    extra_other=re.compile(r"^(?:why you.ll love it here|our values|our culture|lo que ofrecemos|qu[eé] ofrecemos|beneficios|we will offer the successful applicant)\s*:?$",re.I)
     h_other=re.compile(r"^(?:what (?:you can expect|we offer)|we offer|our benefits|benefits|perks|about us|why join)\s*:?$",re.I)
     for line in lines:
         heading=line.strip()
+        # Observed Ganado role assignment, not a generic description of a team.
+        # Mark this individual sentence only; the next section remains independent.
+        if re.match(r"^working within the compliance team,\s*the AML Screening Support Officer will be tasked with screening against\s+",heading,re.I):
+            parsed.append(("duties",line))
+            continue
         # A standalone qualification is not evidence of practical duties,
         # and must not consume the section state of the following line.
         if mode=="duties":
@@ -352,6 +357,9 @@ def evaluate(job, application_verified:bool):
             if not alternatives:
                 barriers.append("Experiencia práctica previa en funciones objetivo aparentemente requerida")
             traces.append({"kind":"prior_skill_alternative" if alternatives else "prior_skill_requirement","text":short_sentence(line)})
+        if re.search(r"\bexperience working in a local bank\b",line,re.I) and MANDATORY_WORDS.search(line):
+            barriers.append("Experiencia obligatoria en un banco local no acreditada")
+            traces.append({"kind":"local_bank_requirement","text":short_sentence(line)})
         if re.search(r"\b(?:banking|bank)\s+experience\b",line,re.I) and MANDATORY_WORDS.search(line):
             flags.append("Experiencia bancaria específica: comprobar si pagos/KYB es válida")
             traces.append({"kind":"banking_requirement","text":short_sentence(line)})
