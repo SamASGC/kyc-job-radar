@@ -69,13 +69,49 @@ def audit(summary,desktop,configured,now):
     verified={s for s,r in by.items() if r.get("status")=="verified"}
     require(type(summary["sources_complete"]) is int and len(verified)==summary["sources_complete"],"Verified count mismatch")
     gh,wd=(partition(summary[f"{p}_schedule"],p,checked,known) for p in ("greenhouse","workday"))
-    require(not set(gh[0])&set(wd[0]),"Overlapping provider plans")
+    # A migration-only reservation is not a second production source.
+    qualifications=summary["greenhouse_schedule"].get("qualification_only_sources",[])
+    require(isinstance(qualifications,list) and len(qualifications)==len(set(qualifications))
+            and set(qualifications)<= {"nasdaq"},"Unknown qualification-only migration")
+    require(set(qualifications)==set(gh[0])&set(wd[0]),"Overlapping provider plans")
+    require(set(qualifications)<=set(wd[2]),"Migration requires deferred original route")
+    gh_production_deferred={k:v for k,v in gh[2].items() if k not in qualifications}
+    # Older snapshots lack daily reservation proof. Report that separately,
+    # never silently infer it from today's reservation ledger.
+    promoted=summary.get("promoted_schedule")
+    require(promoted==desktop.get("promoted_schedule"),"Summary/desktop mismatch: promoted_schedule")
+    daily={}
+    if promoted is not None:
+        require(isinstance(promoted,dict) and promoted.get("schema")=="aml339_promoted_plan_v1"
+                and promoted.get("minimum_interval_hours")==24,"Invalid daily reservation plan")
+        created=stamp(promoted["created_at"])
+        require(created<=checked,"Daily plan postdates snapshot")
+        previous=promoted["previous_reserved"]
+        allowed=promoted["allowed_sources"]
+        daily=promoted["deferred_sources"]
+        require(isinstance(previous,dict) and isinstance(allowed,list) and isinstance(daily,dict),
+                "Invalid daily plan shape")
+        require(len(allowed)==len(set(allowed)) and not set(allowed)&set(daily)
+                and set(allowed)|set(daily)==set(previous) and set(previous)<=known
+                and not set(previous)&(set(gh[0])|set(wd[0])),"Invalid daily reservation partition")
+        for sid,old in previous.items():
+            elapsed=created-stamp(old)
+            require(elapsed>=dt.timedelta(0),"Future prior daily reservation")
+            if sid in allowed:
+                require(elapsed>=dt.timedelta(hours=24),"Premature daily reservation")
+            else:
+                reason=daily[sid]
+                require(reason in ("promoted_scheduled_deferred","promoted_provider_cooldown"),
+                        "Unknown daily deferral")
+                if reason=="promoted_scheduled_deferred":
+                    require(elapsed<dt.timedelta(hours=24),"Expired daily deferral")
+
     dispositions={}
     for s,r in sorted(by.items()):
         status=r["status"]
         reason=r.get("reason")
         require(status in ("verified","failed"),"Unknown source status")
-        planned=gh[2].get(s) or wd[2].get(s)
+        planned=gh_production_deferred.get(s) or wd[2].get(s) or daily.get(s)
         if planned:
             require(status=="failed" and reason==planned,"Deferred source inconsistent with published plan: "+s)
             group=planned
@@ -84,6 +120,8 @@ def audit(summary,desktop,configured,now):
             group="verified"
         elif s=="payabl" and reason=="payabl_scheduled_deferred":
             group="payabl_scheduled_deferred"
+        elif promoted is None and reason in ("promoted_scheduled_deferred","promoted_provider_cooldown"):
+            group="daily_deferral_without_published_plan"
         else:
             group="unresolved_unverified"
         dispositions[s]={"category":group,"published_reason":reason}
@@ -95,13 +133,15 @@ def audit(summary,desktop,configured,now):
             "report_checked_at":now.isoformat(),"snapshot_age_minutes":round((now-checked).total_seconds()/60,1),
             "configured_primary":len(configured),"published_primary":len(known),
             "not_in_snapshot":sorted(configured-known),"counts":counts,
-            "verified_roles":len(jobs),"greenhouse_inventory":len(gh[0]),
+            "verified_roles":len(jobs),"greenhouse_inventory":len(gh[0])-len(qualifications),
+            "greenhouse_qualification_only":sorted(qualifications),
+            "daily_reservation_plan_published":promoted is not None,
             "greenhouse_selected":sorted(gh[1]),
             "greenhouse_pause_in_snapshot":summary["greenhouse_schedule"]["provider_pause_until"],
             "workday_inventory":len(wd[0]),
             "workday_direct_polling_in_snapshot":summary["workday_schedule"]["direct_polling_enabled"],
             "network_requests":0,"admissions":0,"sources":dispositions,
-            "limitations":"Historical snapshot only; no independent provider access or freshness confirmation. Unresolved means not explained by a matching published reservation, not necessarily a parser defect. Payabl scheduled label is reported, not independently revalidated."}
+            "limitations":"Historical snapshot only; no independent provider access or freshness confirmation. Unresolved means not explained by a matching published reservation, not necessarily a parser defect. Payabl scheduled label is reported, not independently revalidated. Daily cooldown labels are checked against the published partition, not independently revalidated against HTTP receipts."}
 
 def main():
     from scripts.aml339_source_manifest import CORE,OPTIONAL
