@@ -178,6 +178,9 @@ def main():
                 out.write_text(json.dumps(doc,indent=2)+"\n")
             print("GREENHOUSE_RESERVATION_DEFERRED",source,deferred[source],flush=True)
             return
+    # runpy.run_path(file) does not install the file's directory on sys.path.
+    # Resolve our checked-in sibling even in a clean publication environment.
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
     from promoted_daily_schedule import HOSTS as promoted_hosts, validate as validate_promoted
     if a.args.count("--source")==1 and a.args.index("--source")+1<len(a.args):
         source=a.args[a.args.index("--source")+1]
