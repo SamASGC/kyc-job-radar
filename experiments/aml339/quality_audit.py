@@ -75,6 +75,10 @@ YEAR_WORD_PATTERN="(?:"+"|".join(YEAR_WORDS)+")"
 
 def numeric_experience_years(line):
     """Normalize number words only in a years expression, including ranges."""
+    # APS Bank's official HTML joins number words to "years" (fiveyears,
+    # twoyears). Normalize only complete year-unit expressions.
+    line=re.sub(r"\b"+YEAR_WORD_PATTERN+r"(?=(?:years?|yrs?)\b)",
+                lambda m:YEAR_WORDS[m.group(0).casefold()]+" ",line,flags=re.I)
     pattern=r"\b"+YEAR_WORD_PATTERN+r"\b(?=\s*(?:\+?\s*(?:years?|yrs?)\b|(?:[-–—]|to)\s*(?:\d+|"+YEAR_WORD_PATTERN+r")\s*\+?\s*(?:years?|yrs?)\b))"
     return re.sub(pattern,lambda m:YEAR_WORDS[m.group(0).casefold()],line,flags=re.I)
 
@@ -137,7 +141,7 @@ def sections(description):
     # category. Otherwise optional AML knowledge can be falsely counted as a
     # hands-on responsibility in unrelated payment operations roles.
     h_req=re.compile(r"^(?:what we need from you|essential(?: skills| requirements| qualifications)?|mandatory|minimum qualifications?|skills(?: and| &)? experience|requirements?|qualifications?|criteria|your profile|what you(?:'ll| will) bring|competencies(?: and| &)? experience)\s*:?$",re.I)
-    h_optional=re.compile(r"^(?:desirable|nice to have|preferred(?: skills| qualifications)?|additional qualifications?|bonus points)\s*:?$",re.I)
+    h_optional=re.compile(r"^(?:desirable|nice to have|preferred(?: skills| qualifications)?|additional qualifications?|bonus points|considerable advantages)\s*:?$",re.I)
     # Exact additional labels observed on public FYST, LeoVegas and Spanish
     # employer adverts. Recognize headings, not ordinary duty sentences.
     extra_duty=re.compile(r"^(?:your mission|role expectations and responsibilities|what you will be responsible for|you will be responsible for|responsabilidades(?: principales)?|funciones(?: principales)?|tus funciones|tus tareas|tu misi[oó]n)\s*:?$",re.I)
