@@ -26,7 +26,7 @@ API="https://"+HOST+"/v1/boards/nasdaq/jobs?content=false"
 def check_plan(plan,workday):
     if (plan.get("schema")!="aml339_greenhouse_plan_v1"
         or plan.get("allowed_sources")!=[SOURCE]
-        or plan.get("qualification_only_sources")!=[SOURCE]
+        or plan.get("qualification_only_sources")!=sorted(set(plan.get("source_hosts",{}))&{SOURCE,"noah-greenhouse-qualification"})
         or plan.get("source_hosts",{}).get(SOURCE)!=HOST
         or SOURCE in plan.get("deferred_sources",{})
         or plan.get("provider_pause_until") is not None
