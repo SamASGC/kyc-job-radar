@@ -169,15 +169,21 @@ def select_and_merge(records,history,run_id=None,configured_sources=None,
         if (item["lane"]=="promising_date_unconfirmed" and e.get("publication_status")=="fresh"
             and e.get("date_field") not in KNOWN_FIRST_POSTING):
             date_provenance_review+=1
-        fingerprint=item["role_key"]
-        # Prefer the fully confirmed date if two representations occur in one scan.
+        # Strict novelty already uses listing identity across scans. Apply
+        # that same identity within the current scan, without changing any
+        # historical role_key, RSS GUID or persisted listing fingerprint.
+        fingerprint=listing_identity(source_id,item) if strict_novelty else item["role_key"]
         prev=observations.get(fingerprint)
+        # Prefer the fully confirmed date if two representations occur in one scan.
+        if prev is not None and strict_novelty:
+            reasons["duplicate_within_current_run"]+=1
         if prev is None or (item["lane"]=="confirmed_recent" and prev["lane"]!="confirmed_recent"):
             observations[fingerprint]=item
-        else:
+        elif not strict_novelty:
             reasons["duplicate_within_current_run"]+=1
     prior_count=len(state["records"])
-    for rid,item in observations.items():
+    for item in observations.values():
+        rid=item["role_key"]
         prev=state["records"].get(rid)
         if prev is None:
             prev={"first_seen":now,"last_seen":now,"title":item["title"],
