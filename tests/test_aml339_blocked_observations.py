@@ -46,3 +46,23 @@ class BlockedObservationsTests(unittest.TestCase):
         page=blocked.render(self.select())
         self.assertNotIn("<script>",page)
         self.assertIn("&lt;script&gt;",page)
+
+    def test_guidehouse_scope_unknown_deadline_and_expiry(self):
+        self.manifest["missing_or_failed_expansion"]["guidehouse"]=DEFERRED
+        self.manifest["workday_schedule"]["deferred_sources"]["guidehouse"]=DEFERRED
+        rows=self.select("2026-12-14T21:05:00+00:00")
+        gh=[r for r in rows if r["source_id"]=="guidehouse"]
+        self.assertEqual({r["requisition_id"] for r in gh},{"47428","47108"})
+        self.assertTrue(all(r["estimated_end_date"] is None and not r["application_verified"] and not r["new_in_scan"] for r in gh))
+        self.assertIn("Guidehouse",blocked.render(gh))
+        self.assertIn("Cierre estimado: no indicado",blocked.render(gh))
+        self.assertEqual(self.select("2026-12-17T21:04:29+00:00"),[])
+        self.manifest["verified_source_ids"]=["guidehouse"]
+        self.assertFalse(any(r["source_id"]=="guidehouse" for r in self.select("2026-12-14T21:05:00+00:00")))
+    def test_guidehouse_exact_requisition_and_link_required(self):
+        gh=next(r for r in self.doc["observations"] if r["source_id"]=="guidehouse")
+        gh["requisition_id"]="99999"
+        with self.assertRaises(ValueError):self.select()
+    def test_western_union_still_requires_end_date(self):
+        self.doc["observations"][0]["estimated_end_date"]=None
+        with self.assertRaises(ValueError):self.select()
