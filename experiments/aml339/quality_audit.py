@@ -151,6 +151,12 @@ def sections(description):
     h_other=re.compile(r"^(?:what (?:you can expect|we offer)|we offer|our benefits|benefits|perks|about us|why join)\s*:?$",re.I)
     for line in lines:
         heading=line.strip()
+        # Verifo's actual optional credential bullet contains "qualification",
+        # which the generic heading detector would otherwise interpret as a
+        # transition back to mandatory requirements.
+        if mode=="optional" and re.fullmatch(r"(?:[-•]\s*)?ACAMS or similar qualification would be a strong benefit[.]?",heading,re.I):
+            parsed.append((mode,line))
+            continue
         # APS Bank groups both Mandatory and Desirable into Skill,
         # Experience and Qualification subsections. A repeated subheading
         # must not silently turn a desirable language/credential into a requirement.
