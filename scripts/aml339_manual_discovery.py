@@ -244,11 +244,70 @@ class SameOrigin(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         raise ValueError("Redirect requires review")
 
-def fetch_board(employer,prior,receipt,parser=None,stamp=None,qualification=None,qualification_dir=None):
+SCOPED_PROOF_EMPLOYERS={"Baker Tilly Malta","Hub88","Zerafa","DiPocket"}
+
+def scoped_proof(employer,page,observed):
+    """Diagnostic evidence from responses already read by the observer.
+
+    Link counts are not inventory proof; explicit application wording is
+    not a verified application. Never fetch, infer dates or enroll here.
+    """
+    base=manual.SOURCE_URLS[employer]
+    origin=urlsplit(base).netloc
+    p=CareerLinks();p.feed(page)
+    visible=clean(" ".join(p.visible))
+    proof={"schema":"aml339_scoped_observation_proof_v1",
+           "scope":"linked_roles" if employer in ("Baker Tilly Malta","Hub88") else
+                   "inline_role" if employer=="Zerafa" else "external_listing_links",
+           "complete_inventory_verified":False,"application_verified":False,
+           "pagination_signal":bool(re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible,re.I)),
+           "additional_requests":0}
+    if employer=="DiPocket":
+        ids=set()
+        for href,label in p.links:
+            u=urlsplit(href)
+            m=LI.fullmatch(u.path)
+            if u.scheme=="https" and u.hostname in ("www.linkedin.com","linkedin.com","lt.linkedin.com") and not u.username and not u.password and m:
+                ids.add(m[1])
+        proof.update(visible_external_job_ids=len(ids),destination_details_read=0,
+                     known_primary_group="rain",blocker="external_application_and_group_scope")
+        return proof
+    if employer=="Zerafa":
+        h=Headings();h.feed(page)
+        headings=[r["title"][:160] for r in h.rows if r["level"]=="h2"]
+        proof.update(visible_h2_count=len(headings),heading_sample=headings[:20],
+                     blocker="inline_requisition_identity_and_application")
+        return proof
+    pattern=r"/careers/vacancies/[a-z0-9-]+/?" if employer=="Baker Tilly Malta" else r"/careers/[a-z0-9-]+/?"
+    paths=set()
+    for href,label in p.links:
+        u=urlsplit(urljoin(base,href))
+        if u.scheme=="https" and u.netloc==origin and not u.query and not u.fragment and re.fullmatch(pattern,u.path):
+            paths.add(u.path.rstrip("/"))
+    known={urlsplit(base).path.rstrip("/")+"/"+k for k in BAKER_ROLES} if employer=="Baker Tilly Malta" else {"/careers/legal-assistant"}
+    details=[]
+    for url,body in sorted(observed.items()):
+        u=urlsplit(url)
+        path=u.path.rstrip("/")
+        if u.scheme!="https" or u.netloc!=origin or u.query or u.fragment or path not in paths&known:continue
+        h=Headings();h.feed(body)
+        titles=[r["title"] for r in h.rows if r["level"]=="h1"]
+        # Record only a textual signal, not an address or successful application.
+        # The complete requisition and closure/identity checks remain separate.
+        text=" ".join(r["title"]+" "+" ".join(r["text"]) for r in h.rows)
+        explicit=bool(re.search(r"\b(?:to apply|submit your application|send your (?:CV|application)|send us your (?:CV|application))\b",text,re.I))
+        details.append({"path":path,"h1_sample":[t[:160] for t in titles[:3]],
+                        "application_instruction_signal":explicit})
+    proof.update(visible_job_like_paths=len(paths),reviewed_scope_paths=len(paths&known),
+                 other_visible_paths=len(paths-known),path_sample=sorted(paths)[:20],
+                 observed_details=details[:2],blocker="independent_inventory_and_application_proof")
+    return proof
+
+def fetch_board(employer,prior,receipt,parser=None,stamp=None,qualification=None,qualification_dir=None,scope_diagnostics=None):
     url=manual.SOURCE_URLS[employer];origin=urlsplit(url).netloc
     guard=Guard(prior,receipt,set())
     opener=build_opener(SameOrigin())
-    rules=None;last=None;interval=1.0;cache={}
+    rules=None;last=None;interval=1.0;cache={};observed={}
     def fetch(target):
         nonlocal last
         u=urlsplit(target)
@@ -266,6 +325,7 @@ def fetch_board(employer,prior,receipt,parser=None,stamp=None,qualification=None
         if len(raw)>2_000_000:raise ValueError("Response exceeds bounded size")
         result=raw.decode("utf-8","replace")
         if qualification is not None:cache[target]=result
+        if scope_diagnostics is not None:observed[target]=result
         return result
     robots=fetch("https://"+origin+"/robots.txt")
     if not re.search(r"(?im)^\s*user-agent\s*:",robots):raise ValueError("No readable robots directives")
@@ -278,6 +338,8 @@ def fetch_board(employer,prior,receipt,parser=None,stamp=None,qualification=None
     if interval>10:raise ValueError("Crawl delay exceeds audit budget")
     page=fetch(url)
     result=parser(page,stamp,fetch) if parser is not None else page
+    if scope_diagnostics is not None:
+        scope_diagnostics.update(scoped_proof(employer,page,observed))
     if qualification is None:return result
     from scripts.aml339_shared_qualification import qualify,save_receipt
     audited=qualify(qualification,fetch,cache,result[1])
@@ -497,7 +559,15 @@ def refresh(input_file,shared_pauses,local_pauses,force=False,qualification_dir=
             if employer in candidates:
                 found,listed,proof=fetch_board(employer,prior,receipt,parser,stamp,qualification=candidates[employer],qualification_dir=qualification_dir)
                 state["qualification"]=proof
-            elif employer in ("CoinGate","VCFC","Baker Tilly Malta","Hub88") or employer in manual.TEAMTAILOR_SOURCES:
+            elif employer in SCOPED_PROOF_EMPLOYERS:
+                scope={}
+                if employer in ("Baker Tilly Malta","Hub88"):
+                    found,listed=fetch_board(employer,prior,receipt,parser,stamp,scope_diagnostics=scope)
+                else:
+                    page=fetch_board(employer,prior,receipt,scope_diagnostics=scope)
+                    found,listed=parser(page,stamp)
+                if scope:state["scope_evidence"]=scope
+            elif employer in ("CoinGate","VCFC") or employer in manual.TEAMTAILOR_SOURCES:
                 found,listed=fetch_board(employer,prior,receipt,parser,stamp)
             else:
                 page=fetch_board(employer,prior,receipt)
