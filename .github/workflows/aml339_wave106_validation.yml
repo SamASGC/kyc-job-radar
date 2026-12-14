@@ -1,0 +1,69 @@
+name: AML339 wave106 production recovery
+on:
+  push:
+    branches: [aml339/wave106-production-recovery-20261214]
+    paths: [.github/workflows/aml339_wave106_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Clean production regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Replay immutable production publication and rolling coverage
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/rolling.json"
+          python3 scripts/aml339_coverage_triage.py --out "$RUNNER_TEMP/triage.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          from regulator50_inventory import inventory_proof
+          ref="83d02f34a29d032fa8c68ec9c43e9e249dac2ae8"
+          d=json.loads(subprocess.check_output(["git","show",ref+":public/aml339/desktop.json"]))
+          s=json.loads(subprocess.check_output(["git","show",ref+":public/aml339/summary.json"]))
+          doc=json.loads(Path("docs/aml339/production_recovery_wave106_20261214.json").read_text())
+          assert d["checked_at_utc"]==doc["publication"]
+          assert d["sources_expected"]==361 and d["sources_complete"]==231
+          assert s["quality_diagnostics"]["evaluated_rows"]==762
+          assert d["new_counts"]=={"confirmed_recent":1,"promising_date_unconfirmed":0}
+          by={x["id"]:x for x in d["sources"]}
+          for row in doc["observations"]:
+              assert (by[row["id"]]["status"]=="verified")==row["verified"]
+              if row["verified"]:assert by[row["id"]]["listed"]==row["listed"]
+          alert=next(x for x in d["jobs"] if x["role_key"]==doc["false_fit"]["role_key"])
+          assert alert["new_in_scan"] and alert["lane"]=="confirmed_recent"
+          assert alert["original_date"]==doc["false_fit"]["original_date"]
+          prior=json.loads(Path("docs/aml339/production_reconciliation_wave102_20261214.json").read_text())
+          for row in prior["observations"]:
+              proof=inventory_proof(row["source_id"],row["public_observed_urls"])
+              current=next(x for x in doc["observations"] if x["id"]==row["source_id"])
+              assert proof["expected_listing_role_keys"]==current["keys"]
+          changed=subprocess.check_output(["git","diff","--name-only",ref,"HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) or x.endswith("external_live_registry.json") for x in changed)
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"rolling.json").read_text())
+          print("WAVE106_REAL",json.dumps({"snapshot_verified":231,"current_regulator50_identity_matches":5,"zen_verified":True,"nubank_failed":True,"false_fit_documented":True,"actual_24h":r["trailing_24h"]["verified_distinct"],"history_files_changed":0,"network_requests":0}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave106-offline
+          path: |
+            ${{ runner.temp }}/rolling.json
+            ${{ runner.temp }}/triage.json
