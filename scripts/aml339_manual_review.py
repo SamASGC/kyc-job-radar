@@ -40,6 +40,14 @@ SOURCE_URLS={
 # Retain historical source validators, but never schedule promoted employers.
 RETIRED_PRIMARY={"VCFC":"external-vcfc","Iute Group":"external-iute-group","Nordplay":"external-nordplay"}
 ACTIVE_SOURCE_URLS={name:url for name,url in SOURCE_URLS.items() if name not in RETIRED_PRIMARY}
+# These observer counts measure reviewed scope, not full employer inventory.
+SCOPED_LISTING_LABELS={
+    "Baker Tilly Malta":"vacantes CDD de alcance revisado",
+    "Hub88":"vacantes de Legal Assistant de alcance revisado",
+    "Zerafa":"puestos de alcance revisado en página compartida",
+    "DiPocket":"enlaces externos observados, no detalles verificados",
+}
+
 REQUIRED={"id","employer","title","location","source_url","review_url",
           "observed_at","requirements_status","reason"}
 STATUSES={"reviewed_with_gaps","not_available"}
@@ -160,7 +168,9 @@ def select(doc,verified_roles=(),now=None):
         if not isinstance(state,dict) or state.get("state") not in ("listing_observed","unavailable","access_review_required") or timestamp(state["attempted_at"])>now:
             raise ValueError("Invalid source observation status")
     return {"schema":"aml339_manual_review_v1","generated_at_utc":now.isoformat(),
-            "refresh_mode":mode,"source_status":{k:v for k,v in states.items() if k not in RETIRED_PRIMARY},"status":"ok","entries":current}
+            "refresh_mode":mode,"source_status":{k:({**v,"listing_scope":SCOPED_LISTING_LABELS[k],"complete_inventory_verified":False}
+                              if k in SCOPED_LISTING_LABELS else v)
+                            for k,v in states.items() if k not in RETIRED_PRIMARY},"status":"ok","entries":current}
 
 def load(path,verified_roles=(),now=None):
     """Fail closed for optional manual section, without interrupting audited feeds."""
@@ -188,7 +198,9 @@ def render(payload):
             f"{e(item['expires_at'])} (UTC; no es fecha de cierre de la oferta).</small></article>")
     message=("".join(cards) or "<p>No hay observaciones vigentes para revisar.</p>")
     if payload["status"]!="ok":message="<p>Sección no disponible; no se ha podido validar su inventario.</p>"
-    statuses="".join(f"<li>{e(name)}: {e({'listing_observed':'listado observado','unavailable':'no disponible','access_review_required':'acceso pendiente de revisión'}[state['state']])} · {e(state['attempted_at'])}</li>" for name,state in payload.get("source_status",{}).items())
+    statuses="".join(f"<li>{e(name)}: {e({'listing_observed':'listado observado','unavailable':'no disponible','access_review_required':'acceso pendiente de revisión'}[state['state']])} · {e(state['attempted_at'])}"
+                     + (f" · {e(state.get('listed','—'))} {e(SCOPED_LISTING_LABELS[name])}" if name in SCOPED_LISTING_LABELS and state["state"]=="listing_observed" else "")
+                     + "</li>" for name,state in payload.get("source_status",{}).items())
     return ("<section id='manual-review'><h2>Oportunidades pendientes de verificación manual</h2>"
             "<p>Listado complementario, alimentado por una tarea independiente de revisión de portales oficiales con un intervalo mínimo de 24 horas entre intentos. No son alertas "
             "confirmadas ni fuentes con cobertura completa. La observación caduca a las 72 horas; "
