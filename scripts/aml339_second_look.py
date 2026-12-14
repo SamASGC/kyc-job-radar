@@ -12,9 +12,8 @@ REVIEWABLE_BARRIERS={"Experiencia práctica previa en funciones objetivo aparent
 DATE_LABELS={"fresh":"Reciente según fecha registrada","boundary":"Fecha en el límite del intervalo",
              "undated":"Fecha desconocida","old":"Publicación anterior a 72 horas"}
 def review(records):
-    records=list(records)
     out={}
-    selected={listing_identity(sid,role) for sid,role in records if triage(sid,role)[0] is not None}
+    selected=set()
     for sid,role in records:
         if not isinstance(sid,str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,127}",sid):continue
         e=role.get("evaluation") or {}
@@ -34,11 +33,13 @@ def review(records):
         barriers=set(e.get("barriers") or [])
         if barriers-REVIEWABLE_BARRIERS:continue
         item,reason=triage(sid,role)
-        if item:continue
+        if item:
+            selected.add(listing_identity(sid,role))
+            continue
         if reason not in ("not_eligible_for_either_lane","unconfirmed_or_outside_geography","explicit_barrier"):continue
         k=key(sid,role)
         identity=listing_identity(sid,role)
-        if not k or not identity or identity in selected:continue
+        if not k or not identity:continue
         row={"employer_id":sid,"role_key":k,"title":title,"url":url,"location":role.get("location") or "Sin ubicación acreditada",
              "publication_status":date,"original_date":e.get("original_posting_date"),"date_field":e.get("date_field"),
              "geography":geo,"duties":sorted(duties),"barriers":sorted(barriers),"reason":reason,
@@ -47,7 +48,7 @@ def review(records):
         row["career_priority"]=career_priority({"confirmed_job_duties":row["duties"]})
         prev=out.get(identity)
         if prev is None or review_sort_key(row)<review_sort_key(prev):out[identity]=row
-    return sorted(out.values(),key=review_sort_key)
+    return sorted((row for identity,row in out.items() if identity not in selected),key=review_sort_key)
 
 def review_sort_key(row):
     # Eligibility uncertainty first; then the same professional priorities as
