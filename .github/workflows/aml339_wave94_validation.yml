@@ -1,0 +1,39 @@
+name: AML339 wave94 coverage and display regression
+on:
+  push:
+    branches: [aml339/wave94-coverage-precision-20261214]
+    paths: [.github/workflows/aml339_wave94_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - name: Replay real published coverage and title without network
+        run: |
+          python3 - <<'PY'
+          import json,subprocess,datetime as dt
+          from scripts.aml339_coverage_triage import audit
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          from scripts.aml339_site import display_title
+          ref="bef9a53f7cc0017ec158b94e18170fb868883c32"
+          s,d=[json.loads(subprocess.check_output(["git","show",ref+":public/aml339/"+p])) for p in ("summary.json","desktop.json")]
+          r=audit(s,d,set(CORE+OPTIONAL),dt.datetime.now(dt.timezone.utc))
+          assert r["counts"]=={"verified":232,"workday_scheduled_deferred":57,"greenhouse_scheduled_deferred":67,"payabl_scheduled_deferred":1,"daily_deferral_without_published_plan":3},r["counts"]
+          assert r["not_in_snapshot"]==["external-eeze"] and r["greenhouse_qualification_only"]==["nasdaq"]
+          row=next(x for x in d["jobs"] if x["role_key"]=="50461feae57f728d65181791")
+          assert display_title(row)=="APS.106.26 - Account Activity Analyst"
+          changed=subprocess.check_output(["git","diff","--name-only","317472911f951e23e3588ff43d991cb1fc5db92e","HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) for x in changed)
+          print("WAVE94_OFFLINE",json.dumps({k:v for k,v in r.items() if k!="sources"}),flush=True)
+          PY
