@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-14T19:48:13+00:00",
+  "checked_at_utc": "2026-12-14T21:47:18+00:00",
   "sources_expected": 361,
-  "sources_complete": 232,
-  "roles_evaluated": 775,
+  "sources_complete": 230,
+  "roles_evaluated": 756,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -479,7 +479,7 @@
       "name": "ppro",
       "status": "verified",
       "reason": null,
-      "listed": 32,
+      "listed": 30,
       "relevant": 0
     },
     {
@@ -647,7 +647,7 @@
       "name": "lightspark",
       "status": "verified",
       "reason": null,
-      "listed": 8,
+      "listed": 9,
       "relevant": 4
     },
     {
@@ -1023,7 +1023,7 @@
       "name": "moss",
       "status": "verified",
       "reason": null,
-      "listed": 31,
+      "listed": 30,
       "relevant": 1
     },
     {
@@ -1125,10 +1125,10 @@
     {
       "id": "emi-zen-lt",
       "name": "emi-zen-lt",
-      "status": "verified",
-      "reason": null,
-      "listed": 19,
-      "relevant": 10
+      "status": "failed",
+      "reason": "unverified_in_scope_details",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "emi-andaria-mt",
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1017,
+      "listed": 1016,
       "relevant": 37
     },
     {
@@ -1967,7 +1967,7 @@
       "name": "marqeta-inc",
       "status": "verified",
       "reason": null,
-      "listed": 22,
+      "listed": 23,
       "relevant": 3
     },
     {
@@ -2111,7 +2111,7 @@
       "name": "trm-labs",
       "status": "verified",
       "reason": null,
-      "listed": 105,
+      "listed": 104,
       "relevant": 3
     },
     {
@@ -2127,7 +2127,7 @@
       "name": "wetravel",
       "status": "verified",
       "reason": null,
-      "listed": 16,
+      "listed": 14,
       "relevant": 2
     },
     {
@@ -2301,10 +2301,10 @@
     {
       "id": "carta",
       "name": "carta",
-      "status": "verified",
-      "reason": null,
-      "listed": 65,
-      "relevant": 9
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "coinbase",
@@ -2391,7 +2391,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 423,
+      "listed": 424,
       "relevant": 9
     },
     {
@@ -2671,7 +2671,7 @@
       "name": "socure",
       "status": "verified",
       "reason": null,
-      "listed": 70,
+      "listed": 69,
       "relevant": 0
     },
     {
@@ -2895,7 +2895,7 @@
       "name": "nubank",
       "status": "verified",
       "reason": null,
-      "listed": 97,
+      "listed": 98,
       "relevant": 6
     }
   ],
@@ -2951,7 +2951,8 @@
         "CDD/EDD/KYB",
         "SAR/STR",
         "SoF",
-        "SoW"
+        "SoW",
+        "TM"
       ],
       "career_priority": "A",
       "geography": "target",
@@ -3044,7 +3045,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-14T19:38:14.658956+00:00",
+    "created_at": "2026-12-14T21:38:19.115164+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3175,31 +3176,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T19:38:14.743103+00:00",
-      "checked_at_utc": "2026-12-14T19:38:54.516251+00:00"
+      "plan_created_at": "2026-12-14T21:38:19.179566+00:00",
+      "checked_at_utc": "2026-12-14T21:38:55.531934+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T19:38:14.743103+00:00",
-      "checked_at_utc": "2026-12-14T19:39:17.028565+00:00"
+      "plan_created_at": "2026-12-14T21:38:19.179566+00:00",
+      "checked_at_utc": "2026-12-14T21:39:33.045167+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-14T19:38:14.743103+00:00",
-      "checked_at_utc": "2026-12-14T19:39:29.117457+00:00"
+      "plan_created_at": "2026-12-14T21:38:19.179566+00:00",
+      "checked_at_utc": "2026-12-14T21:39:22.665988+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "carta"
+      "noah-greenhouse-qualification"
     ],
-    "created_at": "2026-12-14T19:38:14.743103+00:00",
+    "created_at": "2026-12-14T21:38:19.179566+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3214,6 +3215,7 @@
       "bybit": "greenhouse_scheduled_deferred",
       "capco": "greenhouse_scheduled_deferred",
       "capitalontap": "greenhouse_scheduled_deferred",
+      "carta": "greenhouse_scheduled_deferred",
       "coinbase": "greenhouse_scheduled_deferred",
       "complyadvantage": "greenhouse_scheduled_deferred",
       "consensys": "greenhouse_scheduled_deferred",
@@ -3274,7 +3276,8 @@
     "minimum_request_spacing_seconds": 2,
     "provider_pause_until": null,
     "qualification_only_sources": [
-      "nasdaq"
+      "nasdaq",
+      "noah-greenhouse-qualification"
     ],
     "schema": "aml339_greenhouse_plan_v1",
     "source_hosts": {
@@ -3321,6 +3324,7 @@
       "monzo": "boards-api.greenhouse.io",
       "n26": "boards-api.greenhouse.io",
       "nasdaq": "boards-api.greenhouse.io",
+      "noah-greenhouse-qualification": "boards-api.eu.greenhouse.io",
       "okx": "boards-api.greenhouse.io",
       "payhawk": "boards-api.greenhouse.io",
       "payoneer": "boards-api.greenhouse.io",
@@ -3352,7 +3356,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-14T19:38:14.581628+00:00",
+    "created_at": "2026-12-14T21:38:19.050320+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3366,7 +3370,24 @@
       "external-nordplay": "2026-12-14T09:09:47.316459+00:00",
       "external-vcfc": "2026-12-14T09:09:26.769688+00:00"
     },
-    "run_id": "49374918531",
+    "run_id": "49399202288",
     "schema": "aml339_promoted_plan_v1"
-  }
+  },
+  "known_scope_discrepancies": [
+    {
+      "source_id": "external50b-lv-noah",
+      "employer": "Noah",
+      "reviewed_on": "2026-12-14",
+      "status": "alternate_board_scope_unresolved",
+      "current_route": "https://noah.com/careers",
+      "alternate_route": "https://job-boards.eu.greenhouse.io/noahhqltd",
+      "corporate_observed_count": 9,
+      "alternate_observed_count": 11,
+      "alternate_compliance_titles_absent_from_corporate": 2,
+      "observation_type": "separate_public_snapshots_not_exact_identity_reconciliation",
+      "current_route_verified": true,
+      "alternate_automated_qualification": false,
+      "counts_as_additional_source": false
+    }
+  ]
 }
