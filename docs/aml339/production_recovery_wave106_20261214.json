@@ -1,0 +1,78 @@
+{
+  "schema": "aml339_wave106_production_recovery_v1",
+  "publication": "2026-12-14T23:34:17+00:00",
+  "publication_sha": "83d02f34a29d032fa8c68ec9c43e9e249dac2ae8",
+  "run_id": 49419103898,
+  "configured": 361,
+  "verified": 231,
+  "evaluated": 762,
+  "confirmed_recent": 1,
+  "review": 8,
+  "observations": [
+    {
+      "id": "reg50-nomupay-europe",
+      "artifact": 16820928045,
+      "sha256": "64b166376f5ed3f9d2fc58006f58105be6a193d780c0660d2f123121b547d578",
+      "verified": true,
+      "listed": 2,
+      "method": "personio_html_xml_exact",
+      "keys": [
+        "748915875f474af490cc6e33",
+        "eee74fb6257927e70ef7884b"
+      ],
+      "errors": 0
+    },
+    {
+      "id": "reg50-mifinity-malta",
+      "artifact": 16820084501,
+      "sha256": "f6509bf40140e0320c6d4cf501eb7622f02bf45094f1b593cfec21a67a99cae8",
+      "verified": true,
+      "listed": 3,
+      "method": "mifinity_open_roles_exact",
+      "keys": [
+        "a13acc5d017d784cd2249cad",
+        "e22f927412249adbcc713dc9",
+        "f8a8afab04be3f0ac9b3eeeb"
+      ],
+      "errors": 0
+    },
+    {
+      "id": "emi-zen-lt",
+      "artifact": 16822636288,
+      "sha256": "5d9fbcb2266b0c34b5687aecbc56b54a4702cb78b32b96a9086f9eb87606f31e",
+      "listed": 19,
+      "relevant": 10,
+      "verified": true,
+      "skipped_details_outside_geo": 1,
+      "skipped_title": "Chief Risk Officer (CRO) in Ukraine",
+      "unverified_in_scope": 0
+    },
+    {
+      "id": "nubank",
+      "artifact": 16824070817,
+      "sha256": "f3e10c05d48a195b6c4b3e2af10b9581838a30c570a4a61f81a644a22893d841",
+      "verified": false,
+      "error": "ValueError: Ashby extractor differs from public listed identities",
+      "raw_comparison_available": false,
+      "notes": "No evidence for cause; next ordinary receipt records missing public IDs, hashed unexpected/duplicate identities and invalid count. No retry, relaxed acceptance or change to provider access."
+    }
+  ],
+  "false_fit": {
+    "id": "alter-domus",
+    "artifact": 16820888270,
+    "sha256": "1db6a01bf67194dd11a236e941c06cfa24c39f0afdea22f11a5b6cca9f81f8be",
+    "role_key": "578b1f5baf010dd1ed3fd824",
+    "url": "https://careers.alterdomus.com/en/job/vilnius/junior-aml-kyc-officer/38735/47775855872",
+    "official_localized_reference": "https://careers.alterdomus.com/fr/emploi/vilnius/junior-aml-kyc-officer/38735/47775855872",
+    "original_date": "2026-12-14",
+    "published_lane": "confirmed_recent",
+    "requirement": "You hold a University degree;",
+    "archived_requirement_evidence": [],
+    "salary_eur_gross_monthly": [
+      1800,
+      2150
+    ],
+    "notes": "Actual posting and application verified by production artifact, but fit misclassified because affirmative degree clause missed. Explicit standalone requirement recognized in requirements section only. Preserve existing published artifact/history and correct future classifications. No completed degree inferred or waiver assumed."
+  },
+  "limits": "Original ZIP receipts inspected; evidence is historical and cannot substitute for a later ordinary scan. No changes to data/public, roster, schedules, or provider budgets."
+}
