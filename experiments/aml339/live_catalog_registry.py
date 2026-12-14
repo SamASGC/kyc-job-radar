@@ -8,7 +8,7 @@ from amlradar.sources import Board
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 from live_external50_wave02 import read_page
-from live_external_generic import audit_greenhouse, ashby_public_keys, ashby_job_key
+from live_external_generic import audit_greenhouse, ashby_public_keys, ashby_inventory_comparison
 import live_e2e18_full as audit
 from live_external50_wave02 import candidate as external_candidate
 import re
@@ -116,15 +116,18 @@ def audit_public_batch(row):
     # produce exactly the same unique IDs; no truncation or hidden vacancies.
     expected=ashby_public_keys(json.loads(read_page("https://api.ashbyhq.com/posting-api/job-board/"+slug)),slug)
     original=Board.listing;previous=audit.candidate
+    comparison=None
     def checked(board):
+        nonlocal comparison
         jobs=original(board)
-        keys=[ashby_job_key(j.get("url"),slug) for j in jobs]
-        if None in keys or len(keys)!=len(set(keys)) or set(keys)!=expected:
+        comparison=ashby_inventory_comparison(expected,jobs,slug)
+        if not comparison["exact_match"]:
             raise ValueError("Ashby extractor differs from public listed identities")
         return jobs
     Board.listing=checked;audit.candidate=external_candidate
     try:r=audit_one(row,minutes=4)
     finally:Board.listing=original;audit.candidate=previous
+    if comparison is not None:r["ashby_inventory_comparison"]=comparison
     if r.get("total_listed")!=len(expected):r.update(state="listing_failed",list_complete=False)
     return r
 
