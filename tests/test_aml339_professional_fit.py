@@ -116,3 +116,19 @@ class ProfessionalFitTests(unittest.TestCase):
             self.assertFalse(self.qa.explicit_zen_poland_remote(dict(job,url="https://other.example/public/an/"+path)))
             self.assertFalse(self.qa.explicit_zen_poland_remote(dict(job,title=title.replace("Poland","Lithuania"))))
         self.assertEqual(self.qa.evaluate(dict(job,title="AML Specialist (Lithuania/Remote)"),True)["geography"],"unknown")
+
+    def test_guidehouse_and_evoke_observed_headings(self):
+        text=("What You Will Do:\nSubmit prepared Suspicious Activity Reports (SARs) through FIU platforms.\n"
+              "What You Will Need:\nExperience in anti-money laundering (AML), financial crime operations, or another regulated processing role.\n"
+              "What Would Be Nice To Have:\nPrior experience filing SARs or submitting other regulatory reports.\nWhat We Offer:\nDevelopment opportunities.")
+        rows=self.qa.sections(text)
+        self.assertIn(("optional","Prior experience filing SARs or submitting other regulatory reports."),rows)
+        self.assertIn(("requirements","Experience in anti-money laundering (AML), financial crime operations, or another regulated processing role."),rows)
+        job={"title":"Analyst (SAR Filing)","url":"https://guidehouse.searchgreatcareers.com/job/vilnius/analyst-sar-filing/25181/104293574256","location":"Vilnius, Lithuania","date":None,"description":text}
+        ev=self.qa.evaluate(job,True)
+        self.assertIn("SAR/STR",ev["explicit_duties"])
+        self.assertEqual(ev["barriers"],[])
+        text=("What you'll be doing:\nConducting customer investigations and assessing Source of Wealth and Source of Funds information.\n"
+              "Who we are looking for:\nNative Italian or Portuguese speaker with excellent written and verbal communication skills in English.")
+        ev=self.qa.evaluate(dict(job,title="AML Officer (IT-ES-PT)",location="Malta",description=text),True)
+        self.assertIn("Idioma adicional obligatorio no acreditado",ev["barriers"])
