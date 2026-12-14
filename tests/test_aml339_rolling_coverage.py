@@ -43,3 +43,15 @@ class RollingCoverageTests(unittest.TestCase):
     def test_duplicate_roster_rejected(self):
         s,d=snap(NOW,["a","a"])
         with self.assertRaises(ValueError):validate(s,d)
+
+    def test_gap_reasons_are_historical_not_access_permits(self):
+        old=snap(NOW-dt.timedelta(hours=25),["expired"],["deferred"])
+        r=report([old],{"expired","deferred","new"},NOW)
+        self.assertEqual(r["trailing_24h"]["gap_reason_counts"],
+            {"last_verified_outside_window":1,"not_in_latest_snapshot":1,"scheduled_deferred":1})
+        self.assertEqual(r["anchored_at_publication"]["gap_reason_counts"],
+            {"not_in_latest_snapshot":1,"scheduled_deferred":1})
+        newer=snap(NOW,["deferred"],["expired"])
+        r=report([old,newer],{"expired","deferred","new"},NOW)
+        self.assertEqual(r["trailing_24h"]["gap_reason_counts"],
+            {"not_in_latest_snapshot":1,"scheduled_deferred":1})
