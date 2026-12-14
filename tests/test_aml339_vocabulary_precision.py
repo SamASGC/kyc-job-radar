@@ -23,7 +23,7 @@ class AMLVocabularyTests(unittest.TestCase):
     def test_explicit_hyphen_variants_in_real_duties(self):
         for phrase in ("adverse-media","adverse‑media","adverse media","negative-news","negative media"):
             with self.subTest(phrase=phrase):
-                row=job("Responsibilities\nReview "+phrase+" screening alerts.\nRequirements\nExperience in KYB.",date="fresh")
+                row=job("Responsibilities\nReview "+phrase+" screening alerts.\nDocument the outcome of each review and maintain accurate records for the compliance team.\nRequirements\nExperience in KYB.",date="fresh")
                 self.assertIn("Adverse media",row["evaluation"]["explicit_duties"])
                 self.assertEqual(triage("sample",row)[0]["lane"],"confirmed_recent")
 
