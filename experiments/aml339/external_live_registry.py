@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Single source of truth for audited external employers; research never enrolls itself."""
-import json,re
+import argparse,json,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 REGISTRY=ROOT/"external_live_registry.json"
@@ -24,6 +24,20 @@ def load_registry(path=REGISTRY):
     return rows
 def ids(path=REGISTRY,*,catalog=None):
     return tuple(row['id'] for row in load_registry(path) if catalog is None or (row['driver']=='catalog')==catalog)
-def matrix(path=REGISTRY):
-    return {"include":[{"source":row["id"],"driver":row["driver"]} for row in load_registry(path)]}
-if __name__=="__main__":print(json.dumps(matrix(),separators=(",",":")))
+def matrix(path=REGISTRY,qualification_plan=None):
+    result={"include":[{"source":row["id"],"driver":row["driver"]} for row in load_registry(path)]}
+    if qualification_plan is not None:
+        sid="noah-greenhouse-qualification"
+        p=qualification_plan
+        if p.get("schema")!="aml339_greenhouse_plan_v1" or not isinstance(p.get("allowed_sources"),list) or len(p["allowed_sources"])>1:
+            raise ValueError("Invalid qualification matrix reservation")
+        if sid in p["allowed_sources"]:
+            if sid not in p.get("qualification_only_sources",[]) or p.get("source_hosts",{}).get(sid)!="boards-api.eu.greenhouse.io" or sid in p.get("deferred_sources",{}) or p.get("provider_pause_until") is not None:
+                raise ValueError("Invalid Noah qualification matrix reservation")
+            if sid in {r["source"] for r in result["include"]}:raise ValueError("Qualification is not a production registry row")
+            result["include"].append({"source":sid,"driver":"qualification"})
+    return result
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--greenhouse-plan",type=Path);a=p.parse_args()
+    plan=json.loads(a.greenhouse_plan.read_text()) if a.greenhouse_plan else None
+    print(json.dumps(matrix(qualification_plan=plan),separators=(",",":")))
