@@ -47,7 +47,7 @@ UNSUPPORTED_LANGUAGE=re.compile(r"\b(?:Maltese|Lithuanian|Estonian|Latvian|Germa
 MANDATORY_WORDS=re.compile(r"\b(?:must|required|mandatory|essential|need to|minimum|at least|fluen\w*|native|proficien\w*|excellent|C1\b|C2\b)\b",re.I)
 SENIOR_TITLE=re.compile(r"\b(?:head of|director|chief|deputy mlro|mlro|vice president|vp\b|senior manager|assistant manager|manager|team lead|principal|staff (?:officer|analyst)|global head)\b",re.I)
 TECH_TITLE=re.compile(r"\b(?:IT compliance|IT risk|engineer|engineering|developer|architect|product owner|product\s*(?:&|and)\s*delivery(?: specialist)?|product delivery (?:specialist|lead|analyst)|(?:IT|technology|technical) delivery (?:specialist|lead|analyst)|(?:IT|technology|technical) business analyst|KYC (?:platform|systems) (?:specialist|analyst)|account executive|sales|devops|data scientist|designer|cybersecurity)\b",re.I)
-PRACTICAL=re.compile(r"\b(?:hands[- ]on|proven|previous|prior|demonstrated|practical|track record|experience (?:in|with|handling|conducting|performing|investigating))\b",re.I)
+PRACTICAL=re.compile(r"\b(?:hands[- ]on|proven|previous|prior|demonstrated|practical|track record|experience (?:in|within|with|handling|conducting|performing|investigating))\b",re.I)
 PRIORITY_SKILLS=re.compile(r"\b(?:screening|sanctions?|PEP|adverse[ \-‐‑–—]+media|negative[ \-‐‑–—]+(?:media|news)|source of (?:funds|wealth)|SoF|SoW|transaction monitoring|SAR|STR)\b",re.I)
 YEAR_REQUIREMENT=re.compile(r"\b(?:minimum(?: of)?|at least|over|more than|requires?|must have)?\s*(\d+)\s*\+?\s*(?:years?|yrs?)\b",re.I)
 DUTY=re.compile(r"\b(?:responsibilit\w*|key responsibilities|your role|what you(?:'ll| will)(?: be doing| do)|key duties|day.to.day|main tasks|functions)\b",re.I)
@@ -136,17 +136,23 @@ def sections(description):
     # Section headings (including Essential / Desirable) must reset the previous
     # category. Otherwise optional AML knowledge can be falsely counted as a
     # hands-on responsibility in unrelated payment operations roles.
-    h_req=re.compile(r"^(?:what we need from you|essential(?: skills| requirements| qualifications)?|minimum qualifications?|skills(?: and| &)? experience|requirements?|qualifications?|criteria|your profile|what you(?:'ll| will) bring|competencies(?: and| &)? experience)\s*:?$",re.I)
+    h_req=re.compile(r"^(?:what we need from you|essential(?: skills| requirements| qualifications)?|mandatory|minimum qualifications?|skills(?: and| &)? experience|requirements?|qualifications?|criteria|your profile|what you(?:'ll| will) bring|competencies(?: and| &)? experience)\s*:?$",re.I)
     h_optional=re.compile(r"^(?:desirable|nice to have|preferred(?: skills| qualifications)?|additional qualifications?|bonus points)\s*:?$",re.I)
     # Exact additional labels observed on public FYST, LeoVegas and Spanish
     # employer adverts. Recognize headings, not ordinary duty sentences.
     extra_duty=re.compile(r"^(?:your mission|role expectations and responsibilities|what you will be responsible for|you will be responsible for|responsabilidades(?: principales)?|funciones(?: principales)?|tus funciones|tus tareas|tu misi[oó]n)\s*:?$",re.I)
-    extra_req=re.compile(r"^(?:what makes you a great fit|what we.re looking for|our successful candidate will have the following|education\s*,\s*skills\s*(?:&|and)\s*experience|what you need to succeed|(?:qu[eé] )?buscamos(?: en ti)?|requisitos(?: imprescindibles)?|(?:tu )?perfil(?: requerido)?|tus requisitos|formaci[oó]n y experiencia|skills\s*/\s*expectations|skills and capabilities required|the applicant should|the candidate should)\s*[:?]?$",re.I)
-    extra_optional=re.compile(r"^(?:se valorar[aá]|requisitos deseables|valoramos|deseable)\s*:?$",re.I)
-    extra_other=re.compile(r"^(?:why you.ll love it here|our values|our culture|lo que ofrecemos|qu[eé] ofrecemos|beneficios|we will offer the successful applicant)\s*:?$",re.I)
+    extra_req=re.compile(r"^(?:what makes you a great fit|what we.re looking for|our successful candidate will have the following|education\s*,\s*skills\s*(?:&|and)\s*experience|what you need to succeed|(?:qu[eé] )?buscamos(?: en ti)?|requisitos(?: imprescindibles)?|(?:tu )?perfil(?: requerido)?|tus requisitos|formaci[oó]n y experiencia|skills\s*/\s*expectations|skills and capabilities required|the applicant should|the candidate should|eres quien estamos buscando si|we are looking for someone who is passionate about fighting financial crime, and can demonstrate the following key attributes)\s*[:?]?$",re.I)
+    extra_optional=re.compile(r"^(?:se valorar[aá]|requisitos deseables|valoramos|deseable|puntos extra si)\s*:?$",re.I)
+    extra_other=re.compile(r"^(?:why you.ll love it here|our values|our culture|lo que ofrecemos|qu[eé] ofrecemos|beneficios|we will offer the successful applicant|¿?c[oó]mo lo har[aá]s|¿?con qui[eé]n trabajar[aá]s|additional information)\s*:?$",re.I)
     h_other=re.compile(r"^(?:what (?:you can expect|we offer)|we offer|our benefits|benefits|perks|about us|why join)\s*:?$",re.I)
     for line in lines:
         heading=line.strip()
+        # APS Bank groups both Mandatory and Desirable into Skill,
+        # Experience and Qualification subsections. A repeated subheading
+        # must not silently turn a desirable language/credential into a requirement.
+        if mode in ("requirements","optional") and re.fullmatch(r"(?:skill|experience|qualification)\s*:?",heading,re.I):
+            parsed.append((mode,line))
+            continue
         # Observed Ganado role assignment, not a generic description of a team.
         # Mark this individual sentence only; the next section remains independent.
         if re.match(r"^working within the compliance team,\s*the AML Screening Support Officer will be tasked with screening against\s+",heading,re.I):
@@ -160,7 +166,7 @@ def sections(description):
                 parsed.append((qualified,line))
                 continue
         if len(heading)<110 and (h_optional.fullmatch(heading) or extra_optional.fullmatch(heading)):mode="optional"
-        elif len(heading)<110 and (h_req.fullmatch(heading) or extra_req.fullmatch(heading) or REQ.search(heading)):mode="requirements"
+        elif h_req.fullmatch(heading) or extra_req.fullmatch(heading) or (len(heading)<110 and REQ.search(heading)):mode="requirements"
         elif len(heading)<110 and (extra_duty.fullmatch(heading) or DUTY.search(heading)):mode="duties"
         elif len(heading)<110 and (h_other.fullmatch(heading) or extra_other.fullmatch(heading)):mode="other"
         parsed.append((mode,line))
@@ -302,6 +308,13 @@ def evaluate(job, application_verified:bool):
     # Read mandatory requirements as distinct from job duties and desirable qualifications.
     for mode,line in evidence:
         if mode!="requirements" or len(line)>500:continue
+        # APS.98.26: exact unqualified alternatives under Mandatory /
+        # Qualification. The different APS.106.26 "Ideally ..." formulation
+        # is deliberately not matched. No equivalence to MQF5 is assumed.
+        credential_line=re.sub(r"[\u200b\u200c\u200d\ufeff]","",line).strip().lstrip("•*- ").strip()
+        if re.fullmatch(r"b\s*achelor(?:['’]s)?\s+degree\s+or\s+MCAST\s+diploma\s+or\s+recognised\s+AML/CFT\s+certification\s+at\s+MQF\s*5\s+level\s+or\s+higher[.;]?",credential_line,re.I):
+            barriers.append("Titulación, diploma MCAST o certificación AML/CFT MQF5 obligatoria no acreditada")
+            traces.append({"kind":"mqf5_credential_requirement","text":short_sentence(line)})
         # Independently delimited optional credential clauses cannot waive
         # remaining language, tenure or practical-experience requirements.
         clauses=line.split(";")
