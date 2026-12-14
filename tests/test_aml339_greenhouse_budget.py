@@ -40,7 +40,7 @@ class GreenhouseBudget(unittest.TestCase):
         self.assertEqual(seen[:4],["n26","emi-trumia-mt","fourthline","ebury"])
         self.assertTrue(all(s in GREENHOUSE_CORE for s in seen[::4]))
         self.assertTrue(all(s not in GREENHOUSE_CORE for i,s in enumerate(seen) if i%4))
-        self.assertLessEqual(next(i+1 for i in range(len(seen)) if len(set(seen[:i+1]))==len(inv)),88)
+        self.assertLessEqual(next(i+1 for i in range(len(seen)) if len(set(seen[:i+1]))==len(inv)),90) # one extra one-shot noncore reservation
     def test_family_block_all_hosts(self):
         with tempfile.TemporaryDirectory() as tmp:
             g=Guard(PAUSE,Path(tmp)/"r.json",allowed_greenhouse=True)
