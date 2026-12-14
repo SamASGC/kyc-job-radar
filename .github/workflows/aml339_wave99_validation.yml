@@ -1,0 +1,54 @@
+name: AML339 wave99 blocked source recovery
+on:
+  push:
+    branches: [aml339/wave99-blocked-recovery-20261214]
+    paths: [.github/workflows/aml339_wave99_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Clean production regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Replay public observations and exact research identity
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/rolling.json"
+          python3 - <<'PY'
+          import json,os,subprocess,datetime as dt
+          from pathlib import Path
+          from scripts.aml339_blocked_observations import select
+          from scripts.aml339_research_preflight import build,assess
+          s=json.loads(Path("public/aml339/summary.json").read_text())
+          doc=json.loads(Path("data/aml339_blocked_observations.json").read_text())
+          old=json.loads(subprocess.check_output(["git","show","4a491069da9d1ff400bc1d389a57b7cb3c68818a:data/aml339_blocked_observations.json"]))
+          assert doc["observations"][:len(old["observations"])]==old["observations"]
+          checked="2026-12-14T21:05:00+00:00"
+          manifest={"workday_schedule":s["workday_schedule"],"missing_or_failed_core":s["missing_or_failed_core"],"missing_or_failed_expansion":s["missing_or_failed_expansion"]}
+          rows=select(doc,manifest,checked)
+          gh=[r for r in rows if r["source_id"]=="guidehouse"]
+          assert len(gh)==2 and all(not r["application_verified"] and not r["new_in_scan"] for r in gh)
+          assert not any(r["source_id"]=="guidehouse" for r in select(doc,manifest,s["checked_at_utc"]))
+          index,stats=build(Path(".").resolve())
+          candidates=json.loads(Path("docs/aml339/research_ledger_wave99_20261214.json").read_text())["reviews"]
+          results=[assess(r,index,{},dt.datetime.now(dt.timezone.utc)) for r in candidates]
+          assert results[0]["status"]=="already_primary"
+          changed=subprocess.check_output(["git","diff","--name-only","4a491069da9d1ff400bc1d389a57b7cb3c68818a","HEAD"],text=True).splitlines()
+          assert not any(x.startswith("public/") or (x.startswith("data/") and x!="data/aml339_blocked_observations.json") for x in changed)
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"rolling.json").read_text())
+          print("WAVE99_REAL",json.dumps({"new_manual_observations":len(gh),"historical_observations_preserved":len(old["observations"]),"identity_results":[{"id":x["candidate"]["id"],"status":x["status"],"matches":x["matches"]} for x in results],"actual_24h":r["trailing_24h"]["verified_distinct"],"network_requests":0,"admissions":0}),flush=True)
+          PY
