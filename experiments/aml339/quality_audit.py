@@ -397,6 +397,11 @@ def evaluate(job, application_verified:bool):
         if re.fullmatch(r"b\s*achelor(?:['’]s)?\s+degree\s+or\s+MCAST\s+diploma\s+or\s+recognised\s+AML/CFT\s+certification\s+at\s+MQF\s*5\s+level\s+or\s+higher[.;]?",credential_line,re.I):
             barriers.append("Titulación, diploma MCAST o certificación AML/CFT MQF5 obligatoria no acreditada")
             traces.append({"kind":"mqf5_credential_requirement","text":short_sentence(line)})
+        # Alter Domus 22991: an affirmative completed-degree requirement
+        # under "Your profile", not merely a preference or a degree mention.
+        if re.fullmatch(r"you hold a university degree[.;]?",credential_line,re.I):
+            barriers.append("Titulación universitaria terminada obligatoria no acreditada")
+            traces.append({"kind":"explicit_degree_requirement","text":short_sentence(line)})
         # Independently delimited optional credential clauses cannot waive
         # remaining language, tenure or practical-experience requirements.
         clauses=line.split(";")
