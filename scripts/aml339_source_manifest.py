@@ -94,7 +94,8 @@ def validate_greenhouse_plan(plan, prior):
     if (plan.get("provider_pause_until")!=(family.isoformat() if family else None)
         or (family and selected) or any(v!=reason for v in deferred.values())):
         raise ValueError("Greenhouse plan conflicts with pause evidence")
-    return deferred
+    # Non-production reservation keys must never become roster deferrals.
+    return {sid:reason for sid,reason in deferred.items() if sid in set(CORE+OPTIONAL)}
 
 def reservation_deferral(envelope,sid,plan):
     if not plan or sid not in GREENHOUSE_CORE or sid not in plan["deferred_sources"]:return None
