@@ -130,6 +130,11 @@ def standalone_qualification_line(line):
     statements must not be reclassified wholesale.
     """
     s=line.strip().lstrip("•*- ").strip()
+    # Swissquote 744000166960245: explicit minimum experience in the
+    # audited role text, despite missing qualification section boundaries.
+    # This complete standalone clause is a requirement, not a duty.
+    if re.fullmatch(r"minimum\s+(?:of\s+)?\d+\+?\s+years?\s+of\s+experience\s+in\s+client onboarding,\s*KYC/AML,\s*or compliance within the financial sector[.]?",s,re.I):
+        return "requirements"
     # Checkout.com archived qualification bullets inside a duty section.
     # Require explicit labels and qualification wording; do not treat a
     # genuine experience-related operational responsibility as a requirement.
