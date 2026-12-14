@@ -1,0 +1,96 @@
+name: AML339 wave78 pre-detail selection audit
+on:
+  push:
+    branches: [aml339/wave78-selection-audit-20261214]
+    paths: [.github/workflows/aml339_wave78_validation.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      PYTHONPATH: experiments/aml339:scripts:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+      - run: python3 -m unittest discover -s tests -p 'test_aml339_selection_audit.py' -v
+      - name: Replay archived audited titles through the real selector, without employer access
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49195640134 --dir "$RUNNER_TEMP/archived" \
+            -n aml339-external50-live-external-bertelsmann-riverty \
+            -n aml339-external50-live-external-entain \
+            -n aml339-expansion-source-keyrock \
+            -n aml339-wave50-source-bigbank \
+            -n aml339-external50-live-external-playtech \
+            -n aml339-external50-live-external-izola-bank \
+            -n aml339-external50-live-ramp \
+            -n aml339-main18-source-bnf-bank-malta \
+            -n aml339-external50-live-external-talan \
+            -n aml339-external50-live-external-fair-play \
+            -n aml339-external50-live-banque-de-luxembourg \
+            -n aml339-expansion-source-hawk \
+            -n aml339-growth50-live-source-seb \
+            -n aml339-wave50-source-teya \
+            -n aml339-wave50-source-esto \
+            -n aml339-wave50-source-swan \
+            -n aml339-external50-live-external-ganado \
+            -n aml339-growth50-live-source-checkout-com \
+            -n aml339-external50-live-external-rizzo-farrugia \
+            -n aml339-wave50-source-mano-bank \
+            -n aml339-reg100-live-reg100-be-paynovate \
+            -n aml339-external50-live-marqeta-inc
+          python3 - <<'PY'
+          import json,os,sys,zipfile
+          from pathlib import Path
+          from collections import Counter
+          temp=Path(os.environ["RUNNER_TEMP"])
+          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
+              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
+              z.extractall(temp/"original")
+          sys.path.insert(0,str(temp/"original"))
+          sys.path.insert(0,str(Path("experiments/aml339").resolve()))
+          import quality_audit as qa
+          from live_external50_wave02 import candidate as external_candidate
+          from live_e2e18_full import select_with_diagnostics
+          sources={}
+          for path in (temp/"archived").rglob("*.json"):
+              data=json.loads(path.read_text())
+              for source in data.get("sources",[]):
+                  sid=source["source_id"]
+                  assert sid not in sources
+                  sources[sid]=source
+          assert len(sources)==22
+          assert sum(s["total_listed"] for s in sources.values())==2585
+          assert sum(len(s["audited"]) for s in sources.values())==152
+          counts=Counter()
+          misses=[]
+          for sid,s in sorted(sources.items()):
+              rows=s["audited"]
+              stripped=[{**a,"description":""} for a in rows]
+              selected,diag=select_with_diagnostics(sid,stripped,qa.candidate)
+              assert diag["selected_rows"]+diag["rejected_rows"]==len(rows)
+              counts["base_title_only_selected"]+=diag["selected_rows"]
+              for a in stripped:
+                  counts["rows"]+=1
+                  if external_candidate(a):counts["external_title_only_selected"]+=1
+                  if qa.candidate(a) or external_candidate(a):continue
+                  e=a.get("evaluation") or {}
+                  if not e.get("explicit_duties"):continue
+                  counts["title_only_rejected_with_archived_duties"]+=1
+                  if e.get("geography") in ("target","swiss_future"):counts["target_title_only_rejected_with_archived_duties"]+=1
+                  misses.append({"source":sid,"title":a["title"],"url":a.get("url"),
+                                 "geography":e.get("geography"),"date_status":e.get("publication_status"),
+                                 "duties":e["explicit_duties"],"barriers":e.get("barriers"),
+                                 "application_verified":e.get("application_verified")})
+          print("WAVE78_ARCHIVED_TITLE_REPLAY",json.dumps(dict(counts),ensure_ascii=False),flush=True)
+          print("WAVE78_ARCHIVED_TITLE_MISSES",json.dumps(misses,ensure_ascii=False),flush=True)
+          print("WAVE78_LIMITATION archived detail titles only; not original listing descriptions or actual historical selection decisions",flush=True)
+          PY

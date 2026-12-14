@@ -69,6 +69,80 @@ def mangopay_detail_outside(source,listed_title,listed_url,job):
         if role_geography(city+", France")!="outside_scope":return False
     return True
 
+# Shadow selection audit: these title families are leads for offline review,
+# not a second candidate selector and never a reason to fetch a detail.
+# All original candidate decisions, including source-specific overrides,
+# are evaluated once and retained.
+TITLE_RECALL_FAMILIES={
+    "client_lifecycle":re.compile(r"\bclient lifecycle\b",re.I),
+    "financial_integrity":re.compile(r"\bfinancial integrity\b",re.I),
+    "customer_risk":re.compile(r"\b(?:client|customer) risk\b",re.I),
+    "client_acceptance":re.compile(r"\b(?:client|customer) acceptance\b",re.I),
+    "investor_services":re.compile(r"\binvestor services?\b",re.I),
+    "merchant_risk":re.compile(r"\bmerchant risk\b",re.I),
+    "screening_helpdesk":re.compile(r"\bscreening helpdesk\b",re.I),
+    "customer_due_diligence":re.compile(r"\b(?:customer|client) due diligence\b",re.I),
+}
+RECALL_SAMPLE_LIMIT=12
+
+def select_with_diagnostics(source_id,full,selector):
+    """Account for the actual pre-detail selection, without any extra HTTP.
+
+    Retain only bounded title/identity metadata of rejected interesting
+    families in possible geography. Counts include every listing row and
+    family counts can overlap. No detail, body, or application is inferred.
+    """
+    from collections import Counter
+    from two_lane_alert_preview import canonical_url
+    selected=[]
+    rejected_geo=Counter()
+    families=Counter()
+    description_available=0
+    sample=[]
+    sample_candidates=0
+    for job in full:
+        if selector(job):
+            selected.append(job)
+            continue
+        geo=role_geography(job.get("location"))
+        rejected_geo[geo]+=1
+        if str(job.get("description") or "").strip():
+            description_available+=1
+        if job.get("_general_interest_only"):continue
+        title=clean(job.get("title"))
+        matched=sorted(k for k,rx in TITLE_RECALL_FAMILIES.items() if rx.search(title))
+        if not matched:continue
+        families.update(matched)
+        if geo in OUTSIDE:continue
+        url=canonical_url(job.get("url"))
+        u=urlsplit(url)
+        if u.scheme!="https" or not u.hostname or u.username or u.password or len(url)>512:continue
+        identity=listing_identity(source_id,job)
+        if not identity:continue
+        sample_candidates+=1
+        sample.append({"listing_identity":identity,"title":title[:180],
+                       "url":url,"geography":geo,"families":matched,
+                       "listing_description_available":bool(str(job.get("description") or "").strip())})
+    sample.sort(key=lambda row:(row["geography"] not in ("target","swiss_future"),
+                                row["geography"],row["title"].casefold(),row["listing_identity"]))
+    distinct=[]
+    seen=set()
+    for row in sample:
+        if row["listing_identity"] in seen:continue
+        seen.add(row["listing_identity"])
+        if len(distinct)<RECALL_SAMPLE_LIMIT:distinct.append(row)
+    return selected,{"schema":"aml339_selection_diagnostics_v1",
+                     "listing_rows":len(full),"selected_rows":len(selected),
+                     "rejected_rows":len(full)-len(selected),
+                     "rejected_by_geography":dict(sorted(rejected_geo.items())),
+                     "rejected_with_listing_description":description_available,
+                     "rejected_title_family_rows":dict(sorted(families.items())),
+                     "review_sample_candidate_rows":sample_candidates,
+                     "review_sample_distinct_identities":len(seen),
+                     "review_sample":distinct,
+                     "sample_limit":RECALL_SAMPLE_LIMIT,
+                     "note":"Diagnostic only; no role, duties, application or publication date verified."}
+
 def audit_one(source,minutes=4):
     client=Client(timeout=12,deadline=time.monotonic()+minutes*60)
     board=Board(source,client,max_minutes=minutes)
@@ -86,7 +160,7 @@ def audit_one(source,minutes=4):
         all_keys=[listing_identity(source["id"],job) for job in full]
         result["listing_role_keys"]=sorted({k for k in all_keys if k})
         result["listing_untrackable_count"]=sum(not bool(k) for k in all_keys)
-        selected=[j for j in full if candidate(j)]
+        selected,result["selection_diagnostics"]=select_with_diagnostics(source["id"],full,candidate)
         selected.sort(key=prioritize)
         result.update(state="listing_extracted",list_complete=board.complete,
             total_listed=len(full),relevant_leads=len(selected))
