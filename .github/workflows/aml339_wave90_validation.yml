@@ -1,0 +1,32 @@
+name: AML339 wave90 recovery verification
+on:
+  push:
+    branches: [aml339/wave90-recovery-verification-20261214]
+    paths: [.github/workflows/aml339_wave90_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact production environment
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          python -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Swissquote archived qualification regression
+        run: |
+          unset PYTHONPATH
+          python -m unittest discover -s tests -p 'test_aml339_swissquote_recovery.py' -v
