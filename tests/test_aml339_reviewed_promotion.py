@@ -77,3 +77,43 @@ class ReviewedPromotionTests(unittest.TestCase):
             fetch.assert_not_called()
             self.assertEqual(result["source_status"],{})
             self.assertEqual(result["entries"],[])
+
+    def test_eeze_admission_preserves_identity_and_qualification_cadence(self):
+        sid="external-eeze"
+        rows={r["id"]:r for r in load_registry()}
+        row=rows[sid]
+        self.assertIn(sid,OPTIONAL)
+        self.assertNotIn(sid,CORE)
+        self.assertEqual(row["driver"],"generic")
+        self.assertEqual(row["route"],["teamtailor","careers.eeze.com",""])
+        self.assertEqual((row["audit_run"],row["audit_artifact"]),(49364226919,16796635535))
+        self.assertIn("Tain",row["aliases"])
+        self.assertNotIn(sid,manual.RETIRED_PRIMARY.values())
+        state=json.loads((ROOT/"data/aml339_promoted_schedule.json").read_text())
+        self.assertEqual(set(state["last_reserved"]),set(HOSTS))
+        self.assertEqual(state["last_reserved"][sid],"2026-12-14T18:46:27.048076+00:00")
+        early=at("2026-12-15T18:46:27.048075+00:00")
+        due=at("2026-12-15T18:46:27.048076+00:00")
+        plan,_=decide(state,{},early,"123")
+        self.assertEqual(plan["deferred_sources"][sid],"promoted_scheduled_deferred")
+        plan,next_state=decide(state,{},due,"124")
+        self.assertIn(sid,plan["allowed_sources"])
+        self.assertEqual(validate(plan,{},due,"124"),plan["deferred_sources"])
+        plan,_=decide(next_state,{},due+dt.timedelta(hours=1),"125")
+        self.assertEqual(plan["deferred_sources"][sid],"promoted_scheduled_deferred")
+
+    def test_eeze_guard_defers_without_worker(self):
+        sid="external-eeze"
+        state=json.loads((ROOT/"data/aml339_promoted_schedule.json").read_text())
+        now=at("2026-12-14T19:00:00+00:00")
+        plan,_=decide(state,{},now,"123")
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td);prior=p/"prior.json";receipt=p/"http_pause_eeze.json"
+            prior.write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":{}}))
+            args=["guard","run","--prior",str(prior),"--receipt",str(receipt),"live_external_generic.py","--source",sid,"--production","--out",str(p/"candidate_eeze.json")]
+            with patch.dict(os.environ,{"AML339_WORKDAY_PLAN_REQUIRED":"0","AML339_GREENHOUSE_PLAN_REQUIRED":"0","GITHUB_RUN_ID":"123"}),patch("sys.argv",args),patch("hourly_http_guard.now",return_value=now),patch("runpy.run_path") as worker:
+                with self.assertRaises(FileNotFoundError):guard_main()
+                (p/"promoted_plan.json").write_text(json.dumps(plan))
+                guard_main()
+                worker.assert_not_called()
+            self.assertFalse((p/"candidate_eeze.json").exists())
