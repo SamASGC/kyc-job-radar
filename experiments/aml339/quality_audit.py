@@ -317,6 +317,9 @@ def explicit_target_country_options(loc):
 def role_geography(loc):
     loc=clean(loc)
     if not loc:return "unknown"
+    # Explicit standalone location from the ZEN CRO listing. Do not
+    # infer exclusion from mixed sites, generic remote or a country mention.
+    if re.fullmatch(r"(?:(?:Kyiv|Kiev)\s*,\s*)?Ukraine",loc,re.I):return "outside_scope"
     loc=re.sub(r"\bMalta\s+(?:Avenue|Ave|Street|Road|Drive)\b","",loc,flags=re.I)
     # An explicit Barcelona-only role is excluded; mixed sites require review.
     if re.search(r"\bBarcelona\b",loc,re.I):
