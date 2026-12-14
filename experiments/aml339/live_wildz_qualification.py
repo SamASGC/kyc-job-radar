@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 from urllib import request
 from unittest.mock import patch
-from hourly_http_guard import Guard,load,save,now
+from hourly_http_guard import Guard,load,save,now,parse_time,PausedHost
 import live_external_generic as generic
 
 HOST="careers.wildz.group"
@@ -24,7 +24,8 @@ def allowed(url,data=None):
     return not u.query and bool(re.fullmatch(r"/jobs/[0-9]+-[a-z0-9-]+(?:/applications/new)?/?",u.path))
 
 def qualify(prior,receipt):
-    guard=Guard(load(prior),receipt,set(),False)
+    pauses=load(prior)
+    guard=Guard(pauses,receipt,set(),False)
     save(receipt,{})
     calls=[];policy=None;last=None;failed=None
     original=request.OpenerDirector.open
@@ -32,13 +33,16 @@ def qualify(prior,receipt):
         nonlocal last,policy,failed
         if failed is not None:raise PermissionError('No retry after failed request') from failed
         raw=url.full_url if hasattr(url,"full_url") else str(url)
-        if not allowed(url,data):raise PermissionError("Outside reviewed Wildz Group GET scope")
-        if len(calls)>=16:raise PermissionError("Wildz Group request budget exhausted")
+        if not allowed(url,data):
+            failed=PermissionError("Outside reviewed Wildz Group GET scope");raise failed
+        if len(calls)>=16:
+            failed=PermissionError("Wildz Group request budget exhausted");raise failed
         if raw!=BASE+"/robots.txt":
-            if policy is None:raise PermissionError("No reviewed robots policy")
+            if policy is None:
+                failed=PermissionError("No reviewed robots policy");raise failed
             ua=url.get_header("User-agent",UA) if hasattr(url,"get_header") else UA
             if not policy.can_fetch(ua,raw) or policy.crawl_delay(ua) or policy.request_rate(ua):
-                raise PermissionError("Robots restriction")
+                failed=PermissionError("Robots restriction");raise failed
         if last is not None:time.sleep(max(0,2-(time.monotonic()-last)))
         last=time.monotonic();calls.append(raw)
         try:return guard.request(lambda u,*a,**k:original(opener,u,*a,**k),url,data,*args,**kwargs)
@@ -47,6 +51,7 @@ def qualify(prior,receipt):
             raise
     result=None;verified=False;error=None
     try:
+        if HOST in pauses and parse_time(pauses[HOST]["until"])>now():raise PausedHost("Provider cooldown active: "+HOST)
         with patch.object(request.OpenerDirector,"open",restricted):
             with request.urlopen(request.Request(BASE+"/robots.txt",headers={"User-Agent":UA}),timeout=15) as response:
                 raw=response.read(65537)
