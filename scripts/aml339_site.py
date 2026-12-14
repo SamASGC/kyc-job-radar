@@ -11,6 +11,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import re
 import sys
 from email.utils import format_datetime
 from pathlib import Path
@@ -53,6 +54,19 @@ def live_roles(records, strict_novelty=False):
     return sorted(current.values(), key=lambda x: (LANES.index(x["lane"]), career_sort_key(x)))
 
 
+def display_title(item):
+    """Presentation only: preserve the original triage/history identity."""
+    title=str(item.get("title") or "")
+    if item.get("employer_id")!="aps-bank":
+        return title
+    # Actual APS.106.26 archived heading included two deadline copies and
+    # listing metadata. Match only this documented layout, not arbitrary lines.
+    match=re.fullmatch(
+        r"(APS\.\d+\.\d+\s+-\s+[^\r\n]+)\s*\n\s*Birkirkara\s+"
+        r"([A-Z][a-z]{2}\.\s+\d{1,2},\s+\d{4})\s+Transaction Monitoring\s+"
+        r"Full-time\s*\|\s*Hybrid\s+\2\s*",title)
+    return match.group(1).strip() if match else title
+
 def render_card(item, first_seen, new_keys):
     esc = lambda v: html.escape(str(v or ""), quote=True)
     key = item["role_key"]
@@ -71,7 +85,7 @@ def render_card(item, first_seen, new_keys):
     )
     return (
         f"<article class='job'><h3><a rel='noopener noreferrer' target='_blank' href='{esc(item['url'])}'>"
-        f"{esc(item['title'])}</a>{flag}</h3>"
+        f"{esc(display_title(item))}</a>{flag}</h3>"
         f"<p>{esc(item['employer_id'])} · {esc(item['location'])}</p>"
         f"<p><strong>Prioridad profesional {esc(priority)}:</strong> {esc(priority_label)}</p>"
         f"<p>Funciones expresas: {esc(duties)}</p><p>{posted}</p>{swiss_note}"
@@ -209,7 +223,7 @@ def render_rss(items, history, lane, checked, source_count=18):
         ET.SubElement(channel, name).text = text
     for entry in sorted(items,key=career_sort_key):
         item = ET.SubElement(channel, "item")
-        ET.SubElement(item, "title").text = str(entry["title"] or "")
+        ET.SubElement(item, "title").text = display_title(entry)
         ET.SubElement(item, "link").text = entry["url"]
         ET.SubElement(item, "guid", isPermaLink="false").text = (
             "aml339:" + entry["role_key"] + ":" + lane
@@ -341,6 +355,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
         "provider_deferred_core":(manifest or {}).get("provider_deferred_core",{}),
         "workday_schedule":(manifest or {}).get("workday_schedule"),
         "greenhouse_schedule":(manifest or {}).get("greenhouse_schedule"),
+        "promoted_schedule":(manifest or {}).get("promoted_schedule"),
         "expanded_sources_complete": count - (manifest or {}).get("core_verified",18),
         "missing_or_failed_expansion": (manifest or {}).get("missing_or_failed_expansion", {}),
         "roles_evaluated": report["roles_evaluated"],
@@ -379,7 +394,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
         for item in roles:
             desktop_jobs.append({
                 "role_key": item["role_key"], "employer_id": item["employer_id"],
-                "title": item["title"], "url": item["url"], "location": item["location"],
+                "title": display_title(item), "url": item["url"], "location": item["location"],
                 "lane": item["lane"], "original_date": item.get("original_date"),
                 "confirmed_job_duties": item.get("confirmed_job_duties") or [],
                 "career_priority": career_priority(item),
@@ -399,7 +414,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
             "roles_evaluated":report["roles_evaluated"], "novelty_guard_enabled":True,
             "new_counts":report["new_counts"], "sources":desktop_sources,"jobs":desktop_jobs,
             "workday_schedule":manifest.get("workday_schedule"),"provider_deferred_core":manifest.get("provider_deferred_core",{}),
-             "greenhouse_schedule":manifest.get("greenhouse_schedule")}
+             "greenhouse_schedule":manifest.get("greenhouse_schedule"),"promoted_schedule":manifest.get("promoted_schedule")}
         (output / "desktop.json").write_text(json.dumps(desktop, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
     print("AML339_PUBLIC_SITE_BUILT", json.dumps({
         "current": len(roles), "new": report["new_counts"]
