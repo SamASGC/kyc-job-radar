@@ -113,5 +113,13 @@ class HourlyHTTPGuardTests(unittest.TestCase):
         self.assertIn('live_nasdaq_migration.py',branch)
         self.assertIn('--out migration_nasdaq.json',branch)
         self.assertNotIn('candidate_',branch)
+        # Run the identical clean-environment suite before any provider
+        # reservation is persisted or any worker may fetch.
+        prepare=s[s.index("  prepare_cooldowns:"):s.index("  scan:")]
+        preflight=prepare.index("unset PYTHONPATH; python -m unittest discover")
+        self.assertLess(prepare.index("scan_cadence_next.json"),preflight)
+        self.assertLess(preflight,prepare.index("promoted_daily_schedule.py --state"))
+        self.assertLess(preflight,prepare.index("git push origin HEAD:main"))
+        self.assertIn('python-version: "3.12"',prepare)
         self.assertIn("needs.persist_cooldowns.result == 'success'",s)
         self.assertIn("always() && needs.prepare_cooldowns.result == 'success'",s)
