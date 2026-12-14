@@ -158,8 +158,8 @@ def sections(description):
     # Section headings (including Essential / Desirable) must reset the previous
     # category. Otherwise optional AML knowledge can be falsely counted as a
     # hands-on responsibility in unrelated payment operations roles.
-    h_req=re.compile(r"^(?:what we need from you|essential(?: skills| requirements| qualifications)?|mandatory|minimum qualifications?|skills(?: and| &)? experience|requirements?|qualifications?|criteria|your profile|what you(?:'ll| will) bring|competencies(?: and| &)? experience)\s*:?$",re.I)
-    h_optional=re.compile(r"^(?:desirable|nice to have|preferred(?: skills| qualifications)?|additional qualifications?|bonus points|considerable advantages)\s*:?$",re.I)
+    h_req=re.compile(r"^(?:what we need from you|essential(?: skills| requirements| qualifications| experience\s*(?:&|and)\s*skills)?|mandatory|minimum qualifications?|skills(?: and| &)? experience|requirements?|qualifications?|criteria|your profile|what you(?:'ll| will) bring|competencies(?: and| &)? experience)\s*:?$",re.I)
+    h_optional=re.compile(r"^(?:desirable(?: experience)?|nice to have|preferred(?: skills| qualifications| experience)?|additional qualifications?|bonus points|considerable advantages)\s*:?$",re.I)
     # Exact additional labels observed on public FYST, LeoVegas and Spanish
     # employer adverts. Recognize headings, not ordinary duty sentences.
     extra_duty=re.compile(r"^(?:overall purpose of the position|your mission|role expectations and responsibilities|what you will be responsible for|you will be responsible for|responsabilidades(?: principales)?|funciones(?: principales)?|tus funciones|tus tareas|tu misi[oó]n)\s*:?$",re.I)
