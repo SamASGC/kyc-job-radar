@@ -15,7 +15,7 @@ class EezeQualificationTests(unittest.TestCase):
     def test_prior_pause_no_network(self):
         with tempfile.TemporaryDirectory() as d:
             prior=Path(d)/"prior.json";receipt=Path(d)/"receipt.json"
-            prior.write_text(json.dumps({"schema":"aml339_http_cooldowns_v1","hosts":{"careers.eeze.com":{"until":"2099-01-01T00:00:00+00:00","status":429}}}))
+            prior.write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":{"careers.eeze.com":{"until":"2099-01-01T00:00:00+00:00","status":429}}}))
             with patch("urllib.request.OpenerDirector.open") as op:
                 r=qualify(prior,receipt)
                 op.assert_not_called()
