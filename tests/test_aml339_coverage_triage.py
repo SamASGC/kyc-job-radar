@@ -86,5 +86,41 @@ class Coverage(unittest.TestCase):
         self.d["sources"][1]["reason"]="greenhouse_scheduled_deferred"
         self.assertEqual(self.report()["counts"]["greenhouse_scheduled_deferred"],1)
 
+    def test_nasdaq_qualification_is_not_second_production_source(self):
+        self.both("greenhouse_schedule","provider_pause_until",None)
+        self.both("greenhouse_schedule","source_hosts",{"gh":"boards-api.greenhouse.io","nasdaq":"boards-api.greenhouse.io"})
+        self.both("greenhouse_schedule","allowed_sources",["nasdaq"])
+        self.both("greenhouse_schedule","deferred_sources",{"gh":"greenhouse_scheduled_deferred"})
+        self.both("greenhouse_schedule","qualification_only_sources",["nasdaq"])
+        self.both("workday_schedule","source_hosts",{"wd":"x.wd1.myworkdayjobs.com","nasdaq":"nasdaq.wd1.myworkdayjobs.com"})
+        self.both("workday_schedule","deferred_sources",{"wd":"workday_scheduled_deferred","nasdaq":"workday_scheduled_deferred"})
+        self.d["sources"][1]["reason"]="greenhouse_scheduled_deferred"
+        self.d["sources"].append({"id":"nasdaq","status":"failed","reason":"workday_scheduled_deferred"})
+        self.s["sources_expected"]=self.d["sources_expected"]=6
+        self.c.add("nasdaq")
+        r=self.report()
+        self.assertEqual(r["greenhouse_inventory"],1)
+        self.assertEqual(r["greenhouse_qualification_only"],["nasdaq"])
+        self.assertEqual(r["counts"]["workday_scheduled_deferred"],2)
+
+    def test_historical_daily_label_without_plan_is_not_proof(self):
+        self.d["sources"][4]["reason"]="promoted_scheduled_deferred"
+        r=self.report()
+        self.assertFalse(r["daily_reservation_plan_published"])
+        self.assertEqual(r["counts"]["daily_deferral_without_published_plan"],1)
+
+    def test_daily_plan_partition_and_cadence(self):
+        plan={"schema":"aml339_promoted_plan_v1","created_at":CREATED,"run_id":"123",
+              "previous_reserved":{"bad":"2026-12-11T12:00:00+00:00"},
+              "allowed_sources":[],"deferred_sources":{"bad":"promoted_scheduled_deferred"},
+              "minimum_interval_hours":24}
+        self.s["promoted_schedule"]=copy.deepcopy(plan)
+        self.d["promoted_schedule"]=copy.deepcopy(plan)
+        self.d["sources"][4]["reason"]="promoted_scheduled_deferred"
+        self.assertEqual(self.report()["counts"]["promoted_scheduled_deferred"],1)
+        for obj in (self.s,self.d):
+            obj["promoted_schedule"]["previous_reserved"]["bad"]="2026-12-10T12:00:00+00:00"
+        with self.assertRaises(ValueError):self.report()
+
 if __name__=="__main__":
     unittest.main()
