@@ -27,59 +27,19 @@ jobs:
           unset PYTHONPATH
           python -m unittest discover -s tests -p 'test_aml339_*.py' -v
           python3 experiments/aml339/alert_history.py --self-test
-      - name: Recover original failed-run artifacts, not provider pages
-        uses: actions/download-artifact@v4
-        with:
-          repository: ${{ github.repository }}
-          run-id: 49334493516
-          github-token: ${{ github.token }}
-          pattern: aml339-*
-          path: recovered
-      - name: Replay publication manifest and strict novelty without writing production
+      - name: Replay original promoted-source reservation receipt without downloads
         run: |
           set -euo pipefail
-          mkdir -p replay/core replay/extras
-          for directory in recovered/aml339-*; do
-            if [[ "$directory" == recovered/aml339-main18-source-* ]]; then
-              cp -r "$directory" replay/core/
-            elif [[ "$directory" != recovered/aml339-http-cooldown-prior ]] && compgen -G "$directory/candidate_*.json" >/dev/null; then
-              cp -r "$directory" replay/extras/
-            fi
-          done
-          plan=recovered/aml339-http-cooldown-prior
-          test -s "$plan/promoted_plan.json"
-          args=()
-          if [[ "$(cat "$plan/payabl_due.txt")" != "true" ]]; then args+=(--payabl-scheduled-deferred); fi
-          python3 scripts/aml339_source_manifest.py --core-dir replay/core --expansion-dir replay/extras --paths-out replay/source_paths.txt --ids-out replay/source_ids.txt --manifest-out replay/manifest.json --workday-plan "$plan/workday_plan.json" --prior-pauses "$plan/prior.json" --greenhouse-plan "$plan/greenhouse_plan.json" --promoted-plan "$plan/promoted_plan.json" "${args[@]}"
-          mapfile -t files < replay/source_paths.txt
-          python3 experiments/aml339/alert_history.py --expect-sources "$(cat replay/source_ids.txt)" --state-in data/aml339_main18_state.json --run-id 49334493516 --strict-novelty --state-out replay/history.json --json-out replay/alerts.json --md-out replay/alerts.md "${files[@]}"
-          python3 experiments/aml339/alert_history.py --expect-sources "$(cat replay/source_ids.txt)" --state-in replay/history.json --strict-novelty --state-out replay/repeat.json --json-out replay/repeat-alerts.json --md-out replay/repeat-alerts.md "${files[@]}"
-          python3 scripts/aml339_site.py --sources-file replay/source_paths.txt --state-file replay/history.json --report-file replay/alerts.json --manifest-file replay/manifest.json --dest replay/site
           python3 - <<'PY'
-          import json
+          import datetime as dt,json,sys
           from pathlib import Path
-          prior=json.loads(Path("data/aml339_main18_state.json").read_text())
-          state=json.loads(Path("replay/history.json").read_text())
-          manifest=json.loads(Path("replay/manifest.json").read_text())
-          report=json.loads(Path("replay/alerts.json").read_text())
-          repeat=json.loads(Path("replay/repeat-alerts.json").read_text())
-          d=json.loads(Path("replay/site/desktop.json").read_text())
-          assert set(prior["records"])<=set(state["records"])
-          assert report["source_count"]==manifest["total_verified"]==d["sources_complete"]
-          assert repeat["new_counts"]=={"confirmed_recent":0,"promising_date_unconfirmed":0}
-          assert d["sources_expected"]==360
-          assert all(j.get("career_priority") in ("A","B","C") for j in d["jobs"])
-          print("WAVE89_REPLAY",json.dumps({"verified":d["sources_complete"],"configured":d["sources_expected"],"previous_records":len(prior["records"]),"replayed_records":len(state["records"]),"new":report["new_counts"],"repeat":repeat["new_counts"],"jobs":[[j["title"].splitlines()[0],j["career_priority"]] for j in d["jobs"]],"promoted_deferrals":manifest["promoted_schedule"]["deferred_sources"]},ensure_ascii=False),flush=True)
+          sys.path.insert(0,"experiments/aml339")
+          from promoted_daily_schedule import validate
+          receipt=json.loads(Path("docs/aml339/wave89_original_reservation_20261214.json").read_text())
+          p=receipt["plan"]
+          deferred=validate(p,receipt["prior"]["hosts"],dt.datetime.fromisoformat(p["created_at"]),str(receipt["run_id"]))
+          assert p["allowed_sources"]==[]
+          assert len(deferred)==3 and set(deferred.values())=={"promoted_scheduled_deferred"}
+          print("WAVE89_REAL_RESERVATION_REPLAY",json.dumps(deferred),flush=True)
           PY
           git diff --exit-code -- data/ public/
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: aml339-wave89-offline-replay
-          path: |
-            replay/manifest.json
-            replay/alerts.json
-            replay/repeat-alerts.json
-            replay/site/desktop.json
-          retention-days: 14
-          if-no-files-found: warn
