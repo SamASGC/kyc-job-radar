@@ -69,7 +69,7 @@ def standalone_advantage(line):
 # Explicit alternative lists only: never infer that a conjunction or a
 # separate mandatory screening clause can be satisfied by generic AML work.
 TRANSFERABLE_EXPERIENCE=frozenset(("kyc","kyb","cdd","edd","aml","aml/kyc","kyc/aml","kyc/kyb","aml operations","financial crime operations","anti-money laundering"))
-EXPERIENCE_OPTIONS=TRANSFERABLE_EXPERIENCE|frozenset(("transaction monitoring","screening","sanctions screening","sanctions compliance","pep","pep screening","adverse media","source of funds","source of wealth","aml investigations","fraud investigations","financial crime investigations","risk monitoring","fraud operations","credit risk","disputes","payments operations","case management","comparable environment"))
+EXPERIENCE_OPTIONS=TRANSFERABLE_EXPERIENCE|frozenset(("transaction monitoring","screening","sanctions screening","sanctions compliance","pep","pep screening","adverse media","source of funds","source of wealth","aml investigations","fraud investigations","financial crime investigations","risk monitoring","fraud operations","credit risk","disputes","payments operations","payments","case management","comparable environment","similar compliance-related role"))
 YEAR_WORDS={word:str(i) for i,word in enumerate(("zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"))}
 YEAR_WORD_PATTERN="(?:"+"|".join(YEAR_WORDS)+")"
 
@@ -94,6 +94,11 @@ def explicit_transferable_alternative(line):
         s)
     if not match:return False
     options=match.group(1).replace("a comparable analytical or operational environment","comparable environment")
+    # VCFC's observed complete alternative list includes "payments" and
+    # "a similar compliance‑related role". Neither generic option alone
+    # establishes transferable experience; an explicit AML/KYC option is
+    # still required by the existing intersection below.
+    options=re.sub(r"\ba similar compliance[-‐‑–—]related role\b","similar compliance-related role",options)
     if not re.search(r"\bor\b",options):return False
     items=[x.strip() for x in re.split(r",\s*(?:or\s+)?|\s+or\s+",options)]
     return len(items)>=2 and all(x in EXPERIENCE_OPTIONS for x in items) and bool(set(items)&TRANSFERABLE_EXPERIENCE)
