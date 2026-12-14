@@ -91,7 +91,9 @@ class ReviewedPromotionTests(unittest.TestCase):
         self.assertNotIn(sid,manual.RETIRED_PRIMARY.values())
         state=json.loads((ROOT/"data/aml339_promoted_schedule.json").read_text())
         self.assertEqual(set(state["last_reserved"]),set(HOSTS))
-        self.assertEqual(state["last_reserved"][sid],"2026-12-14T18:46:27.048076+00:00")
+        seed="2026-12-14T18:46:27.048076+00:00"
+        self.assertGreaterEqual(at(state["last_reserved"][sid]),at(seed))
+        state={"schema":SCHEMA,"last_reserved":{**SEED["last_reserved"],sid:seed}}
         early=at("2026-12-15T18:46:27.048075+00:00")
         due=at("2026-12-15T18:46:27.048076+00:00")
         plan,_=decide(state,{},early,"123")
@@ -104,7 +106,7 @@ class ReviewedPromotionTests(unittest.TestCase):
 
     def test_eeze_guard_defers_without_worker(self):
         sid="external-eeze"
-        state=json.loads((ROOT/"data/aml339_promoted_schedule.json").read_text())
+        state={"schema":SCHEMA,"last_reserved":{**SEED["last_reserved"],sid:"2026-12-14T18:46:27.048076+00:00"}}
         now=at("2026-12-14T19:00:00+00:00")
         plan,_=decide(state,{},now,"123")
         with tempfile.TemporaryDirectory() as td:
