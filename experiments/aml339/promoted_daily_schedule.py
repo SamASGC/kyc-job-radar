@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily reservations for three reviewed complementary-to-primary promotions.
+"""Daily reservations for reviewed low-cadence primary sources.
 
 The previous observer cadence is retained. A reservation is consumed before
 network access, even if a worker fails or never starts. No retry or carry-over
@@ -13,7 +13,8 @@ from pathlib import Path
 
 HOSTS={"external-vcfc":"vcfc.recruitee.com",
        "external-iute-group":"careers.iute.com",
-       "external-nordplay":"careers.nordplay.com"}
+       "external-nordplay":"careers.nordplay.com",
+       "external-eeze":"careers.eeze.com"}
 MINIMUM=dt.timedelta(hours=24)
 SCHEMA="aml339_promoted_schedule_v1"
 PLAN="aml339_promoted_plan_v1"
