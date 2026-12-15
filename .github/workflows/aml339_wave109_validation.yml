@@ -30,20 +30,35 @@ jobs:
         env:
           PYTHONPATH: experiments/aml339:scripts:.
         run: |
-          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/rolling.json"
-          python3 scripts/aml339_coverage_triage.py --out "$RUNNER_TEMP/triage.json"
+          git cat-file -e ad7827808d66c914994c11c6b57f0ca0e8ab1dda^{commit}
+          python3 scripts/aml339_rolling_coverage.py --ref ad7827808d66c914994c11c6b57f0ca0e8ab1dda --out "$RUNNER_TEMP/rolling.json"
           python3 - <<'PY'
           import json,os,subprocess
           from pathlib import Path
+          import datetime as dt
           from scripts.aml339_scan_cadence import validate_admission
+          from scripts.aml339_coverage_triage import audit
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
           doc=json.loads(Path("docs/aml339/production_receipts_wave109_20261215.json").read_text())
           receipt=doc["admission"]["receipt"]
           state=json.loads(subprocess.check_output(["git","show",doc["reservation_sha"]+":data/aml339_scan_cadence.json"]))
           validate_admission(receipt,state,"workflow_dispatch","",str(doc["run_id"]),False)
+          published="ad7827808d66c914994c11c6b57f0ca0e8ab1dda"
+          read_at=lambda p:json.loads(subprocess.check_output(["git","show",published+":"+p]))
+          summary=read_at("public/aml339/summary.json")
+          desktop=read_at("public/aml339/desktop.json")
+          assert summary["scan_admission"]==receipt==desktop["scan_admission"]
+          assert summary["sources_complete"]==232
+          nubank=next(x for x in desktop["sources"] if x["id"]=="nubank")
+          assert nubank["status"]=="verified" and nubank["listed"]==94 and nubank["relevant"]==6
+          triage=audit(summary,desktop,set(CORE+OPTIONAL),dt.datetime.now(dt.timezone.utc))
+          assert triage["scan_admission_published"] and triage["payabl_reservation_reason"]=="manual_dispatch"
+          assert triage["counts"].get("unresolved_unverified",0)==0
+          (Path(os.environ["RUNNER_TEMP"])/"triage.json").write_text(json.dumps(triage,indent=2))
           changed=subprocess.check_output(["git","diff","--name-only",doc["reservation_sha"],"HEAD"],text=True).splitlines()
           assert not any(x.startswith(("data/","public/")) or x.endswith("external_live_registry.json") for x in changed)
           r=json.loads((Path(os.environ["RUNNER_TEMP"])/"rolling.json").read_text())
-          print("WAVE109_REAL",json.dumps({"nubank_worker_verified":True,"nubank_listed":94,"admission_matches_ledger":True,"actual_24h":r["trailing_24h"]["verified_distinct"],"latest_verified":r["latest_snapshot_verified"],"latest_publication":r["latest_publication"],"network_requests":0,"admissions":0}),flush=True)
+          print("WAVE109_REAL",json.dumps({"nubank_worker_verified":True,"nubank_published_verified":True,"unresolved_unverified":0,"nubank_listed":94,"admission_matches_ledger":True,"actual_24h":r["trailing_24h"]["verified_distinct"],"latest_verified":r["latest_snapshot_verified"],"latest_publication":r["latest_publication"],"network_requests":0,"admissions":0}),flush=True)
           PY
       - uses: actions/upload-artifact@v4
         with:
