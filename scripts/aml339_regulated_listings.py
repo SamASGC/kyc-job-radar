@@ -80,7 +80,7 @@ def listing_item(employer,key,title,location,url,stamp):
             "review_url":url,"observed_at":stamp.isoformat(),"requirements_status":"not_available",
             "reason":"Detectada en el listado oficial. Comprobar requisitos, fecha de publicación y candidatura; no es una alerta verificada."}
 
-def bit2me(page,stamp):
+def bit2me_inventory(page):
     base=manual.SOURCE_URLS["Bit2Me"];p=VisibleAnchors();p.feed(page)
     visible=clean(" ".join(p.visible))
     counts={(int(a),int(b)) for a,b in re.findall(r"\bTenemos\s+(\d+)\s+ofertas\s+y\s+(\d+)\s+vacantes\b",visible,re.I)}
@@ -96,6 +96,10 @@ def bit2me(page,stamp):
         by[key]=label
     if counts!={(len(by),len(by))} or len(by)>30:
         raise ValueError("Bit2Me advertised count mismatch")
+    return by
+
+def bit2me(page,stamp):
+    by=bit2me_inventory(page)
     out=[]
     for key,label in sorted(by.items()):
         # Require a Spanish city and an operational AML title, not a generic remote flag.
