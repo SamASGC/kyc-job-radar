@@ -292,7 +292,56 @@ class SameOrigin(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         raise ValueError("Redirect requires review")
 
-SCOPED_PROOF_EMPLOYERS={"Baker Tilly Malta","Hub88","Zerafa","DiPocket","CoinGate"}
+BIT2ME_DETAIL_MAX=3
+
+def bit2me_detail_signal(page,expected_title):
+    """Visible first-party detail only; a CTA is not a verified application."""
+    h=Headings();h.feed(page)
+    titles=[r["title"] for r in h.rows if r["level"]=="h1"]
+    if titles!=[expected_title]:raise ValueError("Bit2Me listing/detail title disagreement")
+    p=CareerLinks();p.feed(page)
+    visible=clean(" ".join(p.visible))
+    closed=bool(re.search(r"\b(?:oferta cerrada|oferta no disponible|proceso cerrado|vacante cerrada)\b",visible,re.I))
+    cta=bool(re.search(r"\b(?:aplica ahora|inscr[ií]bete ahora)\b",visible,re.I))
+    # A displayed day/month without a year never establishes original_date.
+    labels=sorted(set(re.findall(r"\bPublicada\s+\d{1,2}\s+de\s+[a-záéíóúñ]+(?:\s+de\s+\d{4})?\b",visible,re.I)))
+    return {"title":expected_title,"closed_signal":closed,"application_cta_signal":cta,
+            "displayed_date_labels":labels[:3],"application_verified":False,"original_date":None}
+
+def bit2me_selected(page,stamp,detail):
+    rows,listed=regulated.bit2me(page,stamp)
+    if len(rows)>BIT2ME_DETAIL_MAX:raise ValueError("Bit2Me selected detail budget exceeded")
+    out=[]
+    for row in rows:
+        signal=bit2me_detail_signal(detail(row["review_url"]),row["title"])
+        if signal["closed_signal"] or not signal["application_cta_signal"]:continue
+        out.append(row)
+    return out,listed
+
+def bit2me_scope_proof(page,observed):
+    by=regulated.bit2me_inventory(page)
+    base="https://empleo.bit2me.com"
+    candidates,_=regulated.bit2me(page,dt.datetime(2000,1,1,tzinfo=UTC))
+    selected={r["review_url"]:r["title"] for r in candidates}
+    if len(selected)>BIT2ME_DETAIL_MAX:raise ValueError("Bit2Me selected detail budget exceeded")
+    rows=[]
+    for path,label in sorted(by.items()):
+        url=base+path
+        row={"path":path,"card_label":label[:300],"detail_observed":False,"application_verified":False,
+             "disposition":"outside_selected_listing_scope"}
+        if url in selected:
+            if url not in observed:raise ValueError("Missing Bit2Me selected detail observation")
+            signal=bit2me_detail_signal(observed[url],selected[url])
+            row.update(signal,detail_observed=True,disposition="closed_detail" if signal["closed_signal"] else
+                       "manual_verification_required" if signal["application_cta_signal"] else "application_signal_missing")
+        rows.append(row)
+    return {"schema":"aml339_scoped_observation_proof_v1","scope":"advertised_count_and_selected_public_details",
+            "listing_count_reconciled":True,"advertised_count":len(by),"visible_unique_job_paths":len(by),
+            "complete_inventory_verified":False,"application_verified":False,
+            "additional_proof_requests":0,"selected_detail_observations":len(selected),
+            "blocker":"application_form_not_verified","rows":rows}
+
+SCOPED_PROOF_EMPLOYERS={"Baker Tilly Malta","Hub88","Zerafa","DiPocket","CoinGate","Bit2Me"}
 
 def scoped_proof(employer,page,observed):
     """Diagnostic evidence from responses already read by the observer.
@@ -301,6 +350,7 @@ def scoped_proof(employer,page,observed):
     not a verified application. Never fetch, infer dates or enroll here.
     """
     if employer=="CoinGate":return coingate_scope_proof(page,observed)
+    if employer=="Bit2Me":return bit2me_scope_proof(page,observed)
     base=manual.SOURCE_URLS[employer]
     origin=urlsplit(base).netloc
     p=CareerLinks();p.feed(page)
@@ -568,6 +618,7 @@ def dipocket(page,stamp):
     return out,len(links)
 
 def regulated_parser(employer):
+    if employer=="Bit2Me":return bit2me_selected
     return lambda page,stamp:regulated.parse_listing(employer,page,stamp)
 
 PARSERS=tuple((employer,regulated_parser(employer)) for employer in manual.LISTING_ONLY_PATTERNS)+(("Depa",regulated_parser("Depa")),("DiPocket",dipocket),("Hub88",hub88),("Baker Tilly Malta",baker_tilly),("Zerafa",inline_parser("Zerafa")),("GVZH",inline_parser("GVZH")),("PAYSTRAX",paystrax),("CAML",caml),("CoinGate",coingate),("Paymont",paymont),("VCFC",vcfc))+tuple(
@@ -610,7 +661,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False,qualification_dir=
                 state["qualification"]=proof
             elif employer in SCOPED_PROOF_EMPLOYERS:
                 scope={}
-                if employer in ("Baker Tilly Malta","Hub88","CoinGate"):
+                if employer in ("Baker Tilly Malta","Hub88","CoinGate","Bit2Me"):
                     found,listed=fetch_board(employer,prior,receipt,parser,stamp,scope_diagnostics=scope)
                 else:
                     page=fetch_board(employer,prior,receipt,scope_diagnostics=scope)
