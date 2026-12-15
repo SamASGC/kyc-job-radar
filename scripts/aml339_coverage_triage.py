@@ -113,6 +113,28 @@ def audit(summary,desktop,configured,now):
                 if reason=="promoted_scheduled_deferred":
                     require(elapsed<dt.timedelta(hours=24),"Expired daily deferral")
 
+    admission=summary.get("scan_admission")
+    require(admission==desktop.get("scan_admission"),"Summary/desktop mismatch: scan_admission")
+    if admission is not None:
+        from scripts.aml339_scan_cadence import validate_admission, SCHEMA
+        require(isinstance(admission,dict) and admission.get("schema")=="aml339_scan_admission_v1",
+                "Invalid published scan admission")
+        admitted=stamp(admission["admitted_at"])
+        require(admitted<=checked and admitted<=stamp(summary["greenhouse_schedule"]["created_at"])
+                and admitted<=stamp(summary["workday_schedule"]["created_at"]),
+                "Admission does not precede provider plans")
+        require(promoted is not None and admitted<=stamp(promoted["created_at"])
+                and promoted["run_id"]==admission["run_id"],"Admission contradicts daily plan")
+        reserved=admission["payabl_reserved"]
+        state={"schema":SCHEMA,"last_run_id":admission["run_id"],"last_started_at":admission["admitted_at"],
+               "last_payabl_started_at":admission["admitted_at"] if reserved else admission["last_payabl_reserved_before"]}
+        # Reconstruct the state solely to check internal consistency of the
+        # published receipt; this is not an independent durable-ledger audit.
+        validate_admission(admission,state,admission["event"],admission["schedule"],admission["run_id"],reserved)
+        require("payabl" in by and (not reserved)==(by["payabl"].get("status")=="failed"
+                and by["payabl"].get("reason")=="payabl_scheduled_deferred"),
+                "Payabl deferral contradicts published admission")
+
     dispositions={}
     for s,r in sorted(by.items()):
         status=r["status"]
@@ -143,12 +165,14 @@ def audit(summary,desktop,configured,now):
             "verified_roles":len(jobs),"greenhouse_inventory":len(gh[0])-len(qualifications),
             "greenhouse_qualification_only":sorted(qualifications),
             "daily_reservation_plan_published":promoted is not None,
+            "scan_admission_published":admission is not None,
+            "payabl_reservation_reason":admission["payabl_reason"] if admission is not None else None,
             "greenhouse_selected":sorted(gh[1]),
             "greenhouse_pause_in_snapshot":summary["greenhouse_schedule"]["provider_pause_until"],
             "workday_inventory":len(wd[0]),
             "workday_direct_polling_in_snapshot":summary["workday_schedule"]["direct_polling_enabled"],
             "network_requests":0,"admissions":0,"sources":dispositions,
-            "limitations":"Historical snapshot only; no independent provider access or freshness confirmation. Unresolved means not explained by a matching published reservation, not necessarily a parser defect. Payabl scheduled label is reported, not independently revalidated. Daily cooldown labels are checked against the published partition, not independently revalidated against HTTP receipts."}
+            "limitations":"Historical snapshot only; no independent provider access or freshness confirmation. Unresolved means not explained by a matching published reservation, not necessarily a parser defect. Payabl admission, if published, is checked for internal consistency against source status and provider plans; no independent durable-ledger or HTTP receipt verification. Historical labels without admission are reported only. Daily cooldown labels are checked against the published partition, not independently revalidated against HTTP receipts."}
 
 def main():
     from scripts.aml339_source_manifest import CORE,OPTIONAL
