@@ -78,6 +78,42 @@ class DiscoveryTests(unittest.TestCase):
             with self.assertRaises(ValueError):discovery.coingate(page.replace("All teams 3","All teams 4"),NOW,detail)
             with self.assertRaises(ValueError):discovery.coingate(page,NOW,lambda url:"<h1>AML Analyst</h1>")
 
+    def test_coingate_exact_scope_receipt_preserves_excluded_fincrime_roles(self):
+        page='<h2>Open positions</h2><p>All teams 4</p>'+''.join(
+            '<a href="/career/'+slug+'">'+title+'</a>' for slug,title in (
+                ("deputy-head","Deputy Head of Fincrime (DMLRO) FinCrime Hybrid"),
+                ("fincrime-kyb","Fincrime KYB Specialist FinCrime Hybrid"),
+                ("fincrime-tm","Fincrime Transaction Monitoring Analyst FinCrime Hybrid"),
+                ("engineer","Security Engineer Engineering Hybrid")))
+        base="https://coingate.com/career/"
+        observed={
+            base+"fincrime-kyb":'<h1>Fincrime KYB Specialist</h1><p>Vilnius</p><h2>Requirements</h2><p>Fluent English and Lithuanian.</p><h2>What we offer</h2><a href="https://www.linkedin.com/jobs/view/123/">Apply for this role</a>',
+            base+"fincrime-tm":'<h1>Fincrime Transaction Monitoring Analyst</h1><p>Vilnius</p><h2>Requirements</h2><p>Fluent in Lithuanian and English</p><h2>What we offer</h2><a href="https://www.linkedin.com/jobs/view/456/">Apply for this role</a>'}
+        visited=[]
+        def read(url):
+            visited.append(url)
+            return observed[url]
+        self.assertEqual(discovery.coingate(page,NOW,read),([],4))
+        self.assertEqual(set(visited),set(observed))
+        proof=discovery.scoped_proof("CoinGate",page,observed)
+        self.assertEqual(proof["advertised_count"],4)
+        self.assertTrue(proof["listing_count_reconciled"])
+        self.assertFalse(proof["complete_inventory_verified"])
+        self.assertFalse(proof["application_verified"])
+        self.assertEqual(proof["additional_requests"],0)
+        self.assertEqual(proof["detail_observations"],2)
+        self.assertEqual(len([r for r in proof["rows"] if r["disposition"]=="requirements_excluded"]),2)
+        self.assertEqual(len([r for r in proof["rows"] if r["disposition"]=="title_excluded"]),1)
+        self.assertTrue(all(r["application_link_hosts"]==["www.linkedin.com"] for r in proof["rows"] if r["detail_observed"]))
+        self.assertNotIn("/jobs/view/",str(proof))
+        with self.assertRaises(ValueError):discovery.coingate_scope_proof(page,{})
+        with self.assertRaises(ValueError):discovery.coingate_inventory(page+"<button>Load more</button>")
+        bad=dict(observed)
+        bad[base+"fincrime-kyb"]=bad[base+"fincrime-kyb"].replace("<h1>Fincrime KYB Specialist</h1>","<h1>Other role</h1>")
+        with self.assertRaises(ValueError):discovery.coingate(page,NOW,bad.__getitem__)
+        self.assertTrue(discovery.coingate_relevant("Fincrime Analyst"))
+        self.assertTrue(discovery.coingate_relevant("Fraud Analyst"))
+
     def test_paymont_managerial_posts_not_leads(self):
         page='<h2>Join Paymont</h2><p>Hiring now 3 open positions</p><h2>Open positions</h2><p>All positions are based in Vilnius, Lithuania.</p><h3>CEO</h3><h4>Requirements</h4><p>Senior management</p><h3>Head of FCP</h3><h4>Requirements</h4><p>Team leadership</p><h3>Board member responsible for Compliance and AML</h3><h4>Requirements</h4><p>Senior experience</p><h2>What we offer</h2>'
         self.assertEqual(discovery.paymont(page,NOW),([],3))
