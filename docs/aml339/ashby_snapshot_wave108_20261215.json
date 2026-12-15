@@ -1,0 +1,18 @@
+{
+  "schema": "aml339_wave108_ashby_snapshot_v1",
+  "reviewed_on": "2026-12-15",
+  "prior_publication": "2026-12-14T23:34:17+00:00",
+  "prior_nubank_artifact": 16824070817,
+  "prior_error": "ValueError: Ashby extractor differs from public listed identities",
+  "original_archive_sha256": "e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02",
+  "evidence": [
+    "Pinned original amlradar/sources.py Board.listing Ashby branch requests the exact posting-api/job-board endpoint through Board.js, skips isListed False, and retains publishedAt as last publication.",
+    "The reviewed generic and catalog adapters independently requested that same endpoint before invoking Board.listing. Two distinct responses introduce a possible timing mismatch; no raw comparison was available in the prior Nubank receipt, so this is not a proven incident cause."
+  ],
+  "references": [
+    "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "https://developers.ashbyhq.com/docs/integration-partners"
+  ],
+  "change": "Use only the already retrieved response for the original Board listing parser, with explicit Boolean isListed and positive exact public identities validated first. Pass only listed entries in a deep copy. Exact endpoint and exactly one parser consumption; reject changed URL, extra parameters, repeated or absent consumption, even if a parser swallows an exception. Compare exact public and extracted IDs as before. Detail and application evidence, date semantics, original role identity and provider guards unchanged. No new employer or endpoint, no additional provider calls, no retries, no production history changes.",
+  "limits": "Two parsing methods on the same response, not independent HTTP inventory corroboration. One logical listing fetch instead of two per already reviewed adapter; transport retry/cooldown behavior unchanged. The provider documentation states aggregation tools are not supported by its integration partner program; do not extend API use or claim provider approval. Actual Nubank recovery remains unverified until permitted ordinary production evidence."
+}
