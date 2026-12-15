@@ -3,79 +3,317 @@
   "refresh_mode": "daily_official_listing",
   "source_status": {
     "Bit2Me": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
+      "scope_evidence": {
+        "schema": "aml339_scoped_observation_proof_v1",
+        "scope": "advertised_count_and_selected_public_details",
+        "listing_count_reconciled": true,
+        "advertised_count": 4,
+        "visible_unique_job_paths": 4,
+        "complete_inventory_verified": false,
+        "application_verified": false,
+        "additional_proof_requests": 0,
+        "selected_detail_observations": 0,
+        "blocker": "application_form_not_verified",
+        "rows": [
+          {
+            "path": "/jobs/analista-grc-resiliencia-operativa-digital-dora",
+            "card_label": "Analista GRC–Resiliencia Operativa Digital (DORA) Castelló de la Plana Teletrabajo/Remoto",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_selected_listing_scope"
+          },
+          {
+            "path": "/jobs/arquitecto-a-de-soluciones-google-cloud-gcp",
+            "card_label": "Arquitecto/a de Soluciones Google Cloud (GCP) Castelló de la Plana Teletrabajo/Remoto",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_selected_listing_scope"
+          },
+          {
+            "path": "/jobs/legal-engineer-ia-y-automatizacion-legal",
+            "card_label": "Legal Engineer - IA y automatización legal Lima Teletrabajo/Remoto",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_selected_listing_scope"
+          },
+          {
+            "path": "/jobs/tecnico-a-de-soporte-cau-junior-beca",
+            "card_label": "Técnico/a de Soporte CAU Junior (Beca) Castelló de la Plana Presencial",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_selected_listing_scope"
+          }
+        ]
+      },
       "state": "listing_observed",
       "listed": 4,
       "leads": 0
     },
     "Amicorp": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "state": "listing_observed",
-      "listed": 5,
+      "listed": 4,
       "leads": 0
     },
     "FCM Bank": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "state": "listing_observed",
       "listed": 6,
       "leads": 0
     },
     "Zastrpay": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "state": "listing_observed",
       "listed": 1,
       "leads": 0
     },
     "Depa": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "state": "listing_observed",
       "listed": 5,
       "leads": 0
     },
     "DiPocket": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
+      "scope_evidence": {
+        "schema": "aml339_scoped_observation_proof_v1",
+        "scope": "external_listing_links",
+        "complete_inventory_verified": false,
+        "application_verified": false,
+        "pagination_signal": false,
+        "additional_requests": 0,
+        "visible_external_job_ids": 6,
+        "destination_details_read": 0,
+        "known_primary_group": "rain",
+        "blocker": "external_application_and_group_scope"
+      },
       "state": "listing_observed",
       "listed": 6,
       "leads": 1
     },
     "Hub88": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
+      "scope_evidence": {
+        "schema": "aml339_scoped_observation_proof_v1",
+        "scope": "linked_roles",
+        "complete_inventory_verified": false,
+        "application_verified": false,
+        "pagination_signal": false,
+        "additional_requests": 0,
+        "visible_job_like_paths": 5,
+        "reviewed_scope_paths": 1,
+        "other_visible_paths": 4,
+        "path_sample": [
+          "/careers/content-social-media-manager",
+          "/careers/head-of-engineering",
+          "/careers/legal-assistant",
+          "/careers/legal-counsel",
+          "/careers/senior-devops-site-reliability-engineer"
+        ],
+        "observed_details": [
+          {
+            "path": "/careers/legal-assistant",
+            "h1_sample": [
+              "Legal Assistant"
+            ],
+            "application_instruction_signal": true
+          }
+        ],
+        "blocker": "independent_inventory_and_application_proof"
+      },
       "state": "listing_observed",
       "listed": 1,
       "leads": 1
     },
     "Baker Tilly Malta": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
+      "scope_evidence": {
+        "schema": "aml339_scoped_observation_proof_v1",
+        "scope": "linked_roles",
+        "complete_inventory_verified": false,
+        "application_verified": false,
+        "pagination_signal": false,
+        "additional_requests": 0,
+        "visible_job_like_paths": 10,
+        "reviewed_scope_paths": 2,
+        "other_visible_paths": 8,
+        "path_sample": [
+          "/careers/vacancies/accounting-associate",
+          "/careers/vacancies/accounting-manager",
+          "/careers/vacancies/accounting-senior-associate",
+          "/careers/vacancies/audit-senior-associate",
+          "/careers/vacancies/audit-supervisor",
+          "/careers/vacancies/corporate-services-receptionist",
+          "/careers/vacancies/customer-due-diligence-cdd-associate",
+          "/careers/vacancies/customer-due-diligence-cdd-executive",
+          "/careers/vacancies/tax-associate",
+          "/careers/vacancies/tax-senior-associate"
+        ],
+        "observed_details": [
+          {
+            "path": "/careers/vacancies/customer-due-diligence-cdd-associate",
+            "h1_sample": [
+              "Customer Due Diligence (CDD) Associate"
+            ],
+            "application_instruction_signal": false
+          },
+          {
+            "path": "/careers/vacancies/customer-due-diligence-cdd-executive",
+            "h1_sample": [
+              "Customer Due Diligence (CDD) Executive"
+            ],
+            "application_instruction_signal": false
+          }
+        ],
+        "blocker": "independent_inventory_and_application_proof"
+      },
       "state": "listing_observed",
       "listed": 2,
       "leads": 2
     },
     "Zerafa": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
+      "scope_evidence": {
+        "schema": "aml339_scoped_observation_proof_v1",
+        "scope": "inline_role",
+        "complete_inventory_verified": false,
+        "application_verified": false,
+        "pagination_signal": false,
+        "additional_requests": 0,
+        "visible_h2_count": 4,
+        "heading_sample": [
+          "Client Services Executive",
+          "Junior Lawyer",
+          "Law Students / Summer Interns",
+          "Send your C.V."
+        ],
+        "blocker": "inline_requisition_identity_and_application"
+      },
       "state": "listing_observed",
       "listed": 1,
       "leads": 1
     },
     "GVZH": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "state": "listing_observed",
       "listed": 1,
       "leads": 1
     },
     "PAYSTRAX": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "state": "listing_observed",
       "listed": 7,
       "leads": 3
     },
     "CAML": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "state": "listing_observed",
       "listed": 4,
       "leads": 1
     },
     "CoinGate": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
+      "scope_evidence": {
+        "schema": "aml339_scoped_observation_proof_v1",
+        "scope": "advertised_count_and_visible_job_paths",
+        "advertised_count": 10,
+        "visible_unique_job_paths": 10,
+        "listing_count_reconciled": true,
+        "complete_inventory_verified": false,
+        "application_verified": false,
+        "additional_requests": 0,
+        "detail_observations": 2,
+        "blocker": "external_or_unverified_application_and_unreviewed_details",
+        "rows": [
+          {
+            "path": "/career/ai-analytics-engineer",
+            "card_label": "AI & Analytics Engineer Data Hybrid Full-time €5,000 to €7,000 gross View role",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_target_title"
+          },
+          {
+            "path": "/career/business-development-manager",
+            "card_label": "Business Development Manager Commercial Hybrid Full-time €3,300 to €4,600 gross View role",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_target_title"
+          },
+          {
+            "path": "/career/deputy-head-of-fincrime-dmlro",
+            "card_label": "Deputy Head of Fincrime (DMLRO) FinCrime Hybrid Full-time €4,500 to €6,500 gross View role",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "title_excluded"
+          },
+          {
+            "path": "/career/engineering-manager-b2b",
+            "card_label": "Engineering Manager (B2B) Engineering Hybrid Full-time €7,000 to €10,000 gross View role",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_target_title"
+          },
+          {
+            "path": "/career/fincrime-kyb-specialist",
+            "card_label": "Fincrime KYB Specialist (High-Risk Clients & Compliance Processes) FinCrime Hybrid Full-time €3,000 to €3,800 gross View role",
+            "detail_observed": true,
+            "application_verified": false,
+            "title": "Fincrime KYB Specialist (High-Risk Clients & Compliance Processes)",
+            "disposition": "requirements_excluded",
+            "application_link_hosts": [
+              "www.linkedin.com"
+            ],
+            "language_evidence": [
+              "Fluent English and Lithuanian."
+            ],
+            "experience_evidence": []
+          },
+          {
+            "path": "/career/fincrime-transaction-monitoring-analyst",
+            "card_label": "Fincrime Transaction Monitoring Analyst FinCrime Hybrid Full-time €2,500 to €4,500 gross View role",
+            "detail_observed": true,
+            "application_verified": false,
+            "title": "Fincrime Transaction Monitoring Analyst",
+            "disposition": "requirements_excluded",
+            "application_link_hosts": [
+              "www.linkedin.com"
+            ],
+            "language_evidence": [
+              "Fluent in Lithuanian and English"
+            ],
+            "experience_evidence": []
+          },
+          {
+            "path": "/career/gtm-operations-lead",
+            "card_label": "GTM Operations Lead Commercial Hybrid Full-time View role",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_target_title"
+          },
+          {
+            "path": "/career/key-account-manager",
+            "card_label": "Key Account Manager Commercial Hybrid Full-time €3,500 to €4,400 gross View role",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_target_title"
+          },
+          {
+            "path": "/career/product-designer",
+            "card_label": "Product Designer (Mid/Senior) Product Hybrid Full-time €3,500 to €5,000 gross View role",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_target_title"
+          },
+          {
+            "path": "/career/security-engineer-secops",
+            "card_label": "Security Engineer / SecOps Engineering Hybrid Full-time €5,000 to €8,500 gross View role",
+            "detail_observed": false,
+            "application_verified": false,
+            "disposition": "outside_target_title"
+          }
+        ]
+      },
       "state": "listing_observed",
       "listed": 10,
       "leads": 0
@@ -86,13 +324,13 @@
       "reason": "HTTP 410"
     },
     "JobMatchingPartner (agencia)": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "state": "listing_observed",
       "listed": 84,
       "leads": 0
     },
     "May Business Consulting": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "qualification": {
         "source_id": "external-may-business-consulting",
         "checked_at_utc": "2026-12-14T09:09:43.149398+00:00",
@@ -104,19 +342,19 @@
         "error": "ValueError: Teamtailor sitemap marker absent"
       },
       "state": "listing_observed",
-      "listed": 8,
+      "listed": 4,
       "leads": 0
     },
     "HHHub (agencia)": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "state": "listing_observed",
-      "listed": 38,
+      "listed": 36,
       "leads": 0
     },
     "iTalent PLUS (agencia)": {
-      "attempted_at": "2026-12-14T09:08:52.969767+00:00",
+      "attempted_at": "2026-12-15T15:06:33.727968+00:00",
       "state": "listing_observed",
-      "listed": 11,
+      "listed": 14,
       "leads": 0
     }
   },
@@ -128,7 +366,7 @@
       "location": "Vilnius, Lithuania",
       "source_url": "https://dipocket.org/careers",
       "review_url": "https://www.linkedin.com/jobs/view/4487736204/",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
+      "observed_at": "2026-12-15T15:06:33.727968+00:00",
       "requirements_status": "not_available",
       "reason": "Enlace publicado por DiPocket (grupo Rain) en su portal oficial. Revisar funciones, idioma, experiencia, fecha y candidatura; sin consulta automática de LinkedIn."
     },
@@ -139,7 +377,7 @@
       "location": "Malta",
       "source_url": "https://hub88.io/careers/",
       "review_url": "https://hub88.io/careers/legal-assistant/",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
+      "observed_at": "2026-12-15T15:06:33.727968+00:00",
       "requirements_status": "reviewed_with_gaps",
       "reason": "Ficha oficial con KYC/KYB y screening directo de sanciones, PEP y adverse media. Comprobar formación, fecha original y candidatura por correo; no es una alerta reciente confirmada."
     },
@@ -150,7 +388,7 @@
       "location": "Malta",
       "source_url": "https://www.bakertilly.mt/careers/vacancies/",
       "review_url": "https://www.bakertilly.mt/careers/vacancies/customer-due-diligence-cdd-associate/",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
+      "observed_at": "2026-12-15T15:06:33.727968+00:00",
       "requirements_status": "reviewed_with_gaps",
       "reason": "Ficha oficial con CDD y screening; comprobar requisitos de formación, fecha original y candidatura por correo. No es una alerta reciente confirmada."
     },
@@ -161,7 +399,7 @@
       "location": "Malta",
       "source_url": "https://www.bakertilly.mt/careers/vacancies/",
       "review_url": "https://www.bakertilly.mt/careers/vacancies/customer-due-diligence-cdd-executive/",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
+      "observed_at": "2026-12-15T15:06:33.727968+00:00",
       "requirements_status": "reviewed_with_gaps",
       "reason": "Ficha oficial con CDD y screening; comprobar requisitos de formación, fecha original y candidatura por correo. No es una alerta reciente confirmada."
     },
@@ -172,7 +410,7 @@
       "location": "Malta",
       "source_url": "https://www.zerafa.com.mt/careers/",
       "review_url": "https://www.zerafa.com.mt/careers/",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
+      "observed_at": "2026-12-15T15:06:33.727968+00:00",
       "requirements_status": "reviewed_with_gaps",
       "reason": "Funciones explícitas de investigación de coincidencias de sanciones/adverse media y CDD corporativo; confirmar sede, proporción de tareas, requisitos y fecha original."
     },
@@ -183,7 +421,7 @@
       "location": "Malta",
       "source_url": "https://gvzh.mt/careers-malta-legal-jobs/",
       "review_url": "https://gvzh.mt/careers-malta-legal-jobs/",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
+      "observed_at": "2026-12-15T15:06:33.727968+00:00",
       "requirements_status": "reviewed_with_gaps",
       "reason": "Funciones de screening y revisión de origen de fondos/patrimonio junto a tareas administrativas; comprobar peso real, experiencia exigida, fecha original y vía de candidatura."
     },
@@ -194,7 +432,7 @@
       "location": "Vilnius, Lithuania",
       "source_url": "https://paystrax.com/career/",
       "review_url": "https://www.linkedin.com/jobs/view/4484967438/",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
+      "observed_at": "2026-12-15T15:06:33.727968+00:00",
       "requirements_status": "not_available",
       "reason": "Detectada en el listado oficial. Comprobar funciones, experiencia, idioma, fecha original y candidatura; no se ha verificado el anuncio de destino."
     },
@@ -205,7 +443,7 @@
       "location": "Vilnius, Lithuania",
       "source_url": "https://paystrax.com/career/",
       "review_url": "https://www.linkedin.com/jobs/view/4489947951/",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
+      "observed_at": "2026-12-15T15:06:33.727968+00:00",
       "requirements_status": "not_available",
       "reason": "Detectada en el listado oficial. Comprobar funciones, experiencia, idioma, fecha original y candidatura; no se ha verificado el anuncio de destino."
     },
@@ -216,7 +454,7 @@
       "location": "Klaipėda, Lithuania",
       "source_url": "https://paystrax.com/career/",
       "review_url": "https://www.linkedin.com/jobs/view/4485306840/",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
+      "observed_at": "2026-12-15T15:06:33.727968+00:00",
       "requirements_status": "not_available",
       "reason": "Detectada en el listado oficial. Comprobar funciones, experiencia, idioma, fecha original y candidatura; no se ha verificado el anuncio de destino."
     },
@@ -227,7 +465,7 @@
       "location": "Vilnius, Lithuania",
       "source_url": "https://www.caml.lt/career",
       "review_url": "https://www.caml.lt/career",
-      "observed_at": "2026-12-14T09:08:52.969767+00:00",
+      "observed_at": "2026-12-15T15:06:33.727968+00:00",
       "requirements_status": "not_available",
       "reason": "Detectada en el listado oficial. Comprobar funciones, experiencia, idioma, fecha original y candidatura; no se ha verificado el anuncio de destino."
     }
