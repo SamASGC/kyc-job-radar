@@ -1,0 +1,52 @@
+{
+  "schema": "aml339_wave109_production_receipts_v1",
+  "run_id": 49430821313,
+  "reviewed_on": "2026-12-15",
+  "reservation_sha": "d6f2de18a13ed995bf7825e85626734eabf338c9",
+  "admission": {
+    "artifact_id": 16829521440,
+    "sha256": "2c9ae8ba7a1bc5fe1ad79b60e1bca531b71102f700022993dbf22c808074d830",
+    "receipt": {
+      "admitted_at": "2026-12-15T00:38:00.479728+00:00",
+      "event": "workflow_dispatch",
+      "last_payabl_reserved_before": "2026-12-12T00:54:28+00:00",
+      "minimum_full_scan_minutes": 60,
+      "minimum_payabl_hours": 24,
+      "next_allowed_at_before_admission": "2026-12-15T00:25:21.401264+00:00",
+      "payabl_reason": "manual_dispatch",
+      "payabl_reserved": false,
+      "run_id": "49430821313",
+      "schedule": "",
+      "schema": "aml339_scan_admission_v1"
+    }
+  },
+  "nubank": {
+    "artifact_id": 16829357804,
+    "sha256": "f70a1c45df699475dae7ec24eaf79f74f7655ea79241562b0a7062a48e46928a",
+    "checked_at_utc": "2026-12-15T00:44:45.370472+00:00",
+    "verified": true,
+    "listed": 94,
+    "relevant": 6,
+    "exact_match": true,
+    "comparison_basis": "same_public_response_two_parsers",
+    "unverified_in_scope": 0,
+    "listing_untrackable_count": 0,
+    "errors": [],
+    "note": "Actual source worker receipt, not yet published coverage at time of review. Six relevant-title roles audited; none eligible for this profile on recorded explicit barriers. Earlier mismatch cause remains unproven."
+  },
+  "planned_deferrals": [
+    {
+      "id": "corpay",
+      "artifact_id": 16829680085,
+      "sha256": "0f9621bbed39a84b7921a8dbd2506ab6dc655ae5dc4d61486142ea15189f56af",
+      "error": "PausedHost: Workday scheduled deferred: corpay.wd103.myworkdayjobs.com"
+    },
+    {
+      "id": "aztec-group",
+      "artifact_id": 16827659864,
+      "sha256": "534c4b3b5d3b75e493257894a545ec4770f25dce6072199fef355bb006004415",
+      "error": "PausedHost: Workday scheduled deferred: aztecgroup.wd103.myworkdayjobs.com"
+    }
+  ],
+  "limits": "No new employer requests, admissions or history edits in this batch. Source receipt is not a publication. Keep provider suspensions and existing cadence. Read-only triage validates internal published admission consistency, not independent HTTP access or durable state."
+}
