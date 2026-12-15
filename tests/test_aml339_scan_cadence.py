@@ -4,7 +4,7 @@ import json
 import re
 import unittest
 from pathlib import Path
-from scripts.aml339_scan_cadence import decide,SCHEMA
+from scripts.aml339_scan_cadence import decide,SCHEMA,validate_trigger,admission_receipt,validate_admission
 
 UTC=dt.timezone.utc
 T=dt.datetime(2026,12,12,20,0,tzinfo=UTC)
@@ -110,3 +110,39 @@ class ScanCadenceTests(unittest.TestCase):
         self.assertIn("needs.prepare_cooldowns.outputs.payabl_due",sections["scan"])
         self.assertIn("needs.prepare_cooldowns.outputs.payabl_due",sections["publish"])
         self.assertIn("github.run_attempt == 1",sections["publish"])
+
+    def test_explicit_trigger_provenance(self):
+        for event,schedule in (("schedule",""),("workflow_dispatch","23 7 * * *"),("push",""),("schedule","unknown")):
+            with self.assertRaises(ValueError):validate_trigger(event,schedule)
+        validate_trigger("schedule","23 7 * * *")
+        validate_trigger("workflow_dispatch","")
+
+    def test_receipt_all_payabl_deferral_reasons_and_tampering(self):
+        morning=T.replace(hour=7,minute=38)+dt.timedelta(days=1)
+        p=state(morning-dt.timedelta(hours=2),"11")
+        for now,event,schedule,reason in (
+            (morning,"workflow_dispatch","","manual_dispatch"),
+            (morning,"schedule","53 * * * *","reserved"),
+            (morning+dt.timedelta(hours=4),"schedule","53 * * * *","outside_daily_window")):
+            d,n=self.admit(p,now,schedule=schedule)
+            r=admission_receipt(event,schedule,d,p,n)
+            self.assertEqual(r["payabl_reason"],reason)
+            self.assertIs(validate_admission(r,n,event,schedule,"12",d["payabl_due"]),r)
+            for changed in (dict(r,run_id="99"),dict(r,payabl_reason="reserved" if reason!="reserved" else "manual_dispatch"),
+                            dict(r,payabl_reserved=not d["payabl_due"]),dict(r,minimum_payabl_hours=1)):
+                with self.assertRaises(ValueError):validate_admission(changed,n,event,schedule,"12",d["payabl_due"])
+            with self.assertRaises(ValueError):validate_admission(r,dict(n,last_started_at=T.isoformat()),event,schedule,"12",d["payabl_due"])
+        p["last_payabl_started_at"]=(morning-dt.timedelta(hours=23)).isoformat()
+        d,n=self.admit(p,morning,schedule="23 7 * * *")
+        self.assertEqual(admission_receipt("schedule","23 7 * * *",d,p,n)["payabl_reason"],"minimum_24h_interval")
+        d,n=self.admit(state(morning,"11"),morning+dt.timedelta(minutes=1))
+        with self.assertRaises(ValueError):admission_receipt("workflow_dispatch","",d,p,n)
+
+    def test_workflow_binds_receipt_to_trigger_and_publication(self):
+        y=Path(".github/workflows/aml339_main18.yml").read_text()
+        self.assertIn('--event "$EVENT_KIND"',y)
+        self.assertIn('EVENT_KIND: ${{ github.event_name }}',y)
+        self.assertIn('read("source-plan/scan_admission.json")',y)
+        self.assertIn('os.environ["GITHUB_EVENT_NAME"]',y)
+        self.assertIn('Payabl manifest contradicts reserved admission',y)
+        self.assertIn('manifest["scan_admission"]=receipt',y)

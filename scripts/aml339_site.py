@@ -169,6 +169,11 @@ def render_html(roles, history, report, manifest=None, manual_review=None, secon
                 else "consultas aplazadas por el calendario o la pausa del proveedor")
         coverage_note=(f"<p><strong>Workday: {wd_count} fuentes no verificadas en este escaneo.</strong> "
                        f"{esc(status)}. No representan ausencia de vacantes.</p>")
+    admission=(manifest or {}).get("scan_admission")
+    if admission:
+        event_label="programada" if admission["event"]=="schedule" else "manual"
+        payabl_labels={"manual_dispatch":"excluido por activación manual","minimum_24h_interval":"intervalo mínimo de 24 h no cumplido","outside_daily_window":"fuera de ventana diaria","reserved":"reserva diaria concedida (no equivale a verificación)"}
+        coverage_note+="<p>Activación: "+esc(event_label)+". Payabl: "+esc(payabl_labels[admission["payabl_reason"]])+". Última reserva anterior: "+esc(admission["last_payabl_reserved_before"])+".</p>"
     gh=(manifest or {}).get("greenhouse_schedule") or {}
     if gh.get("deferred_sources"):
         count_deferred=len(set(gh["deferred_sources"])-set(gh.get("qualification_only_sources",[])))
@@ -382,6 +387,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
         "workday_schedule":(manifest or {}).get("workday_schedule"),
         "greenhouse_schedule":(manifest or {}).get("greenhouse_schedule"),
         "promoted_schedule":(manifest or {}).get("promoted_schedule"),
+        "scan_admission":(manifest or {}).get("scan_admission"),
         "known_scope_discrepancies":scope_discrepancies(manifest),
         "expanded_sources_complete": count - (manifest or {}).get("core_verified",18),
         "missing_or_failed_expansion": (manifest or {}).get("missing_or_failed_expansion", {}),
@@ -442,6 +448,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
             "new_counts":report["new_counts"], "sources":desktop_sources,"jobs":desktop_jobs,
             "workday_schedule":manifest.get("workday_schedule"),"provider_deferred_core":manifest.get("provider_deferred_core",{}),
              "greenhouse_schedule":manifest.get("greenhouse_schedule"),"promoted_schedule":manifest.get("promoted_schedule"),
+             "scan_admission":manifest.get("scan_admission"),
              "known_scope_discrepancies":scope_discrepancies(manifest)}
         (output / "desktop.json").write_text(json.dumps(desktop, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
     print("AML339_PUBLIC_SITE_BUILT", json.dumps({

@@ -1,0 +1,47 @@
+{
+  "schema": "aml339_wave107_cadence_audit_v1",
+  "reviewed_on": "2026-12-15",
+  "last_published_at": "2026-12-14T23:34:17+00:00",
+  "last_payabl_reservation": "2026-12-12T00:54:28+00:00",
+  "sources": [
+    {
+      "run_id": 49236842865,
+      "reservation_sha": "77f606923538e83eb3fdbf49669a958ee6a138cf",
+      "trigger_sha": "e6cf65d765812787e809b98047ae353858727784",
+      "job_id": 151473665445,
+      "started_at": "2026-12-14T07:38:02.484626+00:00",
+      "event": "workflow_dispatch",
+      "event_schedule": "",
+      "payabl_due": false
+    },
+    {
+      "run_id": 49419103898,
+      "reservation_sha": "ed745457968b0c1a3a488b0cb7ba17d046ae93d0",
+      "trigger_sha": "189bc0bfa418a757d6445089829d0b80e2f11685",
+      "job_id": 152114495252,
+      "started_at": "2026-12-14T23:25:15.737383+00:00",
+      "event": "workflow_dispatch",
+      "event_schedule": "",
+      "payabl_due": false
+    }
+  ],
+  "other_observations": [
+    {
+      "run_id": 49250938746,
+      "job_id": 151520545932,
+      "started_at": "2026-12-14T09:08:05.281238+00:00",
+      "event_schedule": "",
+      "payabl_due": false,
+      "event": "unconfirmed"
+    },
+    {
+      "run_id": 49419068678,
+      "job_id": 152114366734,
+      "event": "schedule",
+      "job_name": "recover",
+      "note": "Not a production AML339 admission."
+    }
+  ],
+  "interpretation": "Two production runs verified as workflow_dispatch by event-specific Actions API results and their prepare_cooldowns logs. Both correctly excluded Payabl. A third has blank schedule in logs but event metadata not independently verified. Do not infer platform-wide absence of scheduled runs from these samples. No current HTTP pause in latest persisted production ledger, not proof of provider access or permission to poll.",
+  "changes": "Explicit GitHub event validation and admitted reservation receipt tied to run ID, durable ledger and manifest. Future published HTML/summary/desktop distinguish manual exclusion, daily window, 24-hour minimum and reserved status. No alteration to cron, full scan 60-minute minimum, Payabl 24-hour minimum, approved daily window, provider policy or manual exclusion. No extraordinary scan."
+}

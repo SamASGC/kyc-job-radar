@@ -39,6 +39,7 @@ jobs:
       payabl_due: ${{ steps.admission.outputs.payabl_due }}
     env:
       EVENT_SCHEDULE: ${{ github.event.schedule }}
+      EVENT_KIND: ${{ github.event_name }}
     steps:
       - uses: actions/checkout@v4
         with: {ref: main, fetch-depth: 0}
@@ -54,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p cooldown
-          python3 scripts/aml339_scan_cadence.py --state data/aml339_scan_cadence.json --desktop public/aml339/desktop.json --greenhouse-state data/aml339_greenhouse_schedule.json --workday-state data/aml339_workday_schedule.json --run-id "$GITHUB_RUN_ID" --schedule "$EVENT_SCHEDULE" --out cooldown
+          python3 scripts/aml339_scan_cadence.py --state data/aml339_scan_cadence.json --desktop public/aml339/desktop.json --greenhouse-state data/aml339_greenhouse_schedule.json --workday-state data/aml339_workday_schedule.json --run-id "$GITHUB_RUN_ID" --schedule "$EVENT_SCHEDULE" --event "$EVENT_KIND" --out cooldown
           if [[ ! -f cooldown/scan_cadence_next.json ]]; then
             echo "scan_due=false" >> "$GITHUB_OUTPUT"
             echo "payabl_due=false" >> "$GITHUB_OUTPUT"
@@ -781,6 +782,21 @@ jobs:
             --core-dir sources --expansion-dir extras \
             --paths-out source_paths.txt --ids-out source_ids.txt \
             --manifest-out coverage_manifest.json --workday-plan source-plan/workday_plan.json --prior-pauses source-plan/prior.json --greenhouse-plan source-plan/greenhouse_plan.json --promoted-plan source-plan/promoted_plan.json "${payabl_schedule_args[@]}"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          from scripts.aml339_scan_cadence import validate_admission
+          read=lambda p:json.loads(Path(p).read_text())
+          event=read(os.environ["GITHUB_EVENT_PATH"])
+          receipt=validate_admission(read("source-plan/scan_admission.json"),read("data/aml339_scan_cadence.json"),
+              os.environ["GITHUB_EVENT_NAME"],event.get("schedule",""),os.environ["GITHUB_RUN_ID"],
+              os.environ["PAYABL_DUE"]=="true")
+          manifest=read("coverage_manifest.json")
+          if (not receipt["payabl_reserved"])!=(manifest["missing_or_failed_core"].get("payabl")=="payabl_scheduled_deferred"):
+              raise ValueError("Payabl manifest contradicts reserved admission")
+          manifest["scan_admission"]=receipt
+          Path("coverage_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
+          PY
       - name: Reject a silent history reset when main state is unexpectedly absent
         if: ${{ hashFiles('data/aml339_main18_state.json') == '' }}
         shell: bash
