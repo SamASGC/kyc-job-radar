@@ -302,7 +302,24 @@ def bit2me_detail_signal(page,expected_title):
     p=CareerLinks();p.feed(page)
     visible=clean(" ".join(p.visible))
     closed=bool(re.search(r"\b(?:oferta cerrada|oferta no disponible|proceso cerrado|vacante cerrada)\b",visible,re.I))
-    cta=bool(re.search(r"\b(?:aplica ahora|inscr[ií]bete ahora)\b",visible,re.I))
+    class ApplyControl(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.hidden=0;self.control=None;self.labels=[]
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if tag in ("script","style","template"):self.hidden+=1
+            if not self.hidden and tag in ("button","a") and self.control is None:
+                self.control=(tag,[],("disabled" in a or a.get("aria-disabled","").casefold()=="true"))
+        def handle_endtag(self,tag):
+            if tag in ("script","style","template"):self.hidden=max(0,self.hidden-1);return
+            if not self.hidden and self.control and self.control[0]==tag:
+                if not self.control[2]:self.labels.append(clean(" ".join(self.control[1])))
+                self.control=None
+        def handle_data(self,data):
+            if not self.hidden and self.control:self.control[1].append(data)
+    controls=ApplyControl();controls.feed(page);controls.close()
+    cta=any(re.fullmatch(r"[¡!¿? ]*(?:aplica ahora|inscr[ií]bete ahora)[¡!¿? ]*",label,re.I) for label in controls.labels)
     # A displayed day/month without a year never establishes original_date.
     labels=sorted(set(re.findall(r"\bPublicada\s+\d{1,2}\s+de\s+[a-záéíóúñ]+(?:\s+de\s+\d{4})?\b",visible,re.I)))
     return {"title":expected_title,"closed_signal":closed,"application_cta_signal":cta,
@@ -321,8 +338,7 @@ def bit2me_selected(page,stamp,detail):
 def bit2me_scope_proof(page,observed):
     by=regulated.bit2me_inventory(page)
     base="https://empleo.bit2me.com"
-    candidates,_=regulated.bit2me(page,dt.datetime(2000,1,1,tzinfo=UTC))
-    selected={r["review_url"]:r["title"] for r in candidates}
+    selected={base+path:title for path,title,city in regulated.bit2me_candidates(by)}
     if len(selected)>BIT2ME_DETAIL_MAX:raise ValueError("Bit2Me selected detail budget exceeded")
     rows=[]
     for path,label in sorted(by.items()):
