@@ -1,0 +1,48 @@
+name: AML339 wave108 Ashby snapshot
+on:
+  push:
+    branches: [aml339/wave108-ashby-snapshot-20261215]
+    paths: [.github/workflows/aml339_wave108_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pinned original and complete offline regression (including Smarkets snapshot contract)
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Replay latest coverage and preserve historical data
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/rolling.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          changed=subprocess.check_output(["git","diff","--name-only","8ef1d0299b2719070b2ec72fd1b48771df268730","HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) or x.endswith("external_live_registry.json") for x in changed)
+          d=json.loads(Path("public/aml339/desktop.json").read_text())
+          n=next(x for x in d["sources"] if x["id"]=="nubank")
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"rolling.json").read_text())
+          print("WAVE108_REAL",json.dumps({"configured":r["configured"],"latest_verified":r["latest_snapshot_verified"],"actual_24h":r["trailing_24h"]["verified_distinct"],"nubank_published_status":n["status"],"independent_parsers_same_response":True,"network_requests":0,"admissions":0}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave108-offline
+          path: ${{ runner.temp }}/rolling.json

@@ -4,7 +4,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import patch, Mock
+from types import SimpleNamespace
 from zipfile import ZipFile
 
 class SmarketsEnrollmentTests(unittest.TestCase):
@@ -47,13 +48,22 @@ class SmarketsEnrollmentTests(unittest.TestCase):
     def test_independent_public_list_must_match_extractor(self):
         url="https://jobs.ashbyhq.com/smarkets/1d074712-6f3e-4b1d-9a12-f1486e12c165/"
         payload=json.dumps({"apiVersion":"1","jobs":[{"jobUrl":url,"isListed":True,"title":"Test"}]})
+        board=SimpleNamespace(js=Mock(side_effect=AssertionError("Unplanned listing network request")))
+        endpoint="https://api.ashbyhq.com/posting-api/job-board/smarkets"
+        def extract(b):
+            return [{"url":x["jobUrl"]} for x in b.js(endpoint)["jobs"]]
+        def incomplete(b):
+            b.js(endpoint)
+            return []
         def run(row,minutes):
-            self.g.Board.listing(object())
+            self.g.Board.listing(board)
             return {"state":"listing_extracted","list_complete":True,"total_listed":1,
                     "relevant_leads":0,"audited":[],"unverified_in_scope":0,
                     "listing_untrackable_count":0,"listing_role_keys":["one"]}
         with patch.object(self.g,"read_page",return_value=payload),patch.object(self.g,"audit_one",side_effect=run):
-            with patch.object(self.g.Board,"listing",return_value=[{"url":url}]):
+            with patch.object(self.g.Board,"listing",new=extract):
                 self.assertTrue(self.g.audit_config(self.row)[1])
-            with patch.object(self.g.Board,"listing",return_value=[]):
+            with patch.object(self.g.Board,"listing",new=incomplete):
                 with self.assertRaises(ValueError):self.g.audit_config(self.row)
+
+        board.js.assert_not_called()

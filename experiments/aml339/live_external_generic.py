@@ -222,19 +222,49 @@ def ashby_inventory_comparison(expected,jobs,slug):
             "truncated":max(len(missing),len(extra),len(duplicates))>1000,
             "exact_match":not (None in keys or duplicates or missing or extra)}
 
+def ashby_snapshot_listing(board,original,payload,slug):
+    """Reuse the already retrieved public response for the original parser.
+
+    Both parsers see the same point-in-time listed inventory. This is not
+    independent HTTP corroboration or permission to access another endpoint.
+    No extra listing request, no fallbacks and no nonlisted detail access.
+    The original Board still performs all of its usual extraction logic.
+    """
+    from copy import deepcopy
+    from unittest.mock import patch
+    endpoint="https://api.ashbyhq.com/posting-api/job-board/"+slug
+    calls=0;invalid=False
+    def snapshot(url,*args,**kwargs):
+        nonlocal calls,invalid
+        if calls or url!=endpoint or args or kwargs:
+            invalid=True
+            raise ValueError("Unexpected Ashby listing request shape")
+        calls+=1
+        # The independent public-ID validator has already required an
+        # explicit Boolean isListed on every entry. Never expose unlisted
+        # postings to the original extractor or downstream selection.
+        listed=dict(payload,jobs=[entry for entry in payload["jobs"] if entry["isListed"] is True])
+        return deepcopy(listed)
+    with patch.object(board,"js",new=snapshot):
+        jobs=original(board)
+    if invalid or calls!=1:raise ValueError("Original Ashby parser did not consume reviewed snapshot exactly once")
+    return jobs
+
 def audit_ashby(row):
     # Explicit employer board, not arbitrary tenant discovery.
     slug={"external-smarkets":"smarkets","external-abound":"abound","external-wincent":"wincent","external-patrianna":"patrianna","external-polar-software":"polar","external-bitstack":"bitstack"}.get(row["id"])
     if (not slug or row["careers_url"]!="https://jobs.ashbyhq.com/"+slug
         or row["route"]!=["ashby","api.ashbyhq.com",slug]):
         raise ValueError("Unreviewed external Ashby route")
-    expected=ashby_public_keys(json.loads(read_page("https://api.ashbyhq.com/posting-api/job-board/"+slug)),slug)
+    payload=json.loads(read_page("https://api.ashbyhq.com/posting-api/job-board/"+slug))
+    expected=ashby_public_keys(payload,slug)
     original=Board.listing; previous=audit.candidate
     comparison=None
     def checked(board):
         nonlocal comparison
-        jobs=original(board)
+        jobs=ashby_snapshot_listing(board,original,payload,slug)
         comparison=ashby_inventory_comparison(expected,jobs,slug)
+        comparison["comparison_basis"]="same_public_response_two_parsers"
         if not comparison["exact_match"]:
             raise ValueError("Ashby extractor differs from public listed identities")
         return jobs
