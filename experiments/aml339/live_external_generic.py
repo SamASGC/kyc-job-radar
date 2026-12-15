@@ -233,10 +233,11 @@ def ashby_snapshot_listing(board,original,payload,slug):
     from copy import deepcopy
     from unittest.mock import patch
     endpoint="https://api.ashbyhq.com/posting-api/job-board/"+slug
-    calls=0
+    calls=0;invalid=False
     def snapshot(url,*args,**kwargs):
-        nonlocal calls
+        nonlocal calls,invalid
         if calls or url!=endpoint or args or kwargs:
+            invalid=True
             raise ValueError("Unexpected Ashby listing request shape")
         calls+=1
         # The independent public-ID validator has already required an
@@ -246,7 +247,7 @@ def ashby_snapshot_listing(board,original,payload,slug):
         return deepcopy(listed)
     with patch.object(board,"js",new=snapshot):
         jobs=original(board)
-    if calls!=1:raise ValueError("Original Ashby parser did not consume reviewed snapshot")
+    if invalid or calls!=1:raise ValueError("Original Ashby parser did not consume reviewed snapshot exactly once")
     return jobs
 
 def audit_ashby(row):
