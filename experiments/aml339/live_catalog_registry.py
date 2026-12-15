@@ -8,7 +8,7 @@ from amlradar.sources import Board
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 from live_external50_wave02 import read_page
-from live_external_generic import audit_greenhouse, ashby_public_keys, ashby_inventory_comparison
+from live_external_generic import audit_greenhouse, ashby_public_keys, ashby_inventory_comparison, ashby_snapshot_listing
 import live_e2e18_full as audit
 from live_external50_wave02 import candidate as external_candidate
 import re
@@ -114,13 +114,15 @@ def audit_public_batch(row):
         raise ValueError("Unapproved Ashby route")
     # Documented listed-only public endpoint. The original extractor must
     # produce exactly the same unique IDs; no truncation or hidden vacancies.
-    expected=ashby_public_keys(json.loads(read_page("https://api.ashbyhq.com/posting-api/job-board/"+slug)),slug)
+    payload=json.loads(read_page("https://api.ashbyhq.com/posting-api/job-board/"+slug))
+    expected=ashby_public_keys(payload,slug)
     original=Board.listing;previous=audit.candidate
     comparison=None
     def checked(board):
         nonlocal comparison
-        jobs=original(board)
+        jobs=ashby_snapshot_listing(board,original,payload,slug)
         comparison=ashby_inventory_comparison(expected,jobs,slug)
+        comparison["comparison_basis"]="same_public_response_two_parsers"
         if not comparison["exact_match"]:
             raise ValueError("Ashby extractor differs from public listed identities")
         return jobs
