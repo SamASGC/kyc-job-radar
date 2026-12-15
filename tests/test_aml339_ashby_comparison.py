@@ -88,6 +88,13 @@ class AshbyComparisonTests(unittest.TestCase):
                          lambda b:[]):
             with self.assertRaises(ValueError):self.g.ashby_snapshot_listing(board,original,payload,"nubank")
             self.assertIs(board.js,old)
+        def catches_repeat(b):
+            b.js(endpoint)
+            try:b.js(endpoint)
+            except ValueError:pass
+            return []
+        with self.assertRaises(ValueError):self.g.ashby_snapshot_listing(board,catches_repeat,payload,"nubank")
+        self.assertIs(board.js,old)
         self.assertFalse(old.called)
         def mutate(b):
             copy=b.js(endpoint)
