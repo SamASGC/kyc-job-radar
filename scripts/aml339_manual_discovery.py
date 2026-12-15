@@ -147,11 +147,14 @@ class CareerLinks(HTMLParser):
         self.visible.append(data)
         if self.href is not None:self.parts.append(data)
 
-def coingate(page,stamp,detail):
+COINGATE_RELEVANT=re.compile(r"\b(?:fincrime|financial crime|compliance|fraud)\b",re.I)
+
+def coingate_inventory(page):
     p=CareerLinks();p.feed(page)
     visible=clean(" ".join(p.visible))
     declared=set(int(x) for x in re.findall(r"\bAll teams\s+(\d+)\b",visible,re.I))
-    if len(declared)!=1:raise ValueError("CoinGate declared count missing")
+    if len(declared)!=1 or re.search(r"\b(?:load more|show more|next page|more vacancies)\b",visible,re.I):
+        raise ValueError("CoinGate declared count or pagination unresolved")
     by={}
     for href,label in p.links:
         u=urlsplit(urljoin(manual.SOURCE_URLS["CoinGate"],href))
@@ -161,26 +164,71 @@ def coingate(page,stamp,detail):
         if not label:continue
         if url in by and by[url]!=label:raise ValueError("Conflicting CoinGate listing")
         by[url]=label
-    if not by or len(by)!=next(iter(declared)):raise ValueError("CoinGate declared count differs from unique links")
-    candidates=[url for url,label in by.items() if RELEVANT.search(label) and not incompatible(label,"")]
+    if not 0<len(by)<=30 or len(by)!=next(iter(declared)):raise ValueError("CoinGate declared count differs from unique links")
+    return by
+
+def coingate_relevant(label):
+    return bool(RELEVANT.search(label) or COINGATE_RELEVANT.search(label))
+
+def coingate_detail(page):
+    parser=Headings();parser.feed(page)
+    titles={r["title"] for r in parser.rows if r["level"]=="h1"}
+    req=[r for r in parser.rows if r["title"].casefold()=="requirements"]
+    if len(titles)!=1 or len(req)!=1 or not req[0]["text"]:raise ValueError("CoinGate role requirements not established")
+    title=next(iter(titles));requirements="\n".join(req[0]["text"])
+    if not re.search(r"\bVilnius\b"," ".join(" ".join(r["text"]) for r in parser.rows),re.I):
+        raise ValueError("CoinGate role location missing")
+    return title,requirements
+
+def coingate(page,stamp,detail):
+    by=coingate_inventory(page)
+    candidates=[url for url,label in by.items() if coingate_relevant(label) and not incompatible(label,"")]
     if len(candidates)>6:raise ValueError("CoinGate detail budget exceeded")
     out=[]
     for url in candidates:
-        parser=Headings();parser.feed(detail(url))
-        titles={r["title"] for r in parser.rows if r["level"]=="h1"}
-        req=[r for r in parser.rows if r["title"].casefold()=="requirements"]
-        if len(titles)!=1 or len(req)!=1 or not req[0]["text"]:raise ValueError("CoinGate role requirements not established")
-        title=next(iter(titles));requirements="\n".join(req[0]["text"])
-        if not RELEVANT.search(title) or incompatible(title,requirements):continue
-        # The board explicitly locates its vacancies in Vilnius. Require the detail
-        # to confirm that location too rather than assuming it from the employer.
-        if not re.search(r"\bVilnius\b"," ".join(" ".join(r["text"]) for r in parser.rows),re.I):
-            raise ValueError("CoinGate role location missing")
+        title,requirements=coingate_detail(detail(url))
+        # Card labels include metadata; only the heading can supply the title.
+        if not by[url].casefold().startswith(title.casefold()):
+            raise ValueError("CoinGate listing/detail title disagreement")
+        if not coingate_relevant(title) or incompatible(title,requirements):continue
         slug=url.rsplit("/",1)[1]
         item=entry("CoinGate","coingate-"+slug,title,"Vilnius, Lithuania",url,stamp)
         item["requirements_status"]="reviewed_with_gaps"
         out.append(item)
     return out,len(by)
+
+def coingate_scope_proof(page,observed):
+    """Reuse the ordinary visit's responses. No access to application targets."""
+    by=coingate_inventory(page)
+    rows=[]
+    for url,label in sorted(by.items()):
+        row={"path":urlsplit(url).path,"card_label":label[:300],"detail_observed":False,
+             "application_verified":False}
+        if not coingate_relevant(label):row["disposition"]="outside_target_title"
+        elif incompatible(label,""):row["disposition"]="title_excluded"
+        else:
+            if url not in observed:raise ValueError("Missing CoinGate selected detail observation")
+            title,req=coingate_detail(observed[url])
+            if not label.casefold().startswith(title.casefold()):raise ValueError("CoinGate listing/detail title disagreement")
+            p=CareerLinks();p.feed(observed[url])
+            hosts=set()
+            for href,text in p.links:
+                if text.casefold()!="apply for this role":continue
+                u=urlsplit(urljoin(url,href))
+                if u.scheme=="https" and u.hostname and not u.username and not u.password:
+                    hosts.add(u.hostname)
+            row.update(detail_observed=True,title=title,
+                disposition="requirements_excluded" if incompatible(title,req) else
+                    "manual_verification_required" if coingate_relevant(title) else "outside_target_title",
+                application_link_hosts=sorted(hosts),
+                language_evidence=[x[:240] for x in req.splitlines() if LANGUAGE_BARRIER.search(x)][:5],
+                experience_evidence=[x[:240] for x in req.splitlines() if YEARS_BARRIER.search(x)][:5])
+        rows.append(row)
+    return {"schema":"aml339_scoped_observation_proof_v1","scope":"advertised_count_and_visible_job_paths",
+            "advertised_count":len(by),"visible_unique_job_paths":len(by),"listing_count_reconciled":True,
+            "complete_inventory_verified":False,"application_verified":False,"additional_requests":0,
+            "detail_observations":sum(r["detail_observed"] for r in rows),
+            "blocker":"external_or_unverified_application_and_unreviewed_details","rows":rows}
 
 def paymont(page,stamp):
     p=Headings();p.feed(page)
@@ -244,7 +292,7 @@ class SameOrigin(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         raise ValueError("Redirect requires review")
 
-SCOPED_PROOF_EMPLOYERS={"Baker Tilly Malta","Hub88","Zerafa","DiPocket"}
+SCOPED_PROOF_EMPLOYERS={"Baker Tilly Malta","Hub88","Zerafa","DiPocket","CoinGate"}
 
 def scoped_proof(employer,page,observed):
     """Diagnostic evidence from responses already read by the observer.
@@ -252,6 +300,7 @@ def scoped_proof(employer,page,observed):
     Link counts are not inventory proof; explicit application wording is
     not a verified application. Never fetch, infer dates or enroll here.
     """
+    if employer=="CoinGate":return coingate_scope_proof(page,observed)
     base=manual.SOURCE_URLS[employer]
     origin=urlsplit(base).netloc
     p=CareerLinks();p.feed(page)
@@ -561,7 +610,7 @@ def refresh(input_file,shared_pauses,local_pauses,force=False,qualification_dir=
                 state["qualification"]=proof
             elif employer in SCOPED_PROOF_EMPLOYERS:
                 scope={}
-                if employer in ("Baker Tilly Malta","Hub88"):
+                if employer in ("Baker Tilly Malta","Hub88","CoinGate"):
                     found,listed=fetch_board(employer,prior,receipt,parser,stamp,scope_diagnostics=scope)
                 else:
                     page=fetch_board(employer,prior,receipt,scope_diagnostics=scope)

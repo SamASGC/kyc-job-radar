@@ -42,6 +42,12 @@ RETIRED_PRIMARY={"VCFC":"external-vcfc","Iute Group":"external-iute-group","Nord
 ACTIVE_SOURCE_URLS={name:url for name,url in SOURCE_URLS.items() if name not in RETIRED_PRIMARY}
 # These observer counts measure reviewed scope, not full employer inventory.
 SCOPED_LISTING_LABELS={
+    "CoinGate":"enlaces de vacantes reconciliados con el total anunciado, no candidaturas verificadas",
+    "Amicorp":"vacantes de Europa y Oriente Medio, no inventario global",
+    "FCM Bank":"enlaces en la sección de vacantes, no fichas verificadas",
+    "Depa":"tarjetas de vacantes observadas, no fichas verificadas",
+    "Bit2Me":"ofertas del listado anunciado, no fichas verificadas",
+    "Zastrpay":"ofertas del listado anunciado, no fichas verificadas",
     "Baker Tilly Malta":"vacantes CDD de alcance revisado",
     "Hub88":"vacantes de Legal Assistant de alcance revisado",
     "Zerafa":"puestos de alcance revisado en página compartida",

@@ -85,3 +85,19 @@ class ManualReviewTests(unittest.TestCase):
             self.assertEqual(result["status"],"unavailable")
             self.assertEqual(result["entries"],[])
             self.assertEqual(history,before)
+
+    def test_scoped_counts_never_imply_primary_inventory(self):
+        counts={"CoinGate":10,"Amicorp":5,"FCM Bank":6,"Depa":5,"Bit2Me":4,"Zastrpay":1}
+        doc=seed()
+        doc["source_status"]={name:{"state":"listing_observed","attempted_at":NOW.isoformat(),
+                                    "listed":n,"leads":0} for name,n in counts.items()}
+        result=manual.select(doc,now=NOW)
+        for name,n in counts.items():
+            state=result["source_status"][name]
+            self.assertEqual(state["listed"],n)
+            self.assertFalse(state["complete_inventory_verified"])
+            self.assertEqual(state["listing_scope"],manual.SCOPED_LISTING_LABELS[name])
+        web=manual.render(result)
+        self.assertIn("Europa y Oriente Medio, no inventario global",web)
+        self.assertIn("no candidaturas verificadas",web)
+        self.assertEqual(len(result["entries"]),1)
