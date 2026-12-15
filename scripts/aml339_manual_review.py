@@ -46,7 +46,7 @@ SCOPED_LISTING_LABELS={
     "Amicorp":"vacantes de Europa y Oriente Medio, no inventario global",
     "FCM Bank":"enlaces en la sección de vacantes, no fichas verificadas",
     "Depa":"tarjetas de vacantes observadas, no fichas verificadas",
-    "Bit2Me":"ofertas del listado anunciado, no fichas verificadas",
+    "Bit2Me":"ofertas del listado anunciado, candidaturas no verificadas",
     "Zastrpay":"ofertas del listado anunciado, no fichas verificadas",
     "Baker Tilly Malta":"vacantes CDD de alcance revisado",
     "Hub88":"vacantes de Legal Assistant de alcance revisado",

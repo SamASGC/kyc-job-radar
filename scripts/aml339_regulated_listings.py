@@ -80,7 +80,7 @@ def listing_item(employer,key,title,location,url,stamp):
             "review_url":url,"observed_at":stamp.isoformat(),"requirements_status":"not_available",
             "reason":"Detectada en el listado oficial. Comprobar requisitos, fecha de publicación y candidatura; no es una alerta verificada."}
 
-def bit2me(page,stamp):
+def bit2me_inventory(page):
     base=manual.SOURCE_URLS["Bit2Me"];p=VisibleAnchors();p.feed(page)
     visible=clean(" ".join(p.visible))
     counts={(int(a),int(b)) for a,b in re.findall(r"\bTenemos\s+(\d+)\s+ofertas\s+y\s+(\d+)\s+vacantes\b",visible,re.I)}
@@ -96,6 +96,9 @@ def bit2me(page,stamp):
         by[key]=label
     if counts!={(len(by),len(by))} or len(by)>30:
         raise ValueError("Bit2Me advertised count mismatch")
+    return by
+
+def bit2me_candidates(by):
     out=[]
     for key,label in sorted(by.items()):
         # Require a Spanish city and an operational AML title, not a generic remote flag.
@@ -105,7 +108,13 @@ def bit2me(page,stamp):
         if not re.search(r"\b(?:AML|KYC|KYB|CDD|EDD|compliance|fraude|prevenci[oó]n del blanqueo|sanciones|screening|transaction monitoring|monitorizaci[oó]n de transacciones)\b",title,re.I):continue
         if EXCLUDE.search(title) or re.search(r"\b(?:beca|pr[aá]cticas|director|responsable|jefe|senior|ingenier[oa]|arquitect[oa]|DORA|GRC)\b",title,re.I):continue
         if "candidatura espont" in title.casefold():continue
-        out.append(listing_item("Bit2Me",key,title,city+", Spain","https://empleo.bit2me.com"+key,stamp))
+        out.append((key,title,city))
+    return out
+
+def bit2me(page,stamp):
+    by=bit2me_inventory(page)
+    out=[listing_item("Bit2Me",key,title,city+", Spain","https://empleo.bit2me.com"+key,stamp)
+         for key,title,city in bit2me_candidates(by)]
     return out,len(by)
 
 def depa(page,stamp):

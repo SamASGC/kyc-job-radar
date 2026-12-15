@@ -1,0 +1,56 @@
+name: AML339 wave111 Bit2Me closure checks
+on:
+  push:
+    branches: [aml339/wave111-bit2me-closure-20261215]
+    paths: [.github/workflows/aml339_wave111_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Replay latest publication and selected Bit2Me observations
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/rolling.json"
+          python3 scripts/aml339_coverage_triage.py --out "$RUNNER_TEMP/triage.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          from scripts.aml339_manual_discovery import BIT2ME_DETAIL_MAX
+          read=lambda p:json.loads(Path(p).read_text())
+          doc=read("docs/aml339/research_ledger_wave111_20261215.json")
+          observer=read("data/aml339_manual_review.json")
+          assert observer["source_status"]["Bit2Me"]["listed"]==4
+          assert observer["source_status"]["Bit2Me"]["leads"]==0
+          assert BIT2ME_DETAIL_MAX==3
+          assert len(doc["reviews"])==2
+          changed=subprocess.check_output(["git","diff","--name-only","e4dd75fa52ee8452c89c2bc96ed8ebde74b5e288","HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) or x.endswith("external_live_registry.json") for x in changed)
+          r=read(Path(os.environ["RUNNER_TEMP"])/"rolling.json")
+          print("WAVE111_REAL",json.dumps({"historical_bit2me_listed":4,"historical_leads":0,"selected_detail_limit":3,"actual_24h":r["trailing_24h"]["verified_distinct"],"latest_verified":r["latest_snapshot_verified"],"network_requests":0,"admissions":0}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave111-offline
+          path: |
+            ${{ runner.temp }}/rolling.json
+            ${{ runner.temp }}/triage.json

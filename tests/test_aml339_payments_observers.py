@@ -44,3 +44,49 @@ class PaymentsObservers(unittest.TestCase):
         out,_=r.depa(depa([("#","AML Analyst Valencia")]),NOW)
         payload=m.select({"schema":"aml339_manual_review_input_v1","entries":out},verified_roles=[{"employer_id":"external-depa","title":"AML Analyst"}],now=NOW)
         self.assertEqual(payload["entries"],[])
+
+    def test_bit2me_selected_closure_control_and_exact_identity(self):
+        from scripts import aml339_manual_discovery as d
+        from unittest.mock import Mock
+        page=bit([("/jobs/analista-kyc","Analista KYC Madrid Presencial"),
+                  ("/jobs/analista-kyb","Analista KYB Valencia Híbrido"),
+                  ("/jobs/analista-aml","Analista AML Castelló de la Plana Teletrabajo/Remoto")])
+        base="https://empleo.bit2me.com/jobs/"
+        observed={
+            base+"analista-kyc":"<h1>Analista KYC</h1><p>Publicada 27 de Mayo</p><button>¡Aplica ahora!</button><p>Oferta cerrada</p>",
+            base+"analista-kyb":"<h1>Analista KYB</h1><p>Publicada 27 de Noviembre</p><button type='button'>¡Aplica ahora!</button>",
+            base+"analista-aml":"<h1>Analista AML</h1><p>Aplica ahora para unirte.</p><button disabled>¡Aplica ahora!</button>"}
+        read=Mock(side_effect=observed.__getitem__)
+        rows,n=d.bit2me_selected(page,NOW,read)
+        self.assertEqual(n,3)
+        self.assertEqual([x["title"] for x in rows],["Analista KYB"])
+        self.assertEqual(read.call_count,3)
+        self.assert_manual(rows)
+        proof=d.scoped_proof("Bit2Me",page,observed)
+        self.assertFalse(proof["complete_inventory_verified"])
+        self.assertFalse(proof["application_verified"])
+        self.assertEqual(proof["additional_proof_requests"],0)
+        self.assertEqual(proof["selected_detail_observations"],3)
+        by={x["title"]:x for x in proof["rows"]}
+        self.assertEqual(by["Analista KYC"]["disposition"],"closed_detail")
+        self.assertEqual(by["Analista AML"]["disposition"],"application_signal_missing")
+        self.assertEqual(by["Analista KYB"]["displayed_date_labels"],["Publicada 27 de Noviembre"])
+        self.assertIsNone(by["Analista KYB"]["original_date"])
+        bad=dict(observed)
+        bad[base+"analista-kyb"]="<h1>Other role</h1><button>¡Aplica ahora!</button>"
+        with self.assertRaises(ValueError):d.bit2me_selected(page,NOW,bad.__getitem__)
+        with self.assertRaises(ValueError):d.bit2me_scope_proof(page,{})
+
+    def test_bit2me_current_exclusions_and_budget_before_access(self):
+        from scripts import aml339_manual_discovery as d
+        from unittest.mock import Mock
+        read=Mock(side_effect=AssertionError("Unplanned request"))
+        page=bit([("/jobs/analista-grc","Analista GRC–Resiliencia Operativa Digital (DORA) Castelló de la Plana Teletrabajo/Remoto"),
+                  ("/jobs/analista-kyb","Analista KYB Lima Teletrabajo/Remoto")])
+        self.assertEqual(d.bit2me_selected(page,NOW,read),([],2))
+        self.assertEqual(d.bit2me_scope_proof(page,{})["selected_detail_observations"],0)
+        with self.assertRaises(ValueError):
+            d.bit2me_selected(bit([("/jobs/aml-"+str(i),"AML Analyst Madrid Presencial") for i in range(4)]),NOW,read)
+        read.assert_not_called()
+        for markup in ("<p>¡Aplica ahora!</p>","<button aria-disabled='true'>¡Aplica ahora!</button>","<script>¡Aplica ahora!</script>"):
+            self.assertFalse(d.bit2me_detail_signal("<h1>AML Analyst</h1>"+markup,"AML Analyst")["application_cta_signal"])
