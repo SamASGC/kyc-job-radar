@@ -122,5 +122,51 @@ class Coverage(unittest.TestCase):
             obj["promoted_schedule"]["previous_reserved"]["bad"]="2026-12-10T12:00:00+00:00"
         with self.assertRaises(ValueError):self.report()
 
+    def admission_fixture(self,event="workflow_dispatch",schedule="",reserved=False):
+        admitted="2026-12-11T23:58:00+00:00"
+        plan={"schema":"aml339_promoted_plan_v1","created_at":CREATED,"run_id":"123",
+              "previous_reserved":{},"allowed_sources":[],"deferred_sources":{},
+              "minimum_interval_hours":24}
+        receipt={"schema":"aml339_scan_admission_v1","event":event,"schedule":schedule,
+                 "run_id":"123","admitted_at":admitted,
+                 "next_allowed_at_before_admission":"2026-12-11T22:58:00+00:00",
+                 "last_payabl_reserved_before":"2026-12-09T00:00:00+00:00",
+                 "payabl_reserved":reserved,"payabl_reason":"reserved" if reserved else "manual_dispatch",
+                 "minimum_full_scan_minutes":60,"minimum_payabl_hours":24}
+        for obj in (self.s,self.d):
+            obj["promoted_schedule"]=copy.deepcopy(plan)
+            obj["scan_admission"]=copy.deepcopy(receipt)
+        return receipt
+
+    def test_published_manual_admission_matches_payabl(self):
+        self.admission_fixture()
+        r=self.report()
+        self.assertTrue(r["scan_admission_published"])
+        self.assertEqual(r["payabl_reservation_reason"],"manual_dispatch")
+        self.d["sources"][3]["reason"]="listing_failed"
+        with self.assertRaises(ValueError):self.report()
+
+    def test_published_daily_reservation_does_not_prove_access(self):
+        self.admission_fixture("schedule","23 7 * * *",True)
+        self.d["sources"][3]["reason"]="incomplete_or_rate_limited_source"
+        r=self.report()
+        self.assertEqual(r["payabl_reservation_reason"],"reserved")
+        self.assertEqual(r["sources"]["payabl"]["category"],"unresolved_unverified")
+
+    def test_admission_summary_and_daily_plan_binding(self):
+        self.admission_fixture()
+        self.d["scan_admission"]["run_id"]="999"
+        with self.assertRaises(ValueError):self.report()
+        self.s["scan_admission"]["run_id"]="999"
+        with self.assertRaises(ValueError):self.report()
+        self.s["scan_admission"]["run_id"]=self.d["scan_admission"]["run_id"]="123"
+        self.s["scan_admission"]["admitted_at"]=self.d["scan_admission"]["admitted_at"]=STAMP
+        with self.assertRaises(ValueError):self.report()
+
+    def test_missing_historical_admission_remains_unknown(self):
+        r=self.report()
+        self.assertFalse(r["scan_admission_published"])
+        self.assertIsNone(r["payabl_reservation_reason"])
+
 if __name__=="__main__":
     unittest.main()
