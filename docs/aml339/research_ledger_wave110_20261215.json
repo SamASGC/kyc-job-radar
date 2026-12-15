@@ -1,0 +1,84 @@
+{
+  "schema": "aml339_family_research_ledger_v1",
+  "reviewed_on": "2026-12-15",
+  "reviews": [
+    {
+      "id": "external-coingate",
+      "name": "CoinGate",
+      "aliases": [
+        "UAB Decentralized",
+        "UAB \"Decentralized\""
+      ],
+      "manual_name": "CoinGate",
+      "careers_url": "https://coingate.com/career",
+      "decision": "hold_complementary_external_application",
+      "regulator_reference": "https://www.lb.lt/en/sfi-financial-market-participants/uab-decentralized",
+      "listing_observation": {
+        "count": 10,
+        "fincrime_count": 3,
+        "scope": "visible advertised total, not production coverage"
+      },
+      "roles": [
+        {
+          "title": "Fincrime KYB Specialist (High-Risk Clients & Compliance Processes)",
+          "url": "https://coingate.com/career/fincrime-kyb-specialist",
+          "salary_gross_monthly_eur": [
+            3000,
+            3800
+          ],
+          "explicit_barriers": [
+            "Fluent English and Lithuanian"
+          ],
+          "apply_host": "www.linkedin.com"
+        },
+        {
+          "title": "Fincrime Transaction Monitoring Analyst",
+          "url": "https://coingate.com/career/fincrime-transaction-monitoring-analyst",
+          "salary_gross_monthly_eur": [
+            2500,
+            4500
+          ],
+          "explicit_barriers": [
+            "Fluent in Lithuanian and English",
+            "Experience with cryptocurrency transaction monitoring tools"
+          ],
+          "apply_host": "www.linkedin.com"
+        },
+        {
+          "title": "Deputy Head of Fincrime (DMLRO)",
+          "url": "https://coingate.com/career/deputy-head-of-fincrime-dmlro",
+          "explicit_barriers": [
+            "senior leadership title"
+          ]
+        }
+      ],
+      "limits": "Public browser observations only. Application destinations were not opened, no application verification, no publication date proof, no primary admission."
+    },
+    {
+      "id": "external-bit2me",
+      "name": "Bit2Me",
+      "careers_url": "https://empleo.bit2me.com/jobs",
+      "decision": "hold_complementary_no_operational_fit",
+      "listing_observation": {
+        "count": 4,
+        "scope": "advertised public job cards; current four roles technical, legal automation, DORA GRC"
+      }
+    },
+    {
+      "id": "external-zastrpay",
+      "name": "Zastrpay",
+      "aliases": [
+        "C2D Payment Solutions Ltd"
+      ],
+      "careers_url": "https://zastrpay.com/en/jobs/",
+      "decision": "hold_complementary_no_target_geography",
+      "listing_observation": {
+        "count": 1,
+        "title": "Senior Software Engineer",
+        "location": "Vienna, Austria"
+      }
+    }
+  ],
+  "changes": "Persist exact CoinGate listing path and card label, selected detail observation, disposition, requirement signals and explicit application link hosts using the same existing observer responses. No LinkedIn fetch, no new employer route, no automatic qualification. Detect Fincrime, compliance and fraud terminology within the existing six-detail maximum. Distinguish regional and listing-only observations for six manual employers.",
+  "limits": "No provider requests by validation. Browser checks do not constitute qualified receipts. Previous observer ledger and public output unchanged."
+}
