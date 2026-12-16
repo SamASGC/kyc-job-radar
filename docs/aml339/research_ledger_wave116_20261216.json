@@ -1,0 +1,265 @@
+{
+  "schema": "aml339_research_ledger_v1",
+  "reviewed_on": "2026-12-16",
+  "reviews": [
+    {
+      "id": "external-finco-trust",
+      "name": "Finco Trust Services Limited",
+      "aliases": [
+        "Finco Trust",
+        "Finco Treasury Management Limited"
+      ],
+      "country": "MT",
+      "careers_url": "https://fincotrust.com/careers/",
+      "route": [
+        "site_jobs",
+        "fincotrust.com",
+        "^/careers/[a-z0-9]+(?:-[a-z0-9]+)*/?$"
+      ],
+      "decision": "already_configured_do_not_duplicate",
+      "observation": "Four visible roles including Compliance Officer, closing 31 December 2026; date is a deadline. Current registry already includes this source.",
+      "references": [
+        "https://fincotrust.com/careers/",
+        "https://fincotrust.com/careers/compliance-officer/"
+      ]
+    },
+    {
+      "id": "external-bdo-malta",
+      "name": "BDO Malta",
+      "country": "MT",
+      "careers_url": "https://bdo-malta.pinpointhq.com/",
+      "route": [
+        "pinpoint",
+        "bdo-malta.pinpointhq.com",
+        "bdo-malta"
+      ],
+      "decision": "hold_unreconciled_identities_no_retry",
+      "observation": "First-party branded ATS has Compliance Officer in Msida. Prior Pinpoint qualification found mismatched numeric identities across feeds; do not retry or use title matching.",
+      "references": [
+        "https://bdo-malta.pinpointhq.com/",
+        "https://bdo-malta.pinpointhq.com/en/postings/31926237-10c3-4155-b5d4-d432a44016ec"
+      ]
+    },
+    {
+      "id": "external-rsm-malta",
+      "name": "RSM Malta",
+      "aliases": [
+        "RSM Malta Talent Management Services Limited"
+      ],
+      "country": "MT",
+      "careers_url": "https://rsm-malta-careers.talexio.com/jobs",
+      "route": [
+        "talexio",
+        "rsm-malta-careers.talexio.com",
+        "rsm-malta-careers"
+      ],
+      "decision": "hold_prior_pagination",
+      "observation": "Current ATS identifies Corporate & Legal Services Associate with onboarding support; prior reviewed Talexio pagination incomplete, no new qualification.",
+      "references": [
+        "https://rsm-malta-careers.talexio.com/",
+        "https://rsm-malta-careers.talexio.com/jobs/93548/corporate-and-legal-services-associate"
+      ]
+    },
+    {
+      "id": "external-demokra",
+      "name": "Demokra",
+      "country": "LT",
+      "careers_url": "https://www.demokra.com/en/careers",
+      "decision": "hold_licence_and_scope_review",
+      "observation": "Four role headings visible, two senior compliance roles. Employer page says licence application in preparation; no independent granted-licence evidence or exact role-specific links.",
+      "references": [
+        "https://www.demokra.com/en/careers"
+      ]
+    },
+    {
+      "id": "external-komply",
+      "name": "Komply Ltd",
+      "aliases": [
+        "Komply"
+      ],
+      "country": "MT",
+      "careers_url": "https://komply.com.mt/careers/",
+      "decision": "hold_general_application_only",
+      "observation": "Financial crime compliance consultancy; current opportunities shows only General Application, not a specific vacancy. Do not count as a positive inventory.",
+      "references": [
+        "https://komply.com.mt/careers/",
+        "https://komply.com.mt/vacancy/general_application/"
+      ]
+    },
+    {
+      "id": "external-dingli-dingli",
+      "name": "Dingli & Dingli",
+      "aliases": [
+        "Dingli & Dingli Law Firm"
+      ],
+      "country": "MT",
+      "careers_url": "https://www.dingli.com.mt/careers",
+      "decision": "hold_expired_role_and_inline_scope",
+      "observation": "Compliance Executive text visible but explicit application deadline 31 July 2026 has passed; email instruction and inline text do not prove current hiring.",
+      "references": [
+        "https://www.dingli.com.mt/careers"
+      ]
+    },
+    {
+      "id": "external-finanzi",
+      "name": "Finanzi",
+      "country": "MT",
+      "careers_url": "https://finanzi.com.mt/careers/",
+      "decision": "hold_cross_board_scope",
+      "observation": "Official page shows inline descriptions and links to finanzi.talexio.com for applications; reconcile employer page and ATS identities/pagination before qualification.",
+      "references": [
+        "https://finanzi.com.mt/careers/",
+        "https://finanzi.talexio.com/"
+      ]
+    },
+    {
+      "id": "external-camilleri-galea",
+      "name": "Camilleri Galea Ltd",
+      "aliases": [
+        "Camilleri Galea"
+      ],
+      "country": "MT",
+      "careers_url": "https://cg.com.mt/careers/",
+      "decision": "review_inline_manual_scope",
+      "observation": "One Compliance and Corporate Officer heading with CDD, risk assessment, ongoing monitoring, and AML support. Sector experience OR legal background; explicitly invites CV to HR email. No publication date or role-specific stable URL; no contact or automated qualification.",
+      "references": [
+        "https://cg.com.mt/careers/"
+      ]
+    },
+    {
+      "id": "external-hsbc-malta",
+      "name": "HSBC Bank Malta plc",
+      "aliases": [
+        "HSBC Malta"
+      ],
+      "country": "MT",
+      "careers_url": "https://www.hsbc.com.mt/careers/hbmt/",
+      "decision": "hold_group_identity_and_inline_scope",
+      "observation": "Customer Review Officer is listed, involving CDD/KYC. English required, Maltese asset, but five O-level passes including Maltese and Maths/English are separately stated; shared PDF/email application and no original date. Resolve group identity before enrollment.",
+      "references": [
+        "https://www.hsbc.com.mt/careers/hbmt/"
+      ]
+    },
+    {
+      "id": "external50b-es-exactchange",
+      "name": "Maccorp Exact Change Entidad de Pago SA",
+      "aliases": [
+        "Exact Change",
+        "Grupo Exact"
+      ],
+      "country": "ES",
+      "careers_url": "https://www.exactchange.es/trabaja-con-nosotros",
+      "decision": "hold_dynamic_inventory_conflict",
+      "observation": "Search excerpt mentioned roles, opened official page showed loading text and no available offers. General CV form only; do not infer an empty complete inventory or open position.",
+      "references": [
+        "https://www.exactchange.es/trabaja-con-nosotros"
+      ]
+    },
+    {
+      "id": "external-ballys-intralot",
+      "name": "Bally’s Intralot SA",
+      "aliases": [
+        "Bally's Intralot",
+        "Intralot",
+        "Bally’s International Interactive"
+      ],
+      "country": "MT",
+      "careers_url": "https://ballysintralotsa.recruitee.com/",
+      "route": [
+        "recruitee",
+        "ballysintralotsa.recruitee.com",
+        "ballysintralotsa"
+      ],
+      "decision": "review_group_identity_and_inventory",
+      "observation": "Branded board advertises 39 jobs across countries, including Malta; multiple job locations repeat links. Security Compliance role is cybersecurity. Confirm group identity and exact unique inventory before qualification.",
+      "references": [
+        "https://ballysintralotsa.recruitee.com/",
+        "https://www.intralot.com/the-company/careers/join-our-talent-pool/",
+        "https://ballysintralotsa.recruitee.com/o/security-compliance-specialist"
+      ]
+    },
+    {
+      "id": "external-plutus",
+      "name": "Plutus",
+      "country": "LT",
+      "careers_url": "https://plutus.jobs.personio.com/",
+      "route": [
+        "personio",
+        "plutus.jobs.personio.com",
+        "plutus"
+      ],
+      "decision": "hold_current_board_unconfirmed",
+      "observation": "Search index shows Lithuania remote senior compliance role, but direct browser retrieval of board failed and indexed listing was crawled months ago. No current inventory established; no automated retry.",
+      "references": [
+        "https://www.plutus.it/about",
+        "https://plutus.jobs.personio.com/",
+        "https://plutus.jobs.personio.com/job/1613425?language=en"
+      ]
+    },
+    {
+      "id": "external-phoenix-payments",
+      "name": "Phoenix Payments UAB",
+      "aliases": [
+        "UAB Phoenix Payments",
+        "Phoenix Payments"
+      ],
+      "country": "LT",
+      "decision": "hold_official_board_missing",
+      "observation": "Employer homepage identifies Lithuanian EMI; third-party AML hiring leads, not an official careers inventory. Prior research blocker must be retained.",
+      "references": [
+        "https://www.phoenix-payments.com/",
+        "https://www.fintechcareers.com/job/53784/anti-money-laundering-specialist-vilnius-3/"
+      ]
+    },
+    {
+      "id": "reg50-wittix",
+      "name": "Wittix UAB",
+      "aliases": [
+        "Wittix"
+      ],
+      "country": "LT",
+      "careers_url": "https://wittix.com/faq/more/careers-at-wittix",
+      "decision": "hold_current_official_inventory_unconfirmed",
+      "observation": "Previously researched official route, current external recruitment leads in TM, onboarding and QA; these do not verify official current inventory or date.",
+      "references": [
+        "https://www.linkedin.com/company/wittix",
+        "https://www.fintechcareers.com/job/52182/aml-ctf-compliance-officer-vilnius-3/"
+      ]
+    },
+    {
+      "id": "reg100-mt-payfuture-fs-mt-ltd",
+      "name": "PAYFUTURE FS MT LTD.",
+      "aliases": [
+        "Payfuture"
+      ],
+      "country": "MT",
+      "decision": "hold_third_party_lead_only",
+      "observation": "Junior AML Analyst appears on third-party listings; no confirmed employer careers board or exact employer application route. No qualification.",
+      "references": [
+        "https://www.nextmove.mt/C1HGFQDLMJ/l-imriehel-malta/full-time/junior-aml-analyst",
+        "https://monti.mt/jobs/18530"
+      ]
+    },
+    {
+      "id": "amex",
+      "name": "American Express",
+      "aliases": [
+        "Amex"
+      ],
+      "country": "ES",
+      "careers_url": "https://careers.americanexpress.com/en/sites/CX_1/",
+      "route": [
+        "oracle",
+        "careers.americanexpress.com",
+        "CX_1"
+      ],
+      "decision": "hold_prior_robots_no_retry",
+      "observation": "Official Madrid AML and regulatory compliance roles exist; earlier Oracle qualification stopped on redirected robots response. No automated retry, alternate host, or new enrolment.",
+      "references": [
+        "https://careers.americanexpress.com/en/sites/CX_1/job/26016453",
+        "https://careers.americanexpress.com/en/sites/CX_1/job/26017550"
+      ]
+    }
+  ],
+  "notes": "Public search and browser observations, not guarded qualifications or permission to access. No regulator authorisation inferred from employer claims; no new source admitted. Prior hold decisions retain precedence. Candidate rows include already configured sources to avoid duplicates."
+}
