@@ -888,6 +888,15 @@ def audit_personio(row):
     return result,ok
 
 def audit_config(row):
+    if row.get('id')=='external50b-es-uinku':
+        import sys
+        from live_wave119_sipay_qualification import guarded_audit
+        result,ok,details=guarded_audit(row,sys.modules[__name__])
+        if result is None:
+            raise RuntimeError(details['error'] or 'Sipay audit incomplete')
+        result['sipay_scope_receipt']=details
+        if not ok:result.update(state='listing_failed',list_complete=False)
+        return result,ok
     if row.get('route',[None])[0]=='personio':return audit_personio(row)
     if row.get('route',[None])[0]=='recruitee':return audit_recruitee(row)
     if row["id"] in TEAMTAILOR_REVIEWED:return audit_teamtailor_reviewed(row)
