@@ -1,0 +1,40 @@
+{
+  "schema": "aml339_research_ledger_v1",
+  "reviewed_on": "2026-12-16",
+  "reviews": [
+    {
+      "id": "external-egm-assurance",
+      "name": "EGM Assurance",
+      "aliases": [
+        "Edward Gatt Meli"
+      ],
+      "country": "MT",
+      "careers_url": "https://egmassurance.com/careers",
+      "route": [
+        "site_jobs",
+        "egmassurance.com",
+        "^/careers/(?:auditor|accountant|admin|corporate-compliance)/?$"
+      ],
+      "decision": "hold_failed_qualification_parser_review_required",
+      "observation": "One isolated visit returned two requests without request failure, then AttributeError: 'NoneType' object has no attribute 'split'. Probable cause: valueless HTML rel attribute in visible_inventory; fixed defensively and reconstructed fixture tests added, not proven on original HTML. No inventory or application reconciliation established. Preserve hold, no automatic retry; separate reviewed authorization and fresh pause/identity checks required after at least 24h.",
+      "references": [
+        "https://github.com/SamASGC/kyc-job-radar/actions/runs/49811340982",
+        "https://egmassurance.com/careers"
+      ],
+      "qualification": {
+        "run": 49811340982,
+        "artifact": 17005253487,
+        "artifact_sha256": "d072534a045a5c05917ac8b1f1106fac84e7b9907d035d18d7a8c08278320dd6",
+        "checked_at": "2026-12-16T13:46:32.595360+00:00",
+        "requests": 2,
+        "request_failed": false,
+        "verified": false,
+        "admitted": false,
+        "error": "AttributeError: 'NoneType' object has no attribute 'split'",
+        "retry_authorised": false,
+        "earliest_review_not_authorisation": "2026-12-17T13:46:32.595360+00:00"
+      }
+    }
+  ],
+  "notes": "Original failed canary retained in Actions. This revision replaces the one-shot live workflow with offline validation only. No live retry, no production enrollment."
+}
