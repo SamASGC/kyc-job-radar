@@ -1,0 +1,63 @@
+name: AML339 wave114 matrix expansion rehearsal
+on:
+  push:
+    branches: [aml339/wave114-matrix-expansion-20261216]
+    paths: [.github/workflows/aml339_wave114_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Real roster and conditional expanded matrix rehearsal
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          s=json.loads(Path("public/aml339/summary.json").read_text())
+          Path(os.environ["RUNNER_TEMP"],"greenhouse-plan.json").write_text(json.dumps(s["greenhouse_schedule"]))
+          PY
+          python3 scripts/aml339_matrix_rehearsal.py --greenhouse-plan "$RUNNER_TEMP/greenhouse-plan.json" --out "$RUNNER_TEMP/matrix-rehearsal.json"
+          python3 scripts/aml339_expansion_roadmap.py --target 300 --out "$RUNNER_TEMP/roadmap.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          temp=Path(os.environ["RUNNER_TEMP"])
+          m=json.loads((temp/"matrix-rehearsal.json").read_text())
+          assert m["actual_configured"]==361 and m["actual_dynamic"]==214
+          assert m["actual_cap"]==400 and m["hypothetical_configured"]==450
+          assert m["synthetic_placeholder_count"]==89
+          assert [b["jobs"] for b in m["current"]["blocks"]]==[214]
+          assert [b["jobs"] for b in m["hypothetical"]["blocks"]]==[253,50]
+          assert all(b["max_parallel"]==6 for b in m["hypothetical"]["blocks"])
+          assert m["hypothetical"]["blocks"][1]["needs_previous"] and not m["hypothetical"]["execution_enabled"]
+          changed=subprocess.check_output(["git","diff","--name-only","c9ac1ee344e296225c3d753739debbf65894f069","HEAD"],text=True).splitlines()
+          assert set(changed)=={"scripts/aml339_matrix_rehearsal.py","tests/test_aml339_matrix_rehearsal.py","docs/aml339/matrix_expansion_wave114_20261216.md",".github/workflows/aml339_wave114_validation.yml"}
+          r=json.loads((temp/"roadmap.json").read_text())
+          print("WAVE114_REAL",json.dumps({"actual_configured":361,"hypothetical_configured":450,"current_cap_unchanged":400,"hypothetical_blocks":[253,50],"max_external_parallel_per_block":6,"coverage":r["budget"]["actual_configured_verified_24h"],"network_requests":0,"admissions":0}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave114-offline
+          path: |
+            ${{ runner.temp }}/matrix-rehearsal.json
+            ${{ runner.temp }}/roadmap.json
