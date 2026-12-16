@@ -17,3 +17,5 @@ class EgmQualificationTests(unittest.TestCase):
             self.assertFalse(permitted(BASE+p+"?page=2"))
         self.assertFalse(permitted("https://other.example/careers"))
         self.assertFalse(permitted(BASE+"/careers/other"))
+    def test_valueless_rel_attribute_does_not_break_inventory(self):
+        self.assertEqual(visible_inventory(fixture().replace("<a href=","<a rel href=")),ROLES)
