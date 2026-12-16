@@ -109,3 +109,57 @@ class LocationRecoveryTests(unittest.TestCase):
         self.assertIsNone(result["audited"][0]["location_evidence"])
         self.assertEqual(result["audited"][0]["location"],"")
         self.assertFalse(result["audited"][0]["evaluation"]["application_verified"])
+
+    def sipay_row(self,**kw):
+        url="https://sipay-plus-sl.factorial.es/embed/job_posting/sdr-319980"
+        return dict({"title":"SDR","url":url,"location":"","date":None,
+                     "description":"Responsabilidades:\nProspectar clientes B2B.\nQué te ofrecemos:\nModelo híbrido con oficina en Madrid Norte.\nSalario fijo y variable.",
+                     "_page":{"final_url":url},"_parser":SimpleNamespace(h1=["SDR"],posts=lambda:[])},**kw)
+
+    def test_sipay_reconstructed_same_role_phrase_not_a_live_claim(self):
+        source={"id":"external50b-es-uinku","name":"Sipay Plus","route":["site_jobs","sipay-plus-sl.factorial.es",""]}
+        row=self.sipay_row()
+        proof=self.audit.recover_sipay_sdr_location(source,row,row["url"])
+        self.assertEqual(proof["location"],"Madrid Norte, Spain")
+        row["location"]=proof["location"]
+        ev=self.qa.evaluate(row,True)
+        self.assertEqual(ev["geography"],"target")
+        self.assertEqual(ev["publication_status"],"undated")
+        self.assertEqual(ev["explicit_duties"],[])
+        row["evaluation"]=ev
+        self.assertIsNone(self.policy.triage(source["id"],row)[0])
+
+    def test_sipay_does_not_infer_from_company_address_or_other_vacancy(self):
+        source={"id":"external50b-es-uinku","route":["site_jobs","sipay-plus-sl.factorial.es",""]}
+        for row in (self.sipay_row(description="Nuestra sede está en Madrid Norte."),
+                    self.sipay_row(title="Prácticas SDR Junior"),
+                    self.sipay_row(location="Barcelona, Spain"),
+                    self.sipay_row(remote=True),
+                    self.sipay_row(_page={"final_url":"https://sipay-plus-sl.factorial.es/embed/job_posting/sdr-111111"}),
+                    self.sipay_row(_parser=SimpleNamespace(h1=["SDR","SDR"],posts=lambda:[])),
+                    self.sipay_row(_parser=SimpleNamespace(h1=["SDR"],posts=lambda:[{"title":"SDR","jobLocation":{"address":{"addressCountry":"FR"}}}])),
+                    self.sipay_row(description="Modelo híbrido con oficina en Madrid Norte.\nUbicación: París"),
+                    self.sipay_row(description="Modelo híbrido con oficina en Madrid Norte.\nBarcelona"),
+                    self.sipay_row(description="Modelo híbrido con oficina en Madrid Norte.\nModelo híbrido con oficina en Madrid Norte.")):
+            self.assertIsNone(self.audit.recover_sipay_sdr_location(source,row,row["url"]))
+        row=self.sipay_row()
+        self.assertIsNone(self.audit.recover_sipay_sdr_location(source,row,"https://other.example/job"))
+        self.assertIsNone(self.audit.recover_sipay_sdr_location({"id":"other"},row,row["url"]))
+
+    def test_sipay_proof_applies_only_after_existing_application_verification(self):
+        source={"id":"external50b-es-uinku","name":"Sipay Plus","route":["site_jobs","sipay-plus-sl.factorial.es",""]}
+        for failed in (False,True):
+            row=self.sipay_row()
+            fake=Mock()
+            fake.listing.return_value=[row]
+            fake.complete=True;fake.warnings=[]
+            if failed:fake.verify.side_effect=ValueError("Application missing")
+            with patch.object(self.audit,"Client"),patch.object(self.audit,"Board",return_value=fake),patch.object(self.audit,"candidate",return_value=True):
+                result=self.audit.audit_one(source)
+            audited=result["audited"][0]
+            self.assertEqual(audited["location"],"" if failed else "Madrid Norte, Spain")
+            self.assertEqual(audited["evaluation"]["application_verified"],not failed)
+            self.assertEqual(result["unverified_in_scope"],int(failed))
+            fake.hydrate.assert_called_once_with(row)
+            fake.verify.assert_called_once_with(row)
+            fake.read_post.assert_not_called()
