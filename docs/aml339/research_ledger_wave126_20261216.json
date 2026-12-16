@@ -1,0 +1,59 @@
+{
+  "schema": "aml339_research_ledger_v1",
+  "reviewed_on": "2026-12-16",
+  "reviews": [
+    {
+      "id": "external-baker-tilly-malta",
+      "name": "Baker Tilly Malta",
+      "country": "MT",
+      "careers_url": "https://www.bakertilly.mt/careers/vacancies/",
+      "route": [
+        "site_jobs",
+        "www.bakertilly.mt",
+        "^/careers/vacancies/[a-z0-9]+(?:-[a-z0-9]+)*/?$"
+      ],
+      "decision": "review_full_inventory_email_qualification_adapter",
+      "observation": "Official web-rendered board contains ten distinct cards; CDD Associate and Executive have same-title role pages with explicit Pieta Malta location and employer-published email CTA. Existing complementary observer saw 10 job-like links, checked two scoped CDD details, and reported no application verification. New isolated adapter requires exact card/original-parser identity match and all current detail/application proofs, reusing cached observation and bounded same-origin fetch. No automatic qualification schedule enabled; verify previous primary audit outcome and latest holds before a separately authorised qualification. No delivery test or original publication dates.",
+      "references": [
+        "https://www.bakertilly.mt/careers/vacancies/",
+        "https://www.bakertilly.mt/careers/vacancies/customer-due-diligence-cdd-associate/",
+        "https://www.bakertilly.mt/careers/vacancies/customer-due-diligence-cdd-executive/"
+      ]
+    },
+    {
+      "id": "external-play-north",
+      "name": "Play North",
+      "aliases": [
+        "Play North Ltd",
+        "Playnorth"
+      ],
+      "country": "MT",
+      "careers_url": "https://playnorth.bamboohr.com/careers",
+      "decision": "hold_current_inventory_and_exact_requisition_unverified",
+      "observation": "Employer-labelled external copy advertises AML Officer (Screening & Due Diligence) with explicit PEP, sanctions and adverse media duties in Malta. Third-party sources report Dec 15 publication; primary portal rendering has no readable lines and exact live requisition not confirmed. No claim of verified date, live application or complete inventory. Do not query alternate or guessed endpoints.",
+      "references": [
+        "https://www.unirecruit.mt/jobs/2078976",
+        "https://playnorth.bamboohr.com/careers",
+        "https://jobseveryhour.com/companies/play-north/"
+      ]
+    },
+    {
+      "id": "incard",
+      "name": "Incard",
+      "country": "EE",
+      "careers_url": "https://jobs.ashbyhq.com/incard",
+      "route": [
+        "ashby",
+        "api.ashbyhq.com",
+        "incard"
+      ],
+      "decision": "already_primary",
+      "observation": "Employer-labelled Ashby role Financial Crime Specialist in Estonia has sanctions/adverse media duties; published desktop snapshot 2026-12-16T14:14:41Z already lists Incard verified 9 listings and 3 relevant. No new source or duplicated alert. Search index role date not primary verified.",
+      "references": [
+        "https://jobs.ashbyhq.com/incard/e1ba58f4-e799-4212-a73e-7256e54d2461",
+        "https://www.incard.com/careers"
+      ]
+    }
+  ],
+  "notes": "Focused conversion review, not new admissions. Reconstructed fixtures are not archived HTML. No automated employer requests in this revision."
+}

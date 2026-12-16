@@ -51,17 +51,26 @@ def qualify(row,fetch,cache,listed,deadline=None):
     A receipt is qualification evidence only: never a production source or alert.
     """
     sid=row["id"]
-    name,url,route=CANDIDATES[sid]
+    baker=sid=="external-baker-tilly-malta"
+    if baker:
+        from experiments.aml339.baker_tilly_proof import NAME,BOARD,HOST,PATTERN
+        name,url,route=NAME,BOARD,["site_jobs",HOST,PATTERN]
+        if row.get("job_pattern")!=PATTERN:raise ValueError("Unreviewed Baker Tilly pattern")
+    else:name,url,route=CANDIDATES[sid]
     if row["manual_name"]!=name or row["careers_url"]!=url or row["route"]!=route:
         raise ValueError("Unreviewed qualification identity")
     reader=SharedRead(fetch,cache,deadline)
     result=None;ok=False;error=None;exception=None
     try:
-        import live_external_generic as generic
-        import live_e2e18_full as audit
-        with patch.object(generic,"read_page",reader),patch.object(audit,"Client",lambda **kwargs:SharedClient(reader,**kwargs)):
-            result,ok=generic.audit_config(row)
-        if ok and (reader.failure is not None or result.get("total_listed")!=listed):
+        if baker:
+            from experiments.aml339.baker_tilly_proof import audit_baker
+            result,ok=audit_baker(row,reader,listed)
+        else:
+            import live_external_generic as generic
+            import live_e2e18_full as audit
+            with patch.object(generic,"read_page",reader),patch.object(audit,"Client",lambda **kwargs:SharedClient(reader,**kwargs)):
+                result,ok=generic.audit_config(row)
+        if ok and (reader.failure is not None or (not baker and result.get("total_listed")!=listed)):
             ok=False;error="Manual and complete inventory disagree or request failed"
     except Exception as exc:
         exception=exc
