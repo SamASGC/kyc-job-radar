@@ -213,3 +213,28 @@ class ProfessionalFitTests(unittest.TestCase):
         for text in ("You hold a University degree or equivalent experience;","A University degree would be a plus;","Nice to have:\nYou hold a University degree;"):
             ev=self.qa.evaluate(dict(job,description=base+text+"\nWhat we offer\nFlexible working."),True)
             self.assertNotIn("Titulación universitaria terminada obligatoria no acreditada",ev["barriers"])
+
+    def test_avarda_required_degree_with_optional_certification(self):
+        import datetime as dt
+        base=("Key Responsibilities:\nDesign and implement AML processes end to end, including customer onboarding (KYC/CDD) and ongoing monitoring, reviews and case handling.\n"
+              "Develop and implement AML policies, procedures, controls and frameworks across relevant jurisdictions.\n"
+              "Qualifications and Experience\nProven AML / Financial Crime experience, ideally in consumer finance, fintech or banking.\n")
+        barrier="Titulación universitaria terminada obligatoria no acreditada"
+        for ident,location in (("8888755","Tallinn, Estonia"),("8888725","Málaga, Spain")):
+            job={"title":"AML Subject Matter Expert","url":"https://career.avardagroup.com/jobs/"+ident+"-aml-subject-matter-expert",
+                 "location":location,"date":dt.datetime.now(dt.timezone.utc).date().isoformat(),
+                 "date_field":"JSON-LD.datePosted","description":base+"Bachelor's degree; CAMS, ICA or equivalent is a plus."}
+            ev=self.qa.evaluate(job,True)
+            self.assertIn(barrier,ev["barriers"])
+            self.assertTrue(any(x["kind"]=="explicit_degree_requirement" for x in ev["requirement_evidence"]))
+            self.assertNotIn("Certificación CAMS obligatoria no acreditada",ev["barriers"])
+            self.assertIsNone(self.policy.triage("avarda-bank",dict(job,evaluation=ev))[0])
+            self.assertIn("CDD/EDD/KYB",ev["explicit_duties"])
+        for clause in ("Bachelor's degree or equivalent experience; CAMS, ICA or equivalent is a plus.",
+                       "Bachelor's degree is a plus; CAMS, ICA or equivalent is a plus.",
+                       "Nice to have:\nBachelor's degree; CAMS, ICA or equivalent is a plus."):
+            ev=self.qa.evaluate(dict(job,description=base+clause),True)
+            self.assertNotIn(barrier,ev["barriers"])
+            self.assertNotIn("Certificación CAMS obligatoria no acreditada",ev["barriers"])
+        ev=self.qa.evaluate(dict(job,description=base+"Bachelor’s degree; CAMS, ICA or equivalent is a plus"),True)
+        self.assertIn(barrier,ev["barriers"])
