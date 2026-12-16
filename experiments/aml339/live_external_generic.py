@@ -284,6 +284,7 @@ def audit_ashby(row):
 # Explicit direct employer boards reviewed in the December scale wave.
 # Exact same-origin inventory, not merely a subset of visible links.
 SCALE_DIRECT={
+    "external50b-es-uinku":("https://sipay-plus-sl.factorial.es/embed/jobs",r"^/embed/job_posting/[a-z0-9-]+-[0-9]+/?$","vacantes abiertas"),
     "reg50-mifinity-malta":("https://mifinity.com/careers/",r"^/career/[a-z0-9-]+/?$","open roles"),
     "external-onelife":("https://www.onelife.com/en/join-us",r"^/en/join-us/[a-z0-9]+(?:-[a-z0-9]+)*/?$","current career opportunities with onelife"),
     "external-finco-trust":("https://fincotrust.com/careers/",r"^/careers/[a-z0-9]+(?:-[a-z0-9]+)*/?$","open roles"),
@@ -510,7 +511,7 @@ def audit_exact_direct(row):
         # This small explicitly reviewed board uses generic link labels and
         # some neutral titles hide AML duties. Audit all listed details, within
         # the existing hard 25-role bound; the evaluator still decides fit.
-        if sid in ("external-ganado","external-market-pay","external-fair-play","external-rizzo-farrugia","external-sms-group","external-izola-bank","external-finco-trust","external-onelife"):return True
+        if sid in ("external50b-es-uinku","external-ganado","external-market-pay","external-fair-play","external-rizzo-farrugia","external-sms-group","external-izola-bank","external-finco-trust","external-onelife"):return True
         return candidate(job) or candidate({"title":re.sub(r"[-_/]+"," ",k)})
     Board.listing=checked;audit.candidate=select
     if card_titles is not None:
