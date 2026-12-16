@@ -51,7 +51,7 @@ class SipayQualificationScopeTests(unittest.TestCase):
         calls=[]
         def fake_open(self,url,*a,**kw):
             calls.append(url.full_url)
-            return io.BytesIO(b"User-agent: *\\nAllow: /\\n" if url.full_url.endswith("/robots.txt") else b"board")
+            return io.BytesIO(b"User-agent: *\nAllow: /\n" if url.full_url.endswith("/robots.txt") else b"board")
         opener=ur.build_opener()
         def read(url):
             return opener.open(ur.Request(url,headers={"User-Agent":"AML339-source-audit/1.0"})).read().decode()
@@ -84,7 +84,7 @@ class SipayQualificationScopeTests(unittest.TestCase):
         def fake_open(self,url,*a,**kw):
             calls.append(url.full_url)
             if url.full_url.endswith("/robots.txt"):
-                return io.BytesIO(b"User-agent: *\\nAllow: /\\n")
+                return io.BytesIO(b"User-agent: *\nAllow: /\n")
             raise HTTPError(url.full_url,403,"forbidden",{},None)
         opener=ur.build_opener()
         def read(url):
