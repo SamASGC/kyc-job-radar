@@ -1,0 +1,44 @@
+name: AML339 wave124 EGM failure review (offline only)
+on:
+  push:
+    branches: [aml339/wave124-egm-qualification-20261216]
+    paths: [.github/workflows/aml339_wave124_validation.yml]
+permissions:
+  contents: read
+concurrency:
+  group: aml339-wave124-egm-once
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        env:
+          AML339_WORKDAY_PLAN_REQUIRED: "1"
+          AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+          AML339_PROMOTED_PLAN_REQUIRED: "1"
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Preserve failed qualification receipt and prohibit live retry
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("docs/aml339/research_ledger_wave124_20261216.json")
+          r=json.loads(p.read_text())["reviews"][0]
+          assert r["id"]=="external-egm-assurance" and r["decision"]=="hold_failed_qualification_parser_review_required"
+          assert r["qualification"]["requests"]==2 and not r["qualification"]["verified"]
+          assert r["qualification"]["run"]==49811340982 and r["qualification"]["artifact"]==17005253487
+          assert r["qualification"]["retry_authorised"] is False
+          print("WAVE124_OFFLINE",json.dumps({"source":r["id"],"verified":False,"network_requests":0,"admissions":0}),flush=True)
+          PY
