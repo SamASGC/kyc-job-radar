@@ -1,0 +1,54 @@
+name: AML339 wave129 Greenhouse request measurement
+on:
+  push:
+    branches: [aml339/wave129-greenhouse-request-telemetry-20261216]
+    paths: [.github/workflows/aml339_wave129_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Unchanged provider limits and real rolling coverage
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,subprocess
+          from collections import Counter
+          from pathlib import Path
+          from scripts.aml339_greenhouse_schedule import inventory,make_plan,WINDOW,QUALIFICATION_ONLY
+          from scripts.aml339_workday_schedule import DIRECT_WORKDAY_POLLING_ENABLED
+          from scripts.aml339_rolling_coverage import report,read_history
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          assert WINDOW==dt.timedelta(hours=1) and not DIRECT_WORKDAY_POLLING_ENABLED
+          now=dt.datetime.now(dt.timezone.utc)
+          inv=inventory()
+          plan,_=make_plan(inv,{"schema":"aml339_greenhouse_schedule_v1","last_reserved":{},"next_slot":0},{},now)
+          assert plan["max_employers_per_window"]==1 and plan["minimum_request_spacing_seconds"]==2
+          assert len(plan["allowed_sources"])==1
+          configured=set(CORE+OPTIONAL)
+          history=read_history("HEAD",now)
+          r=report(history,configured,now,target=300)
+          actual=r["trailing_24h"]["configured_verified_distinct"]
+          gh=set(inv)-set(QUALIFICATION_ONLY)
+          missing=gh-set(r["trailing_24h"]["verified_ids"])
+          print("WAVE129_OFFLINE",json.dumps({"greenhouse_configured":len(gh),"greenhouse_unverified_24h":len(missing),"configured":len(configured),"latest_publication":r["latest_publication"],"latest_verified":r["latest_snapshot_verified"],"actual_24h":actual,"gap":max(0,300-actual),"max_employers_per_hour":1,"network_requests":0,"admissions":0}),flush=True)
+          PY
