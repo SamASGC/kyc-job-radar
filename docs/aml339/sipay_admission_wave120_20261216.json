@@ -1,0 +1,43 @@
+{
+  "schema": "aml339_reviewed_admission_v1",
+  "source_id": "external50b-es-uinku",
+  "scope": "Sipay Plus Factorial embed board only; not all Uinku or Sipay group recruitment",
+  "qualification": {
+    "run": 49804777974,
+    "job": 153445888158,
+    "artifact": 17002148157,
+    "artifact_sha256": "516829177fcbeb71509da8e617173a592a1cf0aa0f6e419659b764a090fb8634",
+    "receipt_sha256": "8d1867e04e4d1de57908f5328704be20affa832af01e5c76e982858de49abb19",
+    "preflight_sha256": "68969b2a2eb3c4599f608c7c12dbca884b87a694dcf8876ffee81eb3ef1ba3d2",
+    "cooldown_receipt_sha256": "b3e3cf0fdaac0d41649ac647cb7892c291046824fc353f79d59e2e119e555a4d",
+    "checked_at": "2026-12-16T13:13:00.776121+00:00",
+    "verified": true,
+    "admitted": false,
+    "request_count": 9,
+    "listed": 3,
+    "audited": 3,
+    "unverified_in_scope": 0,
+    "listing_untrackable_count": 0,
+    "application_verified": 3,
+    "unknown_geography": 3,
+    "undated": 3,
+    "qualified_roles": 0,
+    "errors": [],
+    "pauses": {},
+    "identities": [
+      "335728",
+      "335773",
+      "319980"
+    ],
+    "role_keys": [
+      "b5eb87b4d121cfe83b838e85",
+      "be9384afe9a9348ab59adfc4",
+      "fbd5c092bbf10d0129405800"
+    ]
+  },
+  "decision": "proposed_reviewed_daily_admission_pending_offline_validation",
+  "reservation_seed": "2026-12-16T13:13:00.776121+00:00",
+  "minimum_hours": 24,
+  "first_possible_reservation": "2026-12-17T13:13:00.776121+00:00",
+  "limitations": "Original ZIP inspected and digest independently checked. This receipt is not a production verification or baseline; no publication date or geography was independently established by the automated extractor. All three current roles fail target-function criteria. Keep all existing geography, requirement, novelty and freshness filters. No forced scan, no network in admission validation; production requires a new ordinary daily reservation and fresh successful audit. No automatic retry inside a visit."
+}

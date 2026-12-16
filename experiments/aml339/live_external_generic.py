@@ -527,6 +527,20 @@ def audit_exact_direct(row):
     try:result=audit_one(row,minutes=4)
     finally:Board.listing=original;audit.candidate=previous;Board.verify=original_verify
     ok=positive_inventory(result,expected)
+    if sid=="external50b-es-uinku":
+        # The verified Factorial application must belong to the same exact
+        # requisition, not the general-interest or another vacancy form.
+        for j in result.get("audited",[]):
+            if j.get("detail_skipped_outside_geo") or j.get("application_skipped_after_detail_geo"):
+                continue
+            k=key(j.get("url"))
+            u=urlsplit(str(j.get("apply_url") or ""))
+            if (k is None or u.scheme!="https" or u.netloc!=host or u.query or u.fragment
+                    or u.path.rstrip("/")!=k.replace("/embed/job_posting/","/embed/apply/",1)
+                    or j.get("evaluation",{}).get("application_verified") is not True):
+                ok=False
+                result.setdefault("errors",[]).append("Sipay exact same-requisition application identity missing")
+                break
     if mifinity_titles is not None:
         from regulator50_inventory import inventory_proof,reconciled
         result["inventory_reconciliation"]=inventory_proof(sid,["https://"+host+k for k in sorted(expected)])
@@ -888,6 +902,15 @@ def audit_personio(row):
     return result,ok
 
 def audit_config(row):
+    if row.get('id')=='external50b-es-uinku':
+        import sys
+        from live_wave119_sipay_qualification import guarded_audit
+        result,ok,details=guarded_audit(row,sys.modules[__name__])
+        if result is None:
+            raise RuntimeError(details['error'] or 'Sipay audit incomplete')
+        result['sipay_scope_receipt']=details
+        if not ok:result.update(state='listing_failed',list_complete=False)
+        return result,ok
     if row.get('route',[None])[0]=='personio':return audit_personio(row)
     if row.get('route',[None])[0]=='recruitee':return audit_recruitee(row)
     if row["id"] in TEAMTAILOR_REVIEWED:return audit_teamtailor_reviewed(row)

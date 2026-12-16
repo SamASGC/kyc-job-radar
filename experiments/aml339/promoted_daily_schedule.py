@@ -14,7 +14,8 @@ from pathlib import Path
 HOSTS={"external-vcfc":"vcfc.recruitee.com",
        "external-iute-group":"careers.iute.com",
        "external-nordplay":"careers.nordplay.com",
-       "external-eeze":"careers.eeze.com"}
+       "external-eeze":"careers.eeze.com",
+       "external50b-es-uinku":"sipay-plus-sl.factorial.es"}
 MINIMUM=dt.timedelta(hours=24)
 SCHEMA="aml339_promoted_schedule_v1"
 PLAN="aml339_promoted_plan_v1"
