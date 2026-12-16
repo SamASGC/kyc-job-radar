@@ -399,7 +399,12 @@ def evaluate(job, application_verified:bool):
             traces.append({"kind":"mqf5_credential_requirement","text":short_sentence(line)})
         # Alter Domus 22991: an affirmative completed-degree requirement
         # under "Your profile", not merely a preference or a degree mention.
-        if re.fullmatch(r"you hold a university degree[.;]?",credential_line,re.I):
+        # Avarda Group 8888755 / 8888725: the semicolon separates a
+        # required completed degree from optional professional certificates.
+        # Match the complete observed formulation, not any "degree" mention
+        # and not a degree/experience alternative.
+        if (re.fullmatch(r"you hold a university degree[.;]?",credential_line,re.I)
+                or re.fullmatch(r"bachelor['’]s degree\s*;\s*CAMS,\s*ICA\s+or\s+equivalent\s+is\s+a\s+plus[.]?",credential_line,re.I)):
             barriers.append("Titulación universitaria terminada obligatoria no acreditada")
             traces.append({"kind":"explicit_degree_requirement","text":short_sentence(line)})
         # Independently delimited optional credential clauses cannot waive
