@@ -80,8 +80,8 @@ def inventory(html):
     rows={};finished=False
     for row in p.rows:
         if not row["links"]:
-            if rows:finished=True
-            else:raise ValueError("Unexplained heading before first role")
+            if rows and norm(row["title"]) in {"services","legal","now, for tomorrow"}:finished=True
+            else:raise ValueError("Unexplained heading outside complete role cards")
             continue
         if finished or len(row["links"])!=1 or not row["title"]:
             raise ValueError("Incomplete or repeated Baker Tilly role card")
