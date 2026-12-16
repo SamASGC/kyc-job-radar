@@ -124,6 +124,17 @@ def main():
     if a.mode=="merge":
         save(a.out,merge(load(a.prior),[load(x) for x in a.receipts.rglob("http_pause_*.json")],now()));return
     if not a.prior.is_file():raise ValueError("Missing cooldown snapshot")
+    # Explicit reviewed access denial is not a timed cooldown. Do not retry
+    # this enrolled source or allow it to produce a fresh candidate receipt.
+    from source_access_review import HOLDS as access_holds
+    if a.args.count("--source")==1 and a.args.index("--source")+1<len(a.args):
+        held=a.args[a.args.index("--source")+1]
+        if held in access_holds:
+            if Path(a.script).name!="live_batch50_probe.py" or held!="bigbank":
+                raise ValueError("Unexpected held source worker")
+            save(a.receipt,{})
+            print("SOURCE_ACCESS_REVIEW_REQUIRED",held,flush=True)
+            return
     # Historical diagnostics must not bypass the production Workday hold.
     # Without a reviewed per-source plan no Workday host is authorized.
     allowed=set()
