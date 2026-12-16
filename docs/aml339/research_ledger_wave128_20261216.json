@@ -1,0 +1,36 @@
+{
+  "schema": "aml339_research_ledger_v1",
+  "reviewed_on": "2026-12-16",
+  "reviews": [
+    {
+      "id": "external-baker-tilly-malta",
+      "name": "Baker Tilly Malta",
+      "country": "MT",
+      "careers_url": "https://www.bakertilly.mt/careers/vacancies/",
+      "decision": "hold_failed_second_qualification_application_proof_review_required",
+      "observation": "Shared ordinary daily qualification observed all 10 role paths and extracted all 10 detail descriptions. Eight extra GETs after two scoped details. All 10 failed explicit same-role email instruction proof, no listing errors/warnings, no provider access restriction recorded. Archived receipt does not retain raw HTML; actual mismatch cause not established, do not relax application requirement or repeat visit. Both CDD entries also incorrectly classify Maltese as mandatory despite exact evidence 'with proficiency in Maltese considered an asset'; narrow offline language correction, independent mandatory requirements retained. No claim of eligibility, publication date, or application verification.",
+      "references": [
+        "https://github.com/SamASGC/kyc-job-radar/actions/runs/49830764999",
+        "https://www.bakertilly.mt/careers/vacancies/"
+      ],
+      "qualification": {
+        "run": 49830764999,
+        "artifact": 17014193750,
+        "archive_sha256": "f48d8cd7706413e0403acb538b8ea596dc580c02452fce3789afef1697c42f7e",
+        "receipt_sha256": "8c058cfc13b7428933a195044a01437489a5aa883dea7bc1e5d92741ae617903",
+        "checked_at": "2026-12-16T15:18:47.078685+00:00",
+        "verified": false,
+        "admitted": false,
+        "listed": 10,
+        "details": 10,
+        "unverified_in_scope": 10,
+        "extra_gets": 8,
+        "verification_error": "ValueError: Explicit same-role email application instruction missing",
+        "access_review_required": false,
+        "retry_authorised": false,
+        "raw_html_retained": false
+      }
+    }
+  ],
+  "notes": "Actual failed qualification artifact downloaded and SHA-256 verified. Keep complementary observer and stored failed qualification unchanged. Offline correction of language matching only."
+}
