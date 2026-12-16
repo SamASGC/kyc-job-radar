@@ -38,7 +38,7 @@ class MatrixRehearsalTests(unittest.TestCase):
               "provider_pause_until":None}
         r=rehearsal(plan)
         self.assertEqual(r["actual_configured"],r["actual_dynamic"]+147)
-        self.assertEqual(r["actual_cap"],400)
+        self.assertEqual(r["actual_cap"],450)
         self.assertEqual(r["hypothetical_configured"],450)
         self.assertEqual([b["jobs"] for b in r["hypothetical"]["blocks"]],[253,50])
         plan.update(allowed_sources=[QUALIFICATION],deferred_sources={})
