@@ -127,7 +127,7 @@ def recover_sipay_sdr_location(source,job,listed_url):
     if len(matches)!=1:return None
     # Refuse conflicting/ambiguous explicit location or remote arrangements.
     rest=body[:matches[0].start()]+body[matches[0].end():]
-    if re.search(r"(?i)\b(?:Barcelona|remote|remoto|teletrabajo completo|100\s*%\s*(?:remoto|teletrabajo)|(?:ubicación|localización|location|sede|oficina|presencial)\s*[:–-])\b",rest):
+    if re.search(r"(?i)\b(?:Barcelona|remote|remoto|teletrabajo completo|100\s*%\s*(?:remoto|teletrabajo))\b|\b(?:ubicación|localización|location|sede|oficina|presencial)\s*[:–-]",rest):
         return None
     # Structured job-location data, when present, must not contradict recovery.
     posts=parser.posts()
