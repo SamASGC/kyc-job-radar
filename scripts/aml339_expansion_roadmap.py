@@ -84,7 +84,7 @@ def main():
             "actual_gap_reasons":actual["gap_reason_counts"],
             "no_new_verification_scenario":expiration_projection(actual,configured,now,a.target),
             "network_requests":0,"admissions":0,
-            "limitations":"Conditional arithmetic only. New independent sources must be distinct, permitted, qualified and actually verified. Every available slot is assumed to deliver one additional source in the optimistic scenario; no shared provider budget is assumed for those sources. No caps, scheduler or access changes. Expiry scenario assumes no later successful verification; it is not a forecast. Workday remains suspended. Roster cap is a project design limit, not a provider limit or justification to circumvent access restrictions."}
+            "limitations":"Conditional arithmetic only. New independent sources must be distinct, permitted, qualified and actually verified. Every available slot is assumed to deliver one additional source in the optimistic scenario; no shared provider budget is assumed for those sources. No caps, scheduler or access changes. Expiry scenario assumes no later successful verification; it is not a forecast. Workday remains suspended. Roster cap is the current checked-out project design limit, not a historical snapshot field, provider limit or justification to circumvent access restrictions. The admitted-worker matrix has a separate bound. Filling registry headroom is not proof every possible matrix fits."}
     a.out.write_text(json.dumps(result,indent=2)+"\n")
     print("EXPANSION_ROADMAP",json.dumps(result),flush=True)
 
