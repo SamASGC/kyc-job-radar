@@ -44,3 +44,22 @@ class LanguageAdvantageTests(unittest.TestCase):
     def test_old_and_unverified_stay_excluded(self):
         for role in (evidence(OBSERVED,date="2026-10-08")[0],evidence(OBSERVED,verified=False)[0]):
             self.assertIsNone(triage("sample",role)[0])
+
+    def test_baker_tilly_archived_optional_maltese_clause(self):
+        for level in ("strong","excellent"):
+            req=f"possess {level} communication (verbal and written) skills in English, with proficiency in Maltese considered an asset, and knowledge of other languages positively regarded."
+            with self.subTest(req=req):
+                self.assertNotIn(LANGUAGE,evidence(req)[1]["barriers"])
+                role,_=evidence(req,verified=False)
+                self.assertIsNone(triage("sample",role)[0])
+
+    def test_baker_tilly_optional_clause_never_waives_independent_language(self):
+        observed="possess strong communication (verbal and written) skills in English, with proficiency in Maltese considered an asset"
+        for req in (observed+"; Maltese fluency required.",
+                    observed+"\nFluent German required.",
+                    observed+" but Maltese fluency is essential.",
+                    observed.replace("considered an asset","required"),
+                    observed.replace("considered an asset","not considered an asset"),
+                    observed.replace("skills in English","skills in Maltese and English")):
+            with self.subTest(req=req):
+                self.assertIn(LANGUAGE,evidence(req)[1]["barriers"])

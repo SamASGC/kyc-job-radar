@@ -1,0 +1,61 @@
+name: AML339 wave128 archived qualification and language precision
+on:
+  push:
+    branches: [aml339/wave128-baker-receipt-language-20261216]
+    paths: [.github/workflows/aml339_wave128_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Current verified snapshot and rolling coverage
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 - <<'PY'
+          import json,datetime as dt
+          from collections import Counter
+          from pathlib import Path
+          from scripts.aml339_rolling_coverage import report,read_history
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          from scripts.aml339_manual_review import ACTIVE_SOURCE_URLS
+          from scripts.aml339_promotion_readiness import ROOT,BAKER_REVIEW,baker_plan
+          from scripts.aml339_research_preflight import build,combined_pauses
+          now=dt.datetime.now(dt.timezone.utc)
+          configured=set(CORE+OPTIONAL)
+          history=read_history("HEAD",now)
+          summary,desktop=history[0]
+          rolling=report(history,configured,now,target=300)
+          failures=Counter(r["reason"] for r in desktop["sources"] if r["status"]=="failed")
+          assert sum(failures.values())==desktop["sources_expected"]-desktop["sources_complete"]
+          assert len(configured)==362 and "external-baker-tilly-malta" not in configured
+          doc=json.loads((ROOT/"data/aml339_manual_review.json").read_text())
+          stored=doc["source_status"]["Baker Tilly Malta"]["qualification"]
+          receipt=json.loads((ROOT/"docs/aml339/research_ledger_wave128_20261216.json").read_text())["reviews"][0]["qualification"]
+          assert stored["verified"] is False and receipt["verified"] is False
+          assert stored["checked_at_utc"]==receipt["checked_at"] and stored["extra_gets"]==receipt["extra_gets"]==8
+          assert receipt["unverified_in_scope"]==10 and receipt["retry_authorised"] is False
+          index,_=build(ROOT)
+          p=baker_plan(json.loads((ROOT/BAKER_REVIEW).read_text()),doc,combined_pauses(ROOT),index,now,ACTIVE_SOURCE_URLS)
+          assert p["status"] in {"new_historical_hold_review_required","qualification_receipt_review_required"},p
+          actual=rolling["trailing_24h"]["configured_verified_distinct"]
+          print("WAVE128_OFFLINE",json.dumps({"publication":desktop["checked_at_utc"],"configured":len(configured),"last_scan_verified":desktop["sources_complete"],"last_scan_failure_reasons":failures,"actual_24h":actual,"gap":max(0,300-actual),"rolling_gap_reasons":rolling["trailing_24h"]["gap_reason_counts"],"baker_status":p["status"],"network_requests":0,"admissions":0}),flush=True)
+          PY
