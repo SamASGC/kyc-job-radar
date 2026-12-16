@@ -3,7 +3,9 @@
 A paused host is never retried by this worker, and a pause is not a job closure.
 The separate original radar has its own scheduling and request controls.
 """
-import argparse,datetime as dt,json,os,runpy,sys,time
+import argparse,datetime as dt,json,os,runpy,sys,time,re
+from collections import Counter
+from urllib.parse import parse_qs
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -65,6 +67,46 @@ def greenhouse_pause_until(records,stamp):
     return max((parse_time(r["until"]) for host,r in records.items()
                 if is_greenhouse(host) and r.get("status") in (429,503) and parse_time(r["until"])>stamp),default=None)
 
+
+class GreenhouseTelemetry:
+    """Count allowed opener invocations, not packets or guaranteed HTTP transactions.
+
+    Raw URLs are used only for in-memory exact-repeat detection and are never
+    emitted. No requests, credentials, response bodies or headers are added.
+    """
+    def __init__(self):
+        self.attempts=Counter()
+        self.outcomes=Counter()
+        self.seen=set()
+        self.repeated=0
+    @staticmethod
+    def category(raw):
+        u=urlsplit(raw)
+        path=u.path.rstrip("/")
+        if path=="/robots.txt":return "robots"
+        if re.fullmatch(r"/v1/boards/[^/]+/jobs",path):
+            content=parse_qs(u.query).get("content",[])
+            return "api_listing_with_content" if content==["true"] else "api_listing_without_content"
+        if re.fullmatch(r"/v1/boards/[^/]+/jobs/\d+",path):return "api_job_detail"
+        if re.search(r"/jobs/\d+$",path):return "job_html"
+        if re.fullmatch(r"/[^/]+",path):return "board_html"
+        return "other"
+    def start(self,raw,method):
+        key=(method,raw)
+        self.attempts[self.category(raw)]+=1
+        if key in self.seen:self.repeated+=1
+        self.seen.add(key)
+    def finish(self,outcome):
+        self.outcomes[outcome]+=1
+    def report(self,source):
+        return {"schema":"aml339_greenhouse_request_telemetry_v1",
+                "source_id":source,"opener_attempts":sum(self.attempts.values()),
+                "by_category":dict(sorted(self.attempts.items())),
+                "by_outcome":dict(sorted(self.outcomes.items())),
+                "exact_repeat_attempts":self.repeated,
+                "distinct_method_urls":len(self.seen),
+                "basis":"allowed urllib opener invocations; redirect nesting and library internals can affect wire-level counts"}
+
 class PausedHost(RuntimeError):pass
 class Guard:
     def __init__(self,prior,out,allowed_workday=None,allowed_greenhouse=None):
@@ -73,6 +115,7 @@ class Guard:
         self.last_workday_request=None
         self.allowed_greenhouse=allowed_greenhouse
         self.last_greenhouse_request=None
+        self.greenhouse_telemetry=GreenhouseTelemetry()
     def request(self,original,url,*args,_pace=False,**kw):
         raw=url.full_url if hasattr(url,"full_url") else str(url)
         host=(urlsplit(raw).hostname or "").lower()
@@ -103,8 +146,16 @@ class Guard:
             if self.last_workday_request is not None:
                 time.sleep(max(0,0.75-(current-self.last_workday_request)))
             self.last_workday_request=time.monotonic()
-        try:return original(url,*args,**kw)
+        measured=bool(_pace and is_greenhouse(host) and self.allowed_greenhouse is True)
+        if measured:
+            method=url.get_method() if hasattr(url,"get_method") else ("POST" if kw.get("data") is not None or (args and args[0] is not None) else "GET")
+            self.greenhouse_telemetry.start(raw,method)
+        try:
+            response=original(url,*args,**kw)
+            if measured:self.greenhouse_telemetry.finish("returned")
+            return response
         except HTTPError as e:
+            if measured:self.greenhouse_telemetry.finish("http_"+str(e.code))
             if e.code==429 or (e.code==503 and e.headers and e.headers.get("Retry-After")):
                 final=(urlsplit(e.url).hostname or host).lower()
                 end=until_from(e.headers,stamp)
@@ -114,6 +165,9 @@ class Guard:
                 save(self.out,self.new)
                 # Do not let a generic HTTP client immediately retry 429.
                 raise PausedHost("HTTP "+str(e.code)+"; provider paused until "+end.isoformat()) from e
+            raise
+        except Exception:
+            if measured:self.greenhouse_telemetry.finish("exception")
             raise
 def main():
     p=argparse.ArgumentParser()
@@ -226,5 +280,9 @@ def main():
     # urllib's redirect handler invokes parent.open; redirected hosts are checked too.
     script=Path(a.script).resolve()
     sys.path.insert(0,str(script.parent));sys.argv=[str(script),*a.args]
-    runpy.run_path(str(script),run_name="__main__")
+    try:
+        runpy.run_path(str(script),run_name="__main__")
+    finally:
+        if gh_allowed is True:
+            print("AML339_GREENHOUSE_TRAFFIC",json.dumps(guard.greenhouse_telemetry.report(source),sort_keys=True),flush=True)
 if __name__=="__main__":main()
