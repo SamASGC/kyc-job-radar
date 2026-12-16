@@ -363,6 +363,11 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
         if not set(promoted_deferred)<=set(skipped) or set(promoted_deferred)&set(by_id):
             raise ValueError("Unreserved promoted source supplied production evidence")
         for sid,reason in promoted_deferred.items():skipped[sid]=reason
+    from source_access_review import HOLDS,REASON,validate as validate_access_review
+    access_reviews=validate_access_review(HOLDS,set(OPTIONAL),dt.datetime.now(dt.timezone.utc))
+    if set(access_reviews)&set(by_id) or not set(access_reviews)<=set(skipped):
+        raise ValueError("Source under access review supplied live evidence")
+    for sid in access_reviews:skipped[sid]=REASON
     paths = core_paths + accepted
     ids = tuple(core_ids) + tuple(sid for sid in OPTIONAL if sid not in skipped)
     verify_input_coverage(paths, ids, require_complete=True)
@@ -412,6 +417,7 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
         "workday_schedule":workday_plan,
         "greenhouse_schedule":greenhouse_plan,
         "promoted_schedule":promoted_plan,
+        "source_access_review":access_reviews,
     }
     if not core_manifest_valid(manifest):raise ValueError("Invalid core deferral contract")
     return paths, ids, manifest
