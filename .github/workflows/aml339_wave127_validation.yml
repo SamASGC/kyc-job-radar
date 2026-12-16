@@ -1,0 +1,60 @@
+name: AML339 wave127 Baker Tilly shared-visit readiness offline
+on:
+  push:
+    branches: [aml339/wave127-baker-shared-visit-20261216]
+    paths: [.github/workflows/aml339_wave127_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Verify unchanged daily schedule, historical evidence and actual coverage
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 - <<'PY'
+          import json,subprocess,datetime as dt
+          from pathlib import Path
+          from scripts.aml339_promotion_readiness import ROOT,BAKER_REVIEW,baker_plan
+          from scripts.aml339_research_preflight import build,combined_pauses
+          from scripts.aml339_manual_review import ACTIVE_SOURCE_URLS
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          from scripts.aml339_rolling_coverage import report,read_history
+          now=dt.datetime.now(dt.timezone.utc)
+          index,_=build(ROOT)
+          doc=json.loads((ROOT/"data/aml339_manual_review.json").read_text())
+          p=baker_plan(json.loads((ROOT/BAKER_REVIEW).read_text()),doc,combined_pauses(ROOT),index,now,ACTIVE_SOURCE_URLS)
+          assert p["status"] in {"requires_fresh_live_qualification","minimum_24h_interval"},p
+          assert p["network_authorised"] is False and p["admitted"] is False
+          path=".github/workflows/aml339_manual_discovery.yml"
+          old=subprocess.check_output(["git","show","930639769c03a51ad461da0b74e82aa8589422cd:"+path],text=True)
+          new=Path(path).read_text()
+          assert new==old.replace("        run: python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v","        run: |\n          python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v\n          python3 -m unittest discover -s tests -p 'test_aml339_baker_tilly_*.py' -v")
+          configured=set(CORE+OPTIONAL)
+          assert len(configured)==362 and "external-baker-tilly-malta" not in configured
+          assert "Baker Tilly Malta" in ACTIVE_SOURCE_URLS
+          history=read_history("HEAD",now)
+          rolling=report(history,configured,now,target=300)
+          actual=rolling["trailing_24h"]["configured_verified_distinct"]
+          changed=set(subprocess.check_output(["git","diff","--name-only","930639769c03a51ad461da0b74e82aa8589422cd","HEAD"],text=True).splitlines())
+          assert changed <= {BAKER_REVIEW,"docs/aml339/research_ledger_wave127_20261216.json","scripts/aml339_promotion_readiness.py","scripts/aml339_manual_discovery.py","tests/test_aml339_baker_tilly_readiness.py",path,".github/workflows/aml339_wave127_validation.yml"},changed
+          print("WAVE127_OFFLINE",json.dumps({"readiness":p,"configured":len(configured),"actual_24h":actual,"gap":max(0,300-actual),"network_requests":0,"admissions":0}),flush=True)
+          PY
