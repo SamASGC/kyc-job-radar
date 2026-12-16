@@ -32,7 +32,7 @@ def visible_inventory(html):
             if self.hidden:return
             if t=="a" and a.get("href"):
                 self.anchor=[a["href"],[]]
-                if "next" in a.get("rel","").split() or re.search(r"[?&](?:page|offset|start|paged)=",a["href"],re.I):
+                if "next" in (a.get("rel") or "").split() or re.search(r"[?&](?:page|offset|start|paged)=",a["href"],re.I):
                     self.pagination=True
         def handle_endtag(self,t):
             if t in ("script","style","template"):
