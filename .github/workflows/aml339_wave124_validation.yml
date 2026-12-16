@@ -1,4 +1,4 @@
-name: AML339 wave124 EGM isolated qualification
+name: AML339 wave124 EGM failure review (offline only)
 on:
   push:
     branches: [aml339/wave124-egm-qualification-20261216]
@@ -29,58 +29,16 @@ jobs:
           unset PYTHONPATH
           python3 -m unittest discover -s tests -p 'test_aml339_*.py'
           python3 experiments/aml339/alert_history.py --self-test
-      - name: Reconcile exact new identity and current access state
-        env:
-          PYTHONPATH: experiments/aml339:scripts:.
+      - name: Preserve failed qualification receipt and prohibit live retry
         run: |
-          test "$GITHUB_RUN_ATTEMPT" = 1
-          mkdir -p "$RUNNER_TEMP/aml339/evidence"
-          git fetch origin main
           python3 - <<'PY'
-          import datetime as dt,json,os,subprocess
+          import json
           from pathlib import Path
-          from scripts.aml339_research_preflight import ROOT,build,combined_pauses
-          from scripts.aml339_expansion_backlog import classify
-          from hourly_http_guard import merge,save
-          origin="docs/aml339/research_ledger_wave123_20261216.json"
-          rows=json.loads((ROOT/origin).read_text())["reviews"]
-          row=next(r for r in rows if r["id"]=="external-egm-assurance")
-          assert row["route"]==["site_jobs","egmassurance.com","^/careers/(?:auditor|accountant|admin|corporate-compliance)/?$"]
-          idx,_=build(ROOT)
-          now=dt.datetime.now(dt.timezone.utc)
-          def remote(p):return json.loads(subprocess.check_output(["git","show","FETCH_HEAD:"+p]))
-          pause=merge(combined_pauses(ROOT),[remote(p)["hosts"] for p in ("data/aml339_http_cooldowns.json","data/aml339_manual_review_pauses.json")],now)
-          assessed=classify(row,origin,idx,pause,now)
-          assert assessed["status"]=="review_board_and_identity" and not assessed["matches"] and not assessed["provider_hold"]
-          # No concurrent registry enrollment or stale reviewed base.
-          assert remote("experiments/aml339/external_live_registry.json")==json.loads((ROOT/"experiments/aml339/external_live_registry.json").read_text())
-          base=Path(os.environ["RUNNER_TEMP"])/"aml339"
-          save(base/"prior.json",pause)
-          (base/"evidence/preflight.json").write_text(json.dumps(assessed,ensure_ascii=False,indent=2))
-          print("EGM_PREFLIGHT",json.dumps({"id":row["id"],"status":assessed["status"],"matches":assessed["matches"],"provider_hold":assessed["provider_hold"]}),flush=True)
+          p=Path("docs/aml339/research_ledger_wave124_20261216.json")
+          r=json.loads(p.read_text())["reviews"][0]
+          assert r["id"]=="external-egm-assurance" and r["decision"]=="hold_failed_qualification_parser_review_required"
+          assert r["qualification"]["requests"]==2 and not r["qualification"]["verified"]
+          assert r["qualification"]["run"]==49811340982 and r["qualification"]["artifact"]==17005253487
+          assert r["qualification"]["retry_authorised"] is False
+          print("WAVE124_OFFLINE",json.dumps({"source":r["id"],"verified":False,"network_requests":0,"admissions":0}),flush=True)
           PY
-      - name: Extract pinned original into temporary workspace
-        run: |
-          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
-          python3 - <<'PY'
-          import os,zipfile
-          from pathlib import Path
-          with zipfile.ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
-              assert set(z.namelist())=={"amlradar/__init__.py","amlradar/model.py","amlradar/net.py","amlradar/employer_links.py","amlradar/sources.py","fuentes.json","VALIDAR_REAL_SIN_TOCAR_DATOS.py"}
-              assert sum(f.file_size for f in z.infolist())<800000
-              z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
-          PY
-          cp experiments/aml339/*.py "$RUNNER_TEMP/aml339/"
-          cd "$RUNNER_TEMP/aml339"
-          python3 repair_sources_20261121.py
-          python3 quality_audit.py --self-test
-      - name: One guarded qualification, no production data
-        run: |
-          cd "$RUNNER_TEMP/aml339"
-          python3 hourly_http_guard.py run --prior prior.json --receipt evidence/http_pause_egm.json live_wave124_egm_qualification.py --source external-egm-assurance --out evidence/egm.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: aml339-wave124-egm-evidence
-          path: ${{ runner.temp }}/aml339/evidence/
-          if-no-files-found: warn
