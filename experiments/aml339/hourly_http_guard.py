@@ -126,6 +126,7 @@ def main():
     if not a.prior.is_file():raise ValueError("Missing cooldown snapshot")
     # Explicit reviewed access denial is not a timed cooldown. Do not retry
     # this enrolled source or allow it to produce a fresh candidate receipt.
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
     from source_access_review import HOLDS as access_holds
     if a.args.count("--source")==1 and a.args.index("--source")+1<len(a.args):
         held=a.args[a.args.index("--source")+1]
