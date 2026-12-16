@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-16T22:04:03+00:00",
+  "checked_at_utc": "2026-12-16T23:14:11+00:00",
   "sources_expected": 362,
-  "sources_complete": 232,
-  "roles_evaluated": 772,
+  "sources_complete": 231,
+  "roles_evaluated": 769,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -47,8 +47,8 @@
       "name": "swedbank",
       "status": "verified",
       "reason": null,
-      "listed": 62,
-      "relevant": 2
+      "listed": 55,
+      "relevant": 1
     },
     {
       "id": "luminor",
@@ -71,7 +71,7 @@
       "name": "wise",
       "status": "verified",
       "reason": null,
-      "listed": 330,
+      "listed": 329,
       "relevant": 92
     },
     {
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 529,
+      "listed": 530,
       "relevant": 56
     },
     {
@@ -839,8 +839,8 @@
       "name": "alter-domus",
       "status": "verified",
       "reason": null,
-      "listed": 218,
-      "relevant": 27
+      "listed": 214,
+      "relevant": 25
     },
     {
       "id": "aps-bank",
@@ -957,10 +957,10 @@
     {
       "id": "raisin",
       "name": "raisin",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 31,
+      "relevant": 1
     },
     {
       "id": "checkout-com",
@@ -1511,7 +1511,7 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 129,
+      "listed": 124,
       "relevant": 20
     },
     {
@@ -1591,8 +1591,8 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1002,
-      "relevant": 36
+      "listed": 999,
+      "relevant": 35
     },
     {
       "id": "external-abound",
@@ -1797,10 +1797,10 @@
     {
       "id": "external-eeze",
       "name": "external-eeze",
-      "status": "verified",
-      "reason": null,
-      "listed": 9,
-      "relevant": 0
+      "status": "failed",
+      "reason": "promoted_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external50b-es-uinku",
@@ -2119,7 +2119,7 @@
       "name": "trm-labs",
       "status": "verified",
       "reason": null,
-      "listed": 83,
+      "listed": 79,
       "relevant": 2
     },
     {
@@ -2399,7 +2399,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 414,
+      "listed": 413,
       "relevant": 11
     },
     {
@@ -2607,7 +2607,7 @@
       "name": "ramp",
       "status": "verified",
       "reason": null,
-      "listed": 184,
+      "listed": 185,
       "relevant": 8
     },
     {
@@ -2885,10 +2885,10 @@
     {
       "id": "primexbt",
       "name": "primexbt",
-      "status": "verified",
-      "reason": null,
-      "listed": 23,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "booming-games",
@@ -2908,6 +2908,27 @@
     }
   ],
   "jobs": [
+    {
+      "role_key": "5f0f6b7cb796e71731b2e1e9",
+      "employer_id": "alter-domus",
+      "title": "AML/KYC Officer - Investor Services Officer",
+      "url": "https://careers.alterdomus.com/en/job/luxembourg/aml-kyc-officer-investor-services-officer/38735/47578533120",
+      "location": "Luxembourg",
+      "lane": "confirmed_recent",
+      "original_date": "2026-12-16",
+      "confirmed_job_duties": [
+        "Adverse media",
+        "CDD/EDD/KYB",
+        "PEP",
+        "Sanctions screening",
+        "SoF",
+        "SoW"
+      ],
+      "career_priority": "A",
+      "geography": "target",
+      "first_seen": "2026-12-07T22:15:58+00:00",
+      "new_in_scan": false
+    },
     {
       "role_key": "0861a8439c6e747d9c91c7d0",
       "employer_id": "xtb",
@@ -3070,7 +3091,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-16T21:57:13.131462+00:00",
+    "created_at": "2026-12-16T23:07:55.907669+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3201,31 +3222,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-16T21:57:13.184081+00:00",
-      "checked_at_utc": "2026-12-16T21:57:48.753939+00:00"
+      "plan_created_at": "2026-12-16T23:07:55.973128+00:00",
+      "checked_at_utc": "2026-12-16T23:08:35.618901+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-16T21:57:13.184081+00:00",
-      "checked_at_utc": "2026-12-16T21:58:05.332384+00:00"
+      "plan_created_at": "2026-12-16T23:07:55.973128+00:00",
+      "checked_at_utc": "2026-12-16T23:08:52.920358+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-16T21:57:13.184081+00:00",
-      "checked_at_utc": "2026-12-16T21:58:24.101582+00:00"
+      "plan_created_at": "2026-12-16T23:07:55.973128+00:00",
+      "checked_at_utc": "2026-12-16T23:08:58.058033+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "primexbt"
+      "raisin"
     ],
-    "created_at": "2026-12-16T21:57:13.184081+00:00",
+    "created_at": "2026-12-16T23:07:55.973128+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3274,7 +3295,7 @@
       "okx": "greenhouse_scheduled_deferred",
       "payhawk": "greenhouse_scheduled_deferred",
       "payoneer": "greenhouse_scheduled_deferred",
-      "raisin": "greenhouse_scheduled_deferred",
+      "primexbt": "greenhouse_scheduled_deferred",
       "riskified": "greenhouse_scheduled_deferred",
       "robinhood": "greenhouse_scheduled_deferred",
       "rushstreetinteractive": "greenhouse_scheduled_deferred",
@@ -3380,11 +3401,10 @@
     "window_minutes": 60
   },
   "promoted_schedule": {
-    "allowed_sources": [
-      "external-eeze"
-    ],
-    "created_at": "2026-12-16T21:57:13.081168+00:00",
+    "allowed_sources": [],
+    "created_at": "2026-12-16T23:07:55.841211+00:00",
     "deferred_sources": {
+      "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
       "external-nordplay": "promoted_scheduled_deferred",
       "external-vcfc": "promoted_scheduled_deferred",
@@ -3392,25 +3412,25 @@
     },
     "minimum_interval_hours": 24,
     "previous_reserved": {
-      "external-eeze": "2026-12-15T20:38:07.752852+00:00",
+      "external-eeze": "2026-12-16T21:57:13.081168+00:00",
       "external-iute-group": "2026-12-16T10:38:11.583563+00:00",
       "external-nordplay": "2026-12-16T10:38:11.583563+00:00",
       "external-vcfc": "2026-12-16T10:38:11.583563+00:00",
       "external50b-es-uinku": "2026-12-16T13:13:00.776121+00:00"
     },
-    "run_id": "49914823677",
+    "run_id": "49928185094",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-16T21:57:07.711535+00:00",
+    "admitted_at": "2026-12-16T23:07:50.584387+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-15T03:51:47.099449+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-16T21:08:06.167057+00:00",
+    "next_allowed_at_before_admission": "2026-12-16T22:57:13.184081+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "49914823677",
+    "run_id": "49928185094",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
