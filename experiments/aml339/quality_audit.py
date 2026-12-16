@@ -446,6 +446,10 @@ def evaluate(job, application_verified:bool):
             return bool(match and UNSUPPORTED_LANGUAGE.fullmatch(match.group(1)))
         language_line=";".join(clause for clause in language_line.split(";")
                                if not optional_language_clause(clause))
+        # Baker Tilly archive 17014193750: English is required, Maltese
+        # explicitly an asset. Remove only the bounded optional clause from
+        # language matching; do not remove other requirements or mentions.
+        language_line=re.sub(r",\s*with proficiency in Maltese considered an asset(?=\s*(?:[,;.!?]|$))","",language_line,flags=re.I)
         if UNSUPPORTED_LANGUAGE.search(language_line) and MANDATORY_WORDS.search(line):
             language_alternative=bool(re.search(
                 r"\b(?:English|Spanish|French)\s*(?:and\s*/\s*or|or|/)\s*(?:Maltese|Lithuanian|Estonian|Latvian|German|Russian|Italian|Polish|Dutch|Portuguese)\b|"
