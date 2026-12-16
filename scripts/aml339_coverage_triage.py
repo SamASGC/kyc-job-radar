@@ -135,12 +135,19 @@ def audit(summary,desktop,configured,now):
                 and by["payabl"].get("reason")=="payabl_scheduled_deferred"),
                 "Payabl deferral contradicts published admission")
 
+    access=summary.get("source_access_review",{})
+    require(access==desktop.get("source_access_review",{}),"Summary/desktop mismatch: source_access_review")
+    if access:
+        from scripts.aml339_source_manifest import OPTIONAL
+        from source_access_review import validate as validate_access_review
+        validate_access_review(access,known&set(OPTIONAL),checked)
+        require(not set(access)&(set(gh[0])|set(wd[0])|set(daily)|{"payabl"}),"Overlapping access-review policy")
     dispositions={}
     for s,r in sorted(by.items()):
         status=r["status"]
         reason=r.get("reason")
         require(status in ("verified","failed"),"Unknown source status")
-        planned=gh_production_deferred.get(s) or wd[2].get(s) or daily.get(s)
+        planned=gh_production_deferred.get(s) or wd[2].get(s) or daily.get(s) or (access.get(s) or {}).get("reason")
         if planned:
             require(status=="failed" and reason==planned,"Deferred source inconsistent with published plan: "+s)
             group=planned
@@ -166,6 +173,7 @@ def audit(summary,desktop,configured,now):
             "greenhouse_qualification_only":sorted(qualifications),
             "daily_reservation_plan_published":promoted is not None,
             "scan_admission_published":admission is not None,
+            "source_access_review_ids":sorted(access),
             "payabl_reservation_reason":admission["payabl_reason"] if admission is not None else None,
             "greenhouse_selected":sorted(gh[1]),
             "greenhouse_pause_in_snapshot":summary["greenhouse_schedule"]["provider_pause_until"],
