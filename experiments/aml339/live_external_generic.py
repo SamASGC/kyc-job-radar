@@ -527,6 +527,20 @@ def audit_exact_direct(row):
     try:result=audit_one(row,minutes=4)
     finally:Board.listing=original;audit.candidate=previous;Board.verify=original_verify
     ok=positive_inventory(result,expected)
+    if sid=="external50b-es-uinku":
+        # The verified Factorial application must belong to the same exact
+        # requisition, not the general-interest or another vacancy form.
+        for j in result.get("audited",[]):
+            if j.get("detail_skipped_outside_geo") or j.get("application_skipped_after_detail_geo"):
+                continue
+            k=key(j.get("url"))
+            u=urlsplit(str(j.get("apply_url") or ""))
+            if (k is None or u.scheme!="https" or u.netloc!=host or u.query or u.fragment
+                    or u.path.rstrip("/")!=k.replace("/embed/job_posting/","/embed/apply/",1)
+                    or j.get("evaluation",{}).get("application_verified") is not True):
+                ok=False
+                result.setdefault("errors",[]).append("Sipay exact same-requisition application identity missing")
+                break
     if mifinity_titles is not None:
         from regulator50_inventory import inventory_proof,reconciled
         result["inventory_reconciliation"]=inventory_proof(sid,["https://"+host+k for k in sorted(expected)])
