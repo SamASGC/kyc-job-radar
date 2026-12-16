@@ -98,6 +98,47 @@ def recover_ganado_screening_location(source,job,listed_url):
     return {"location":"Malta","kind":"same_role_explicit_country_header",
             "url":"https://ganado.com"+expected+"/","text":"Other / Malta / AML Screening Support Officer"}
 
+def recover_sipay_sdr_location(source,job,listed_url):
+    """Narrow same-requisition detail recovery; no extra HTTP or domicile inference.
+
+    A publicly indexed employer posting supplied the candidate phrase. Require
+    the current official detail itself to reproduce it. This is not a replay of
+    archived raw HTML, which was not retained in the qualification receipt.
+    """
+    host="sipay-plus-sl.factorial.es"
+    path="/embed/job_posting/sdr-319980"
+    if (source.get("id")!="external50b-es-uinku"
+            or source.get("route",[])[:2]!=["site_jobs",host]
+            or clean(job.get("location")) or job.get("remote") is True):
+        return None
+    for value in (listed_url,job.get("url"),job.get("_page",{}).get("final_url")):
+        u=urlsplit(str(value or ""))
+        if u.scheme!="https" or u.netloc!=host or u.path.rstrip("/")!=path or u.query or u.fragment:
+            return None
+    parser=job.get("_parser")
+    norm=lambda x:" ".join(str(x or "").split()).casefold()
+    if parser is None or norm(job.get("title"))!="sdr":return None
+    if [norm(x) for x in parser.h1 if norm(x)]!=["sdr"]:return None
+    # Match the role's own description, not navigation, footer, other jobs,
+    # employer address or generic mentions of Madrid.
+    body=plain(job.get("description"))
+    pattern=r"(?im)^\s*Modelo híbrido con oficina en Madrid Norte\.\s*$"
+    matches=list(re.finditer(pattern,body))
+    if len(matches)!=1:return None
+    # Refuse conflicting/ambiguous explicit location or remote arrangements.
+    rest=body[:matches[0].start()]+body[matches[0].end():]
+    if re.search(r"(?i)\b(?:Barcelona|remote|remoto|teletrabajo completo|100\s*%\s*(?:remoto|teletrabajo)|(?:ubicación|localización|location|sede|oficina|presencial)\s*[:–-])\b",rest):
+        return None
+    # Structured job-location data, when present, must not contradict recovery.
+    posts=parser.posts()
+    if not isinstance(posts,list):return None
+    for post in posts:
+        if not isinstance(post,dict) or norm(clean(post.get("title")))!="sdr":return None
+        if post.get("jobLocation") or post.get("jobLocationType") or post.get("applicantLocationRequirements"):
+            return None
+    return {"location":"Madrid Norte, Spain","kind":"same_role_explicit_workplace_clause",
+            "url":"https://"+host+path,"text":"Modelo híbrido con oficina en Madrid Norte."}
+
 # Shadow selection audit: these title families are leads for offline review,
 # not a second candidate selector and never a reason to fetch a detail.
 # All original candidate decisions, including source-specific overrides,
@@ -213,7 +254,8 @@ def audit_one(source,minutes=4):
                         result["skipped_application_after_detail_geo"]+=1
                         error="LOCATION_OUTSIDE_SCOPE: same-job French detail; application not checked"
                     else:
-                        location_evidence=recover_ganado_screening_location(source,job,listed_url)
+                        location_evidence=(recover_ganado_screening_location(source,job,listed_url)
+                                           or recover_sipay_sdr_location(source,job,listed_url))
                         board.verify(job)
                         verified=True
                         if location_evidence and not clean(job.get("location")):
