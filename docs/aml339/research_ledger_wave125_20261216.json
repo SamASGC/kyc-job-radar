@@ -1,0 +1,269 @@
+{
+  "schema": "aml339_research_ledger_v1",
+  "reviewed_on": "2026-12-16",
+  "reviews": [
+    {
+      "id": "external-gasanmamo-insurance",
+      "name": "GasanMamo Insurance Limited",
+      "aliases": [
+        "GasanMamo",
+        "Gasan Mamo Insurance"
+      ],
+      "country": "MT",
+      "careers_url": "https://gasanmamo.talexio.com/jobs",
+      "route": [
+        "site_jobs",
+        "gasanmamo.talexio.com",
+        "^/jobs/[0-9]+/[a-z0-9-]+/?$"
+      ],
+      "decision": "hold_talexio_inventory_proof_required",
+      "observation": "Branded Talexio board displays Motor Claims Officer (closes 31 Dec 2026), Underwriter (closes 16 Dec 2026), Apprenticeships/Internships and Unsolicited Applications. Last two are evergreen/general-interest rather than confirmed defined requisitions. No advertised page range/count in rendered evidence; employer careers page has vacancy section. Existing Talexio inventory proof requires explicit range and exact identity reconciliation. No AML vacancy observed, no positive qualification.",
+      "references": [
+        "https://www.gasanmamo.com/company/careers/",
+        "https://gasanmamo.talexio.com/jobs"
+      ]
+    },
+    {
+      "id": "external-atlas-insurance-malta",
+      "name": "Atlas Insurance PCC Limited",
+      "aliases": [
+        "Atlas Insurance Malta",
+        "Atlas Insurance"
+      ],
+      "country": "MT",
+      "careers_url": "https://www.atlas.com.mt/vacancies/",
+      "decision": "hold_primary_inventory_and_tenant_unverified",
+      "observation": "Corporate archive shows Commercial Insurance Associate, indexed publication historical; third-party Risk & Compliance Associate with CDD/KYC claims BambooHR as source but exact board inaccessible to web rendering. No alternate automated fetch or current vacancy confirmation.",
+      "references": [
+        "https://www.atlas.com.mt/vacancies/",
+        "https://www.atlas.com.mt/legal/license/",
+        "https://www.unirecruit.mt/jobs/2077340?apply=1",
+        "https://atlasinsurancemalta.bamboohr.com/careers"
+      ]
+    },
+    {
+      "id": "external-elmo-insurance",
+      "name": "Elmo Insurance",
+      "aliases": [
+        "Elmo Insurance Limited",
+        "Elmo"
+      ],
+      "country": "MT",
+      "careers_url": "https://www.elmoinsurance.com/careers/open-vacancies",
+      "decision": "review_bamboohr_tenant_and_inventory",
+      "observation": "First-party inline board explicitly links distinct BambooHR numeric requisitions and applications, including job 57. Scope of the entire tenant, redirects and complete independent inventory need reconciliation. Insurance customer and underwriting roles observed; no target AML position established.",
+      "references": [
+        "https://www.elmoinsurance.com/careers/open-vacancies",
+        "https://elmoinsurance.bamboohr.com/careers/57?source=aWQ9MTQ%3D"
+      ]
+    },
+    {
+      "id": "external-mapfre-malta",
+      "name": "MAPFRE Malta",
+      "aliases": [
+        "MAPFRE Middlesea",
+        "Middlesea Insurance",
+        "MAPFRE Assist"
+      ],
+      "country": "MT",
+      "careers_url": "https://www.mapfre.com.mt/contact/career/",
+      "decision": "hold_inline_group_inventory",
+      "observation": "Corporate careers page renders many inline descriptions, including sales and insurance support. Multiple group entities and role-specific application identities not reconciled; no independent new group coverage claim.",
+      "references": [
+        "https://www.mapfre.com.mt/contact/career/"
+      ]
+    },
+    {
+      "id": "external-lifestar-insurance",
+      "name": "LifeStar Insurance plc",
+      "aliases": [
+        "LifeStar Insurance",
+        "LifeStar Holding"
+      ],
+      "country": "MT",
+      "careers_url": "https://www.lifestarinsurance.com/careers",
+      "decision": "hold_current_primary_inventory_unverified",
+      "observation": "Official search-index copy mentions actuarial careers; live web extraction has zero readable lines. External Compliance Analyst and MLRO advertisements indicate sector demand but do not establish current primary inventory. No employer automation.",
+      "references": [
+        "https://www.lifestarinsurance.com/careers",
+        "https://www.nextmove.mt/CU2N5M1721/malta/full-time/compliance-analyst",
+        "https://alfred.com.mt/job/money-laundering-reporting-officer-mlro-11",
+        "https://maltainsurance.org/careers/"
+      ]
+    },
+    {
+      "id": "external-invalda-invl",
+      "name": "Invalda INVL Group",
+      "aliases": [
+        "INVL Asset Management",
+        "Invalda INVL",
+        "INVL"
+      ],
+      "country": "LT",
+      "careers_url": "https://careers.invl.com/jobs",
+      "route": [
+        "teamtailor",
+        "careers.invl.com",
+        ""
+      ],
+      "decision": "hold_explicit_empty_board",
+      "observation": "Teamtailor board explicitly declares no open positions; corporate older careers page includes job descriptions. No positive inventory or reconciliation between historical descriptions and current board.",
+      "references": [
+        "https://careers.invl.com/jobs",
+        "https://invaldainvl.com/en/about-us/career/"
+      ]
+    },
+    {
+      "id": "external-lords-lb",
+      "name": "Lords LB Asset Management",
+      "aliases": [
+        "UAB Lords LB Asset Management",
+        "Lords LB"
+      ],
+      "country": "LT",
+      "careers_url": "https://lordslb.lt/karjera/",
+      "decision": "hold_explicit_empty_board",
+      "observation": "Lithuanian official careers page explicitly has no open roles; older standalone Financial Controller page indexed. Bank of Lithuania entry establishes entity, not current hiring.",
+      "references": [
+        "https://lordslb.lt/karjera/",
+        "https://www.lb.lt/lt/finansu-rinku-dalyviai/uab-lords-lb-asset-management",
+        "https://lordslb.lt/en/financial-controller/"
+      ]
+    },
+    {
+      "id": "external-trident-trust",
+      "name": "Trident Trust",
+      "aliases": [
+        "Trident Fund Services (Malta) Ltd",
+        "Trident Corporate Services (Malta) Ltd",
+        "Trident Fund Services Malta Limited"
+      ],
+      "country": "MT",
+      "careers_url": "https://www.tridenttrust.com/about-us/careers/current-vacancies",
+      "decision": "hold_linkedin_widget_only",
+      "observation": "Employer directs users to LinkedIn to apply and embeds third-party SociableKIT widget, not a standalone first-party inventory. Malta presence independently stated by group; no LinkedIn automation.",
+      "references": [
+        "https://www.tridenttrust.com/about-us/careers/current-vacancies",
+        "https://www.tridenttrust.com/europe/malta"
+      ]
+    },
+    {
+      "id": "external-praude-asset-management",
+      "name": "Praude Asset Management Limited",
+      "aliases": [
+        "Praude Asset Management",
+        "Praude"
+      ],
+      "country": "MT",
+      "careers_url": "https://praude.com.mt/careers/",
+      "decision": "hold_general_application_only",
+      "observation": "Employer current vacancies section invites generic CV submission, without actual named vacancies. Third-party Office & Corporate Administrator includes compliance support, not primary evidence.",
+      "references": [
+        "https://praude.com.mt/careers/",
+        "https://keepmeposted.com.mt/jobs/Praude-Asset-Management-Limited-Office-Corporate-Administrator-KMP111128"
+      ]
+    },
+    {
+      "id": "external-bov-fund-services",
+      "name": "BOV Fund Services Limited",
+      "aliases": [
+        "BOV Fund Services",
+        "Bank of Valletta Fund Services"
+      ],
+      "country": "MT",
+      "careers_url": "https://www.bovfundservices.com/updates",
+      "decision": "hold_parent_group_scope_historical_news",
+      "observation": "Company identifies itself as wholly owned Bank of Valletta subsidiary; careers menu links parent group. Historical June 2026 recruitment news does not prove complete current independent board. Reconcile group before any enrollment.",
+      "references": [
+        "https://www.bovfundservices.com/fs-homepage",
+        "https://www.bovfundservices.com/updates"
+      ]
+    },
+    {
+      "id": "external-doit-investment",
+      "name": "Doit",
+      "aliases": [
+        "BJAK",
+        "Bjak",
+        "Doit Lithuania"
+      ],
+      "country": "LT",
+      "careers_url": "https://jobs.ashbyhq.com/doit",
+      "route": [
+        "ashby",
+        "jobs.ashbyhq.com",
+        "doit"
+      ],
+      "decision": "hold_group_tenant_identity_and_inventory",
+      "observation": "Indexed Head of Compliance (Lithuania) describes investment business and sanctions screening; Ashby board rendering requires JavaScript. BJAK tenant also advertises Doit positions. Must reconcile scope and exact identity without guessing or redundant tenants. No assumption of licence or suitability of senior role.",
+      "references": [
+        "https://jobs.ashbyhq.com/doit",
+        "https://jobs.ashbyhq.com/doit/41136dad-a373-4ad6-9c5c-df8c6b0173fe/",
+        "https://jobs.ashbyhq.com/bjakcareer/013370b6-246f-4208-9819-6cf8171df474"
+      ]
+    },
+    {
+      "id": "external-alantra",
+      "name": "Alantra",
+      "aliases": [
+        "Alantra Asset Management",
+        "Alantra Group"
+      ],
+      "country": "ES",
+      "careers_url": "https://www.alantra.com/careers/apply/",
+      "decision": "hold_workday_provider_suspended",
+      "observation": "Employer apply page contains inline historical/global roles and explicit Workday application link. Indexed third-party fund operations role in Madrid mentions KYC/AML. Direct Workday suspension preserved; no alternative route to bypass it.",
+      "references": [
+        "https://www.alantra.com/careers/apply/",
+        "https://www.screeningpass.ai/en/job/245178/senior-analyst-fund-finance-operations-asset-management-e47ce3951dad46db/"
+      ]
+    },
+    {
+      "id": "external-trigon-asset-management",
+      "name": "AS Trigon Asset Management",
+      "aliases": [
+        "Trigon Asset Management",
+        "Trigon Capital"
+      ],
+      "country": "EE",
+      "careers_url": null,
+      "decision": "hold_no_verified_primary_board",
+      "observation": "Estonian FSA lists the fund manager and corporate website establishes group structure. No current first-party jobs inventory located in this search. No guessed ATS or employer automation.",
+      "references": [
+        "https://www.fi.ee/en/investment-market/fund-management-companies-0/investment-market/licenced-fund-management-companies",
+        "https://trigoncapital.com/asset-management/"
+      ]
+    },
+    {
+      "id": "external-malta-meridian-unverified",
+      "name": "Malta Meridian",
+      "country": "MT",
+      "careers_url": "https://www.maltameridian.com/careers",
+      "decision": "hold_legal_identity_and_authorisation_unverified",
+      "observation": "Website claims bank licence and displays four roles including AML Compliance Officer, but targeted search did not produce an independent entity-specific MFSA record. No assertion of legitimacy or fraud; exclude pending positive legal identity/authorization verification. Do not send CV or access application form automatically.",
+      "references": [
+        "https://www.maltameridian.com/careers",
+        "https://www.maltameridian.com/security/licensing-details",
+        "https://fsr.mfsa.mt/Licences/"
+      ]
+    },
+    {
+      "id": "external-alunafi",
+      "name": "Alunafi Ltd",
+      "aliases": [
+        "Alunafi",
+        "Alunafi Worldwide Digital Payments"
+      ],
+      "country": "MT",
+      "careers_url": null,
+      "decision": "hold_third_party_only_no_exact_careers_route",
+      "observation": "Corporate site describes regulated payment institution, external LinkedIn and NextMove ads include financial crime and onboarding QA; no verified first-party careers board located. No LinkedIn automation or assumed licence confirmation.",
+      "references": [
+        "https://www.alunafi.com/",
+        "https://mt.linkedin.com/jobs/view/financial-crime-compliance-office-at-alunafi-worldwide-digital-payments-4496184955",
+        "https://www.nextmove.mt/CSYGI9KKRD/birkirkara-malta/full-time/financial-crime-compliance-manager-mlro-sanctions-compliance-officer"
+      ]
+    }
+  ],
+  "notes": "Fifteen search/browser evidence records, not fifteen verified new employers. Exact historical and active matches checked offline; no automated ATS requests, no qualification, no admission. Official corporate claims about authorisation not substituted for regulator verification."
+}
