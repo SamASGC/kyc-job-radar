@@ -1,0 +1,83 @@
+name: AML339 wave116 production recovery and expansion backlog
+on:
+  push:
+    branches: [aml339/wave116-expansion-backlog-20261216]
+    paths: [.github/workflows/aml339_wave116_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Actual production replay and all discovery records
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_expansion_backlog.py --reviews docs/aml339/research_ledger_wave116_20261216.json --out "$RUNNER_TEMP/backlog.json"
+          python3 scripts/aml339_expansion_roadmap.py --target 300 --out "$RUNNER_TEMP/roadmap.json"
+          python3 scripts/aml339_coverage_triage.py --out "$RUNNER_TEMP/triage.json"
+          python3 - <<'PY'
+          import json,os,subprocess,datetime as dt
+          from pathlib import Path
+          from scripts.aml339_admitted_matrix import build
+          from source_access_review import HOLDS,validate
+          read=lambda p:json.loads(Path(p).read_text())
+          doc=read("docs/aml339/production_reconciliation_wave116_20261216.json")
+          at=lambda ref,p:json.loads(subprocess.check_output(["git","show",ref+":"+p]))
+          s=at(doc["publication_sha"],"public/aml339/summary.json")
+          d=at(doc["publication_sha"],"public/aml339/desktop.json")
+          assert s["checked_at_utc"]==doc["published_at"] and s["sources_complete"]==231
+          assert not any(x["url"] in doc["avarda"]["corrected_roles"] for x in d["jobs"])
+          by={x["id"]:x for x in d["sources"]}
+          assert by["bigbank"]["status"]=="failed" and by["bigbank"]["reason"]=="partial_or_failed_listing"
+          assert by["avarda-bank"]["status"]=="verified"
+          reserve=doc["reservation_sha"]
+          a=s["scan_admission"]
+          now=dt.datetime.now(dt.timezone.utc)
+          assert at(reserve,"data/aml339_http_cooldowns.json")["hosts"]==at(reserve,"data/aml339_manual_review_pauses.json")["hosts"]=={}
+          m=build(s["greenhouse_schedule"],s["workday_schedule"],s["promoted_schedule"],{},a,
+             at(reserve,"data/aml339_scan_cadence.json"),at(reserve,"data/aml339_greenhouse_schedule.json"),
+             at(reserve,"data/aml339_workday_schedule.json"),at(reserve,"data/aml339_promoted_schedule.json"),
+             a["event"],a["schedule"],a["run_id"],now)
+          assert m["active_matrix_jobs"]==118 and m["omitted_workers"]==96
+          assert all(by[sid]["reason"]==reason for sid,reason in m["omitted"].items())
+          assert all(by[x["source"]]["status"]=="verified" for x in m["matrix"]["include"])
+          assert validate(HOLDS,set(by),now)["bigbank"]["artifact_id"]==doc["bigbank"]["artifact_id"]
+          temp=Path(os.environ["RUNNER_TEMP"])
+          b=read(temp/"backlog.json")
+          assert b["records"]==216 and b["pinned_discovery_records"]==200 and b["reviewed_records"]==16
+          assert b["index"]["legacy_qualification_records"]==7
+          assert all(not x["network_authorised"] and not x["admitted"] for x in b["results"])
+          for sid in ("external-bdo-malta","amex"):
+              r=next(x for x in b["results"] if x["id"]==sid and x["origin"].endswith("research_ledger_wave116_20261216.json"))
+              assert any(x["origin"]=="docs/aml339_free_expansion_2026-12-09.json" for x in r["historical_holds"])
+          r=read(temp/"roadmap.json")
+          changed=subprocess.check_output(["git","diff","--name-only",doc["publication_sha"],"HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) or x.endswith("external_live_registry.json") for x in changed)
+          new_reviews=[{k:x[k] for k in ("id","status","historical_holds","careers_url")} for x in b["results"] if x["origin"].endswith("research_ledger_wave116_20261216.json")]
+          print("WAVE116_REAL",json.dumps({"coverage":r["budget"]["actual_configured_verified_24h"],"matrix_live":118,"omitted":96,"latest_verified":231,"backlog":b["dispositions"],"target_backlog":b["target_dispositions"],"target_records":b["target_country_records"],"new_reviews":new_reviews,"network_requests":0,"admissions":0},ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave116-offline
+          path: |
+            ${{ runner.temp }}/backlog.json
+            ${{ runner.temp }}/roadmap.json
+            ${{ runner.temp }}/triage.json

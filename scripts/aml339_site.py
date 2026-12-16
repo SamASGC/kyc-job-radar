@@ -174,6 +174,9 @@ def render_html(roles, history, report, manifest=None, manual_review=None, secon
         event_label="programada" if admission["event"]=="schedule" else "manual"
         payabl_labels={"manual_dispatch":"excluido por activación manual","minimum_24h_interval":"intervalo mínimo de 24 h no cumplido","outside_daily_window":"fuera de ventana diaria","reserved":"reserva diaria concedida (no equivale a verificación)"}
         coverage_note+="<p>Activación: "+esc(event_label)+". Payabl: "+esc(payabl_labels[admission["payabl_reason"]])+". Última reserva anterior: "+esc(admission["last_payabl_reserved_before"])+".</p>"
+    access=(manifest or {}).get("source_access_review") or {}
+    if access:
+        coverage_note+="<p>Fuentes en revisión de acceso, sin reintentos automáticos: "+esc(", ".join(sorted(access)))+". No implica cierre de vacantes.</p>"
     gh=(manifest or {}).get("greenhouse_schedule") or {}
     if gh.get("deferred_sources"):
         count_deferred=len(set(gh["deferred_sources"])-set(gh.get("qualification_only_sources",[])))
@@ -388,6 +391,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
         "greenhouse_schedule":(manifest or {}).get("greenhouse_schedule"),
         "promoted_schedule":(manifest or {}).get("promoted_schedule"),
         "scan_admission":(manifest or {}).get("scan_admission"),
+        "source_access_review":(manifest or {}).get("source_access_review",{}),
         "known_scope_discrepancies":scope_discrepancies(manifest),
         "expanded_sources_complete": count - (manifest or {}).get("core_verified",18),
         "missing_or_failed_expansion": (manifest or {}).get("missing_or_failed_expansion", {}),
@@ -449,6 +453,7 @@ def build(evidence_paths, state, report, output, manifest=None, manual_review_fi
             "workday_schedule":manifest.get("workday_schedule"),"provider_deferred_core":manifest.get("provider_deferred_core",{}),
              "greenhouse_schedule":manifest.get("greenhouse_schedule"),"promoted_schedule":manifest.get("promoted_schedule"),
              "scan_admission":manifest.get("scan_admission"),
+             "source_access_review":manifest.get("source_access_review",{}),
              "known_scope_discrepancies":scope_discrepancies(manifest)}
         (output / "desktop.json").write_text(json.dumps(desktop, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
     print("AML339_PUBLIC_SITE_BUILT", json.dumps({

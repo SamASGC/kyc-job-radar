@@ -199,7 +199,7 @@ if len(CORE+OPTIONAL)-len(DYNAMIC_LIVE)+MAX_DYNAMIC_SOURCES!=MAX_CONFIGURED_SOUR
     raise ValueError("Fixed inventory and dynamic source ceiling disagree")
 
 
-def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_scheduled_deferred=False, prior_pauses=None, greenhouse_plan=None, promoted_plan=None):
+def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_scheduled_deferred=False, prior_pauses=None, greenhouse_plan=None, promoted_plan=None, source_access_review=None):
     # Isolate the two known intermittent core providers; other core evidence
     # remains mandatory. Malformed or mismatched artifacts still fail closed.
     gh_deferred=validate_greenhouse_plan(greenhouse_plan,prior_pauses) if greenhouse_plan is not None else {}
@@ -363,6 +363,13 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
         if not set(promoted_deferred)<=set(skipped) or set(promoted_deferred)&set(by_id):
             raise ValueError("Unreserved promoted source supplied production evidence")
         for sid,reason in promoted_deferred.items():skipped[sid]=reason
+    from source_access_review import REASON,validate as validate_access_review
+    # Historical/offline fixture callers may omit this; production CLI below
+    # always binds the current explicitly reviewed holds.
+    access_reviews=validate_access_review(source_access_review or {},set(OPTIONAL),dt.datetime.now(dt.timezone.utc))
+    if set(access_reviews)&set(by_id) or not set(access_reviews)<=set(skipped):
+        raise ValueError("Source under access review supplied live evidence")
+    for sid in access_reviews:skipped[sid]=REASON
     paths = core_paths + accepted
     ids = tuple(core_ids) + tuple(sid for sid in OPTIONAL if sid not in skipped)
     verify_input_coverage(paths, ids, require_complete=True)
@@ -412,6 +419,7 @@ def collect(core_dir: Path, optional_dir: Path, workday_plan=None, *, payabl_sch
         "workday_schedule":workday_plan,
         "greenhouse_schedule":greenhouse_plan,
         "promoted_schedule":promoted_plan,
+        "source_access_review":access_reviews,
     }
     if not core_manifest_valid(manifest):raise ValueError("Invalid core deferral contract")
     return paths, ids, manifest
@@ -435,7 +443,8 @@ def main():
     if a.prior_pauses:
         from hourly_http_guard import load
         pauses=load(a.prior_pauses)
-    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan,payabl_scheduled_deferred=a.payabl_scheduled_deferred,prior_pauses=pauses,greenhouse_plan=json.loads(a.greenhouse_plan.read_text()) if a.greenhouse_plan else None,promoted_plan=json.loads(a.promoted_plan.read_text()) if a.promoted_plan else None)
+    from source_access_review import HOLDS
+    paths, ids, manifest = collect(Path(a.core_dir), Path(a.expansion_dir),plan,payabl_scheduled_deferred=a.payabl_scheduled_deferred,prior_pauses=pauses,greenhouse_plan=json.loads(a.greenhouse_plan.read_text()) if a.greenhouse_plan else None,promoted_plan=json.loads(a.promoted_plan.read_text()) if a.promoted_plan else None,source_access_review=HOLDS)
     Path(a.paths_out).write_text("\n".join(map(str, paths)) + "\n", encoding="utf-8")
     Path(a.ids_out).write_text(",".join(ids) + "\n", encoding="utf-8")
     Path(a.manifest_out).write_text(

@@ -124,6 +124,48 @@ def discovery_rows(root):
         for row in rows:
             yield row,str(path.relative_to(root))
 
+LEGACY_QUALIFICATION_LEDGER="docs/aml339_free_expansion_2026-12-09.json"
+LEGACY_QUALIFICATION_IDENTITIES={
+    "citco":("Citco",[]),
+    "csc":("CSC",["Corporation Service Company"]),
+    "amex":("American Express",["Amex"]),
+    "external-bdo-malta":("BDO Malta",["BDO Malta Limited"]),
+    "external-gaming-innovation-group":("Gaming Innovation Group",["GiG"]),
+    "external-anthesis":("Anthesis",[]),
+    "external-davies":("Davies",["Davies Group"]),
+}
+
+def legacy_qualification_rows(root):
+    """Import the exact earlier Oracle/Pinpoint decisions, not arbitrary notes."""
+    doc=read(root/LEGACY_QUALIFICATION_LEDGER)["oracle_pinpoint_research_2026_12_10"]
+    seen=set()
+    for family in ("oracle","pinpoint"):
+        part=doc[family]
+        for r in part["results"]:
+            sid=r["id"];status=r["status"]
+            if sid not in LEGACY_QUALIFICATION_IDENTITIES or sid in seen or not isinstance(status,str) or not status.startswith("HOLD_"):
+                raise ValueError("Unexpected legacy qualification identity or status")
+            seen.add(sid)
+            name,aliases=LEGACY_QUALIFICATION_IDENTITIES[sid]
+            yield {"id":sid,"name":name,"aliases":aliases,"decision":status,
+                   "qualification_family":family,"qualification_run":part["run"]},LEGACY_QUALIFICATION_LEDGER
+    if seen!=set(LEGACY_QUALIFICATION_IDENTITIES):
+        raise ValueError("Incomplete legacy qualification history")
+
+def combined_pauses(root):
+    """Use both durable ledgers. A research report never overrides a pause."""
+    result={}
+    for rel in ("data/aml339_http_cooldowns.json","data/aml339_manual_review_pauses.json"):
+        doc=read(root/rel)
+        if doc.get("schema")!="aml339_http_pause_v1" or not isinstance(doc.get("hosts"),dict):
+            raise ValueError("Invalid pause ledger")
+        for host,record in doc["hosts"].items():
+            until=dt.datetime.fromisoformat(record["until"])
+            if until.tzinfo is None or not host or "/" in host:raise ValueError("Invalid pause record")
+            if host not in result or until>dt.datetime.fromisoformat(result[host]["until"]):
+                result[host]=record
+    return result
+
 def build(root):
     from scripts.aml339_manual_review import ACTIVE_SOURCE_URLS as SOURCE_URLS
     from scripts.aml339_source_manifest import CORE,OPTIONAL
@@ -157,11 +199,15 @@ def build(root):
         discovery_count+=1
         index.add(row,"research",origin)
         if row["id"] in active:index.add(row,"active",origin+" (configured identity only)")
+    legacy_count=0
+    for row,origin in legacy_qualification_rows(root):
+        legacy_count+=1
+        index.add(row,"research",origin)
     paths=sorted((root/"docs/aml339").glob("research_ledger_wave*.json"))+sorted((root/"experiments/aml339").glob("primary_*.json"))
     for path in paths:
         for r in records(read(path)):
             index.add(r,"research",str(path.relative_to(root)))
-    return index,{"original_count":len(original),"configured_primary":len(active),"configured_manual":len(SOURCE_URLS),"last_published":published["sources_expected"],"research_files":len(paths),"discovery_queue_records":discovery_count,"indexed_records":dict(index.counts)}
+    return index,{"original_count":len(original),"configured_primary":len(active),"configured_manual":len(SOURCE_URLS),"last_published":published["sources_expected"],"research_files":len(paths),"discovery_queue_records":discovery_count,"legacy_qualification_records":legacy_count,"indexed_records":dict(index.counts)}
 
 def main():
     p=argparse.ArgumentParser()
@@ -171,7 +217,7 @@ def main():
     candidates=read(a.candidates)["candidates"]
     if not isinstance(candidates,list) or not 1<=len(candidates)<=100:raise ValueError("Invalid candidate batch")
     if len({r["id"] for r in candidates})!=len(candidates):raise ValueError("Duplicate candidate IDs")
-    pauses=read(ROOT/"data/aml339_http_cooldowns.json")["hosts"]
+    pauses=combined_pauses(ROOT)
     now=dt.datetime.now(UTC)
     results=[assess(r,index,pauses,now) for r in candidates]
     out={"schema":"aml339_offline_preflight_v1","checked_at":now.isoformat(),"network_requests":0,"admissions":0,"index":stats,"dispositions":dict(Counter(r["status"] for r in results)),"results":results}

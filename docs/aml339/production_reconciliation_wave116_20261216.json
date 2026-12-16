@@ -1,0 +1,47 @@
+{
+  "schema": "aml339_wave116_production_reconciliation_v1",
+  "run_id": 49703202048,
+  "trigger_sha": "6f744e5b750c64036f255967bebdd5ff45acf3f1",
+  "reservation_sha": "344342a0983c72b1fc71cb774465bc019d68d048",
+  "publication_sha": "44956f93bae2948e228ad758623967b2906b811c",
+  "published_at": "2026-12-16T02:44:04+00:00",
+  "configured": 361,
+  "verified": 231,
+  "admitted_matrix": {
+    "artifact_id": 16956510752,
+    "sha256": "a81f08b3a530c769ac28e020c938fc822b0655c31c5a6b2fb83f11534b40cd79",
+    "prepare_job_id": 153105551050,
+    "admitted_at": "2026-12-16T02:38:11.721183+00:00",
+    "configured_external": 214,
+    "active_matrix_jobs": 118,
+    "omitted_workers": 96,
+    "greenhouse_selected": [
+      "jumio"
+    ],
+    "qualification_only_active": []
+  },
+  "bigbank": {
+    "artifact_id": 16955194144,
+    "sha256": "8e216b705777779b8749a9b66f655ade645d2366fda179458596622da241873e",
+    "checked_at": "2026-12-16T02:40:48.679833+00:00",
+    "state": "listing_failed",
+    "error": "SourceError: HTTP 403",
+    "listed": null,
+    "decision": "source_access_review_required_no_automatic_retry"
+  },
+  "avarda": {
+    "artifact_id": 16956521019,
+    "sha256": "b46a9736aec7d34599ae5ffcfed4400035481725b8600e1dad2a97dde7ce6831",
+    "checked_at": "2026-12-16T02:40:19.749658+00:00",
+    "listed": 23,
+    "relevant": 8,
+    "unverified_in_scope": 0,
+    "corrected_roles": [
+      "https://career.avardagroup.com/jobs/8888755-aml-subject-matter-expert",
+      "https://career.avardagroup.com/jobs/8888725-aml-subject-matter-expert"
+    ],
+    "barrier": "Titulación universitaria terminada obligatoria no acreditada",
+    "evidence": "Bachelor's degree; CAMS, ICA or equivalent is a plus"
+  },
+  "limitations": "Actual artifacts inspected. Latest production succeeded; timing comparison is observational, not a causal benchmark. Bigbank hold is source-specific, not a new provider family hold or proof of closure. No extra production scan or employer requests in validation. No new source admitted; public reviews are discovery evidence."
+}

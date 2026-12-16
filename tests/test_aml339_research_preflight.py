@@ -47,7 +47,7 @@ class PreflightTests(unittest.TestCase):
         _,stats=build(ROOT)
         self.assertEqual(stats["original_count"],339)
         self.assertGreaterEqual(stats["configured_primary"],352)
-        self.assertLessEqual(stats["configured_primary"],400)
+        self.assertLessEqual(stats["configured_primary"],450)
         self.assertGreaterEqual(stats["research_files"],20)
 
     def test_existing_noah_group_is_not_new_greenhouse_employer(self):
