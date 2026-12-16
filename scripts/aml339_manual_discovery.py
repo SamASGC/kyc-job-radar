@@ -449,7 +449,8 @@ def fetch_board(employer,prior,receipt,parser=None,stamp=None,qualification=None
     # Honor any explicit crawl delay before the listing request.
     delay=rules.crawl_delay(UA)
     rate=rules.request_rate(UA)
-    interval=max(1.0,delay or 1.0,rate.seconds/rate.requests if rate else 1.0)
+    floor=2.0 if employer=="Baker Tilly Malta" and qualification is not None else 1.0
+    interval=max(floor,delay or floor,rate.seconds/rate.requests if rate else floor)
     if interval>10:raise ValueError("Crawl delay exceeds audit budget")
     page=fetch(url)
     result=parser(page,stamp,fetch) if parser is not None else page
@@ -650,13 +651,16 @@ def refresh(input_file,shared_pauses,local_pauses,force=False,qualification_dir=
     prior=merge_pauses(load_pauses(shared_pauses),[load_pauses(local_pauses)],stamp)
     candidates={}
     if qualification_dir is not None:
-        from scripts.aml339_promotion_readiness import ROOT,plan
+        from scripts.aml339_promotion_readiness import ROOT,plan,BAKER_REVIEW,baker_plan
         from scripts.aml339_research_preflight import build
         rows=json.loads((ROOT/"docs/aml339/research_ledger_wave37_20261211.json").read_text())["reviews"][:4]
         index,_=build(ROOT)
         readiness=plan(rows,doc,prior,index,stamp,manual.SOURCE_URLS)
         eligible={r["id"] for r in readiness["results"] if r["status"]=="requires_fresh_live_qualification"}
         candidates={r["manual_name"]:r for r in rows if r["id"] in eligible and not old.get(r["manual_name"],{}).get("qualification")}
+        baker=baker_plan(json.loads((ROOT/BAKER_REVIEW).read_text()),doc,prior,index,stamp,manual.SOURCE_URLS)
+        if baker["status"]=="requires_fresh_live_qualification":
+            candidates["Baker Tilly Malta"]=baker["candidate"]
     entries=[];statuses={}
     for employer,parser in PARSERS:
         if employer in manual.RETIRED_PRIMARY:continue
@@ -673,8 +677,10 @@ def refresh(input_file,shared_pauses,local_pauses,force=False,qualification_dir=
         if prev.get("qualification"):state["qualification"]=prev["qualification"]
         try:
             if employer in candidates:
-                found,listed,proof=fetch_board(employer,prior,receipt,parser,stamp,qualification=candidates[employer],qualification_dir=qualification_dir)
+                scope={} if employer=="Baker Tilly Malta" else None
+                found,listed,proof=fetch_board(employer,prior,receipt,parser,stamp,qualification=candidates[employer],qualification_dir=qualification_dir,**({"scope_diagnostics":scope} if scope is not None else {}))
                 state["qualification"]=proof
+                if scope:state["scope_evidence"]=scope
             elif employer in SCOPED_PROOF_EMPLOYERS:
                 scope={}
                 if employer in ("Baker Tilly Malta","Hub88","CoinGate","Bit2Me"):
@@ -704,6 +710,17 @@ def refresh(input_file,shared_pauses,local_pauses,force=False,qualification_dir=
         except (ValueError,OSError) as exc:
             state.update(state="unavailable",reason=type(exc).__name__)
         finally:
+            if employer=="Baker Tilly Malta" and employer in candidates and "qualification" not in state:
+                # A failed observation before the adapter starts is still an
+                # attempted reviewed visit. Retain a receipt; do not retry.
+                from scripts.aml339_shared_qualification import save_receipt
+                failed={"schema":"aml339_shared_qualification_v1","source_id":candidates[employer]["id"],
+                        "checked_at_utc":now().isoformat(),"verified":False,"admitted":False,
+                        "manual_listed":None,"extra_gets":0,
+                        "access_review_required":state.get("state")=="access_review_required",
+                        "error":"Pre-qualification observation failed: "+str(state.get("reason","unknown")),
+                        "evidence":None}
+                state["qualification"]=save_receipt(qualification_dir,failed)
             prior=merge_pauses(prior,[load_pauses(receipt)],now())
             receipt.unlink(missing_ok=True)
         statuses[employer]=state
