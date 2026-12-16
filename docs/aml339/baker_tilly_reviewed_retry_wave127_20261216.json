@@ -1,0 +1,45 @@
+{
+  "schema": "aml339_baker_tilly_reviewed_retry_v1",
+  "reviewed_on": "2026-12-16",
+  "source_id": "external-baker-tilly-malta",
+  "name": "Baker Tilly Malta",
+  "manual_name": "Baker Tilly Malta",
+  "careers_url": "https://www.bakertilly.mt/careers/vacancies/",
+  "route": [
+    "site_jobs",
+    "www.bakertilly.mt",
+    "^/careers/vacancies/[a-z0-9]+(?:-[a-z0-9]+)*/?$"
+  ],
+  "job_pattern": "^/careers/vacancies/[a-z0-9]+(?:-[a-z0-9]+)*/?$",
+  "historical": {
+    "run": 48454084651,
+    "artifact": 16358223283,
+    "archive_sha256": "6c5a324de81c82881c767f990d10515fcee278f7759c11569031a26d293cad7b",
+    "result_sha256": "076084bae920fa3df20967e81d268bc187de39d28c5c6f47a4b2f0feac89443c",
+    "cooldown_sha256": "b3e3cf0fdaac0d41649ac647cb7892c291046824fc353f79d59e2e119e555a4d",
+    "checked_at": "2026-12-10T02:09:02.639760+00:00",
+    "verified": false,
+    "listed": 10,
+    "matched": 2,
+    "unverified_in_scope": 2,
+    "untrackable": 0,
+    "errors": [],
+    "warnings": [],
+    "verification_errors": [
+      "SourceError: No se encontró acceso directo a candidatura",
+      "SourceError: No se encontró acceso directo a candidatura"
+    ],
+    "cooldown_hosts": {}
+  },
+  "decision": "one_reviewed_qualification_in_existing_daily_observation",
+  "constraints": {
+    "minimum_hours": 24,
+    "minimum_spacing_seconds": 2,
+    "max_extra_gets": 12,
+    "no_automatic_retry": true,
+    "no_schedule_change": true,
+    "no_admission": true,
+    "email_delivery_tested": false
+  },
+  "notes": "Original archived evidence downloaded and SHA-256 verified on 2026-12-16. Prior failure was missing direct application access on both selected CDD roles; no access restriction in this receipt. Current durable pauses and current observer status must still be checked. Exact public role-specific email proof adapter validated offline in wave126. Qualification must be part of the ordinary reserved observation only. No raw HTML retained in historical receipt."
+}
