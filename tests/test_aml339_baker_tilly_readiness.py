@@ -52,3 +52,58 @@ class BakerReadinessTests(unittest.TestCase):
             self.review[field]=value
             with self.assertRaises(ValueError):self.readiness()
             self.review=prior
+
+    def test_existing_observer_qualifies_once_and_keeps_scope(self):
+        import tempfile
+        from unittest.mock import patch
+        from scripts import aml339_manual_discovery as discovery
+        from scripts.aml339_shared_qualification import save_receipt
+        self.doc["entries"]=[]
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td);source=p/"input.json";shared=p/"shared.json";local=p/"local.json";evidence=p/"evidence"
+            source.write_text(json.dumps(self.doc))
+            shared.write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":{}}))
+            at=stamp("2026-12-16T15:06:33+00:00")
+            seen=[]
+            def fetch(employer,prior,receipt,parser,when,**kw):
+                seen.append(kw)
+                scope=kw.get("scope_diagnostics")
+                if scope is not None:scope.update(blocker="independent_inventory_and_application_proof")
+                if "qualification" not in kw:return [],2
+                self.assertEqual(kw["qualification"]["id"],"external-baker-tilly-malta")
+                proof={"schema":"aml339_shared_qualification_v1","source_id":"external-baker-tilly-malta",
+                       "checked_at_utc":when.isoformat(),"verified":True,"admitted":False,
+                       "manual_listed":2,"extra_gets":8,"access_review_required":False,"error":None,"evidence":{}}
+                return [],2,save_receipt(evidence,proof)
+            with patch.object(discovery,"PARSERS",((self.name,discovery.baker_tilly),)),patch("scripts.aml339_research_preflight.build",return_value=(self.index,{})),patch.object(discovery,"fetch_board",side_effect=fetch),patch.object(discovery,"now",return_value=at):
+                result=discovery.refresh(source,shared,local,qualification_dir=evidence)
+                self.assertTrue(result["source_status"][self.name]["qualification"]["verified"])
+                self.assertIn("scope_evidence",result["source_status"][self.name])
+                discovery.refresh(source,shared,local,qualification_dir=evidence)
+                self.assertEqual(len(seen),1)
+            with patch.object(discovery,"PARSERS",((self.name,discovery.baker_tilly),)),patch("scripts.aml339_research_preflight.build",return_value=(self.index,{})),patch.object(discovery,"fetch_board",side_effect=fetch),patch.object(discovery,"now",return_value=at+dt.timedelta(hours=25)):
+                later=discovery.refresh(source,shared,local,qualification_dir=evidence)
+            self.assertEqual(len(seen),2)
+            self.assertNotIn("qualification",seen[-1])
+            self.assertEqual(later["source_status"][self.name]["qualification"],result["source_status"][self.name]["qualification"])
+
+    def test_prequalification_failure_creates_durable_receipt(self):
+        import tempfile
+        from unittest.mock import patch
+        from scripts import aml339_manual_discovery as discovery
+        self.doc["entries"]=[]
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td);source=p/"input.json";shared=p/"shared.json";local=p/"local.json";evidence=p/"evidence"
+            source.write_text(json.dumps(self.doc))
+            shared.write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":{}}))
+            at=stamp("2026-12-16T15:06:33+00:00")
+            with patch.object(discovery,"PARSERS",((self.name,discovery.baker_tilly),)),patch("scripts.aml339_research_preflight.build",return_value=(self.index,{})),patch.object(discovery,"fetch_board",side_effect=PermissionError("robots disallows")),patch.object(discovery,"now",return_value=at):
+                result=discovery.refresh(source,shared,local,qualification_dir=evidence)
+            state=result["source_status"][self.name]
+            self.assertEqual(state["state"],"access_review_required")
+            self.assertFalse(state["qualification"]["verified"])
+            self.assertTrue(state["qualification"]["access_review_required"])
+            self.assertTrue((evidence/"external-baker-tilly-malta.json").is_file())
+            with patch.object(discovery,"PARSERS",((self.name,discovery.baker_tilly),)),patch("scripts.aml339_research_preflight.build",return_value=(self.index,{})),patch.object(discovery,"fetch_board") as fetch,patch.object(discovery,"now",return_value=at+dt.timedelta(hours=25)):
+                discovery.refresh(source,shared,local,qualification_dir=evidence)
+                fetch.assert_not_called()
