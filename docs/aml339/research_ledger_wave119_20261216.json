@@ -1,0 +1,135 @@
+{
+  "schema": "aml339_research_ledger_v1",
+  "reviewed_on": "2026-12-16",
+  "reviews": [
+    {
+      "id": "external50b-es-uinku",
+      "name": "Sipay Group / Uinku Payments",
+      "aliases": [
+        "Uinku Payments Entidad de Pago SL",
+        "Sipay Plus SL",
+        "Sipay"
+      ],
+      "country": "ES",
+      "careers_url": "https://sipay-plus-sl.factorial.es/embed/jobs",
+      "route": [
+        "site_jobs",
+        "sipay-plus-sl.factorial.es",
+        "^/embed/job_posting/[a-z0-9-]+-[0-9]+/?$"
+      ],
+      "decision": "review_exact_board_for_isolated_qualification",
+      "observation": "Employer Sipay careers page embeds this exact Factorial listing. Visible three Madrid job postings (335728, 319980, 335773) plus separate spontaneous application /embed/apply; exclude the latter. Banco de España identifies Uinku operating as Sipay, and employer confirms subsidiary relationship. Scope is Sipay Plus branded board only, not proof of all Uinku or group vacancies. No AML fit among three visible roles. No dates inferred; exact inventory and application proof required for qualification.",
+      "references": [
+        "https://sipay.es/empleo/",
+        "https://sipay-plus-sl.factorial.es/embed/jobs",
+        "https://www.bde.es/wbe/es/inicio/noticias/el-banco-de-espana-participa-en-el-piloto-del-euro-digital-que-incluye-a-dos-proveedores-de-servicios-de-pago-espanoles.html",
+        "https://sipay.es/en/news/sipay-selected-digital-euro-pilot/"
+      ]
+    },
+    {
+      "id": "external-ballys-intralot",
+      "name": "Bally’s Intralot SA",
+      "aliases": [
+        "Bally's Intralot",
+        "Intralot",
+        "Bally’s International Interactive"
+      ],
+      "country": "MT",
+      "careers_url": "https://ballysintralotsa.recruitee.com/",
+      "route": [
+        "recruitee",
+        "ballysintralotsa.recruitee.com",
+        "ballysintralotsa"
+      ],
+      "decision": "hold_group_scope_unresolved",
+      "observation": "39 jobs displayed globally; repeated location groups/links, Treasury Analyst visible in Malta. Other branded group recruitment portals also indexed, including Bally's Careers and UltiPro. Corporate link could not be opened; not proof of complete combined recruitment scope. No automatic qualification or alternate provider access.",
+      "references": [
+        "https://ballysintralotsa.recruitee.com/",
+        "https://careers.ballys.com/locations/ballys-malta",
+        "https://www.intralot.com/the-company/careers/join-our-talent-pool/"
+      ]
+    },
+    {
+      "id": "reg50-finance-incorporated",
+      "name": "Finance Incorporated Limited",
+      "country": "MT",
+      "careers_url": "https://www.financeincorp.com/careers/",
+      "decision": "hold_no_visible_vacancy_inventory",
+      "observation": "Corporate careers pages (www and historical newsite) describe employee benefits and roles held by staff; no positive current vacancy inventory established. Do not equate employee testimonials with postings.",
+      "references": [
+        "https://newsite.financeincorp.com/careers/",
+        "https://www.financeincorp.com/careers/"
+      ]
+    },
+    {
+      "id": "external50b-es-globalexchange",
+      "name": "Global Exchange Payment Solutions Entidad de Pago SLU",
+      "aliases": [
+        "Global Exchange"
+      ],
+      "country": "ES",
+      "careers_url": "https://www.global-exchange.com/trabaja-con-nosotros",
+      "decision": "hold_third_party_board_only",
+      "observation": "Employer careers page directs both Global Exchange and GETD job listings to LinkedIn; no primary inventory. No LinkedIn automated access.",
+      "references": [
+        "https://www.global-exchange.com/trabaja-con-nosotros"
+      ]
+    },
+    {
+      "id": "external50b-es-inespay",
+      "name": "Inespay Financial Technologies EP SL",
+      "aliases": [
+        "Inespay"
+      ],
+      "country": "ES",
+      "careers_url": "https://es.inespay.com/transferenciaonline/empleo/",
+      "decision": "hold_stale_role_inventory_and_email_scope",
+      "observation": "Two visible technical listings link to articles dated July 2024 and April 2025, with email application. Their current availability is not independently established; not qualify based on persistent historical links.",
+      "references": [
+        "https://es.inespay.com/transferenciaonline/empleo/",
+        "https://es.inespay.com/blog/2024/07/26/desarrollador-con-experiencia-backend-php/",
+        "https://es.inespay.com/blog/2025/04/02/administrador-sistemas-aws/"
+      ]
+    },
+    {
+      "id": "external50b-es-paycomet",
+      "name": "Paycomet SL",
+      "country": "ES",
+      "careers_url": "https://www.paycomet.com/trabaja-con-nosotros",
+      "decision": "hold_general_application_and_linkedin",
+      "observation": "Official page provides generic CV form and directs applicants to LinkedIn for opportunities. No role-specific first-party listing.",
+      "references": [
+        "https://www.paycomet.com/trabaja-con-nosotros"
+      ]
+    },
+    {
+      "id": "external50b-es-paynopain",
+      "name": "Paynopain Financial Services SL",
+      "aliases": [
+        "PaynoPain"
+      ],
+      "country": "ES",
+      "careers_url": "https://paynopain.com/sobre-nosotros/",
+      "decision": "hold_general_application_and_group_scope",
+      "observation": "Generic CV submission, no specific vacancy inventory. Company reports joining Euronet in 2026; group coverage review required, no duplicate enrolment.",
+      "references": [
+        "https://paynopain.com/sobre-nosotros/"
+      ]
+    },
+    {
+      "id": "reg50-connectpay",
+      "name": "UAB ConnectPay",
+      "aliases": [
+        "ConnectPay"
+      ],
+      "country": "LT",
+      "careers_url": "https://connectpay.com/es/carrera-profesional/",
+      "decision": "hold_explicit_empty_board",
+      "observation": "Corporate Spanish careers page explicitly states no vacancies at present. Older indexed Chief Compliance Officer page does not override current visible board. No fallback to backup site.",
+      "references": [
+        "https://connectpay.com/es/carrera-profesional/"
+      ]
+    }
+  ],
+  "notes": "Eight priority board reviews. Browser evidence is not technical qualification, source admission or proof of date. Only Sipay's exact employer-linked board is proposed for one isolated guarded audit, conditional on complete preflight and current cooldown checks."
+}
