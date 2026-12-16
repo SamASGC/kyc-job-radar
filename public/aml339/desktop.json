@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-16T02:44:04+00:00",
+  "checked_at_utc": "2026-12-16T04:43:58+00:00",
   "sources_expected": 361,
-  "sources_complete": 231,
-  "roles_evaluated": 763,
+  "sources_complete": 230,
+  "roles_evaluated": 764,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -71,7 +71,7 @@
       "name": "wise",
       "status": "verified",
       "reason": null,
-      "listed": 337,
+      "listed": 338,
       "relevant": 93
     },
     {
@@ -93,10 +93,10 @@
     {
       "id": "transfergo",
       "name": "transfergo",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 15,
+      "relevant": 0
     },
     {
       "id": "bvnk",
@@ -159,7 +159,7 @@
       "name": "iq-eq",
       "status": "verified",
       "reason": null,
-      "listed": 95,
+      "listed": 88,
       "relevant": 11
     },
     {
@@ -638,7 +638,7 @@
       "id": "bigbank",
       "name": "bigbank",
       "status": "failed",
-      "reason": "partial_or_failed_listing",
+      "reason": "source_access_review_required",
       "listed": null,
       "relevant": null
     },
@@ -893,10 +893,10 @@
     {
       "id": "fimbank-malta",
       "name": "fimbank-malta",
-      "status": "verified",
-      "reason": null,
-      "listed": 3,
-      "relevant": 0
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "lt-nikulipe-official",
@@ -1535,8 +1535,8 @@
       "name": "external-entain",
       "status": "verified",
       "reason": null,
-      "listed": 250,
-      "relevant": 8
+      "listed": 251,
+      "relevant": 9
     },
     {
       "id": "external-evolution",
@@ -2477,10 +2477,10 @@
     {
       "id": "jumio",
       "name": "jumio",
-      "status": "verified",
-      "reason": null,
-      "listed": 14,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "justmarkets",
@@ -3045,7 +3045,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-16T02:38:17.869086+00:00",
+    "created_at": "2026-12-16T04:38:08.301675+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3176,31 +3176,23 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-16T02:38:17.920360+00:00",
-      "checked_at_utc": "2026-12-16T02:39:01.168706+00:00"
-    },
-    "transfergo": {
-      "kind": "reservation",
-      "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_scheduled_deferred",
-      "until": null,
-      "plan_created_at": "2026-12-16T02:38:17.920360+00:00",
-      "checked_at_utc": "2026-12-16T02:39:23.504692+00:00"
+      "plan_created_at": "2026-12-16T04:38:08.356010+00:00",
+      "checked_at_utc": "2026-12-16T04:38:44.200993+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-16T02:38:17.920360+00:00",
-      "checked_at_utc": "2026-12-16T02:39:38.278867+00:00"
+      "plan_created_at": "2026-12-16T04:38:08.356010+00:00",
+      "checked_at_utc": "2026-12-16T04:39:20.767941+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "jumio"
+      "transfergo"
     ],
-    "created_at": "2026-12-16T02:38:17.920360+00:00",
+    "created_at": "2026-12-16T04:38:08.356010+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3234,6 +3226,7 @@
       "imc": "greenhouse_scheduled_deferred",
       "inbank": "greenhouse_scheduled_deferred",
       "infront": "greenhouse_scheduled_deferred",
+      "jumio": "greenhouse_scheduled_deferred",
       "justmarkets": "greenhouse_scheduled_deferred",
       "lhv-ee": "greenhouse_scheduled_deferred",
       "lhv-uk": "greenhouse_scheduled_deferred",
@@ -3265,7 +3258,6 @@
       "telcoin": "greenhouse_scheduled_deferred",
       "thunes": "greenhouse_scheduled_deferred",
       "tide": "greenhouse_scheduled_deferred",
-      "transfergo": "greenhouse_scheduled_deferred",
       "verifone": "greenhouse_scheduled_deferred",
       "whitetech": "greenhouse_scheduled_deferred",
       "wolt": "greenhouse_scheduled_deferred",
@@ -3356,7 +3348,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-16T02:38:17.819764+00:00",
+    "created_at": "2026-12-16T04:38:08.251502+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3370,21 +3362,34 @@
       "external-nordplay": "2026-12-15T09:38:14.266979+00:00",
       "external-vcfc": "2026-12-15T09:38:14.266979+00:00"
     },
-    "run_id": "49703202048",
+    "run_id": "49719792808",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-16T02:38:11.721183+00:00",
+    "admitted_at": "2026-12-16T04:38:04.086293+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-15T03:51:47.099449+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-16T01:38:21.807088+00:00",
+    "next_allowed_at_before_admission": "2026-12-16T03:38:17.920360+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "49703202048",
+    "run_id": "49719792808",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
+  },
+  "source_access_review": {
+    "bigbank": {
+      "source_id": "bigbank",
+      "reason": "source_access_review_required",
+      "http_status": 403,
+      "checked_at_utc": "2026-12-16T02:40:48.679833+00:00",
+      "run_id": 49703202048,
+      "artifact_id": 16955194144,
+      "artifact_sha256": "8e216b705777779b8749a9b66f655ade645d2366fda179458596622da241873e",
+      "source_error": "SourceError: HTTP 403",
+      "automatic_retry": false
+    }
   },
   "known_scope_discrepancies": [
     {
