@@ -47,3 +47,51 @@ class ExpansionBacklogTests(unittest.TestCase):
             for filename,until in (("aml339_http_cooldowns.json","2026-12-16T04:00:00+00:00"),("aml339_manual_review_pauses.json","2026-12-17T00:00:00+00:00")):
                 (root/"data"/filename).write_text(json.dumps({"schema":"aml339_http_pause_v1","hosts":{"example.org":{"until":until,"status":429}}}))
             self.assertEqual(combined_pauses(root)["example.org"]["until"],"2026-12-17T00:00:00+00:00")
+
+    def test_pinned_discovery_without_decision_is_not_prior_audit(self):
+        origin="experiments/aml339/regulator100_discovery_queue.json"
+        row={"id":"example","legal_name":"Example Ltd","country":"LT"}
+        idx=Index();idx.add(row,"research",origin)
+        candidate=dict(row,careers_url="https://example.org/jobs",route=["site_jobs","example.org","/jobs/"])
+        r=classify(candidate,"new_review",idx,{},NOW)
+        self.assertEqual(r["status"],"review_board_and_identity")
+        self.assertEqual(len(r["discovery_matches"]),1)
+        self.assertEqual(r["matches"],r["discovery_matches"])
+        self.assertEqual(r["prior_research_matches"],[])
+        self.assertFalse(r["network_authorised"])
+        self.assertFalse(r["qualification_verified"])
+        self.assertFalse(r["admitted"])
+
+    def test_discovery_with_decision_is_not_downgraded(self):
+        origin="experiments/aml339/regulator100_discovery_queue.json"
+        row={"id":"example","name":"Example","country":"MT","careers_url":"https://example.org/careers"}
+        idx=Index();idx.add(dict(row,decision="HOLD_ROBOTS"),"research",origin)
+        r=classify(row,"new_review",idx,{},NOW)
+        self.assertEqual(r["status"],"prior_hold_review_required")
+        self.assertEqual(len(r["historical_holds"]),1)
+        self.assertEqual(r["discovery_matches"],[])
+
+    def test_current_suspensions_are_holds_even_without_hold_prefix(self):
+        row={"id":"example","name":"Example","country":"MT","decision":"provider_suspended"}
+        self.assertEqual(classify(row,"review",Index(),{},NOW)["status"],"current_review_hold")
+
+    def test_pinned_discovery_does_not_hide_real_prior_review_or_active_source(self):
+        origin="experiments/aml339/regulator50_external_candidates.json"
+        row={"id":"example","name":"Example","country":"ES","careers_url":"https://example.org/jobs"}
+        idx=Index();idx.add(row,"research",origin)
+        idx.add(dict(row,decision="review_inventory"),"research","prior ledger")
+        r=classify(row,"new_review",idx,{},NOW)
+        self.assertEqual(r["status"],"prior_research_review_required")
+        self.assertEqual(len(r["prior_research_matches"]),1)
+        idx.add(row,"active","registry")
+        self.assertEqual(classify(row,"new_review",idx,{},NOW)["status"],"already_primary")
+
+    def test_actual_discovery_and_historical_hold_are_distinct(self):
+        idx,_=build(ROOT)
+        p="docs/aml339/research_ledger_wave117_20261216.json"
+        rows=json.loads((ROOT/p).read_text())["reviews"]
+        by={x["id"]:classify(x,p,idx,{},NOW) for x in rows}
+        for sid in ("reg50-wallter","reg50-kontomatik","reg100-es-getnet-emoney-ede-s-l"):
+            self.assertTrue(by[sid]["discovery_matches"])
+        self.assertTrue(any(x["decision"]=="hold_empty_board" for x in by["reg100-lt-uab-monavate"]["historical_holds"]))
+        self.assertEqual(by["reg50-nomupay-europe"]["status"],"already_primary")
