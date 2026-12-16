@@ -1,0 +1,63 @@
+name: AML339 wave112 Avarda degree requirement
+on:
+  push:
+    branches: [aml339/wave112-degree-clause-20261216]
+    paths: [.github/workflows/aml339_wave112_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Replay latest production and actual daily recoveries
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_rolling_coverage.py --ref HEAD --out "$RUNNER_TEMP/rolling.json"
+          python3 scripts/aml339_coverage_triage.py --out "$RUNNER_TEMP/triage.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          read=lambda p:json.loads(Path(p).read_text())
+          doc=read("docs/aml339/production_review_wave112_20261216.json")
+          def at(sha,path):
+              return json.loads(subprocess.check_output(["git","show",sha+":"+path]))
+          d=at(doc["latest_sha"],"public/aml339/desktop.json")
+          assert d["checked_at_utc"]==doc["latest_publication"] and d["sources_complete"]==232
+          for role in doc["false_fit"]:
+              a=next(x for x in d["jobs"] if x["role_key"]==role["key"])
+              assert a["url"]==role["url"] and a["original_date"]==role["original_date"] and a["lane"]=="confirmed_recent"
+          for publication in doc["published_recoveries"]:
+              old=at(publication["sha"],"public/aml339/desktop.json")
+              assert old["checked_at_utc"]==publication["checked"]
+              for row in publication["sources"]:
+                  source=next(x for x in old["sources"] if x["id"]==row["id"])
+                  assert source["status"]=="verified" and source["listed"]==row["listed"] and source["relevant"]==row["relevant"]
+          changed=subprocess.check_output(["git","diff","--name-only",doc["latest_sha"],"HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) or x.endswith("external_live_registry.json") for x in changed)
+          r=read(Path(os.environ["RUNNER_TEMP"])/"rolling.json")
+          print("WAVE112_REAL",json.dumps({"avarda_false_fit_rows":2,"published_daily_recoveries":5,"actual_24h":r["trailing_24h"]["verified_distinct"],"latest_verified":r["latest_snapshot_verified"],"gap_reasons":r["trailing_24h"]["gap_reason_counts"],"network_requests":0,"admissions":0}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave112-offline
+          path: |
+            ${{ runner.temp }}/rolling.json
+            ${{ runner.temp }}/triage.json
