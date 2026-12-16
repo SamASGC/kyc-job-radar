@@ -33,6 +33,7 @@ def classify(row,origin,index,pauses,now):
     elif "manual" in categories:status="already_complementary"
     elif hold:status="provider_or_host_hold"
     elif earlier:status="prior_hold_review_required"
+    elif str(row.get("decision") or "").casefold().startswith("hold_"):status="current_review_hold"
     elif "original" in categories:status="original_catalog_review_required"
     elif "research" in categories:status="prior_research_review_required"
     elif urlkey(row.get("careers_url")) and routekey(row):status="review_board_and_identity"
@@ -55,7 +56,7 @@ def backlog(rows,index,pauses,now):
     # Rank only the next *research* work, never an actual provider request.
     rank={"review_board_and_identity":0,"review_official_board_route":1,
           "locate_official_board":2,"original_catalog_review_required":3,
-          "prior_research_review_required":4,"prior_hold_review_required":5,
+          "prior_research_review_required":4,"prior_hold_review_required":5,"current_review_hold":5,
           "provider_or_host_hold":6,"already_complementary":7,"already_primary":8}
     out.sort(key=lambda r:(not r["target_country"],rank[r["status"]],r["name"].casefold(),r["origin"],r["id"]))
     return {"schema":"aml339_expansion_backlog_v1","checked_at":now.isoformat(),
