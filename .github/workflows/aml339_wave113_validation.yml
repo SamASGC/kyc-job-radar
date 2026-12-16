@@ -1,0 +1,57 @@
+name: AML339 wave113 Operation 300 roadmap
+on:
+  push:
+    branches: [aml339/wave113-operation300-20261216]
+    paths: [.github/workflows/aml339_wave113_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Actual coverage and frozen milestone replay
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_expansion_roadmap.py --target 300 --out "$RUNNER_TEMP/roadmap.json"
+          python3 scripts/aml339_expansion_roadmap.py --ref bcfb310c70ffc53c6f3d528396060f52701b1521 --at 2026-12-16T01:40:35.343203+00:00 --target 300 --out "$RUNNER_TEMP/milestone.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          temp=Path(os.environ["RUNNER_TEMP"])
+          m=json.loads((temp/"milestone.json").read_text())
+          b=m["budget"]
+          assert b["actual_configured_verified_24h"]==250 and m["observed_snapshots"]==14
+          assert b["configured"]==361 and b["dynamic"]==214 and b["unused_registry_slots"]==39
+          assert b["scenarios"][0]["optimistic_with_all_current_registry_headroom"]==287
+          assert b["scenarios"][1]["optimistic_with_all_current_registry_headroom"]==296
+          assert b["scenarios"][1]["remaining_gap_after_headroom"]==4
+          assert m["no_new_verification_scenario"][-1]["retained_if_no_new_verification"]==0
+          changed=subprocess.check_output(["git","diff","--name-only","cd2bcdcd495fff78b659d9117f6282c252290197","HEAD"],text=True).splitlines()
+          assert set(changed)=={"scripts/aml339_expansion_roadmap.py","tests/test_aml339_expansion_roadmap.py","docs/aml339/operation300_wave113_20261216.md",".github/workflows/aml339_wave113_validation.yml"}
+          r=json.loads((temp/"roadmap.json").read_text())
+          print("WAVE113_REAL",json.dumps({"budget":r["budget"],"expiry_scenario":r["no_new_verification_scenario"],"observed_snapshots":r["observed_snapshots"],"latest_publication":r["latest_publication"],"network_requests":0,"admissions":0}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave113-offline
+          path: |
+            ${{ runner.temp }}/roadmap.json
+            ${{ runner.temp }}/milestone.json
