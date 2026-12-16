@@ -1,0 +1,30 @@
+{
+  "schema": "aml339_greenhouse_recovery_wave129_v1",
+  "reviewed_on": "2026-12-16",
+  "references": [
+    "https://docs.greenhouse.io/job-board.html",
+    "https://support.greenhouse.io/hc/en-us/articles/10568627186203-Greenhouse-API-overview",
+    "https://support.greenhouse.io/hc/en-us/articles/360000468952-FlexJobs-integration"
+  ],
+  "observations": [
+    "Public documented GET listing supports content=true (full description, departments, offices).",
+    "Individual job endpoint documents first_published and application_deadline; expanded listing is not proof of those fields or application availability.",
+    "Job post ID is distinct from internal job ID; null internal_job_id identifies prospect posts.",
+    "Security/traffic rate limits apply. No provider-approved numerical limit for our workload established."
+  ],
+  "decisions": [
+    "Measure only approved Greenhouse urllib opener attempts during existing production visits; categories and outcomes, no raw URLs or additional requests.",
+    "Validate expanded listing contract offline, using reconstructed fixtures only; preserve existing independent inventory proof and distinguish prospects.",
+    "Do not increase one-per-60-minute budget, alter spacing, clear pauses, switch hosts, or reactivate Workday.",
+    "Do not request both listing variants in live production just to test comparison. Design next optimization only after measured evidence."
+  ],
+  "baseline": {
+    "publication": "2026-12-16T23:14:11+00:00",
+    "configured": 362,
+    "verified": 231,
+    "greenhouse_deferred": 67,
+    "workday_deferred": 57,
+    "prior_rolling_24h_verified": 249
+  },
+  "limitations": "Opener invocation count is not a guaranteed on-wire request count. Redirect nesting and library internals can affect results. No real payload comparison yet; prototype is not wired to live parser."
+}
