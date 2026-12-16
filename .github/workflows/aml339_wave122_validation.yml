@@ -1,0 +1,63 @@
+name: AML339 wave122 MT LT expansion evidence
+on:
+  push:
+    branches: [aml339/wave122-mt-lt-expansion-20261216]
+    paths: [.github/workflows/aml339_wave122_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Reconcile cumulative discovery, reviewed holds and rolling coverage
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_expansion_backlog.py --reviews docs/aml339/research_ledger_wave116_20261216.json --reviews docs/aml339/research_ledger_wave117_20261216.json --reviews docs/aml339/research_ledger_wave118_20261216.json --reviews docs/aml339/research_ledger_wave119_20261216.json --reviews docs/aml339/research_ledger_wave122_20261216.json --out "$RUNNER_TEMP/backlog.json"
+          python3 scripts/aml339_expansion_roadmap.py --target 300 --out "$RUNNER_TEMP/roadmap.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          from scripts.aml339_research_preflight import ROOT,build,discovery_rows
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          t=Path(os.environ["RUNNER_TEMP"])
+          b=json.loads((t/"backlog.json").read_text())
+          p="docs/aml339/research_ledger_wave122_20261216.json"
+          d=json.loads(Path(p).read_text())["reviews"]
+          pinned={r["id"]:r for r,o in discovery_rows(ROOT)}
+          assert len(d)==12 and len({r["id"] for r in d})==12
+          assert sum(r["id"] in pinned for r in d)==10
+          assert all(r["country"] in ("MT","LT") and r["decision"].startswith("hold_") and len(r["references"])>=2 for r in d)
+          assert b["records"]==262 and b["pinned_discovery_records"]==200 and b["reviewed_records"]==62
+          assert all(not x["network_authorised"] and not x["qualification_verified"] and not x["admitted"] for x in b["results"])
+          latest={r["id"]:r for r in b["results"] if r["origin"]==p}
+          assert len(latest)==12 and all(x["current_review_decision"].startswith("hold_") for x in latest.values())
+          assert len(CORE+OPTIONAL)==362
+          changed=set(subprocess.check_output(["git","diff","--name-only","774494d924e9fe306bc59a3a612151f61e933a30","HEAD"],text=True).splitlines())
+          assert changed <= {p,".github/workflows/aml339_wave122_validation.yml"},changed
+          r=json.loads((t/"roadmap.json").read_text())
+          print("WAVE122_REAL",json.dumps({"records":b["records"],"target_records":b["target_country_records"],"dispositions":b["dispositions"],"latest":{k:{"status":v["status"],"historical_holds":v["historical_holds"]} for k,v in latest.items()},"coverage":r["budget"],"network_requests":0,"admissions":0},ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave122-offline
+          path: |
+            ${{ runner.temp }}/backlog.json
+            ${{ runner.temp }}/roadmap.json
