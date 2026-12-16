@@ -2403,6 +2403,29 @@
       "audit_run": 49364226919,
       "audit_artifact": 16796635535,
       "review_note": "Independent bounded qualification 2026-12-14T18:46:27.048076+00:00: 8 exact listing identities, zero selected details, errors or pauses; 4 GETs. No suitable AML role or demonstrated detail/application path. Daily reservation required; ordinary production audit required."
+    },
+    {
+      "id": "external50b-es-uinku",
+      "name": "Sipay Plus (Uinku group)",
+      "aliases": [
+        "Uinku Payments Entidad de Pago SL",
+        "Sipay Plus SL",
+        "Sipay Group / Uinku Payments",
+        "Sipay"
+      ],
+      "careers_url": "https://sipay-plus-sl.factorial.es/embed/jobs",
+      "route": [
+        "site_jobs",
+        "sipay-plus-sl.factorial.es",
+        "^/embed/job_posting/[a-z0-9-]+-[0-9]+/?$"
+      ],
+      "job_pattern": "^/embed/job_posting/[a-z0-9-]+-[0-9]+/?$",
+      "driver": "generic",
+      "employer_reference": "https://sipay.es/empleo/",
+      "audit_run": 49804777974,
+      "audit_artifact": 17002148157,
+      "audit_manifest": "docs/aml339/sipay_admission_wave120_20261216.json",
+      "review_note": "Scope Sipay Plus Factorial embed only. 3 exact listing identities, all details and applications verified; 9 GETs, no errors or pauses. No target role and location unknown for all three; no group-wide or publication-date claim. Daily reservation required, ordinary fresh verification only."
     }
   ]
 }
