@@ -1,0 +1,78 @@
+name: AML339 wave115 admitted matrix production expansion
+on:
+  push:
+    branches: [aml339/wave115-admitted-matrix-20261216]
+    paths: [.github/workflows/aml339_wave115_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Replay immutable admitted plans and current expansion budget
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 scripts/aml339_expansion_roadmap.py --target 300 --out "$RUNNER_TEMP/roadmap.json"
+          python3 - <<'PY'
+          import json,os,subprocess,datetime as dt
+          from pathlib import Path
+          from scripts.aml339_admitted_matrix import build,select_workers
+          from scripts.aml339_source_manifest import CORE,OPTIONAL,DYNAMIC_LIVE,MAX_CONFIGURED_SOURCES
+          from external_live_registry import matrix,MAX_DYNAMIC_SOURCES
+          read_at=lambda ref,p:json.loads(subprocess.check_output(["git","show",ref+":"+p]))
+          ref="bcfb310c70ffc53c6f3d528396060f52701b1521"
+          reserve="ee58be76cd0c543a638c7c35f488278038e13a0d"
+          s=read_at(ref,"public/aml339/summary.json")
+          d=read_at(ref,"public/aml339/desktop.json")
+          a=s["scan_admission"]
+          now=dt.datetime.now(dt.timezone.utc)
+          gh=s["greenhouse_schedule"];wd=s["workday_schedule"];daily=s["promoted_schedule"]
+          prior=read_at(reserve,"data/aml339_http_cooldowns.json")
+          manual=read_at(reserve,"data/aml339_manual_review_pauses.json")
+          assert prior["hosts"]==manual["hosts"]=={}
+          r=build(gh,wd,daily,{},a,read_at(reserve,"data/aml339_scan_cadence.json"),
+              read_at(reserve,"data/aml339_greenhouse_schedule.json"),read_at(reserve,"data/aml339_workday_schedule.json"),
+              read_at(reserve,"data/aml339_promoted_schedule.json"),"workflow_dispatch","",a["run_id"],now)
+          assert r["configured_external"]==214 and r["active_matrix_jobs"]==118 and r["omitted_workers"]==96
+          by={x["id"]:x for x in d["sources"]}
+          assert all(by[sid]["status"]=="failed" and by[sid]["reason"]==reason for sid,reason in r["omitted"].items())
+          assert all(by[x["source"]]["status"]=="verified" for x in r["matrix"]["include"])
+          assert MAX_CONFIGURED_SOURCES==450 and MAX_DYNAMIC_SOURCES==303 and len(CORE+OPTIONAL)==361
+          synthetic=[{"source":"synthetic-expansion-"+str(i),"driver":"generic"} for i in range(89)]
+          big=select_workers(matrix(qualification_plan=gh)["include"]+synthetic,set(DYNAMIC_LIVE)|{x["source"] for x in synthetic},
+                 gh["deferred_sources"],wd["deferred_sources"],daily["deferred_sources"],gh["qualification_only_sources"],gh["allowed_sources"])
+          assert big["configured_external"]==303 and big["active_matrix_jobs"]==207
+          temp=Path(os.environ["RUNNER_TEMP"])
+          (temp/"admitted-matrix-replay.json").write_text(json.dumps(r,indent=2))
+          roadmap=json.loads((temp/"roadmap.json").read_text())
+          assert roadmap["budget"]["configured_cap"]==450 and roadmap["budget"]["unused_registry_slots"]==89
+          changed=subprocess.check_output(["git","diff","--name-only","954dfa32f08ec1e9e0da9df0c1e71d56aa64b439","HEAD"],text=True).splitlines()
+          assert not any(x.startswith(("data/","public/")) or x.endswith("external_live_registry.json") for x in changed)
+          print("WAVE115_REAL",json.dumps({"configured":361,"new_configured_cap":450,"old_matrix_jobs":214,"replayed_admitted_jobs":118,"exact_deferred_jobs_omitted":96,"hypothetical_450_matrix_jobs":207,"coverage":roadmap["budget"]["actual_configured_verified_24h"],"network_requests":0,"admissions":0}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml339-wave115-offline
+          path: |
+            ${{ runner.temp }}/admitted-matrix-replay.json
+            ${{ runner.temp }}/roadmap.json
+
+# Revalidate the increased configured ceiling separately from the executable bound.

@@ -70,6 +70,9 @@ jobs:
           python3 experiments/aml339/promoted_daily_schedule.py --state data/aml339_promoted_schedule.json --prior cooldown/prior.json --out cooldown --run-id "$GITHUB_RUN_ID"
           python3 scripts/aml339_workday_schedule.py --prior cooldown/prior.json --state data/aml339_workday_schedule.json --out cooldown
           python3 scripts/aml339_greenhouse_schedule.py --prior cooldown/prior.json --state data/aml339_greenhouse_schedule.json --out cooldown
+          # Exact deferrals are removed before launching any optional external worker.
+          # Fail closed on a malformed or oversized executable matrix before reservation.
+          python3 scripts/aml339_admitted_matrix.py --plan-dir cooldown > /dev/null
           # Durable before network: failure/cancellation consumes the reserved slot.
           cp cooldown/scan_cadence_next.json data/aml339_scan_cadence.json
           cp cooldown/greenhouse_next.json data/aml339_greenhouse_schedule.json
@@ -570,8 +573,14 @@ jobs:
         with:
           name: aml339-http-cooldown-prior
           path: ${{ runner.temp }}/aml339-cooldown
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - id: registry
-        run: echo "matrix=$(python3 experiments/aml339/external_live_registry.py --greenhouse-plan "$RUNNER_TEMP/aml339-cooldown/greenhouse_plan.json")" >> "$GITHUB_OUTPUT"
+        run: |
+          set -euo pipefail
+          matrix="$(python3 scripts/aml339_admitted_matrix.py --plan-dir "$RUNNER_TEMP/aml339-cooldown" --verify-existing)"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   external50_live:
     needs: [prepare_external, prepare_cooldowns]
@@ -693,9 +702,9 @@ jobs:
 
   publish:
     name: Audit complete scan, preserve history and publish independent page
-    needs: [prepare_cooldowns, scan, expansion, regulated, wave50, growth50, regulator50, reg100_live, external50_live, persist_cooldowns]
+    needs: [prepare_cooldowns, prepare_external, scan, expansion, regulated, wave50, growth50, regulator50, reg100_live, external50_live, persist_cooldowns]
     # The manifest still requires every mandatory source unless exact Greenhouse cooldown proof exists.
-    if: ${{ always() && needs.scan.result == 'success' && needs.persist_cooldowns.result == 'success' && github.run_attempt == 1 }}
+    if: ${{ always() && needs.scan.result == 'success' && needs.prepare_external.result == 'success' && needs.persist_cooldowns.result == 'success' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     environment:
@@ -778,6 +787,7 @@ jobs:
           if [[ "$PAYABL_DUE" != "true" ]]; then
             payabl_schedule_args+=(--payabl-scheduled-deferred)
           fi
+          python3 scripts/aml339_admitted_matrix.py --plan-dir source-plan --verify-existing > /dev/null
           python3 scripts/aml339_source_manifest.py \
             --core-dir sources --expansion-dir extras \
             --paths-out source_paths.txt --ids-out source_ids.txt \

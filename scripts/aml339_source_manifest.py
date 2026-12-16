@@ -184,7 +184,7 @@ def core_manifest_valid(manifest):
     except (ValueError,TypeError,KeyError):return False
 
 from external_live_registry import ids as external_live_ids, MAX_DYNAMIC_SOURCES
-MAX_CONFIGURED_SOURCES = 400
+MAX_CONFIGURED_SOURCES = 450
 EXTERNAL50_LIVE = external_live_ids(catalog=False)
 CATALOG_LIVE = external_live_ids(catalog=True)
 DYNAMIC_LIVE = EXTERNAL50_LIVE + CATALOG_LIVE

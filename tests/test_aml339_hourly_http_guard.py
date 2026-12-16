@@ -110,7 +110,8 @@ class HourlyHTTPGuardTests(unittest.TestCase):
         self.assertIn('live_noah_qualification.py',noah)
         self.assertIn('--out qualification_noah.json',noah)
         self.assertNotIn('candidate_',noah)
-        self.assertIn('--greenhouse-plan "$RUNNER_TEMP/aml339-cooldown/greenhouse_plan.json"',s)
+        self.assertIn('aml339_admitted_matrix.py --plan-dir "$RUNNER_TEMP/aml339-cooldown" --verify-existing',s)
+        self.assertIn('aml339_admitted_matrix.py --plan-dir source-plan --verify-existing',s)
         # Nasdaq uses an exclusive branch in the existing catalog worker,
         # not a new job or a second call for that employer.
         start=s.index('if [[ "$SOURCE" == "nasdaq" ]]; then')
