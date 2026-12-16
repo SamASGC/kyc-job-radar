@@ -674,7 +674,8 @@ def refresh(input_file,shared_pauses,local_pauses,force=False,qualification_dir=
         receipt=local_pauses.with_name("manual_receipt_"+employer.lower()+".json")
         save_pauses(receipt,{})
         state={"attempted_at":stamp.isoformat()}
-        if prev.get("qualification"):state["qualification"]=prev["qualification"]
+        if prev.get("qualification") or (employer=="Baker Tilly Malta" and "qualification" in prev):
+            state["qualification"]=prev["qualification"]
         try:
             if employer in candidates:
                 scope={} if employer=="Baker Tilly Malta" else None
@@ -708,6 +709,9 @@ def refresh(input_file,shared_pauses,local_pauses,force=False,qualification_dir=
         except PermissionError:
             state.update(state="access_review_required",reason="robots policy")
         except (ValueError,OSError) as exc:
+            state.update(state="unavailable",reason=type(exc).__name__)
+        except Exception as exc:
+            if employer!="Baker Tilly Malta" or employer not in candidates:raise
             state.update(state="unavailable",reason=type(exc).__name__)
         finally:
             if employer=="Baker Tilly Malta" and employer in candidates and "qualification" not in state:
