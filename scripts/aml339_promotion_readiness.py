@@ -119,6 +119,8 @@ def baker_plan(review,manual,pauses,index,now,source_urls):
     elif source_urls.get(NAME)!=BOARD or disposition["status"]!="already_complementary":reason="complementary_identity_not_established"
     elif active_pause(row,pauses,now):reason=active_pause(row,pauses,now)
     elif state.get("state")=="access_review_required":reason="observer_access_review_required"
+    elif any(m.get("category")=="research" and (str(m.get("decision") or "").casefold().startswith(("hold","quarantine","access_review","failed"))) for m in disposition["matches"]):
+        reason="new_historical_hold_review_required"
     elif state.get("qualification") is not None:reason="qualification_receipt_review_required"
     elif last is None:reason="missing_observation_timestamp"
     elif state.get("state")!="listing_observed":reason="latest_observation_review_required"
