@@ -5,9 +5,12 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 REGISTRY=ROOT/"external_live_registry.json"
 DRIVERS={"wave02","next","generic","catalog","oracle"}
-# 147 fixed configured sources + at most 253 dynamic sources = 400.
-# GitHub Actions allows 256 jobs per individual matrix; retain 3 slots of headroom.
-MAX_DYNAMIC_SOURCES=253
+# 147 fixed configured sources + at most 303 dynamic sources = 450.
+# The raw registry is not the executable matrix. Only the exact validated
+# admitted-worker projection can reach production (253 + 1 qualification max).
+MAX_DYNAMIC_SOURCES=303
+MAX_ACTIVE_PRODUCTION_WORKERS=253
+MAX_ACTIVE_MATRIX_JOBS=254
 def load_registry(path=REGISTRY):
     d=json.loads(Path(path).read_text(encoding="utf-8"))
     if d.get("schema")!="aml339_external_live_registry_v1":raise ValueError("Unexpected external registry schema")
@@ -25,6 +28,7 @@ def load_registry(path=REGISTRY):
 def ids(path=REGISTRY,*,catalog=None):
     return tuple(row['id'] for row in load_registry(path) if catalog is None or (row['driver']=='catalog')==catalog)
 def matrix(path=REGISTRY,qualification_plan=None):
+    """Full logical roster, including planned deferrals; not executable unfiltered."""
     result={"include":[{"source":row["id"],"driver":row["driver"]} for row in load_registry(path)]}
     if qualification_plan is not None:
         sid="noah-greenhouse-qualification"
@@ -40,4 +44,7 @@ def matrix(path=REGISTRY,qualification_plan=None):
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--greenhouse-plan",type=Path);a=p.parse_args()
     plan=json.loads(a.greenhouse_plan.read_text()) if a.greenhouse_plan else None
-    print(json.dumps(matrix(qualification_plan=plan),separators=(",",":")))
+    logical=matrix(qualification_plan=plan)
+    if len(logical["include"])>MAX_ACTIVE_MATRIX_JOBS:
+        raise ValueError("Raw matrix too large; use validated admitted matrix")
+    print(json.dumps(logical,separators=(",",":")))
