@@ -31,7 +31,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate isolated discovery and manual-review rules
-        run: python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
+        run: |
+          python3 -m unittest discover -s tests -p 'test_aml339_manual*.py' -v
+          python3 -m unittest discover -s tests -p 'test_aml339_baker_tilly_*.py' -v
       - name: Prepare pinned qualification parser (offline)
         run: |
           set -euo pipefail
