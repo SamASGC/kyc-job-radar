@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-16T00:47:09+00:00",
+  "checked_at_utc": "2026-12-16T02:44:04+00:00",
   "sources_expected": 361,
-  "sources_complete": 232,
-  "roles_evaluated": 764,
+  "sources_complete": 231,
+  "roles_evaluated": 763,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -135,8 +135,8 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 529,
-      "relevant": 55
+      "listed": 530,
+      "relevant": 56
     },
     {
       "id": "mollie",
@@ -159,7 +159,7 @@
       "name": "iq-eq",
       "status": "verified",
       "reason": null,
-      "listed": 99,
+      "listed": 95,
       "relevant": 11
     },
     {
@@ -637,10 +637,10 @@
     {
       "id": "bigbank",
       "name": "bigbank",
-      "status": "verified",
-      "reason": null,
-      "listed": 9,
-      "relevant": 1
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "lightspark",
@@ -2317,10 +2317,10 @@
     {
       "id": "infront",
       "name": "infront",
-      "status": "verified",
-      "reason": null,
-      "listed": 17,
-      "relevant": 1
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "forvis-mazars",
@@ -2477,10 +2477,10 @@
     {
       "id": "jumio",
       "name": "jumio",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 14,
+      "relevant": 0
     },
     {
       "id": "justmarkets",
@@ -2599,7 +2599,7 @@
       "name": "ramp",
       "status": "verified",
       "reason": null,
-      "listed": 184,
+      "listed": 185,
       "relevant": 8
     },
     {
@@ -2901,38 +2901,6 @@
   ],
   "jobs": [
     {
-      "role_key": "5079db94d3538d3d4006b109",
-      "employer_id": "avarda-bank",
-      "title": "AML Subject Matter Expert",
-      "url": "https://career.avardagroup.com/jobs/8888755-aml-subject-matter-expert",
-      "location": "Tallinn, Estonia",
-      "lane": "confirmed_recent",
-      "original_date": "2026-12-15T12:59:43+01:00",
-      "confirmed_job_duties": [
-        "CDD/EDD/KYB"
-      ],
-      "career_priority": "C",
-      "geography": "target",
-      "first_seen": "2026-12-15T13:13:37+00:00",
-      "new_in_scan": false
-    },
-    {
-      "role_key": "ced26db607b49263569bc0c9",
-      "employer_id": "avarda-bank",
-      "title": "AML Subject Matter Expert",
-      "url": "https://career.avardagroup.com/jobs/8888725-aml-subject-matter-expert",
-      "location": "Málaga, Spain",
-      "lane": "confirmed_recent",
-      "original_date": "2026-12-15T12:56:04+01:00",
-      "confirmed_job_duties": [
-        "CDD/EDD/KYB"
-      ],
-      "career_priority": "C",
-      "geography": "target",
-      "first_seen": "2026-12-15T13:13:37+00:00",
-      "new_in_scan": false
-    },
-    {
       "role_key": "f074273b2f4a9170e4f15796",
       "employer_id": "demivolt-lithuania",
       "title": "AML & Financial Crime Specialist",
@@ -3077,7 +3045,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-16T00:38:21.747219+00:00",
+    "created_at": "2026-12-16T02:38:17.869086+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3208,31 +3176,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-16T00:38:21.807088+00:00",
-      "checked_at_utc": "2026-12-16T00:38:52.869917+00:00"
+      "plan_created_at": "2026-12-16T02:38:17.920360+00:00",
+      "checked_at_utc": "2026-12-16T02:39:01.168706+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-16T00:38:21.807088+00:00",
-      "checked_at_utc": "2026-12-16T00:39:20.681969+00:00"
+      "plan_created_at": "2026-12-16T02:38:17.920360+00:00",
+      "checked_at_utc": "2026-12-16T02:39:23.504692+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-16T00:38:21.807088+00:00",
-      "checked_at_utc": "2026-12-16T00:39:24.479915+00:00"
+      "plan_created_at": "2026-12-16T02:38:17.920360+00:00",
+      "checked_at_utc": "2026-12-16T02:39:38.278867+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "infront"
+      "jumio"
     ],
-    "created_at": "2026-12-16T00:38:21.807088+00:00",
+    "created_at": "2026-12-16T02:38:17.920360+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3265,7 +3233,7 @@
       "gocardless": "greenhouse_scheduled_deferred",
       "imc": "greenhouse_scheduled_deferred",
       "inbank": "greenhouse_scheduled_deferred",
-      "jumio": "greenhouse_scheduled_deferred",
+      "infront": "greenhouse_scheduled_deferred",
       "justmarkets": "greenhouse_scheduled_deferred",
       "lhv-ee": "greenhouse_scheduled_deferred",
       "lhv-uk": "greenhouse_scheduled_deferred",
@@ -3388,7 +3356,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-16T00:38:21.689129+00:00",
+    "created_at": "2026-12-16T02:38:17.819764+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3402,19 +3370,19 @@
       "external-nordplay": "2026-12-15T09:38:14.266979+00:00",
       "external-vcfc": "2026-12-15T09:38:14.266979+00:00"
     },
-    "run_id": "49685235718",
+    "run_id": "49703202048",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-16T00:38:17.599551+00:00",
+    "admitted_at": "2026-12-16T02:38:11.721183+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-15T03:51:47.099449+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-15T23:38:08.832922+00:00",
+    "next_allowed_at_before_admission": "2026-12-16T01:38:21.807088+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "49685235718",
+    "run_id": "49703202048",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
