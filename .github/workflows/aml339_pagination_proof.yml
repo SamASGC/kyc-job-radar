@@ -1,0 +1,26 @@
+name: AML339 bounded pagination proof
+on:
+  push:
+    branches: [aml339/pagination-proof-20261210]
+    paths: [.github/workflows/aml339_pagination_proof.yml]
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Offline pagination contract tests
+        run: python3 -m unittest discover -s tests -p test_aml339_pagination_proof.py -v
+      - name: One guarded listing proof, no job details or enrollment
+        run: |
+          mkdir -p evidence
+          python3 experiments/aml339/hourly_http_guard.py run --prior data/aml339_http_cooldowns.json --receipt evidence/http_pause_evoke.json experiments/aml339/pagination_proof.py --out evidence/evoke.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aml339-pagination-proof-evidence
+          path: evidence/
+          retention-days: 30
