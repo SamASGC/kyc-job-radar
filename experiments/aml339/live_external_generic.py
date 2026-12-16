@@ -477,6 +477,13 @@ def audit_exact_direct(row):
         # Same requisition can appear under multiple locations; distinct URL aliases cannot count twice.
         ids={k.split("/")[2].split("-")[0] for k in expected}
         if len(ids)!=len(expected):raise ValueError("Breezy requisition aliases disagree")
+    if sid=="external50b-es-uinku":
+        # Factorial embed lists spontaneous applications separately at /embed/apply.
+        # Only numeric requisition detail URLs are accepted; never collapse aliases
+        # by title or count an open application as a vacancy.
+        numbers={k.rsplit("-",1)[1] for k in expected}
+        if len(numbers)!=len(expected):
+            raise ValueError("Sipay duplicate numeric requisition identity")
     if sid=="external-ganado":
         counts={int(m) for m in re.findall(r"\b([0-9]+)\s+current openings\b",visible)}
         if counts!={len(expected)}:raise ValueError("Ganado advertised inventory count disagrees with visible job links")
