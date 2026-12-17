@@ -1,0 +1,62 @@
+name: AML339 wave134 durable watchdog validation
+on:
+  push:
+    branches: [aml339/wave134-durable-watchdog]
+    paths: [.github/workflows/aml339_wave134_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Verify unchanged provider cadence and actual coverage
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,subprocess
+          from pathlib import Path
+          from scripts.aml339_greenhouse_schedule import inventory,WINDOW,QUALIFICATION_ONLY
+          from scripts.aml339_workday_schedule import DIRECT_WORKDAY_POLLING_ENABLED
+          from scripts.aml339_rolling_coverage import report,read_history
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          from scripts.aml339_schedule_watchdog import durable_decision,durable_deadline,MAX_NEAR_DUE_WAIT_SECONDS
+          assert WINDOW==dt.timedelta(hours=1) and not DIRECT_WORKDAY_POLLING_ENABLED
+          assert MAX_NEAR_DUE_WAIT_SECONDS==90
+          for p in (".github/workflows/aml339_main18.yml",".github/workflows/aml339_schedule_watchdog.yml","scripts/aml339_scan_cadence.py","scripts/aml339_greenhouse_schedule.py","scripts/aml339_workday_schedule.py","experiments/aml339/hourly_http_guard.py","experiments/aml339/external_live_registry.json"):
+              assert Path(p).read_bytes()==subprocess.check_output(["git","show","4d08e9eba1f9c137850dd335b961009b38d54ff0:"+p]),p
+          d=json.loads(Path("docs/aml339/greenhouse_recovery_wave134_20261217.json").read_text())
+          results=[]
+          for case in d["watchdog_cases"]:
+              stamp=dt.datetime.fromisoformat(case["checked_at"])
+              deadline=dt.datetime.fromisoformat(case["durable_not_before"])
+              run={"created_at":case["latest_run_created_at"],"head_branch":"main","event":"schedule" if "latest_run_gate_job" in case else "workflow_dispatch","status":"completed"}
+              decision,due=durable_decision([run],stamp,60,deadline)
+              assert decision=="near_due"
+              assert abs((due-stamp).total_seconds()-case["seconds_until_recovery"])<0.000001
+              assert durable_decision([run],due,60,deadline)==("dispatch",due)
+              results.append({"watchdog_run":case["watchdog_run"],"seconds":(due-stamp).total_seconds(),"counterfactual_only":True})
+          now=dt.datetime.now(dt.timezone.utc)
+          configured=set(CORE+OPTIONAL)
+          rolling=report(read_history("HEAD",now),configured,now,target=300)
+          current=rolling["trailing_24h"]
+          gh=set(inventory())-set(QUALIFICATION_ONLY)
+          print("WAVE134_OFFLINE",json.dumps({"configured":len(configured),"latest":rolling["latest_publication"],"latest_verified":rolling["latest_snapshot_verified"],"actual_24h":current["configured_verified_distinct"],"greenhouse_verified_24h":len(gh&set(current["verified_ids"])),"greenhouse_configured":len(gh),"published_scans_24h":current["snapshots"],"next_durable_admission":durable_deadline(now).isoformat(),"replayed_near_misses":results,"provider_requests":0,"admissions":0}),flush=True)
+          PY

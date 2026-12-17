@@ -1,0 +1,75 @@
+{
+  "schema": "aml339_wave134_watchdog_review_v1",
+  "reviewed_on": "2026-12-17",
+  "published": {
+    "checked_at": "2026-12-17T14:14:20+00:00",
+    "run": 50071673089,
+    "configured": 362,
+    "verified": 230,
+    "qualifying": 10
+  },
+  "bvnk": {
+    "run": 50071673089,
+    "job": 154368772216,
+    "checked_at": "2026-12-17T14:09:13.2858999Z",
+    "listed": 38,
+    "matched": 4,
+    "skipped_outside": 1,
+    "details_attempted": 3,
+    "unverified_in_scope": 0,
+    "expanded_only_candidates": 1,
+    "expanded_only_possible_geo": 1,
+    "exact_mandatory_language_shadow": 0,
+    "opener_attempts": 7,
+    "by_category": {
+      "api_listing_with_content": 1,
+      "api_job_detail": 3,
+      "job_html": 3
+    },
+    "by_outcome": {
+      "returned": 7
+    },
+    "exact_repeat_attempts": 0,
+    "published_verified": true
+  },
+  "cumulative_measured": {
+    "employers": 9,
+    "listed": 393,
+    "opener_attempts": 36,
+    "mean": 4,
+    "exact_repeat_attempts": 0,
+    "http_429": 0
+  },
+  "watchdog_cases": [
+    {
+      "watchdog_run": 50022442709,
+      "watchdog_job": 154199058636,
+      "checked_at": "2026-12-17T09:37:38.589886+00:00",
+      "decision": "recent_attempt",
+      "latest_run": 50011989574,
+      "latest_run_created_at": "2026-12-17T08:37:48Z",
+      "published_at": "2026-12-17T08:45:01+00:00",
+      "last_provider_reserved": "2026-12-17T08:38:16.625954+00:00",
+      "durable_not_before": "2026-12-17T09:38:16.625954+00:00",
+      "seconds_until_recovery": 38.036068
+    },
+    {
+      "watchdog_run": 50043886897,
+      "watchdog_job": 154272768393,
+      "checked_at": "2026-12-17T11:37:43.210497+00:00",
+      "decision": "recent_attempt",
+      "latest_run": 50033361949,
+      "latest_run_created_at": "2026-12-17T10:37:51Z",
+      "latest_run_gate_job": 154240071945,
+      "latest_run_gate_decision": "minimum_interval",
+      "latest_run_gate_checked_at": "2026-12-17T10:43:46.735872+00:00",
+      "published_at": "2026-12-17T10:43:20+00:00",
+      "last_provider_reserved": "2026-12-17T10:36:50.507686+00:00",
+      "durable_not_before": "2026-12-17T11:36:50.507686+00:00",
+      "attempt_throttle_not_before": "2026-12-17T11:37:51Z",
+      "seconds_until_recovery": 7.789503
+    }
+  ],
+  "decision": "Use the same read-only durable deadline as the production admission gate. Preserve 60-minute attempt throttle, including failed and non-admitted runs. At most one bounded wait of 90 seconds, then recheck main run list and main revision before dispatch. Replace publication-age duplication rule only when the production gate can validate durable state or conservative bootstrap. No changes to provider reservations, schedule expressions, production concurrency or Payabl window. No employer requests initiated by this validation.",
+  "limitations": "Counterfactual replays of two observed watchdog checks are not proof that subsequent scans would publish. A concurrent main change suppresses recovery. BVNK shadow-only additional candidate remains unverified; no extra requests or production skips. Telemetry counts guarded opener invocations, not guaranteed wire transactions."
+}
