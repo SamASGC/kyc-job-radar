@@ -96,3 +96,72 @@ class DurableRecoveryTests(unittest.TestCase):
         read=lambda p:json.loads(Path(p).read_text())
         d,_=admission(read("data/aml339_scan_cadence.json"),read("public/aml339/desktop.json"),read("data/aml339_greenhouse_schedule.json"),read("data/aml339_workday_schedule.json"),now,"1")
         self.assertEqual(durable_deadline(now).isoformat(),d["next_allowed_at"])
+
+class ProvenNoopRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        from scripts.aml339_schedule_watchdog import NOOP_JOBS,WORKFLOW_PATH,timestamp
+        self.now=timestamp("2026-12-17T20:37:42.245469+00:00")
+        self.deadline=timestamp("2026-12-17T20:17:49.937866+00:00")
+        self.latest={"id":50142584069,"head_branch":"main","event":"schedule",
+            "status":"completed","conclusion":"success","run_attempt":1,"path":WORKFLOW_PATH,
+            "created_at":"2026-12-17T19:49:05Z","head_sha":"d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f"}
+        self.prior={"id":50136274443,"head_branch":"main","event":"workflow_dispatch",
+            "status":"completed","conclusion":"success","created_at":"2026-12-17T19:17:29Z"}
+        self.jobs={"total_count":12,"jobs":[
+            {"id":i+1,"run_id":self.latest["id"],"run_attempt":1,"head_sha":self.latest["head_sha"],
+             "name":name,"status":"completed","conclusion":"skipped","steps":[]}
+            for i,name in enumerate(sorted(NOOP_JOBS))]}
+        prepare=next(j for j in self.jobs["jobs"] if j["name"]=="prepare_cooldowns")
+        prepare.update(conclusion="success",steps=[
+            {"name":name,"status":"completed","conclusion":conclusion}
+            for name,conclusion in (
+                ("Set up job","success"),
+                ("Confirm scan contract still matches the triggering revision","success"),
+                ("Admit and durably reserve one full scan before any source worker","success"),
+                ("Run actions/upload-artifact@v4","skipped"),
+                ("Complete job","success"))])
+
+    def test_exact_proof_and_adversarial_fail_closed(self):
+        from scripts.aml339_schedule_watchdog import prove_noop
+        from copy import deepcopy
+        self.assertTrue(prove_noop(self.latest,self.jobs,True))
+        self.assertFalse(prove_noop(self.latest,self.jobs,False))
+        for field,value in (("conclusion","failure"),("run_attempt",2),("event","workflow_dispatch"),("head_branch","feature")):
+            self.assertFalse(prove_noop(dict(self.latest,**{field:value}),self.jobs,True))
+        for change in ("worker_ran","upload_ran","partial","wrong_run","duplicate","missing_gate","unknown_step"):
+            d=deepcopy(self.jobs)
+            p=next(j for j in d["jobs"] if j["name"]=="prepare_cooldowns")
+            worker=next(j for j in d["jobs"] if j["name"]!="prepare_cooldowns")
+            if change=="worker_ran":worker["conclusion"]="success"
+            elif change=="upload_ran":next(s for s in p["steps"] if s["name"]=="Run actions/upload-artifact@v4")["conclusion"]="success"
+            elif change=="partial":d["jobs"].pop()
+            elif change=="wrong_run":worker["run_id"]=99
+            elif change=="duplicate":worker["id"]=p["id"]
+            elif change=="missing_gate":p["steps"].pop(2)
+            else:p["steps"].append({"name":"unexpected","status":"completed","conclusion":"skipped"})
+            with self.subTest(change=change):
+                self.assertFalse(prove_noop(self.latest,d,True))
+
+    def test_observed_case_discount_only_one_and_preserve_durable_gate(self):
+        from unittest.mock import patch
+        from scripts.aml339_schedule_watchdog import ignore_proven_noop,durable_decision,WORKFLOW_PATH
+        runs=[self.latest,self.prior]
+        self.assertEqual(durable_decision(runs,self.now,60,self.deadline)[0],"recent_attempt")
+        with patch("scripts.aml339_schedule_watchdog.subprocess.check_output",return_value="blob\n"),patch("scripts.aml339_schedule_watchdog.repository_api",side_effect=[{"sha":"blob","type":"file","path":WORKFLOW_PATH},self.jobs]):
+            effective,ignored=ignore_proven_noop(runs,self.now,60,self.deadline,"token")
+        self.assertEqual(ignored,self.latest["id"])
+        self.assertEqual(effective,[self.prior])
+        self.assertEqual(durable_decision(effective,self.now,60,self.deadline)[0],"dispatch")
+        self.assertEqual(durable_decision(effective,self.deadline-dt.timedelta(seconds=1),60,self.deadline)[0],"near_due")
+        self.assertEqual(durable_decision([dict(self.prior,created_at=self.latest["created_at"])],self.now,60,self.deadline)[0],"recent_attempt")
+
+    def test_unavailable_evidence_or_busy_run_keeps_throttle(self):
+        from unittest.mock import patch
+        from scripts.aml339_schedule_watchdog import ignore_proven_noop
+        runs=[self.latest,self.prior]
+        with patch("scripts.aml339_schedule_watchdog.subprocess.check_output",return_value="blob"),patch("scripts.aml339_schedule_watchdog.repository_api",side_effect=RuntimeError("offline")):
+            self.assertEqual(ignore_proven_noop(runs,self.now,60,self.deadline,"token"),(runs,None))
+        busy=runs+[dict(self.latest,id=3,status="queued")]
+        with patch("scripts.aml339_schedule_watchdog.repository_api") as api:
+            self.assertEqual(ignore_proven_noop(busy,self.now,60,self.deadline,"token"),(busy,None))
+            api.assert_not_called()
