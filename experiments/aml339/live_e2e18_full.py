@@ -213,7 +213,7 @@ def select_with_diagnostics(source_id,full,selector):
                      "sample_limit":RECALL_SAMPLE_LIMIT,
                      "note":"Diagnostic only; no role, duties, application or publication date verified."}
 
-def audit_one(source,minutes=4):
+def audit_one(source,minutes=4,greenhouse_shadow=False):
     client=Client(timeout=12,deadline=time.monotonic()+minutes*60)
     board=Board(source,client,max_minutes=minutes)
     result={"source_id":source["id"],"employer":source["name"],"state":"listing_failed",
@@ -222,8 +222,14 @@ def audit_one(source,minutes=4):
         "skipped_details_outside_geo":0,"attempted_in_scope_details":0,
         "skipped_application_after_detail_geo":0,
         "unverified_in_scope":0,"listing_role_keys":[],"listing_untrackable_count":0}
+    shadow_report=None;shadow_flagged=set()
     try:
-        full=board.listing()
+        if greenhouse_shadow:
+            from greenhouse_transfergo_shadow import listing as shadow_listing
+            from quality_audit import sections
+            full,shadow_report,shadow_flagged=shadow_listing(board,source,candidate=candidate,evaluate=evaluate,
+                geography=role_geography,sections=sections,plain=plain)
+        else:full=board.listing()
         # Observe ALL official listing identifiers, not just the jobs our current
         # title/skill parser selects. This stops a later parser improvement from
         # presenting an old vacancy as a genuinely new discovery.
@@ -280,6 +286,10 @@ def audit_one(source,minutes=4):
     except Exception as exc:
         result.update(state="listing_failed",list_complete=False,
             errors=result["errors"]+[type(exc).__name__+": "+str(exc)[:220]])
+    if shadow_report is not None:
+        from greenhouse_transfergo_shadow import finish
+        result["greenhouse_shadow"]=finish(shadow_report,shadow_flagged,result["audited"])
+        print("GH_TRANSFERGO_SHADOW",json.dumps(result["greenhouse_shadow"],sort_keys=True),flush=True)
     print("LIVE_FULL_SOURCE",json.dumps({"source":source["id"],
         "state":result["state"],"listed":result["total_listed"],
         "matched":result["relevant_leads"],"covered":len(result["audited"]),
@@ -310,7 +320,10 @@ def main():
     sources=json.loads(original)["sources"]
     by={x["id"]:x for x in sources}
     assert len(sources)==len(by)==339
-    result=audit_one(by[a.source],minutes=a.minutes)
+    import os
+    shadow=(a.source=="transfergo" and os.environ.get("AML339_GREENHOUSE_SHADOW_TRANSFERGO")=="1"
+            and os.environ.get("AML339_GREENHOUSE_PLAN_REQUIRED")=="1")
+    result=audit_one(by[a.source],minutes=a.minutes,greenhouse_shadow=shadow)
     assert path.read_bytes()==original,"Source catalogue unexpectedly modified"
     out={"checked_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
         "mode":"READ_ONLY_ISOLATED_NO_PRODUCTION_DATA",

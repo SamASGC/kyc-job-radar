@@ -1,0 +1,32 @@
+{
+  "schema": "aml339_greenhouse_transfergo_shadow_v1",
+  "reviewed_on": "2026-12-17",
+  "source_id": "transfergo",
+  "scope": "existing core worker only, ordinary reserved visit",
+  "baseline": {
+    "last_published": "2026-12-16T23:14:11+00:00",
+    "run_id": 49928185094,
+    "configured": 362,
+    "last_scan_verified": 231,
+    "rolling_24h_verified_last_confirmed": 249,
+    "telemetry_after_deployment_available": false
+  },
+  "decision": "replace_existing_listing_parameter_for_shadow_diagnostics_only",
+  "constraints": {
+    "max_employers_per_hour": 1,
+    "minimum_request_spacing_seconds": 2,
+    "extra_listing_requests": 0,
+    "additional_detail_requests": 0,
+    "production_skips": 0,
+    "no_alternate_host": true,
+    "no_fallback_request": true,
+    "no_workday_reactivation": true
+  },
+  "evidence": [
+    "https://github.com/SamASGC/kyc-job-radar/actions/runs/49940104957",
+    "https://github.com/SamASGC/kyc-job-radar/pull/317",
+    "https://docs.greenhouse.io/job-board.html",
+    "https://job-boards.greenhouse.io/transfergo"
+  ],
+  "limitations": "Current central publication predates telemetry deployment. No real measurement or demonstrated traffic reduction yet. Original parser retains selection and all individual checks. Expanded listing response can be larger. Advertised count/ID mismatch fails closed; unsupported shadow contract yields no diagnostic conclusion. Aggregate barrier agreement is not equivalence of exact clauses; no raw description or IDs emitted in shadow telemetry. Pilot does not authorize increased rate."
+}
