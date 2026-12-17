@@ -1,0 +1,15 @@
+{
+  "schema": "aml339_greenhouse_recovery_wave135_v1",
+  "reviewed_on": "2026-12-17",
+  "watchdog": {
+    "run": 50074661138,
+    "job": 154379007698,
+    "checked_at": "2026-12-17T14:22:25.248674+00:00",
+    "decision": "recent_attempt",
+    "latest_published": "2026-12-17T14:14:20+00:00",
+    "durable_next_allowed_at": "2026-12-17T15:07:57.725757+00:00",
+    "wait_seconds": 0
+  },
+  "decision": "Preserve a bounded artifact-only review list from the same expanded listing. Only additional candidates with exact listing identity, target geography, recognized AML duties and no detected barrier. Retain up to 10 ordered by primary and secondary duty signals. No alert, newness, application or publication claim; no extra network requests. Existing verified role selection unchanged.",
+  "limitations": "BVNK historical shadow reported one extra candidate but did not retain its identity or full listing. Cannot reconstruct it from counts. First watchdog execution correctly deferred, no evidence of improved cadence yet. Listing-only signals can disagree with detail; all require ordinary individual verification before promotion."
+}
