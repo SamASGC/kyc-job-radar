@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-17T05:44:01+00:00",
+  "checked_at_utc": "2026-12-17T07:17:08+00:00",
   "sources_expected": 362,
   "sources_complete": 231,
-  "roles_evaluated": 769,
+  "roles_evaluated": 780,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -15,7 +15,7 @@
       "name": "vinted",
       "status": "verified",
       "reason": null,
-      "listed": 104,
+      "listed": 108,
       "relevant": 5
     },
     {
@@ -55,16 +55,16 @@
       "name": "luminor",
       "status": "verified",
       "reason": null,
-      "listed": 63,
+      "listed": 66,
       "relevant": 2
     },
     {
       "id": "n26",
       "name": "n26",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 24,
+      "relevant": 10
     },
     {
       "id": "wise",
@@ -159,7 +159,7 @@
       "name": "iq-eq",
       "status": "verified",
       "reason": null,
-      "listed": 92,
+      "listed": 91,
       "relevant": 13
     },
     {
@@ -879,7 +879,7 @@
       "name": "seb",
       "status": "verified",
       "reason": null,
-      "listed": 124,
+      "listed": 125,
       "relevant": 10
     },
     {
@@ -975,7 +975,7 @@
       "name": "ocorian",
       "status": "verified",
       "reason": null,
-      "listed": 66,
+      "listed": 68,
       "relevant": 7
     },
     {
@@ -1511,8 +1511,8 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 124,
-      "relevant": 20
+      "listed": 125,
+      "relevant": 21
     },
     {
       "id": "external-ssctech",
@@ -2861,10 +2861,10 @@
     {
       "id": "rushstreetinteractive",
       "name": "rushstreetinteractive",
-      "status": "verified",
-      "reason": null,
-      "listed": 18,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "binance",
@@ -3091,7 +3091,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-17T05:37:59.523282+00:00",
+    "created_at": "2026-12-17T07:10:57.401715+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3217,36 +3217,28 @@
     }
   },
   "provider_deferred_core": {
-    "n26": {
-      "kind": "reservation",
-      "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_scheduled_deferred",
-      "until": null,
-      "plan_created_at": "2026-12-17T05:37:59.576530+00:00",
-      "checked_at_utc": "2026-12-17T05:38:39.825409+00:00"
-    },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-17T05:37:59.576530+00:00",
-      "checked_at_utc": "2026-12-17T05:38:56.102471+00:00"
+      "plan_created_at": "2026-12-17T07:10:57.453117+00:00",
+      "checked_at_utc": "2026-12-17T07:12:02.324306+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-17T05:37:59.576530+00:00",
-      "checked_at_utc": "2026-12-17T05:39:03.561306+00:00"
+      "plan_created_at": "2026-12-17T07:10:57.453117+00:00",
+      "checked_at_utc": "2026-12-17T07:12:05.883172+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "rushstreetinteractive"
+      "n26"
     ],
-    "created_at": "2026-12-17T05:37:59.576530+00:00",
+    "created_at": "2026-12-17T07:10:57.453117+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3289,7 +3281,6 @@
       "modulr": "greenhouse_scheduled_deferred",
       "moniepoint": "greenhouse_scheduled_deferred",
       "monzo": "greenhouse_scheduled_deferred",
-      "n26": "greenhouse_scheduled_deferred",
       "nasdaq": "greenhouse_scheduled_deferred",
       "noah-greenhouse-qualification": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
@@ -3299,6 +3290,7 @@
       "raisin": "greenhouse_scheduled_deferred",
       "riskified": "greenhouse_scheduled_deferred",
       "robinhood": "greenhouse_scheduled_deferred",
+      "rushstreetinteractive": "greenhouse_scheduled_deferred",
       "scalapay": "greenhouse_scheduled_deferred",
       "securitize": "greenhouse_scheduled_deferred",
       "shifttechnology": "greenhouse_scheduled_deferred",
@@ -3402,7 +3394,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-17T05:37:59.472959+00:00",
+    "created_at": "2026-12-17T07:10:57.352572+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3418,19 +3410,19 @@
       "external-vcfc": "2026-12-16T10:38:11.583563+00:00",
       "external50b-es-uinku": "2026-12-16T13:13:00.776121+00:00"
     },
-    "run_id": "49985181970",
+    "run_id": "49998331122",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-17T05:37:53.872794+00:00",
+    "admitted_at": "2026-12-17T07:10:52.762849+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-15T03:51:47.099449+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-17T04:34:37.305876+00:00",
+    "next_allowed_at_before_admission": "2026-12-17T06:37:59.576530+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "49985181970",
+    "run_id": "49998331122",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
