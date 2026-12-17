@@ -31,7 +31,10 @@ def decide(runs,now,interval,stamp=None):
     return "dispatch"
 def durable_deadline(now):
     """Reuse the production gate, without writing any reservation."""
-    from aml339_scan_cadence import decide as admission
+    if __package__:
+        from .aml339_scan_cadence import decide as admission
+    else:
+        from aml339_scan_cadence import decide as admission
     def load(path):return json.loads(Path(path).read_text())
     state=load("data/aml339_scan_cadence.json")
     # A missing reservation still uses the conservative publication bootstrap.
