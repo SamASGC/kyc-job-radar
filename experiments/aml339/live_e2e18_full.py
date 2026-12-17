@@ -295,6 +295,15 @@ def audit_one(source,minutes=4,greenhouse_shadow=False):
             errors=result["errors"]+[type(exc).__name__+": "+str(exc)[:220]])
     if shadow_report is not None:
         from greenhouse_transfergo_shadow import finish
+        review=shadow_report.pop("_review_leads",[])
+        # These are neither audited roles nor publication input. Keep only
+        # records whose identity already belongs to the complete listing.
+        if (result["state"]=="listing_extracted" and result["list_complete"]
+                and result["unverified_in_scope"]==0 and not result["listing_untrackable_count"]):
+            result["greenhouse_listing_only_review"]=[r for r in review if r["listing_key"] in result["listing_role_keys"]]
+        else:
+            result["greenhouse_listing_only_review"]=[]
+        shadow_report["review_retained"]=len(result["greenhouse_listing_only_review"])
         result["greenhouse_shadow"]=finish(shadow_report,shadow_flagged,result["audited"],exact=shadow_exact)
         print("GH_CORE_SHADOW",json.dumps({"source_id":source["id"],**result["greenhouse_shadow"]},sort_keys=True),flush=True)
     print("LIVE_FULL_SOURCE",json.dumps({"source":source["id"],
