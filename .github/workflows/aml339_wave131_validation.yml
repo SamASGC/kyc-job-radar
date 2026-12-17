@@ -43,7 +43,7 @@ jobs:
           old=subprocess.check_output(["git","show","f16a94285e91f12a69f009bb663a7c48fbaf78be:"+path],text=True)
           new=Path(path).read_text()
           expected=old.replace("cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py}","cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,greenhouse_content_proof.py,greenhouse_shadow_screen.py,greenhouse_transfergo_shadow.py}")
-          needle="          PAYABL_DUE: "+chr(36)+"{{ needs.prepare_cooldowns.outputs.payabl_due }}"
+          needle="          SOURCE: "+chr(36)+"{{ matrix.source }}\n          PAYABL_DUE: "+chr(36)+"{{ needs.prepare_cooldowns.outputs.payabl_due }}"
           assert expected.count(needle)==1
           expected=expected.replace(needle,needle+'\n          AML339_GREENHOUSE_SHADOW_TRANSFERGO: "1"')
           assert new==expected
