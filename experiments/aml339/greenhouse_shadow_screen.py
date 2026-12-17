@@ -6,7 +6,7 @@ that same response. Never skip a real detail, grant coverage, or perform HTTP.
 import copy,re
 from greenhouse_content_proof import index
 
-def shadow_screen(payload,board,original_jobs,*,candidate,evaluate,geography,sections,plain):
+def shadow_screen(payload,board,original_jobs,*,candidate,evaluate,geography,sections,plain,flagged=None):
     raw=index(payload,board,require_content=True)
     real={str(k):v for k,v in raw.items() if v["internal_job_id"] is not None}
     ids=[str(j.get("id")) for j in original_jobs]
@@ -38,6 +38,7 @@ def shadow_screen(payload,board,original_jobs,*,candidate,evaluate,geography,sec
                          for mode,line in sections(expanded["description"]))
             if explicit and "Idioma adicional obligatorio no acreditado" in ev.get("barriers",[]):
                 counts["exact_mandatory_language_shadow"]+=1
+                if flagged is not None:flagged.add(str(j["id"]))
     return {"schema":"aml339_greenhouse_shadow_screen_v1",**counts,
             "baseline_minimum_distinct_requests":1+2*counts["baseline_selected_possible_geo"],
             "hypothetical_requests_avoided_if_independently_approved":2*counts["exact_mandatory_language_shadow"],
