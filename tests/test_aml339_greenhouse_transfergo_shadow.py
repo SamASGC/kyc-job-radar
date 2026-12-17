@@ -131,3 +131,29 @@ class TransferGoShadowTests(unittest.TestCase):
                 self.assertEqual(proof["exact_clause_comparison"],{expected:1})
                 self.assertEqual(proof["production_skips"],0)
                 self.assertNotIn(changed,json.dumps(proof))
+
+    def test_description_only_review_is_not_an_audited_role(self):
+        from two_lane_alert_preview import triage
+        old,before=self.run_audit(False)
+        new,after=self.run_audit(True)
+        self.assertEqual(len(before),len(after))
+        self.assertEqual(old["audited"],new["audited"])
+        self.assertEqual(old["listing_role_keys"],new["listing_role_keys"])
+        leads=new["greenhouse_listing_only_review"]
+        self.assertEqual(len(leads),1,new)
+        lead=leads[0]
+        self.assertIn(lead["listing_key"],new["listing_role_keys"])
+        self.assertTrue(lead["url"].endswith("/45"))
+        self.assertTrue(lead["listing_duty_signals"])
+        self.assertIs(lead["application_verified"],False)
+        self.assertIsNone(lead["original_posting_date"])
+        self.assertIs(lead["new_vacancy_verified"],False)
+        self.assertIsNone(triage("transfergo",lead)[0])
+        self.assertNotIn(lead["url"],[x["url"] for x in new["audited"]])
+        self.assertNotIn(lead["url"],json.dumps(new["greenhouse_shadow"]))
+        self.assertEqual(new["greenhouse_shadow"]["review_retained"],1)
+
+    def test_unproved_shadow_never_retains_review_leads(self):
+        new,after=self.run_audit(True,bad_content=True)
+        self.assertEqual(new["greenhouse_listing_only_review"],[])
+        self.assertEqual(new["greenhouse_shadow"]["review_retained"],0)

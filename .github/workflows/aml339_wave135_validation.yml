@@ -1,0 +1,49 @@
+name: AML339 wave135 listing-only review and unchanged admission
+on:
+  push:
+    branches: [aml339/wave135-shadow-review-leads]
+    paths: [.github/workflows/aml339_wave135_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Verify unchanged publication rules and current coverage
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,subprocess
+          from pathlib import Path
+          from scripts.aml339_greenhouse_schedule import inventory,WINDOW,QUALIFICATION_ONLY
+          from scripts.aml339_workday_schedule import DIRECT_WORKDAY_POLLING_ENABLED
+          from scripts.aml339_rolling_coverage import report,read_history
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          assert WINDOW==dt.timedelta(hours=1) and not DIRECT_WORKDAY_POLLING_ENABLED
+          for p in (".github/workflows/aml339_main18.yml","scripts/aml339_schedule_watchdog.py","scripts/aml339_scan_cadence.py","scripts/aml339_greenhouse_schedule.py","scripts/aml339_workday_schedule.py","experiments/aml339/hourly_http_guard.py","experiments/aml339/two_lane_alert_preview.py","scripts/aml339_source_manifest.py","scripts/aml339_site.py"):
+              assert Path(p).read_bytes()==subprocess.check_output(["git","show","0bf483bd6f3220fb1572b4cdc8e9ef5b3e6b822d:"+p]),p
+          now=dt.datetime.now(dt.timezone.utc)
+          configured=set(CORE+OPTIONAL)
+          rolling=report(read_history("HEAD",now),configured,now,target=300)
+          current=rolling["trailing_24h"]
+          gh=set(inventory())-set(QUALIFICATION_ONLY)
+          print("WAVE135_OFFLINE",json.dumps({"configured":len(configured),"latest":rolling["latest_publication"],"latest_verified":rolling["latest_snapshot_verified"],"actual_24h":current["configured_verified_distinct"],"greenhouse_verified_24h":len(gh&set(current["verified_ids"])),"greenhouse_configured":len(gh),"published_scans_24h":current["snapshots"],"provider_requests":0,"admissions":0}),flush=True)
+          PY
