@@ -1,0 +1,35 @@
+name: AML339 wave130 original parser inspection
+on:
+  push:
+    branches: [aml339/wave130-greenhouse-parser-replay]
+    paths: [.github/workflows/aml339_wave130_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inspect immutable parser without contacting provider
+        run: |
+          python3 - <<'PY'
+          import ast,hashlib,zipfile
+          from pathlib import Path
+          p=Path("experiments/aml339/full_original_339_sources.zip")
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02"
+          with zipfile.ZipFile(p) as z:
+              for filename in ("amlradar/sources.py","amlradar/net.py"):
+                  s=z.read(filename).decode()
+                  t=ast.parse(s)
+                  print("ORIGINAL_FILE",filename)
+                  for node in ast.walk(t):
+                      if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)) and (filename.endswith("net.py") or node.name in ("listing","hydrate","read_post","verify","js","html") or "greenhouse" in node.name.lower()):
+                          print(ast.get_source_segment(s,node))
+          PY
