@@ -2,7 +2,8 @@
 
 Only replace the original list GET parameter. Do not fetch a second list,
 broaden the employer scope, alter candidates, or skip current detail checks.
-No bodies, raw IDs or requisition text in the diagnostic output.
+Aggregate logs only. Bounded listing-only review leads in source evidence,
+never alerts or proof of application/date.
 """
 from collections import Counter
 from urllib.parse import urlsplit
@@ -54,20 +55,21 @@ def listing(board,source,*,candidate,evaluate,geography,sections,plain):
     parsed=[str(j.get("id")) for j in jobs]
     if len(set(parsed))!=len(parsed) or set(parsed)!=real:
         raise ValueError("Expanded listing and original parser identities disagree")
-    flagged=set();clauses={}
+    flagged=set();clauses={};review=[]
     try:
         # Shadow validation is deliberately stricter than the legacy parser
         # (e.g. custom absolute URLs); failure yields NO shadow conclusions.
         report=shadow_screen(data,route[2].casefold(),jobs,candidate=candidate,
                              evaluate=evaluate,geography=geography,sections=sections,
-                             plain=plain,flagged=flagged,clause_evidence=clauses)
+                             plain=plain,flagged=flagged,clause_evidence=clauses,review_leads=review,source_id=source['id'])
         report["status"]="shadow_computed"
     except (ValueError,TypeError,KeyError,AttributeError):
-        flagged.clear();clauses.clear()
+        flagged.clear();clauses.clear();review.clear()
         report={"schema":"aml339_greenhouse_shadow_screen_v1","status":"shadow_contract_unproved",
                 "production_skips":0,"production_verified":False}
     report.update(listing_request_replacements=1,additional_listing_requests=0,
                   basis="same expanded response; unchanged original listing selection")
+    report['_review_leads']=review
     return jobs,report,clauses
 
 def compare_detail(expected,job,verified,*,sections):
