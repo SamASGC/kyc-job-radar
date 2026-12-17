@@ -273,7 +273,10 @@ def audit_one(source,minutes=4,greenhouse_shadow=False):
             if shadow_report is not None and str(job.get("id")) in shadow_flagged:
                 from greenhouse_transfergo_shadow import compare_detail
                 sid=str(job["id"])
-                shadow_exact[sid]=compare_detail(shadow_flagged[sid],job,verified,sections=sections)
+                try:
+                    shadow_exact[sid]=compare_detail(shadow_flagged[sid],job,verified and job.get("url")==listed_url,sections=sections)
+                except (ValueError,TypeError,KeyError,AttributeError):
+                    shadow_exact[sid]="unresolved"
             evaluation=evaluate(job,verified)
             result["audited"].append({"title":clean(job.get("title")),
                 "url":job.get("url"),"apply_url":job.get("apply_url") if verified else None,
