@@ -8,7 +8,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 from unittest.mock import patch
 from greenhouse_content_proof import index
-from greenhouse_shadow_screen import shadow_screen
+from greenhouse_shadow_screen import shadow_screen,exact_language_clauses
 
 SOURCES=frozenset({"transfergo","n26","bvnk"})
 LANGUAGE="Idioma adicional obligatorio no acreditado"
@@ -54,23 +54,31 @@ def listing(board,source,*,candidate,evaluate,geography,sections,plain):
     parsed=[str(j.get("id")) for j in jobs]
     if len(set(parsed))!=len(parsed) or set(parsed)!=real:
         raise ValueError("Expanded listing and original parser identities disagree")
-    flagged=set()
+    flagged=set();clauses={}
     try:
         # Shadow validation is deliberately stricter than the legacy parser
         # (e.g. custom absolute URLs); failure yields NO shadow conclusions.
         report=shadow_screen(data,route[2].casefold(),jobs,candidate=candidate,
                              evaluate=evaluate,geography=geography,sections=sections,
-                             plain=plain,flagged=flagged)
+                             plain=plain,flagged=flagged,clause_evidence=clauses)
         report["status"]="shadow_computed"
     except (ValueError,TypeError,KeyError,AttributeError):
-        flagged.clear()
+        flagged.clear();clauses.clear()
         report={"schema":"aml339_greenhouse_shadow_screen_v1","status":"shadow_contract_unproved",
                 "production_skips":0,"production_verified":False}
     report.update(listing_request_replacements=1,additional_listing_requests=0,
                   basis="same expanded response; unchanged original listing selection")
-    return jobs,report,flagged
+    return jobs,report,clauses
 
-def finish(report,flagged,audited):
+def compare_detail(expected,job,verified,*,sections):
+    """Compare only after ordinary same-job checks; never emit clause text."""
+    if not verified:return "unresolved"
+    actual=exact_language_clauses(job.get("description",""),sections)
+    if not actual:return "exact_clause_absent"
+    if actual!=expected:return "exact_clause_different"
+    return "exact_clause_match"
+
+def finish(report,flagged,audited,exact=None):
     counts=Counter()
     for sid in flagged:
         matches=[]
@@ -86,5 +94,7 @@ def finish(report,flagged,audited):
         elif LANGUAGE in ev.get("barriers",[]):
             counts["detail_language_barrier_present"]+=1
         else:counts["detail_language_barrier_absent"]+=1
+    exact_counts=Counter((exact or {}).get(sid,"unresolved") for sid in flagged)
     return dict(report,detail_comparison=dict(sorted(counts.items())),
-                limitations_detail="Barrier agreement is not a proof of exact clause equivalence or permission to skip details.")
+                exact_clause_comparison=dict(sorted(exact_counts.items())),
+                limitations_detail="Exact clause matches establish agreement within this visit only, not permission to skip future details.")

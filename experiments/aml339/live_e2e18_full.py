@@ -222,7 +222,7 @@ def audit_one(source,minutes=4,greenhouse_shadow=False):
         "skipped_details_outside_geo":0,"attempted_in_scope_details":0,
         "skipped_application_after_detail_geo":0,
         "unverified_in_scope":0,"listing_role_keys":[],"listing_untrackable_count":0}
-    shadow_report=None;shadow_flagged=set()
+    shadow_report=None;shadow_flagged={};shadow_exact={}
     try:
         if greenhouse_shadow:
             from greenhouse_transfergo_shadow import listing as shadow_listing
@@ -270,6 +270,13 @@ def audit_one(source,minutes=4,greenhouse_shadow=False):
                 except Exception as exc:
                     error=type(exc).__name__+": "+str(exc)[:190]
                     result["unverified_in_scope"]+=1
+            if shadow_report is not None and str(job.get("id")) in shadow_flagged:
+                from greenhouse_transfergo_shadow import compare_detail
+                sid=str(job["id"])
+                try:
+                    shadow_exact[sid]=compare_detail(shadow_flagged[sid],job,verified and job.get("url")==listed_url,sections=sections)
+                except (ValueError,TypeError,KeyError,AttributeError):
+                    shadow_exact[sid]="unresolved"
             evaluation=evaluate(job,verified)
             result["audited"].append({"title":clean(job.get("title")),
                 "url":job.get("url"),"apply_url":job.get("apply_url") if verified else None,
@@ -288,7 +295,7 @@ def audit_one(source,minutes=4,greenhouse_shadow=False):
             errors=result["errors"]+[type(exc).__name__+": "+str(exc)[:220]])
     if shadow_report is not None:
         from greenhouse_transfergo_shadow import finish
-        result["greenhouse_shadow"]=finish(shadow_report,shadow_flagged,result["audited"])
+        result["greenhouse_shadow"]=finish(shadow_report,shadow_flagged,result["audited"],exact=shadow_exact)
         print("GH_CORE_SHADOW",json.dumps({"source_id":source["id"],**result["greenhouse_shadow"]},sort_keys=True),flush=True)
     print("LIVE_FULL_SOURCE",json.dumps({"source":source["id"],
         "state":result["state"],"listed":result["total_listed"],

@@ -1,0 +1,56 @@
+name: AML339 wave133 exact shadow comparison and cadence audit
+on:
+  push:
+    branches: [aml339/wave133-exact-shadow-evidence]
+    paths: [.github/workflows/aml339_wave133_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Published coverage, cadence and unchanged limits
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,subprocess
+          from pathlib import Path
+          from collections import Counter
+          from scripts.aml339_greenhouse_schedule import inventory,WINDOW,QUALIFICATION_ONLY
+          from scripts.aml339_workday_schedule import DIRECT_WORKDAY_POLLING_ENABLED
+          from scripts.aml339_rolling_coverage import report,read_history,stamp
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          assert WINDOW==dt.timedelta(hours=1) and not DIRECT_WORKDAY_POLLING_ENABLED
+          for p in (".github/workflows/aml339_main18.yml",".github/workflows/aml339_schedule_watchdog.yml","scripts/aml339_schedule_watchdog.py","scripts/aml339_greenhouse_schedule.py","scripts/aml339_workday_schedule.py","experiments/aml339/hourly_http_guard.py","experiments/aml339/external_live_registry.json"):
+              assert Path(p).read_bytes()==subprocess.check_output(["git","show","13865855c208a09d6181026b7e2be28a2acb13b9:"+p]),p
+          now=dt.datetime.now(dt.timezone.utc)
+          configured=set(CORE+OPTIONAL)
+          history=read_history("HEAD",now)
+          rolling=report(history,configured,now,target=300)
+          current=rolling["trailing_24h"]
+          stamps=sorted({stamp(s["checked_at_utc"]) for s,d in history if now-dt.timedelta(hours=24)<stamp(s["checked_at_utc"])<=now})
+          gaps=[round((b-a).total_seconds()/60,1) for a,b in zip(stamps,stamps[1:])]
+          events=Counter((s.get("scan_admission") or {}).get("event","unknown") for s,d in history if now-dt.timedelta(hours=24)<stamp(s["checked_at_utc"])<=now)
+          gh=set(inventory())-set(QUALIFICATION_ONLY)
+          gh_seen=len(gh&set(current["verified_ids"]))
+          print("WAVE133_OFFLINE",json.dumps({"configured":len(configured),"latest":rolling["latest_publication"],"latest_verified":rolling["latest_snapshot_verified"],"actual_24h":current["configured_verified_distinct"],"greenhouse_verified_24h":gh_seen,"greenhouse_configured":len(gh),"published_scans_24h":len(stamps),"published_event_counts":events,"mean_publication_gap_minutes":round(sum(gaps)/len(gaps),1) if gaps else None,"gap_reason_counts":current["gap_reason_counts"],"provider_requests":0,"admissions":0}),flush=True)
+          PY

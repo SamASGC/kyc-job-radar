@@ -24,7 +24,7 @@ class TransferGoShadowTests(unittest.TestCase):
         for p in cls.paths:sys.path.remove(p)
         cls.tmp.cleanup()
 
-    def run_audit(self,shadow,*,bad_count=False,bad_content=False,source=None):
+    def run_audit(self,shadow,*,bad_count=False,bad_content=False,source=None,detail_language=None):
         source=source or self.source
         import live_e2e18_full as audit
         _,host,token=source["route"]
@@ -39,6 +39,8 @@ class TransferGoShadowTests(unittest.TestCase):
         pages={endpoint+"?content=false":json.dumps(basic),endpoint+"?content=true":json.dumps(expanded)}
         date=dt.datetime.now(dt.timezone.utc).date().isoformat()
         for n,title,loc,body in entries():
+            if n==42 and detail_language is not None:
+                body=body.replace("Fluent Maltese required.",detail_language)
             pages[f"https://{host}/v1/boards/{token}/jobs/{n}?questions=true"]=json.dumps(
                 {"id":n,"title":title,"content":body,"first_published":date,
                  "company_name":"TransferGo","questions":[{"label":"Resume"}]})
@@ -70,6 +72,7 @@ class TransferGoShadowTests(unittest.TestCase):
         self.assertEqual(proof["production_skips"],0)
         self.assertEqual(proof["additional_listing_requests"],0)
         self.assertEqual(proof["detail_comparison"],{"detail_language_barrier_present":1})
+        self.assertEqual(proof["exact_clause_comparison"],{"exact_clause_match":1})
         self.assertEqual(proof["expanded_only_possible_geo"],1)
         print("WAVE131_REPLAY",json.dumps({"before":len(old_calls),"after":len(calls),"unchanged_audit":True,"shadow":proof},sort_keys=True),flush=True)
 
@@ -87,6 +90,7 @@ class TransferGoShadowTests(unittest.TestCase):
         self.assertEqual(result["unverified_in_scope"],0)
         self.assertEqual(result["greenhouse_shadow"]["status"],"shadow_contract_unproved")
         self.assertEqual(result["greenhouse_shadow"]["detail_comparison"],{})
+        self.assertEqual(result["greenhouse_shadow"]["exact_clause_comparison"],{})
 
     def test_unreviewed_identity_never_calls_original(self):
         from greenhouse_transfergo_shadow import listing
@@ -114,3 +118,16 @@ class TransferGoShadowTests(unittest.TestCase):
                 self.assertEqual(new["greenhouse_shadow"]["detail_comparison"],{"detail_language_barrier_present":1})
                 print("WAVE132_REPLAY",json.dumps({"source":sid,"route":source["route"],"before":len(before),"after":len(after),"unchanged_audit":True}),flush=True)
         self.assertEqual(set(self.sources),{"transfergo","n26","bvnk"})
+
+    def test_exact_clause_disagreement_even_when_same_barrier(self):
+        for changed,expected in (("Fluent German required.","exact_clause_different"),
+                                 ("Maltese is an advantage.","exact_clause_absent")):
+            with self.subTest(changed=changed):
+                result,calls=self.run_audit(True,detail_language=changed)
+                self.assertEqual(len(calls),5)
+                self.assertEqual(result["state"],"listing_extracted")
+                self.assertEqual(result["unverified_in_scope"],0)
+                proof=result["greenhouse_shadow"]
+                self.assertEqual(proof["exact_clause_comparison"],{expected:1})
+                self.assertEqual(proof["production_skips"],0)
+                self.assertNotIn(changed,json.dumps(proof))

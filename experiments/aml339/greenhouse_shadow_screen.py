@@ -6,7 +6,15 @@ that same response. Never skip a real detail, grant coverage, or perform HTTP.
 import copy,re
 from greenhouse_content_proof import index
 
-def shadow_screen(payload,board,original_jobs,*,candidate,evaluate,geography,sections,plain,flagged=None):
+LANGUAGE_CLAUSE=re.compile(r"^(?:[-•]\s*)?(?:fluent\s+(?:in\s+)?(?:Maltese|Lithuanian|Estonian|Latvian|German|Dutch|Italian|Polish|Portuguese|Russian|Swedish|Finnish|Danish)\s+(?:is\s+)?required|(?:Maltese|Lithuanian|Estonian|Latvian|German|Dutch|Italian|Polish|Portuguese|Russian|Swedish|Finnish|Danish)\s+fluency\s+(?:is\s+)?required)[.!]?$",re.I)
+
+def exact_language_clauses(description,sections):
+    """Complete standalone mandatory clauses, not a match of category alone."""
+    return frozenset(" ".join(line.strip().lstrip("-• ").rstrip(".!").split()).casefold()
+                     for mode,line in sections(description)
+                     if mode=="requirements" and LANGUAGE_CLAUSE.fullmatch(line.strip()))
+
+def shadow_screen(payload,board,original_jobs,*,candidate,evaluate,geography,sections,plain,flagged=None,clause_evidence=None):
     raw=index(payload,board,require_content=True)
     real={str(k):v for k,v in raw.items() if v["internal_job_id"] is not None}
     ids=[str(j.get("id")) for j in original_jobs]
@@ -17,7 +25,6 @@ def shadow_screen(payload,board,original_jobs,*,candidate,evaluate,geography,sec
             "exact_mandatory_language_shadow":0}
     # These are narrow *shadow signals*, not a production decision or waiver of
     # another eligibility rule. An independent detail may disagree with them.
-    language=re.compile(r"^(?:[-•]\s*)?(?:fluent\s+(?:in\s+)?(?:Maltese|Lithuanian|Estonian|Latvian|German|Dutch|Italian|Polish|Portuguese|Russian|Swedish|Finnish|Danish)\s+(?:is\s+)?required|(?:Maltese|Lithuanian|Estonian|Latvian|German|Dutch|Italian|Polish|Portuguese|Russian|Swedish|Finnish|Danish)\s+fluency\s+(?:is\s+)?required)[.!]?$",re.I)
     outside={"outside_scope","excluded_barcelona"}
     for j in original_jobs:
         entry=real[str(j["id"])]
@@ -34,11 +41,11 @@ def shadow_screen(payload,board,original_jobs,*,candidate,evaluate,geography,sec
         counts["expanded_only_possible_geo"]+=int(new and not baseline and possible)
         if baseline and possible:
             ev=evaluate(expanded,False)
-            explicit=any(mode=="requirements" and language.fullmatch(line.strip())
-                         for mode,line in sections(expanded["description"]))
-            if explicit and "Idioma adicional obligatorio no acreditado" in ev.get("barriers",[]):
+            clauses=exact_language_clauses(expanded["description"],sections)
+            if clauses and "Idioma adicional obligatorio no acreditado" in ev.get("barriers",[]):
                 counts["exact_mandatory_language_shadow"]+=1
                 if flagged is not None:flagged.add(str(j["id"]))
+                if clause_evidence is not None:clause_evidence[str(j["id"])]=clauses
     return {"schema":"aml339_greenhouse_shadow_screen_v1",**counts,
             "baseline_minimum_distinct_requests":1+2*counts["baseline_selected_possible_geo"],
             "hypothetical_requests_avoided_if_independently_approved":2*counts["exact_mandatory_language_shadow"],
