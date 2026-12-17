@@ -1,4 +1,4 @@
-"""TransferGo single-reservation shadow pilot.
+"""Core Greenhouse single-reservation shadow pilot.
 
 Only replace the original list GET parameter. Do not fetch a second list,
 broaden the employer scope, alter candidates, or skip current detail checks.
@@ -10,15 +10,15 @@ from unittest.mock import patch
 from greenhouse_content_proof import index
 from greenhouse_shadow_screen import shadow_screen
 
-SOURCE="transfergo"
+SOURCES=frozenset({"transfergo","n26","bvnk"})
 LANGUAGE="Idioma adicional obligatorio no acreditado"
 
 def listing(board,source,*,candidate,evaluate,geography,sections,plain):
     route=source.get("route",[])
-    if (source.get("id")!=SOURCE or len(route)!=3 or route[0]!="greenhouse"
+    if (source.get("id") not in SOURCES or len(route)!=3 or route[0]!="greenhouse"
             or route[1] not in ("boards-api.greenhouse.io","boards-api.eu.greenhouse.io")
-            or route[2].casefold()!=SOURCE):
-        raise ValueError("Unreviewed TransferGo shadow route")
+            or route[2].casefold()!=source["id"]):
+        raise ValueError("Unreviewed core Greenhouse shadow route")
     endpoint=f"https://{route[1]}/v1/boards/{route[2]}/jobs"
     original=board.js
     captured=[]

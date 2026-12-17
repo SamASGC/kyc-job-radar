@@ -1,0 +1,68 @@
+name: AML339 wave132 core Greenhouse shadow and real traffic evidence
+on:
+  push:
+    branches: [aml339/wave132-greenhouse-core-shadow]
+    paths: [.github/workflows/aml339_wave132_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pinned original extractor and complete offline regression
+        run: |
+          echo 'e8a08263115c4bbbaf02d4a4ae59431a7e4b16a0a7c79e339ff2f53ef9aadc02  experiments/aml339/full_original_339_sources.zip' | sha256sum -c -
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Reconcile archived telemetry and verify unchanged safeguards
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,subprocess
+          from collections import Counter
+          from pathlib import Path
+          from scripts.aml339_greenhouse_schedule import inventory,WINDOW,QUALIFICATION_ONLY
+          from scripts.aml339_workday_schedule import DIRECT_WORKDAY_POLLING_ENABLED
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          from scripts.aml339_rolling_coverage import report,read_history
+          from greenhouse_transfergo_shadow import SOURCES
+          assert SOURCES=={"n26","bvnk","transfergo"}
+          assert SOURCES<=set(inventory())&set(CORE)
+          assert WINDOW==dt.timedelta(hours=1) and not DIRECT_WORKDAY_POLLING_ENABLED
+          for p in (".github/workflows/aml339_main18.yml","scripts/aml339_greenhouse_schedule.py","scripts/aml339_workday_schedule.py","experiments/aml339/hourly_http_guard.py","experiments/aml339/external_live_registry.json"):
+              assert Path(p).read_bytes()==subprocess.check_output(["git","show","523b61963bd3618eb45def8208321b8fdd750b61:"+p]),p
+          d=json.loads(Path("docs/aml339/greenhouse_recovery_wave132_20261217.json").read_text())
+          rows=d["cohort"]
+          assert len(rows)==len({r["source"] for r in rows})==7
+          assert len({r["run"] for r in rows})==len({r["job"] for r in rows})==7
+          categories=Counter()
+          for r in rows:
+              t=r["telemetry"]
+              assert r["matched"]==r["skipped_outside"]+r["details_attempted"]
+              assert r["state"]=="listing_extracted" and r["unverified_in_scope"]==0 and not r["errors"]
+              assert t["opener_attempts"]==sum(t["by_category"].values())==t["distinct_method_urls"]==t["by_outcome"]["returned"]
+              assert t["exact_repeat_attempts"]==0 and len(t["by_outcome"])==1
+              categories.update(t["by_category"])
+          assert categories=={"api_listing_with_content":1,"api_listing_without_content":6,"api_job_detail":10,"job_html":10,"board_html":1}
+          totals={"employers":len(rows),**{k:sum(r[k] for r in rows) for k in ("listed","matched","skipped_outside","details_attempted")}}
+          totals.update(opener_attempts=sum(categories.values()),exact_repeat_attempts=0,mean_opener_attempts=sum(categories.values())/len(rows))
+          assert totals==d["totals"]
+          now=dt.datetime.now(dt.timezone.utc)
+          configured=set(CORE+OPTIONAL)
+          rolling=report(read_history("HEAD",now),configured,now,target=300)
+          print("WAVE132_OFFLINE",json.dumps({"cohort":totals,"categories":categories,"configured":len(configured),"actual_24h":rolling["trailing_24h"]["configured_verified_distinct"],"latest":rolling["latest_publication"],"greenhouse_configured":len(set(inventory())-set(QUALIFICATION_ONLY)),"provider_requests":0,"admissions":0,"pilot_sources":sorted(SOURCES)}),flush=True)
+          PY

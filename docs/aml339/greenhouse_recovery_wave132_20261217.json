@@ -1,0 +1,224 @@
+{
+  "schema": "aml339_greenhouse_recovery_wave132_v1",
+  "reviewed_on": "2026-12-17",
+  "cohort": [
+    {
+      "source": "transfergo",
+      "run": 49945686775,
+      "job": 153944846512,
+      "checked_at": "2026-12-17T00:55:16.2380208Z",
+      "listed": 15,
+      "matched": 0,
+      "skipped_outside": 0,
+      "details_attempted": 0,
+      "state": "listing_extracted",
+      "unverified_in_scope": 0,
+      "errors": [],
+      "telemetry": {
+        "by_category": {
+          "api_listing_with_content": 1
+        },
+        "opener_attempts": 1,
+        "distinct_method_urls": 1,
+        "exact_repeat_attempts": 0,
+        "by_outcome": {
+          "returned": 1
+        }
+      }
+    },
+    {
+      "source": "riskified",
+      "run": 49956610014,
+      "job": 153981461262,
+      "checked_at": "2026-12-17T02:09:41.9598902Z",
+      "listed": 52,
+      "matched": 1,
+      "skipped_outside": 0,
+      "details_attempted": 1,
+      "state": "listing_extracted",
+      "unverified_in_scope": 0,
+      "errors": [],
+      "telemetry": {
+        "by_category": {
+          "api_listing_without_content": 1,
+          "api_job_detail": 1,
+          "job_html": 1
+        },
+        "opener_attempts": 3,
+        "distinct_method_urls": 3,
+        "exact_repeat_attempts": 0,
+        "by_outcome": {
+          "returned": 3
+        }
+      }
+    },
+    {
+      "source": "robinhood",
+      "run": 49968750902,
+      "job": 154021736457,
+      "checked_at": "2026-12-17T03:37:31.3997833Z",
+      "listed": 212,
+      "matched": 17,
+      "skipped_outside": 13,
+      "details_attempted": 4,
+      "state": "listing_extracted",
+      "unverified_in_scope": 0,
+      "errors": [],
+      "telemetry": {
+        "by_category": {
+          "api_listing_without_content": 1,
+          "api_job_detail": 4,
+          "job_html": 4
+        },
+        "opener_attempts": 9,
+        "distinct_method_urls": 9,
+        "exact_repeat_attempts": 0,
+        "by_outcome": {
+          "returned": 9
+        }
+      }
+    },
+    {
+      "source": "rushstreetinteractive",
+      "run": 49985181970,
+      "job": 154075727794,
+      "checked_at": "2026-12-17T05:41:20.6886270Z",
+      "listed": 18,
+      "matched": 0,
+      "skipped_outside": 0,
+      "details_attempted": 0,
+      "state": "listing_extracted",
+      "unverified_in_scope": 0,
+      "errors": [],
+      "telemetry": {
+        "by_category": {
+          "api_listing_without_content": 1,
+          "board_html": 1
+        },
+        "opener_attempts": 2,
+        "distinct_method_urls": 2,
+        "exact_repeat_attempts": 0,
+        "by_outcome": {
+          "returned": 2
+        }
+      }
+    },
+    {
+      "source": "n26",
+      "run": 49998331122,
+      "job": 154118479113,
+      "checked_at": "2026-12-17T07:11:54.7155996Z",
+      "listed": 24,
+      "matched": 10,
+      "skipped_outside": 6,
+      "details_attempted": 4,
+      "state": "listing_extracted",
+      "unverified_in_scope": 0,
+      "errors": [],
+      "telemetry": {
+        "by_category": {
+          "api_listing_without_content": 1,
+          "api_job_detail": 4,
+          "job_html": 4
+        },
+        "opener_attempts": 9,
+        "distinct_method_urls": 9,
+        "exact_repeat_attempts": 0,
+        "by_outcome": {
+          "returned": 9
+        }
+      }
+    },
+    {
+      "source": "scalapay",
+      "run": 50011989574,
+      "job": 154163960560,
+      "checked_at": "2026-12-17T08:39:51.1521798Z",
+      "listed": 10,
+      "matched": 2,
+      "skipped_outside": 2,
+      "details_attempted": 0,
+      "state": "listing_extracted",
+      "unverified_in_scope": 0,
+      "errors": [],
+      "telemetry": {
+        "by_category": {
+          "api_listing_without_content": 1
+        },
+        "opener_attempts": 1,
+        "distinct_method_urls": 1,
+        "exact_repeat_attempts": 0,
+        "by_outcome": {
+          "returned": 1
+        }
+      }
+    },
+    {
+      "source": "securitize",
+      "run": 50033126106,
+      "job": 154236139759,
+      "checked_at": "2026-12-17T10:39:32.8703808Z",
+      "listed": 9,
+      "matched": 2,
+      "skipped_outside": 1,
+      "details_attempted": 1,
+      "state": "listing_extracted",
+      "unverified_in_scope": 0,
+      "errors": [],
+      "telemetry": {
+        "by_category": {
+          "api_listing_without_content": 1,
+          "api_job_detail": 1,
+          "job_html": 1
+        },
+        "opener_attempts": 3,
+        "distinct_method_urls": 3,
+        "exact_repeat_attempts": 0,
+        "by_outcome": {
+          "returned": 3
+        }
+      }
+    }
+  ],
+  "archives": [
+    {
+      "source": "transfergo",
+      "artifact": 17067905022,
+      "archive_sha256": "46c326ab31a58417edd745542b84d78d9bad56f0e54b32c6aea4d598916b563c",
+      "source_sha256": "c69517c96060a70552d5091c3f133f33dd174c3f15d6f4df5e6c5fa4aeb1db08",
+      "cooldown_sha256": "b3e3cf0fdaac0d41649ac647cb7892c291046824fc353f79d59e2e119e555a4d",
+      "list_complete": true,
+      "shadow_computed": true,
+      "shadow_flags": 0,
+      "expanded_only_candidates": 0
+    },
+    {
+      "source": "n26",
+      "artifact": 17090446742,
+      "archive_sha256": "8e551de9a49e6848d41b25fd9359c42ff41e392e8d0b9201ba45c54a88e7beb6",
+      "source_sha256": "449fbde8c6c5f2c7205fa3979d8dec6e4e5acde4410d2ddcb211f491c1735796",
+      "cooldown_sha256": "b3e3cf0fdaac0d41649ac647cb7892c291046824fc353f79d59e2e119e555a4d",
+      "list_complete": true,
+      "verified_detail_count": 4,
+      "detail_language_barriers": 2,
+      "detail_seniority_barriers": 3,
+      "scope": "baseline before expanded listing; overlapping barriers are not additive"
+    }
+  ],
+  "totals": {
+    "employers": 7,
+    "listed": 340,
+    "matched": 32,
+    "skipped_outside": 22,
+    "details_attempted": 10,
+    "opener_attempts": 28,
+    "exact_repeat_attempts": 0,
+    "mean_opener_attempts": 4
+  },
+  "decisions": [
+    "Expand shadow-only parameter replacement to N26 and BVNK inside existing core worker reservations; no new query or detail skip.",
+    "Preserve one employer per 60 minutes, 2 second spacing and pause handling. No Workday reactivation.",
+    "Treat baseline barriers as opportunities to investigate, not proven safe savings. Record actual observed outcomes."
+  ],
+  "limitations": "Seven successful observed visits, not a statistically representative provider load test. Counts are guarded urllib opener invocations, not guaranteed wire transactions. No confirmed reduction in production. TransferGo original selection had zero candidates; N26 baseline did not use expanded listing. Five other sources are verified from logs only; two downloaded archive hashes match provider metadata. No extra employer requests."
+}

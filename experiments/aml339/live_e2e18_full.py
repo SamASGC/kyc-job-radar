@@ -289,7 +289,7 @@ def audit_one(source,minutes=4,greenhouse_shadow=False):
     if shadow_report is not None:
         from greenhouse_transfergo_shadow import finish
         result["greenhouse_shadow"]=finish(shadow_report,shadow_flagged,result["audited"])
-        print("GH_TRANSFERGO_SHADOW",json.dumps(result["greenhouse_shadow"],sort_keys=True),flush=True)
+        print("GH_CORE_SHADOW",json.dumps({"source_id":source["id"],**result["greenhouse_shadow"]},sort_keys=True),flush=True)
     print("LIVE_FULL_SOURCE",json.dumps({"source":source["id"],
         "state":result["state"],"listed":result["total_listed"],
         "matched":result["relevant_leads"],"covered":len(result["audited"]),
@@ -321,7 +321,7 @@ def main():
     by={x["id"]:x for x in sources}
     assert len(sources)==len(by)==339
     import os
-    shadow=(a.source=="transfergo" and os.environ.get("AML339_GREENHOUSE_SHADOW_TRANSFERGO")=="1"
+    shadow=(a.source in {"transfergo","n26","bvnk"} and os.environ.get("AML339_GREENHOUSE_SHADOW_TRANSFERGO")=="1"
             and os.environ.get("AML339_GREENHOUSE_PLAN_REQUIRED")=="1")
     result=audit_one(by[a.source],minutes=a.minutes,greenhouse_shadow=shadow)
     assert path.read_bytes()==original,"Source catalogue unexpectedly modified"

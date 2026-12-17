@@ -15,7 +15,8 @@ class TransferGoShadowTests(unittest.TestCase):
         cls.tmp=tempfile.TemporaryDirectory()
         with ZipFile("experiments/aml339/full_original_339_sources.zip") as z:
             z.extractall(cls.tmp.name)
-            cls.source=next(x for x in json.loads(z.read("fuentes.json"))["sources"] if x["id"]=="transfergo")
+            cls.sources={x["id"]:x for x in json.loads(z.read("fuentes.json"))["sources"] if x["id"] in {"transfergo","n26","bvnk"}}
+            cls.source=cls.sources["transfergo"]
         cls.paths=[str(Path("experiments/aml339").resolve()),cls.tmp.name]
         sys.path[:0]=cls.paths
     @classmethod
@@ -23,13 +24,15 @@ class TransferGoShadowTests(unittest.TestCase):
         for p in cls.paths:sys.path.remove(p)
         cls.tmp.cleanup()
 
-    def run_audit(self,shadow,*,bad_count=False,bad_content=False):
+    def run_audit(self,shadow,*,bad_count=False,bad_content=False,source=None):
+        source=source or self.source
         import live_e2e18_full as audit
-        _,host,token=self.source["route"]
+        _,host,token=source["route"]
+        region=".eu" if ".eu.greenhouse.io" in host else ""
         endpoint=f"https://{host}/v1/boards/{token}/jobs"
         expanded=payload()
         for row in expanded["jobs"]:
-            row["absolute_url"]=f"https://job-boards.greenhouse.io/transfergo/jobs/{row['id']}"
+            row["absolute_url"]=f"https://job-boards{region}.greenhouse.io/{token}/jobs/{row['id']}"
         if bad_count:expanded["meta"]["total"]+=1
         if bad_content:expanded["jobs"][0].pop("content")
         basic={"meta":expanded["meta"],"jobs":[{k:v for k,v in j.items() if k!="content"} for j in expanded["jobs"]]}
@@ -39,14 +42,14 @@ class TransferGoShadowTests(unittest.TestCase):
             pages[f"https://{host}/v1/boards/{token}/jobs/{n}?questions=true"]=json.dumps(
                 {"id":n,"title":title,"content":body,"first_published":date,
                  "company_name":"TransferGo","questions":[{"label":"Resume"}]})
-            pages[f"https://job-boards.greenhouse.io/{token}/jobs/{n}"]=f"<html><body><h1>{title}</h1><form><input type='email'><input type='file'></form></body></html>"
+            pages[f"https://job-boards{region}.greenhouse.io/{token}/jobs/{n}"]=f"<html><body><h1>{title}</h1><form><input type='email'><input type='file'></form></body></html>"
         calls=[]
         def opener(req,**kw):
             url=req.full_url;calls.append(url)
             if url not in pages:raise AssertionError("Unexpected simulated request: "+url)
             return response(url,pages[url])
         with patch("amlradar.net.ur.urlopen",side_effect=opener),patch("amlradar.net.time.sleep"):
-            result=audit.audit_one(self.source,greenhouse_shadow=shadow)
+            result=audit.audit_one(source,greenhouse_shadow=shadow)
         return result,calls
 
     def test_replaces_exactly_one_request_and_keeps_real_checks(self):
@@ -94,3 +97,20 @@ class TransferGoShadowTests(unittest.TestCase):
                     geography=Mock(),sections=Mock(),plain=Mock())
         board.js.assert_not_called()
         board.listing.assert_not_called()
+
+    def test_all_three_pinned_core_routes(self):
+        for sid,source in self.sources.items():
+            with self.subTest(sid=sid):
+                old,before=self.run_audit(False,source=source)
+                new,after=self.run_audit(True,source=source)
+                self.assertEqual(len(before),5,old)
+                self.assertEqual(len(after),5,new)
+                self.assertEqual(before[1:],after[1:])
+                self.assertEqual(new["state"],"listing_extracted",new)
+                self.assertEqual(old["audited"],new["audited"])
+                self.assertEqual(old["listing_role_keys"],new["listing_role_keys"])
+                self.assertEqual(new["greenhouse_shadow"]["status"],"shadow_computed",new)
+                self.assertEqual(new["greenhouse_shadow"]["production_skips"],0)
+                self.assertEqual(new["greenhouse_shadow"]["detail_comparison"],{"detail_language_barrier_present":1})
+                print("WAVE132_REPLAY",json.dumps({"source":sid,"route":source["route"],"before":len(before),"after":len(after),"unchanged_audit":True}),flush=True)
+        self.assertEqual(set(self.sources),{"transfergo","n26","bvnk"})
