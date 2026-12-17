@@ -136,7 +136,7 @@ jobs:
               assert all(not x.filename.startswith('/') and '..' not in Path(x.filename).parts for x in z.infolist())
               z.extractall(Path(os.environ["RUNNER_TEMP"])/"aml339")
           PY
-          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py} "$RUNNER_TEMP/aml339/"
+          cp experiments/aml339/{repair_sources_20261121.py,quality_audit.py,live_e2e18_full.py,two_lane_alert_preview.py,greenhouse_content_proof.py,greenhouse_shadow_screen.py,greenhouse_transfergo_shadow.py} "$RUNNER_TEMP/aml339/"
           cd "$RUNNER_TEMP/aml339"
           python3 repair_sources_20261121.py
           python3 quality_audit.py --self-test
@@ -145,6 +145,7 @@ jobs:
         env:
           SOURCE: ${{ matrix.source }}
           PAYABL_DUE: ${{ needs.prepare_cooldowns.outputs.payabl_due }}
+          AML339_GREENHOUSE_SHADOW_TRANSFERGO: "1"
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/aml339"
