@@ -1,0 +1,254 @@
+{
+  "schema": "aml339_wave136_recovery_v1",
+  "reviewed_on": "2026-12-17",
+  "watchdog": {
+    "run": 50152115395,
+    "job": 154652251351,
+    "checked_at": "2026-12-17T20:37:42.245469+00:00",
+    "decision": "recent_attempt",
+    "durable_next_allowed_at": "2026-12-17T20:17:49.937866+00:00",
+    "recovery_not_before": "2026-12-17T20:49:05+00:00",
+    "prior_run": {
+      "id": 50136274443,
+      "head_branch": "main",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-17T19:17:29Z"
+    }
+  },
+  "noop_evidence": {
+    "run": {
+      "id": 50142584069,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_branch": "main",
+      "path": ".github/workflows/aml339_main18.yml",
+      "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+      "created_at": "2026-12-17T19:49:05Z"
+    },
+    "jobs": {
+      "total_count": 12,
+      "jobs": [
+        {
+          "id": 154618585301,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "prepare_cooldowns",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Confirm scan contract still matches the triggering revision",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Admit and durably reserve one full scan before any source worker",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 154618701878,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "prepare_external",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 154618702250,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "Verify real new employer ${{ matrix.source }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 154618702479,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "Verify new regulated EMI ${{ matrix.source }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 154618702512,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "Verify growth50 ${{ matrix.source }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 154618702596,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "Verify wave50 ${{ matrix.source }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 154618702741,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "Verify regulated EMI reg100 official ATS ${{ matrix.source }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 154618702920,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "Verify added ${{ matrix.source }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 154618703157,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "Verify ${{ matrix.source }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 154618703693,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "persist_cooldowns",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 154618703701,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "Verify dynamically enrolled employer ${{ matrix.source }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 154618705437,
+          "run_id": 50142584069,
+          "run_attempt": 1,
+          "head_sha": "d2c049cbcd6fd3c311d5c17d9194d08f05c73d1f",
+          "name": "Audit complete scan, preserve history and publish independent page",
+          "status": "completed",
+          "conclusion": "skipped",
+          "steps": []
+        }
+      ]
+    },
+    "workflow_blob": "5c525671e1f4864502f6aa1f9a6e0f46c286ead0",
+    "admission_log": {
+      "job": 154618585301,
+      "due": false,
+      "reason": "minimum_interval",
+      "checked_at": "2026-12-17T19:49:13.383580+00:00",
+      "next_allowed_at": "2026-12-17T20:17:49.937866+00:00"
+    }
+  },
+  "observations": [
+    {
+      "source": "solarisbank",
+      "run": 50085529503,
+      "job": 154417673070,
+      "listed": 13,
+      "requests": 5
+    },
+    {
+      "source": "sonata-one",
+      "run": 50107483555,
+      "job": 154495666820,
+      "listed": 2,
+      "requests": 3
+    },
+    {
+      "source": "strike",
+      "run": 50122188417,
+      "job": 154547642811,
+      "listed": 4,
+      "requests": 1
+    },
+    {
+      "source": "transfergo",
+      "run": 50136274443,
+      "job": 154596838268,
+      "listed": 15,
+      "requests": 1,
+      "shadow_computed": true,
+      "review_retained": 0
+    }
+  ],
+  "cumulative": {
+    "visits": 13,
+    "distinct_employers": 12,
+    "listed": 427,
+    "opener_attempts": 46,
+    "exact_repeat_attempts": 0,
+    "http_429": 0
+  },
+  "decision": "Exclude at most newest proven scheduled non-admission from watchdog attempt-age throttle; check exact workflow blob and all 12 job records; preserve durable provider and full-scan minimum, earlier attempt throttle, current in-flight and revision checks. No change to schedule or provider policy. Missing proof keeps throttle.",
+  "limitations": "Counterfactual replay only. No actual increase demonstrated yet. Counts are observed visits, not distinct vacancy IDs. No additional opportunities retained by latest TransferGo pilot. N26 has not revisited."
+}
