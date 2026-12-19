@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-19T09:45:47+00:00",
+  "checked_at_utc": "2026-12-19T10:46:35+00:00",
   "sources_expected": 362,
-  "sources_complete": 228,
-  "roles_evaluated": 750,
+  "sources_complete": 227,
+  "roles_evaluated": 751,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -101,10 +101,10 @@
     {
       "id": "bvnk",
       "name": "bvnk",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 38,
+      "relevant": 4
     },
     {
       "id": "bnf-bank-malta",
@@ -1149,10 +1149,10 @@
     {
       "id": "emi-paydo-mt",
       "name": "emi-paydo-mt",
-      "status": "verified",
-      "reason": null,
-      "listed": 13,
-      "relevant": 0
+      "status": "failed",
+      "reason": "partial_or_failed_listing",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "reg50-nomupay-europe",
@@ -2341,10 +2341,10 @@
     {
       "id": "alpaca",
       "name": "alpaca",
-      "status": "verified",
-      "reason": null,
-      "listed": 75,
-      "relevant": 3
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "amadeus-fincrime",
@@ -3091,7 +3091,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-19T09:38:10.665932+00:00",
+    "created_at": "2026-12-19T10:38:31.885344+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3222,33 +3222,26 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-19T09:38:10.734705+00:00",
-      "checked_at_utc": "2026-12-19T09:39:14.755466+00:00"
+      "plan_created_at": "2026-12-19T10:38:31.964085+00:00",
+      "checked_at_utc": "2026-12-19T10:39:27.853578+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-19T09:38:10.734705+00:00",
-      "checked_at_utc": "2026-12-19T09:39:41.951178+00:00"
-    },
-    "bvnk": {
-      "kind": "reservation",
-      "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_scheduled_deferred",
-      "until": null,
-      "plan_created_at": "2026-12-19T09:38:10.734705+00:00",
-      "checked_at_utc": "2026-12-19T09:39:44.648685+00:00"
+      "plan_created_at": "2026-12-19T10:38:31.964085+00:00",
+      "checked_at_utc": "2026-12-19T10:39:46.111005+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "alpaca"
+      "bvnk"
     ],
-    "created_at": "2026-12-19T09:38:10.734705+00:00",
+    "created_at": "2026-12-19T10:38:31.964085+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
+      "alpaca": "greenhouse_scheduled_deferred",
       "b2c2": "greenhouse_scheduled_deferred",
       "betsson": "greenhouse_scheduled_deferred",
       "bitgo": "greenhouse_scheduled_deferred",
@@ -3256,7 +3249,6 @@
       "blockchain-com": "greenhouse_scheduled_deferred",
       "boku": "greenhouse_scheduled_deferred",
       "bondora": "greenhouse_scheduled_deferred",
-      "bvnk": "greenhouse_scheduled_deferred",
       "bybit": "greenhouse_scheduled_deferred",
       "capco": "greenhouse_scheduled_deferred",
       "capitalontap": "greenhouse_scheduled_deferred",
@@ -3402,7 +3394,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-19T09:38:10.599519+00:00",
+    "created_at": "2026-12-19T10:38:31.810128+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3418,19 +3410,19 @@
       "external-vcfc": "2026-12-18T13:08:49.581540+00:00",
       "external50b-es-uinku": "2026-12-18T14:09:14.966275+00:00"
     },
-    "run_id": "50471687829",
+    "run_id": "50477208952",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-19T09:38:04.136001+00:00",
+    "admitted_at": "2026-12-19T10:38:25.561710+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-15T03:51:47.099449+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-19T09:08:39.642886+00:00",
+    "next_allowed_at_before_admission": "2026-12-19T10:38:10.734705+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "50471687829",
+    "run_id": "50477208952",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
