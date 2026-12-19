@@ -1,0 +1,1265 @@
+{
+  "schema": "aml339_wave137_recovery_v1",
+  "reviewed_on": "2026-12-19",
+  "coverage": {
+    "window_end": "2026-12-19T12:47:08+00:00",
+    "window_start": "2026-12-18T12:47:08.000Z",
+    "configured_sources": 362,
+    "target": 300,
+    "latest_verified": 228,
+    "configured_verified_distinct": 250,
+    "verified_ids": [
+      "aavelabs",
+      "adyen",
+      "airwallex",
+      "allica-bank",
+      "alpaca",
+      "alter-domus",
+      "aps-bank",
+      "arq",
+      "artea",
+      "atdomco",
+      "avarda-bank",
+      "avega-luxembourg",
+      "b2c2",
+      "b2spin",
+      "bankera",
+      "banque-de-luxembourg",
+      "betsson",
+      "binance",
+      "bitpanda",
+      "bitvavo",
+      "bnf-bank-malta",
+      "booming-games",
+      "brite",
+      "bunch",
+      "bvnk",
+      "cafico-international",
+      "caliza",
+      "chainalysis",
+      "checkout-com",
+      "citadele-banka-lt",
+      "clearbank",
+      "coinbase",
+      "coinflow",
+      "coinspaid",
+      "creem",
+      "crossmint",
+      "crypto-com",
+      "delfingroup",
+      "demivolt-lithuania",
+      "dinotech",
+      "dlocal",
+      "dm-financial",
+      "dourolabs",
+      "ebury",
+      "ecommpay",
+      "emi-andaria-mt",
+      "emi-finxp-mt",
+      "emi-paydo-mt",
+      "emi-zen-lt",
+      "eneba",
+      "enfuce",
+      "esto",
+      "ether-fi",
+      "eupago",
+      "experian",
+      "external-abound",
+      "external-amusnet",
+      "external-bank-of-china",
+      "external-bearingpoint-lu",
+      "external-bertelsmann-riverty",
+      "external-bet365",
+      "external-betclic",
+      "external-bitfinex",
+      "external-bitstack",
+      "external-casumo",
+      "external-certik",
+      "external-danske-bank",
+      "external-eeze",
+      "external-embat",
+      "external-entain",
+      "external-everymatrix",
+      "external-evolution",
+      "external-finco-trust",
+      "external-fyorin",
+      "external-ganado",
+      "external-greentube",
+      "external-high-roller",
+      "external-inetum",
+      "external-iute-group",
+      "external-izola-bank",
+      "external-lcky",
+      "external-market-pay",
+      "external-met-group",
+      "external-monese-group",
+      "external-multisafepay",
+      "external-nordplay",
+      "external-novicap",
+      "external-onelife",
+      "external-patrianna",
+      "external-playtech",
+      "external-polar-software",
+      "external-rizzo-farrugia",
+      "external-shine",
+      "external-smarkets",
+      "external-sms-group",
+      "external-source-ai",
+      "external-talan",
+      "external-tipico",
+      "external-vcfc",
+      "external-wincent",
+      "external50b-es-treezor",
+      "external50b-es-unnax",
+      "external50b-lv-neverless",
+      "external50b-lv-noah",
+      "fimbank-malta",
+      "finary",
+      "finoa",
+      "finom",
+      "finteqhub",
+      "finvari",
+      "fipto",
+      "flagright",
+      "fyst",
+      "gate",
+      "genome",
+      "getground",
+      "gnosis",
+      "gocardless",
+      "griffin",
+      "hawk",
+      "hopae",
+      "ibanfirst",
+      "inbank",
+      "incard",
+      "ipf-digital",
+      "iq-eq",
+      "jtc-luxembourg",
+      "juni",
+      "keyrock",
+      "kraken",
+      "ledger",
+      "lemfi",
+      "lemon-markets",
+      "lemonway",
+      "leovegasgroup",
+      "lhv-ee",
+      "lightspark",
+      "lightyear",
+      "lt-b4b-employmenthero",
+      "lt-finci-inline-careers",
+      "lt-neo-finance",
+      "lt-nikulipe-official",
+      "lt-paynt-direct-employer",
+      "luminor",
+      "lunar",
+      "mangopay",
+      "mano-bank",
+      "marqeta-inc",
+      "medirect-bank-malta",
+      "mercuryo",
+      "mergemoney",
+      "merklescience",
+      "mintos",
+      "mirabaud",
+      "modulr",
+      "mollie",
+      "monei",
+      "montonio",
+      "monzo",
+      "moonpay",
+      "moss",
+      "mypos",
+      "n26",
+      "nelly",
+      "nexpay",
+      "nium",
+      "northmill",
+      "notabene",
+      "nubank",
+      "ocorian",
+      "ofx",
+      "openpayd",
+      "paddle",
+      "payhawk",
+      "paymentology",
+      "payrails",
+      "payset",
+      "payswix",
+      "paytm",
+      "pennylane",
+      "persona",
+      "playson",
+      "pleo",
+      "pliant",
+      "ppro",
+      "primer",
+      "qonto",
+      "quantexa",
+      "rain",
+      "ramp",
+      "reg100-be-paynovate",
+      "reg100-cy-altery-eu-limited-formerly-named-heado-limited",
+      "reg100-de-allunity-gmbh",
+      "reg100-lu-pingpong-europe-s-a",
+      "reg50-mifinity-malta",
+      "reg50-nomupay-europe",
+      "reg50-wallee-europe",
+      "riverbank",
+      "salv-technologies",
+      "sardine",
+      "satispay",
+      "seb",
+      "seon",
+      "sibill",
+      "sift",
+      "sisugroup",
+      "socure",
+      "solidgate",
+      "spendesk",
+      "squads",
+      "stripe",
+      "sumsub",
+      "sumup",
+      "swan",
+      "swedbank",
+      "swissborg",
+      "swissquote",
+      "taktile",
+      "taptapsend",
+      "teya",
+      "trading212",
+      "transak",
+      "transfergo",
+      "trm-labs",
+      "truelayer",
+      "trulioo",
+      "trustly",
+      "tuum",
+      "ufundservices",
+      "unit",
+      "unlimit",
+      "unzer",
+      "upvest",
+      "veriff",
+      "verifo-lithuania",
+      "verto",
+      "vialet",
+      "vinted",
+      "vitesse",
+      "vivid-money",
+      "wallester",
+      "walletto",
+      "wamo",
+      "wetravel",
+      "wise",
+      "xapo-bank",
+      "xtb",
+      "yassir",
+      "zero-hash",
+      "zilch"
+    ],
+    "publication_records": [
+      {
+        "commit": "a32e4a717e682b018370e0709c4da2d29a614dcf",
+        "desktop_blob": "b435b3fa29ce5510950f4e964fe7a50df6f0811b",
+        "run_id": "50488416865",
+        "published_at": "2026-12-19T12:47:08+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "betsson"
+        ]
+      },
+      {
+        "commit": "a3e8337ef46f6eabbdfcdeeaa89845efc762ffe5",
+        "desktop_blob": "6abb94a9ea8a16bc2e22e87b9810987dc5e503eb",
+        "run_id": "50482737492",
+        "published_at": "2026-12-19T11:46:32+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "b2c2"
+        ]
+      },
+      {
+        "commit": "872ec61cd82aa496b913b2845f3abe52ff88ab85",
+        "desktop_blob": "8fac84e1378a7d2f5c229a69f293054164d5cc55",
+        "run_id": "50477208952",
+        "published_at": "2026-12-19T10:46:35+00:00",
+        "sources_verified": 227,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "bvnk"
+        ]
+      },
+      {
+        "commit": "8a28a9803ca491b7d33d532046838b3cb11e8a15",
+        "desktop_blob": "e7f3aac940e0ca6d86ee35c769c6c1b22ae5064b",
+        "run_id": "50471687829",
+        "published_at": "2026-12-19T09:45:47+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "alpaca"
+        ]
+      },
+      {
+        "commit": "f9bbea489078fd95cfe936134b978fee65e78ede",
+        "desktop_blob": "51a79b3dc956afead10c3bdc1835ea5290b7698c",
+        "run_id": "50463507017",
+        "published_at": "2026-12-19T08:16:20+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "xapo-bank"
+        ]
+      },
+      {
+        "commit": "ae999fc83e64d00014ca919036597bc1bc74f503",
+        "desktop_blob": "c6e5133b62a62158d69091ce7d72d6a0ed9b9376",
+        "run_id": "50458078181",
+        "published_at": "2026-12-19T07:16:19+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "monzo"
+        ]
+      },
+      {
+        "commit": "95bebfb8f29dca03853b2fa22903cc7f6732232c",
+        "desktop_blob": "5944724534af3e5bb692499b8c8a1c7cc809251e",
+        "run_id": "50452542815",
+        "published_at": "2026-12-19T06:15:21+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "n26"
+        ]
+      },
+      {
+        "commit": "3190e93eaef197b9b57cacba4b5078f940d755bc",
+        "desktop_blob": "041bff14bcf759c33bca284d3ecc221f577f72db",
+        "run_id": "50444372643",
+        "published_at": "2026-12-19T04:46:18+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "coinbase"
+        ]
+      },
+      {
+        "commit": "845cc28cfaf31ab19266b46041b4894c4481381e",
+        "desktop_blob": "2da14375b6c4578a416059b27d5d4e7568730f4d",
+        "run_id": "50438709479",
+        "published_at": "2026-12-19T03:46:51+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "bitpanda"
+        ]
+      },
+      {
+        "commit": "6d422121dba137ebe4f6193177992a6802f3c188",
+        "desktop_blob": "096100b7ff954c36428a30d37be31dabb26f77dc",
+        "run_id": "50432744468",
+        "published_at": "2026-12-19T02:49:37+00:00",
+        "sources_verified": 227,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "lhv-ee"
+        ]
+      },
+      {
+        "commit": "f5aa73f752cac93c1618df05b44f71158c082c6c",
+        "desktop_blob": "007227264c627946d9bb0dbe0933dfcbd0279d7f",
+        "run_id": "50425182335",
+        "published_at": "2026-12-19T01:34:02+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "transfergo"
+        ]
+      },
+      {
+        "commit": "d4e320df67983b2266e9fc1208d5a8bc65c22904",
+        "desktop_blob": "469a406d9d5b6701d9c270d65a0f87ecb242030c",
+        "run_id": "50412080584",
+        "published_at": "2026-12-18T23:52:35+00:00",
+        "sources_verified": 227,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "inbank"
+        ]
+      },
+      {
+        "commit": "371edf8e4ea996a18f5131020fb005d53a046fbe",
+        "desktop_blob": "9090feb516965d65fcb754025aad40f8b3b5cc7c",
+        "run_id": "50403245109",
+        "published_at": "2026-12-18T22:49:03+00:00",
+        "sources_verified": 229,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "stripe"
+        ]
+      },
+      {
+        "commit": "f2747f18e765d94c488b951ee797c505fa491a3d",
+        "desktop_blob": "959fce0ed3c76ea9620c976f8ad51b9a43d27b8a",
+        "run_id": "50393619765",
+        "published_at": "2026-12-18T21:47:16+00:00",
+        "sources_verified": 227,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "sumup"
+        ]
+      },
+      {
+        "commit": "c97f767bdb2d25ec4f7458601ccc4ca85960087b",
+        "desktop_blob": "b0b450ffcfd982c41500d9f533adb937644a6fd6",
+        "run_id": "50381995459",
+        "published_at": "2026-12-18T20:40:23+00:00",
+        "sources_verified": 227,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "bvnk"
+        ]
+      },
+      {
+        "commit": "d3574024a68185ebd2a4da76805f465e9fbebba7",
+        "desktop_blob": "e7b9f354370b3506cad00787c2489952b58687ac",
+        "run_id": "50368055700",
+        "published_at": "2026-12-18T19:17:15+00:00",
+        "sources_verified": 226,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "gocardless"
+        ]
+      },
+      {
+        "commit": "c2fd83f5a87e819067871d338d0676911e5fab2b",
+        "desktop_blob": "df45b5b58b27504904310070e70f7c99da9f70dd",
+        "run_id": "50357032238",
+        "published_at": "2026-12-18T18:16:30+00:00",
+        "sources_verified": 227,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "adyen"
+        ]
+      },
+      {
+        "commit": "22722da796d46cf384526b72969700a8f2d3ffd1",
+        "desktop_blob": "cd759ee1b31cdb16590fa8080af0657af889e37d",
+        "run_id": "50345791125",
+        "published_at": "2026-12-18T17:16:25+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "modulr"
+        ]
+      },
+      {
+        "commit": "a5aaaaca145360701cd313b29c810799cb447437",
+        "desktop_blob": "3d929c6000a15fce1ce6f4b55fe7e42cf614783b",
+        "run_id": "50329733945",
+        "published_at": "2026-12-18T15:52:01+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "n26"
+        ]
+      },
+      {
+        "commit": "8a1a26dd76d0fba52b34536f56828fa08ca29a39",
+        "desktop_blob": "88d790290d88ee6ff02246b9fafc125becf09657",
+        "run_id": "50312049126",
+        "published_at": "2026-12-18T14:17:02+00:00",
+        "sources_verified": 228,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "payhawk"
+        ]
+      },
+      {
+        "commit": "282ea34cb7885e2d70cfe94a3c7121bd97147b1f",
+        "desktop_blob": "ee0cc0a6362de65161ec607af1f4979d67d39bc7",
+        "run_id": "50301792405",
+        "published_at": "2026-12-18T13:17:07+00:00",
+        "sources_verified": 231,
+        "new_counts": {
+          "confirmed_recent": 0,
+          "promising_date_unconfirmed": 0
+        },
+        "greenhouse_reserved": [
+          "ebury"
+        ]
+      }
+    ]
+  },
+  "watchdog": {
+    "receipts": [
+      {
+        "run": 50494004261,
+        "job": 155802667838,
+        "checked_at": "2026-12-19T13:37:36.876946+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-19T12:47:08+00:00",
+        "durable_next_allowed_at": "2026-12-19T13:39:35.373685+00:00",
+        "recovery_not_before": "2026-12-19T14:24:02+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50488272242,
+        "job": 155785047299,
+        "checked_at": "2026-12-19T12:37:38.077510+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-19T11:46:32+00:00",
+        "durable_next_allowed_at": "2026-12-19T12:39:05.305895+00:00",
+        "recovery_not_before": "2026-12-19T12:39:05.305895+00:00",
+        "wait_seconds": 86.533643,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50482648215,
+        "job": 155767856491,
+        "checked_at": "2026-12-19T11:37:37.879404+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-19T10:46:35+00:00",
+        "durable_next_allowed_at": "2026-12-19T11:38:31.964085+00:00",
+        "recovery_not_before": "2026-12-19T11:38:31.964085+00:00",
+        "wait_seconds": 52.778758,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50477997781,
+        "job": 155753634123,
+        "checked_at": "2026-12-19T10:46:59.142680+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-19T10:46:35+00:00",
+        "durable_next_allowed_at": "2026-12-19T11:38:31.964085+00:00",
+        "recovery_not_before": "2026-12-19T11:38:31.964085+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50477548187,
+        "job": 155752221303,
+        "checked_at": "2026-12-19T10:42:02.209386+00:00",
+        "decision": "in_flight",
+        "latest_published": "2026-12-19T09:45:47+00:00",
+        "durable_next_allowed_at": "2026-12-19T11:38:31.964085+00:00",
+        "recovery_not_before": null,
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50477151010,
+        "job": 155751003046,
+        "checked_at": "2026-12-19T10:37:38.215722+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-19T09:45:47+00:00",
+        "durable_next_allowed_at": "2026-12-19T10:38:10.734705+00:00",
+        "recovery_not_before": "2026-12-19T10:38:10.734705+00:00",
+        "wait_seconds": 31.815843,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50471676616,
+        "job": 155733960443,
+        "checked_at": "2026-12-19T09:37:37.518201+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-19T08:16:20+00:00",
+        "durable_next_allowed_at": "2026-12-19T09:08:39.642886+00:00",
+        "recovery_not_before": "2026-12-19T09:10:37+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": 50466682229
+      },
+      {
+        "run": 50466405642,
+        "job": 155717443397,
+        "checked_at": "2026-12-19T08:39:50.598315+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-19T08:16:20+00:00",
+        "durable_next_allowed_at": "2026-12-19T09:08:39.642886+00:00",
+        "recovery_not_before": "2026-12-19T09:10:37+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50463437796,
+        "job": 155708017418,
+        "checked_at": "2026-12-19T08:07:37.218329+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-19T07:16:19+00:00",
+        "durable_next_allowed_at": "2026-12-19T08:08:17.654027+00:00",
+        "recovery_not_before": "2026-12-19T08:08:17.654027+00:00",
+        "wait_seconds": 39.749245,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50458031881,
+        "job": 155690930239,
+        "checked_at": "2026-12-19T07:07:36.207553+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-19T06:15:21+00:00",
+        "durable_next_allowed_at": "2026-12-19T07:08:00.858531+00:00",
+        "recovery_not_before": "2026-12-19T07:08:00.858531+00:00",
+        "wait_seconds": 24.095999,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50452532226,
+        "job": 155673706145,
+        "checked_at": "2026-12-19T06:07:36.555307+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-19T04:46:18+00:00",
+        "durable_next_allowed_at": "2026-12-19T05:38:53.205817+00:00",
+        "recovery_not_before": "2026-12-19T05:38:53.205817+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50446587798,
+        "job": 155654918154,
+        "checked_at": "2026-12-19T05:02:40.723737+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-19T04:46:18+00:00",
+        "durable_next_allowed_at": "2026-12-19T05:38:53.205817+00:00",
+        "recovery_not_before": "2026-12-19T05:38:53.205817+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50446226509,
+        "job": 155653819160,
+        "checked_at": "2026-12-19T04:59:05.820743+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-19T04:46:18+00:00",
+        "durable_next_allowed_at": "2026-12-19T05:38:53.205817+00:00",
+        "recovery_not_before": "2026-12-19T05:38:53.205817+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50444295061,
+        "job": 155647629859,
+        "checked_at": "2026-12-19T04:37:38.328459+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-19T03:46:51+00:00",
+        "durable_next_allowed_at": "2026-12-19T04:38:23.558467+00:00",
+        "recovery_not_before": "2026-12-19T04:38:23.558467+00:00",
+        "wait_seconds": 44.376175,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50438663912,
+        "job": 155629355925,
+        "checked_at": "2026-12-19T03:37:41.796763+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-19T02:49:37+00:00",
+        "durable_next_allowed_at": "2026-12-19T03:37:59.791826+00:00",
+        "recovery_not_before": "2026-12-19T03:37:59.791826+00:00",
+        "wait_seconds": 17.057194,
+        "proven_noop_run": 50433487804
+      },
+      {
+        "run": 50433492393,
+        "job": 155612418954,
+        "checked_at": "2026-12-19T02:45:22.392236+00:00",
+        "decision": "in_flight",
+        "latest_published": "2026-12-19T01:34:02+00:00",
+        "durable_next_allowed_at": "2026-12-19T03:37:59.791826+00:00",
+        "recovery_not_before": null,
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50432732589,
+        "job": 155609945286,
+        "checked_at": "2026-12-19T02:37:37.914874+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-19T01:34:02+00:00",
+        "durable_next_allowed_at": "2026-12-19T02:26:28.334026+00:00",
+        "recovery_not_before": "2026-12-19T02:26:28.334026+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50426433725,
+        "job": 155589040203,
+        "checked_at": "2026-12-19T01:37:42.456690+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-19T01:34:02+00:00",
+        "durable_next_allowed_at": "2026-12-19T02:26:28.334026+00:00",
+        "recovery_not_before": "2026-12-19T02:26:28.334026+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50419413710,
+        "job": 155565674135,
+        "checked_at": "2026-12-19T00:37:44.806075+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-18T23:52:35+00:00",
+        "durable_next_allowed_at": "2026-12-19T00:40:31.668096+00:00",
+        "recovery_not_before": "2026-12-19T00:40:31.668096+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50413683293,
+        "job": 155546185551,
+        "checked_at": "2026-12-18T23:52:30.520670+00:00",
+        "decision": "in_flight",
+        "latest_published": "2026-12-18T22:49:03+00:00",
+        "durable_next_allowed_at": "2026-12-19T00:40:31.668096+00:00",
+        "recovery_not_before": null,
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50412059716,
+        "job": 155540735464,
+        "checked_at": "2026-12-18T23:40:08.504402+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-18T22:49:03+00:00",
+        "durable_next_allowed_at": "2026-12-18T23:38:26.094239+00:00",
+        "recovery_not_before": "2026-12-18T23:38:26.094239+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": 50407986997
+      },
+      {
+        "run": 50407563996,
+        "job": 155525527731,
+        "checked_at": "2026-12-18T23:07:34.723260+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-18T22:49:03+00:00",
+        "durable_next_allowed_at": "2026-12-18T23:38:26.094239+00:00",
+        "recovery_not_before": "2026-12-18T23:38:26.094239+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50403158003,
+        "job": 155510522502,
+        "checked_at": "2026-12-18T22:37:37.551059+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-18T21:47:16+00:00",
+        "durable_next_allowed_at": "2026-12-18T22:38:04.875790+00:00",
+        "recovery_not_before": "2026-12-18T22:38:04.875790+00:00",
+        "wait_seconds": 26.567003,
+        "proven_noop_run": 50399427739
+      },
+      {
+        "run": 50393579043,
+        "job": 155477625166,
+        "checked_at": "2026-12-18T21:37:45.364343+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-18T20:40:23+00:00",
+        "durable_next_allowed_at": "2026-12-18T21:29:21.044429+00:00",
+        "recovery_not_before": "2026-12-18T21:29:21.044429+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50384039339,
+        "job": 155444209498,
+        "checked_at": "2026-12-18T20:40:54.580870+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-18T20:40:23+00:00",
+        "durable_next_allowed_at": "2026-12-18T21:29:21.044429+00:00",
+        "recovery_not_before": "2026-12-18T21:29:21.044429+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50381964779,
+        "job": 155436897565,
+        "checked_at": "2026-12-18T20:28:45.764177+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-18T19:17:15+00:00",
+        "durable_next_allowed_at": "2026-12-18T20:08:47.571724+00:00",
+        "recovery_not_before": "2026-12-18T20:20:12+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50374430134,
+        "job": 155409498975,
+        "checked_at": "2026-12-18T19:43:59.392066+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-18T19:17:15+00:00",
+        "durable_next_allowed_at": "2026-12-18T20:08:47.571724+00:00",
+        "recovery_not_before": "2026-12-18T20:20:12+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50369794775,
+        "job": 155393387922,
+        "checked_at": "2026-12-18T19:18:09.254096+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-18T19:17:15+00:00",
+        "durable_next_allowed_at": "2026-12-18T20:08:47.571724+00:00",
+        "recovery_not_before": "2026-12-18T20:08:47.571724+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50367887962,
+        "job": 155386735821,
+        "checked_at": "2026-12-18T19:07:43.055183+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-18T18:16:30+00:00",
+        "durable_next_allowed_at": "2026-12-18T19:08:23.299673+00:00",
+        "recovery_not_before": "2026-12-18T19:08:23.299673+00:00",
+        "wait_seconds": 39.533057,
+        "proven_noop_run": 50357931274
+      },
+      {
+        "run": 50356928100,
+        "job": 155348608702,
+        "checked_at": "2026-12-18T18:07:39.532421+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-18T17:16:25+00:00",
+        "durable_next_allowed_at": "2026-12-18T18:08:06.202388+00:00",
+        "recovery_not_before": "2026-12-18T18:08:06.202388+00:00",
+        "wait_seconds": 25.955328,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50345755675,
+        "job": 155309770236,
+        "checked_at": "2026-12-18T17:07:42.975225+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-18T15:52:01+00:00",
+        "durable_next_allowed_at": "2026-12-18T16:43:56.238416+00:00",
+        "recovery_not_before": "2026-12-18T16:43:56.238416+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50334311031,
+        "job": 155269938955,
+        "checked_at": "2026-12-18T16:07:53.618587+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-18T15:52:01+00:00",
+        "durable_next_allowed_at": "2026-12-18T16:43:56.238416+00:00",
+        "recovery_not_before": "2026-12-18T16:43:56.238416+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50329696611,
+        "job": 155253793788,
+        "checked_at": "2026-12-18T15:43:32.869783+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-18T14:17:02+00:00",
+        "durable_next_allowed_at": "2026-12-18T15:09:15.124370+00:00",
+        "recovery_not_before": "2026-12-18T15:28:14+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50321825601,
+        "job": 155226392390,
+        "checked_at": "2026-12-18T15:02:28.287108+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-18T14:17:02+00:00",
+        "durable_next_allowed_at": "2026-12-18T15:09:15.124370+00:00",
+        "recovery_not_before": "2026-12-18T15:28:14+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50315232667,
+        "job": 155203459750,
+        "checked_at": "2026-12-18T14:26:25.652412+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-18T14:17:02+00:00",
+        "durable_next_allowed_at": "2026-12-18T15:09:15.124370+00:00",
+        "recovery_not_before": "2026-12-18T15:09:15.124370+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      {
+        "run": 50311808738,
+        "job": 155191725119,
+        "checked_at": "2026-12-18T14:07:41.072738+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-18T13:17:07+00:00",
+        "durable_next_allowed_at": "2026-12-18T14:08:49.724085+00:00",
+        "recovery_not_before": "2026-12-18T14:08:49.724085+00:00",
+        "wait_seconds": 67.766718,
+        "proven_noop_run": 50311253788
+      },
+      {
+        "run": 50301633813,
+        "job": 155156830976,
+        "checked_at": "2026-12-18T13:07:37.790847+00:00",
+        "decision": "dispatch_accepted",
+        "latest_published": "2026-12-18T12:17:04+00:00",
+        "durable_next_allowed_at": "2026-12-18T13:08:27.437808+00:00",
+        "recovery_not_before": "2026-12-18T13:08:27.437808+00:00",
+        "wait_seconds": 48.99423,
+        "proven_noop_run": 50301141143
+      }
+    ],
+    "proven_noop_recoveries": [
+      {
+        "watchdog_run": 50471676616,
+        "job": 155733960443,
+        "proven_noop": 50466682229,
+        "dispatch_wait_seconds": 0,
+        "admitted_run": 50471687829
+      },
+      {
+        "watchdog_run": 50438663912,
+        "job": 155629355925,
+        "proven_noop": 50433487804,
+        "dispatch_wait_seconds": 17.057194,
+        "admitted_run": 50438709479
+      },
+      {
+        "watchdog_run": 50412059716,
+        "job": 155540735464,
+        "proven_noop": 50407986997,
+        "dispatch_wait_seconds": 0,
+        "admitted_run": 50412080584
+      },
+      {
+        "watchdog_run": 50403158003,
+        "job": 155510522502,
+        "proven_noop": 50399427739,
+        "dispatch_wait_seconds": 26.567003,
+        "admitted_run": 50403245109
+      },
+      {
+        "watchdog_run": 50367887962,
+        "job": 155386735821,
+        "proven_noop": 50357931274,
+        "dispatch_wait_seconds": 39.533057,
+        "admitted_run": 50368055700
+      },
+      {
+        "watchdog_run": 50311808738,
+        "job": 155191725119,
+        "proven_noop": 50311253788,
+        "dispatch_wait_seconds": 67.766718,
+        "admitted_run": 50312049126
+      },
+      {
+        "watchdog_run": 50301633813,
+        "job": 155156830976,
+        "proven_noop": 50301141143,
+        "dispatch_wait_seconds": 48.99423,
+        "admitted_run": 50301792405
+      }
+    ],
+    "proven_noop_recovery_publications_in_window": 7
+  },
+  "near_misses": {
+    "midnight": {
+      "watchdog": {
+        "run": 50419413710,
+        "job": 155565674135,
+        "checked_at": "2026-12-19T00:37:44.806075+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-18T23:52:35+00:00",
+        "durable_next_allowed_at": "2026-12-19T00:40:31.668096+00:00",
+        "recovery_not_before": "2026-12-19T00:40:31.668096+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      "prior_run": {
+        "id": 50412080584,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1,
+        "head_branch": "main",
+        "path": ".github/workflows/aml339_main18.yml",
+        "head_sha": "371edf8e4ea996a18f5131020fb005d53a046fbe",
+        "created_at": "2026-12-18T23:40:11Z"
+      }
+    },
+    "afternoon": {
+      "watchdog": {
+        "run": 50494004261,
+        "job": 155802667838,
+        "checked_at": "2026-12-19T13:37:36.876946+00:00",
+        "decision": "recent_attempt",
+        "latest_published": "2026-12-19T12:47:08+00:00",
+        "durable_next_allowed_at": "2026-12-19T13:39:35.373685+00:00",
+        "recovery_not_before": "2026-12-19T14:24:02+00:00",
+        "wait_seconds": 0,
+        "proven_noop_run": null
+      },
+      "prior_run": {
+        "id": 50488416865,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1,
+        "head_branch": "main",
+        "path": ".github/workflows/aml339_main18.yml",
+        "head_sha": "a3e8337ef46f6eabbdfcdeeaa89845efc762ffe5",
+        "created_at": "2026-12-19T12:39:07Z"
+      },
+      "noop_run": {
+        "id": 50492712529,
+        "event": "schedule",
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1,
+        "head_branch": "main",
+        "path": ".github/workflows/aml339_main18.yml",
+        "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+        "created_at": "2026-12-19T13:24:02Z"
+      },
+      "workflow_blob": "5c525671e1f4864502f6aa1f9a6e0f46c286ead0",
+      "admission_log": {
+        "job": 155798697744,
+        "due": false,
+        "reason": "minimum_interval",
+        "checked_at": "2026-12-19T13:24:24.935605+00:00",
+        "next_allowed_at": "2026-12-19T13:39:35.373685+00:00"
+      },
+      "jobs": {
+        "total_count": 12,
+        "jobs": [
+          {
+            "id": 155798697744,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "prepare_cooldowns",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Confirm scan contract still matches the triggering revision",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Admit and durably reserve one full scan before any source worker",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 155798826687,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "Verify added ${{ matrix.source }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 155798826698,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "Verify regulated EMI reg100 official ATS ${{ matrix.source }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 155798826793,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "Verify new regulated EMI ${{ matrix.source }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 155798826862,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "Verify wave50 ${{ matrix.source }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 155798826939,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "prepare_external",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 155798826989,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "Verify real new employer ${{ matrix.source }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 155798827192,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "Verify ${{ matrix.source }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 155798827485,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "Verify growth50 ${{ matrix.source }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 155798827978,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "persist_cooldowns",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 155798828121,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "Verify dynamically enrolled employer ${{ matrix.source }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 155798828859,
+            "run_id": 50492712529,
+            "run_attempt": 1,
+            "head_sha": "4e6330222c4663098d41a02a3a10f9d6d1cb8a98",
+            "name": "Audit complete scan, preserve history and publish independent page",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          }
+        ]
+      }
+    }
+  },
+  "decision": "Extend only one bounded watchdog wait from 90 to 180 seconds; retain exact proof, one-noop limit, prior-attempt interval, durable deadline, refresh after sleep, current main revision, production gate and all provider restrictions.",
+  "limitations": "Publication window anchored to last actual publication, not wall-clock. Verified IDs union, not scheduled source count. Recovery counterfactual, no additional scans or coverage claimed. Payabl last reserved Dec 15; independent follow-up warranted."
+}

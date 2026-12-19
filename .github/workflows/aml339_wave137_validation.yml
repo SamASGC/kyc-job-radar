@@ -1,0 +1,65 @@
+name: AML339 wave137 measured recovery window
+on:
+  push:
+    branches: [aml339/wave137-measured-recovery-window]
+    paths: [.github/workflows/aml339_wave137_validation.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AML339_WORKDAY_PLAN_REQUIRED: "1"
+      AML339_GREENHOUSE_PLAN_REQUIRED: "1"
+      AML339_PROMOTED_PLAN_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Complete offline regression
+        run: |
+          unset PYTHONPATH
+          python3 -m unittest discover -s tests -p 'test_aml339_*.py'
+          python3 experiments/aml339/alert_history.py --self-test
+      - name: Exact production no-op receipt and anchored coverage replay
+        env:
+          PYTHONPATH: experiments/aml339:scripts:.
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,subprocess
+          from pathlib import Path
+          from scripts.aml339_schedule_watchdog import prove_noop,WORKFLOW_PATH,timestamp,MAX_NEAR_DUE_WAIT_SECONDS
+          from scripts.aml339_greenhouse_schedule import WINDOW
+          from scripts.aml339_workday_schedule import DIRECT_WORKDAY_POLLING_ENABLED
+          from scripts.aml339_rolling_coverage import report,read_history
+          from scripts.aml339_source_manifest import CORE,OPTIONAL
+          base="4e6330222c4663098d41a02a3a10f9d6d1cb8a98"
+          unchanged=(WORKFLOW_PATH,".github/workflows/aml339_schedule_watchdog.yml","scripts/aml339_scan_cadence.py","scripts/aml339_greenhouse_schedule.py","scripts/aml339_workday_schedule.py","experiments/aml339/hourly_http_guard.py","experiments/aml339/external_live_registry.json")
+          assert WINDOW==dt.timedelta(hours=1) and not DIRECT_WORKDAY_POLLING_ENABLED
+          for p in unchanged:
+              assert Path(p).read_bytes()==subprocess.check_output(["git","show",base+":"+p]),p
+          p="scripts/aml339_schedule_watchdog.py"
+          old=subprocess.check_output(["git","show",base+":"+p])
+          assert Path(p).read_bytes()==old.replace(b"MAX_NEAR_DUE_WAIT_SECONDS=90",b"MAX_NEAR_DUE_WAIT_SECONDS=180")
+          assert MAX_NEAR_DUE_WAIT_SECONDS==180
+          d=json.loads(Path("docs/aml339/greenhouse_recovery_wave137_20261219.json").read_text())
+          p=d["near_misses"]["afternoon"]
+          blob=subprocess.check_output(["git","hash-object",WORKFLOW_PATH],text=True).strip()
+          assert blob==p["workflow_blob"] and prove_noop(p["noop_run"],p["jobs"],True)
+          assert not p["admission_log"]["due"]
+          evidence=d["coverage"];now=timestamp(evidence["window_end"])
+          rolling=report(read_history(base,now),set(CORE+OPTIONAL),now,target=300)
+          current=rolling["trailing_24h"]
+          assert current["snapshots"]==len(evidence["publication_records"])==21
+          assert current["configured_verified_distinct"]==evidence["configured_verified_distinct"]==250
+          assert set(current["verified_ids"])==set(evidence["verified_ids"])
+          assert rolling["latest_snapshot_verified"]==evidence["latest_verified"]==228
+          assert rolling["configured"]==evidence["configured_sources"]==362
+          assert len(d["watchdog"]["proven_noop_recoveries"])==d["watchdog"]["proven_noop_recovery_publications_in_window"]==7
+          print("WAVE137_OFFLINE",json.dumps({"configured":rolling["configured"],"actual_24h":current["configured_verified_distinct"],"published_scans_24h":current["snapshots"],"proven_noop_recoveries":7,"near_miss_replays":2,"max_watchdog_wait_seconds":180,"provider_requests":0,"admissions":0}),flush=True)
+          PY
