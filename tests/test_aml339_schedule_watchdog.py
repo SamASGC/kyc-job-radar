@@ -79,13 +79,13 @@ class DurableRecoveryTests(unittest.TestCase):
     def test_no_wait_beyond_bound_or_early_wakeup(self):
         from scripts.aml339_schedule_watchdog import recover
         from unittest.mock import Mock
-        for seconds,clock,expected,calls in ((91,[NOW],"durable_interval",1),(30,[NOW,NOW+dt.timedelta(seconds=1)],"near_due",2)):
+        for seconds,clock,expected,calls in ((181,[NOW],"durable_interval",1),(30,[NOW,NOW+dt.timedelta(seconds=1)],"near_due",2)):
             with self.subTest(seconds=seconds), self.patch("scripts.aml339_schedule_watchdog.api",return_value={"workflow_runs":[run(90)]}) as api:
                 sleep=Mock()
                 result=recover(self.name,60,None,NOW+dt.timedelta(seconds=seconds),self.revision,"token",clock=Mock(side_effect=clock),sleep=sleep)
                 self.assertEqual(result["decision"],expected)
                 self.assertEqual(api.call_count,calls)
-                self.assertEqual(sleep.call_count,int(seconds<=90))
+                self.assertEqual(sleep.call_count,int(seconds<=180))
 
     def test_actual_durable_deadline_matches_production_gate(self):
         from scripts.aml339_schedule_watchdog import durable_deadline
@@ -165,3 +165,73 @@ class ProvenNoopRecoveryTests(unittest.TestCase):
         with patch("scripts.aml339_schedule_watchdog.repository_api") as api:
             self.assertEqual(ignore_proven_noop(busy,self.now,60,self.deadline,"token"),(busy,None))
             api.assert_not_called()
+
+class MeasuredThreeMinuteRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        import json
+        from pathlib import Path
+        self.evidence=json.loads(Path("docs/aml339/greenhouse_recovery_wave137_20261219.json").read_text())
+        self.name="aml339_main18.yml"
+        self.revision="a"*40
+
+    def test_exact_wait_boundary(self):
+        from scripts.aml339_schedule_watchdog import durable_decision, MAX_NEAR_DUE_WAIT_SECONDS
+        self.assertEqual(MAX_NEAR_DUE_WAIT_SECONDS,180)
+        for seconds,expected in ((180,"near_due"),(181,"durable_interval")):
+            due=NOW+dt.timedelta(seconds=seconds)
+            self.assertEqual(durable_decision([run(90)],NOW,60,due),(expected,due))
+        self.assertEqual(durable_decision([run(90)],NOW,60,NOW),("dispatch",NOW))
+
+    def test_actual_midnight_miss_waits_then_dispatches_once(self):
+        from scripts.aml339_schedule_watchdog import recover, timestamp
+        from unittest.mock import Mock, patch
+        d=self.evidence["near_misses"]["midnight"]
+        w=d["watchdog"]
+        now=timestamp(w["checked_at"]);due=timestamp(w["durable_next_allowed_at"])
+        self.assertGreater((due-now).total_seconds(),90)
+        self.assertLessEqual((due-now).total_seconds(),180)
+        rs={"workflow_runs":[d["prior_run"]]}
+        sleep=Mock()
+        with patch("scripts.aml339_schedule_watchdog.api",side_effect=[rs,rs,None]) as api, patch("scripts.aml339_schedule_watchdog.repository_api",return_value={"object":{"sha":self.revision}}):
+            result=recover(self.name,60,w["latest_published"],due,self.revision,"token",clock=Mock(side_effect=[now,due]),sleep=sleep)
+        sleep.assert_called_once_with((due-now).total_seconds())
+        self.assertEqual(result["decision"],"dispatch_accepted")
+        self.assertEqual(api.call_count,3)
+
+    def test_actual_afternoon_noop_proof_and_wait(self):
+        from scripts.aml339_schedule_watchdog import recover, prove_noop, timestamp, WORKFLOW_PATH
+        from unittest.mock import Mock, patch
+        d=self.evidence["near_misses"]["afternoon"];w=d["watchdog"]
+        now=timestamp(w["checked_at"]);due=timestamp(w["durable_next_allowed_at"])
+        self.assertGreater((due-now).total_seconds(),90)
+        self.assertLessEqual((due-now).total_seconds(),180)
+        self.assertTrue(prove_noop(d["noop_run"],d["jobs"],True))
+        self.assertFalse(d["admission_log"]["due"])
+        rs={"workflow_runs":[d["noop_run"],d["prior_run"]]}
+        meta={"sha":d["workflow_blob"],"type":"file","path":WORKFLOW_PATH}
+        sleep=Mock()
+        with patch("scripts.aml339_schedule_watchdog.api",side_effect=[rs,rs,None]) as api, patch("scripts.aml339_schedule_watchdog.subprocess.check_output",return_value=d["workflow_blob"]+"\n"), patch("scripts.aml339_schedule_watchdog.repository_api",side_effect=[meta,d["jobs"],meta,d["jobs"],{"object":{"sha":self.revision}}]):
+            result=recover(self.name,60,w["latest_published"],due,self.revision,"token",clock=Mock(side_effect=[now,due]),sleep=sleep)
+        sleep.assert_called_once_with((due-now).total_seconds())
+        self.assertEqual(result["decision"],"dispatch_accepted")
+        self.assertEqual(result["proven_noop_run"],d["noop_run"]["id"])
+        self.assertEqual(api.call_count,3)
+
+    def test_noop_evidence_missing_or_new_reservation_during_extended_wait(self):
+        from scripts.aml339_schedule_watchdog import recover, timestamp, WORKFLOW_PATH
+        from unittest.mock import Mock, patch
+        d=self.evidence["near_misses"]["afternoon"];w=d["watchdog"]
+        now=timestamp(w["checked_at"]);due=timestamp(w["durable_next_allowed_at"])
+        rs={"workflow_runs":[d["noop_run"],d["prior_run"]]}
+        meta={"sha":d["workflow_blob"],"type":"file","path":WORKFLOW_PATH}
+        with patch("scripts.aml339_schedule_watchdog.api",return_value=rs) as api, patch("scripts.aml339_schedule_watchdog.subprocess.check_output",return_value=d["workflow_blob"]), patch("scripts.aml339_schedule_watchdog.repository_api",side_effect=RuntimeError("unavailable")):
+            sleep=Mock()
+            result=recover(self.name,60,None,due,self.revision,"token",clock=Mock(return_value=now),sleep=sleep)
+            self.assertEqual(result["decision"],"recent_attempt")
+            sleep.assert_not_called()
+            self.assertEqual(api.call_count,1)
+        for fresh,expected in (({"workflow_runs":[dict(d["prior_run"],status="in_progress")]},"in_flight"),(rs,"main_changed_no_dispatch")):
+            with self.subTest(expected=expected), patch("scripts.aml339_schedule_watchdog.api",side_effect=[rs,fresh]) as api, patch("scripts.aml339_schedule_watchdog.subprocess.check_output",return_value=d["workflow_blob"]), patch("scripts.aml339_schedule_watchdog.repository_api",side_effect=[meta,d["jobs"],meta,d["jobs"],{"object":{"sha":"b"*40}}]):
+                result=recover(self.name,60,None,due,self.revision,"token",clock=Mock(side_effect=[now,due]),sleep=Mock())
+                self.assertEqual(result["decision"],expected)
+                self.assertEqual(api.call_count,2)

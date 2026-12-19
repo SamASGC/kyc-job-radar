@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 UTC=dt.timezone.utc
-MAX_NEAR_DUE_WAIT_SECONDS=90
+MAX_NEAR_DUE_WAIT_SECONDS=180
 TARGETS={
     "aml339_main18.yml": (60,"public/aml339/summary.json","checked_at_utc"),
 }
