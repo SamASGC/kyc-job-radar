@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-20T11:16:29+00:00",
+  "checked_at_utc": "2026-12-20T12:16:27+00:00",
   "sources_expected": 362,
   "sources_complete": 228,
-  "roles_evaluated": 751,
+  "roles_evaluated": 759,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -61,10 +61,10 @@
     {
       "id": "n26",
       "name": "n26",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 22,
+      "relevant": 10
     },
     {
       "id": "wise",
@@ -925,10 +925,10 @@
     {
       "id": "etoroltd",
       "name": "etoroltd",
-      "status": "verified",
-      "reason": null,
-      "listed": 16,
-      "relevant": 2
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "remitly",
@@ -2909,27 +2909,6 @@
   ],
   "jobs": [
     {
-      "role_key": "5f0f6b7cb796e71731b2e1e9",
-      "employer_id": "alter-domus",
-      "title": "AML/KYC Officer - Investor Services Officer",
-      "url": "https://careers.alterdomus.com/en/job/luxembourg/aml-kyc-officer-investor-services-officer/38735/47578533120",
-      "location": "Luxembourg",
-      "lane": "promising_date_unconfirmed",
-      "original_date": "2026-12-16",
-      "confirmed_job_duties": [
-        "Adverse media",
-        "CDD/EDD/KYB",
-        "PEP",
-        "Sanctions screening",
-        "SoF",
-        "SoW"
-      ],
-      "career_priority": "A",
-      "geography": "target",
-      "first_seen": "2026-12-07T22:15:58+00:00",
-      "new_in_scan": false
-    },
-    {
       "role_key": "f074273b2f4a9170e4f15796",
       "employer_id": "demivolt-lithuania",
       "title": "AML & Financial Crime Specialist",
@@ -3038,23 +3017,6 @@
       "new_in_scan": false
     },
     {
-      "role_key": "0861a8439c6e747d9c91c7d0",
-      "employer_id": "xtb",
-      "title": "Senior Compliance Officer (Lithuania)",
-      "url": "https://jobs.eu.lever.co/xtb/da3e5d93-5670-4ea0-a991-76e9b965fc3b",
-      "location": "Vilnius",
-      "lane": "promising_date_unconfirmed",
-      "original_date": "2026-12-16",
-      "confirmed_job_duties": [
-        "CDD/EDD/KYB",
-        "Financial crime investigations"
-      ],
-      "career_priority": "B",
-      "geography": "target",
-      "first_seen": "2026-12-16T12:44:46+00:00",
-      "new_in_scan": false
-    },
-    {
       "role_key": "adaf0038007d740c819ed616",
       "employer_id": "external-novicap",
       "title": "Operations Specialist",
@@ -3091,7 +3053,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-20T11:08:39.555793+00:00",
+    "created_at": "2026-12-20T12:09:03.094162+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3217,36 +3179,28 @@
     }
   },
   "provider_deferred_core": {
-    "n26": {
-      "kind": "reservation",
-      "host": "boards-api.greenhouse.io",
-      "reason": "greenhouse_scheduled_deferred",
-      "until": null,
-      "plan_created_at": "2026-12-20T11:08:39.606459+00:00",
-      "checked_at_utc": "2026-12-20T11:09:21.474196+00:00"
-    },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-20T11:08:39.606459+00:00",
-      "checked_at_utc": "2026-12-20T11:10:12.833272+00:00"
+      "plan_created_at": "2026-12-20T12:09:03.168845+00:00",
+      "checked_at_utc": "2026-12-20T12:10:23.667077+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-20T11:08:39.606459+00:00",
-      "checked_at_utc": "2026-12-20T11:10:08.875187+00:00"
+      "plan_created_at": "2026-12-20T12:09:03.168845+00:00",
+      "checked_at_utc": "2026-12-20T12:10:52.048950+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "etoroltd"
+      "n26"
     ],
-    "created_at": "2026-12-20T11:08:39.606459+00:00",
+    "created_at": "2026-12-20T12:09:03.168845+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3269,6 +3223,7 @@
       "dojo": "greenhouse_scheduled_deferred",
       "ebury": "greenhouse_scheduled_deferred",
       "emi-trumia-mt": "greenhouse_scheduled_deferred",
+      "etoroltd": "greenhouse_scheduled_deferred",
       "external-exante": "greenhouse_scheduled_deferred",
       "falconx": "greenhouse_scheduled_deferred",
       "fireblocks": "greenhouse_scheduled_deferred",
@@ -3288,7 +3243,6 @@
       "modulr": "greenhouse_scheduled_deferred",
       "moniepoint": "greenhouse_scheduled_deferred",
       "monzo": "greenhouse_scheduled_deferred",
-      "n26": "greenhouse_scheduled_deferred",
       "nasdaq": "greenhouse_scheduled_deferred",
       "noah-greenhouse-qualification": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
@@ -3402,7 +3356,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-20T11:08:39.506424+00:00",
+    "created_at": "2026-12-20T12:09:03.023916+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3418,19 +3372,19 @@
       "external-vcfc": "2026-12-19T14:24:08.174390+00:00",
       "external50b-es-uinku": "2026-12-19T14:24:08.174390+00:00"
     },
-    "run_id": "50617281050",
+    "run_id": "50623117949",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-20T11:08:35.832417+00:00",
+    "admitted_at": "2026-12-20T12:08:57.092484+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-15T03:51:47.099449+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-20T11:08:23.293762+00:00",
+    "next_allowed_at_before_admission": "2026-12-20T12:08:39.606459+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "50617281050",
+    "run_id": "50623117949",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
