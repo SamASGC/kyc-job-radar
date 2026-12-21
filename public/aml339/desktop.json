@@ -1,13 +1,13 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-21T06:05:25+00:00",
+  "checked_at_utc": "2026-12-21T07:46:29+00:00",
   "sources_expected": 362,
   "sources_complete": 227,
-  "roles_evaluated": 748,
+  "roles_evaluated": 750,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
-    "promising_date_unconfirmed": 0
+    "promising_date_unconfirmed": 1
   },
   "sources": [
     {
@@ -15,7 +15,7 @@
       "name": "vinted",
       "status": "verified",
       "reason": null,
-      "listed": 108,
+      "listed": 107,
       "relevant": 7
     },
     {
@@ -47,7 +47,7 @@
       "name": "swedbank",
       "status": "verified",
       "reason": null,
-      "listed": 57,
+      "listed": 56,
       "relevant": 1
     },
     {
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 521,
+      "listed": 522,
       "relevant": 55
     },
     {
@@ -823,8 +823,8 @@
       "name": "artea",
       "status": "verified",
       "reason": null,
-      "listed": 80,
-      "relevant": 14
+      "listed": 81,
+      "relevant": 15
     },
     {
       "id": "mercuryo",
@@ -879,8 +879,8 @@
       "name": "seb",
       "status": "verified",
       "reason": null,
-      "listed": 108,
-      "relevant": 8
+      "listed": 110,
+      "relevant": 9
     },
     {
       "id": "adyen",
@@ -1069,10 +1069,10 @@
     {
       "id": "lynxtech",
       "name": "lynxtech",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 3,
+      "relevant": 0
     },
     {
       "id": "fireblocks",
@@ -1455,7 +1455,7 @@
       "name": "external-playtech",
       "status": "verified",
       "reason": null,
-      "listed": 98,
+      "listed": 96,
       "relevant": 2
     },
     {
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1024,
+      "listed": 1022,
       "relevant": 35
     },
     {
@@ -1677,10 +1677,10 @@
     {
       "id": "external-fair-play",
       "name": "external-fair-play",
-      "status": "failed",
-      "reason": "no_live_source_evidence",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 5,
+      "relevant": 5
     },
     {
       "id": "external-betclic",
@@ -1703,7 +1703,7 @@
       "name": "external-source-ai",
       "status": "verified",
       "reason": null,
-      "listed": 66,
+      "listed": 60,
       "relevant": 1
     },
     {
@@ -1717,10 +1717,10 @@
     {
       "id": "external-sms-group",
       "name": "external-sms-group",
-      "status": "verified",
-      "reason": null,
-      "listed": 6,
-      "relevant": 6
+      "status": "failed",
+      "reason": "no_live_source_evidence",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-bitstack",
@@ -1965,10 +1965,10 @@
     {
       "id": "luno",
       "name": "luno",
-      "status": "verified",
-      "reason": null,
-      "listed": 8,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "marqeta-inc",
@@ -2399,7 +2399,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 396,
+      "listed": 393,
       "relevant": 11
     },
     {
@@ -2631,8 +2631,8 @@
       "name": "swissquote",
       "status": "verified",
       "reason": null,
-      "listed": 43,
-      "relevant": 7
+      "listed": 45,
+      "relevant": 8
     },
     {
       "id": "wolt",
@@ -3033,6 +3033,22 @@
       "new_in_scan": false
     },
     {
+      "role_key": "8a09f416571e6e6fd357d3ab",
+      "employer_id": "swissquote",
+      "title": "HNWI Client Lifecycle Associate",
+      "url": "https://jobs.smartrecruiters.com/Swissquote/744000168168529-hnwi-client-lifecycle-associate",
+      "location": "Gland, VD, Switzerland",
+      "lane": "promising_date_unconfirmed",
+      "original_date": "2026-12-21T06:56:18.565Z",
+      "confirmed_job_duties": [
+        "CDD/EDD/KYB"
+      ],
+      "career_priority": "C",
+      "geography": "swiss_future",
+      "first_seen": "2026-12-21T07:46:29+00:00",
+      "new_in_scan": true
+    },
+    {
       "role_key": "810dba6b38b82420497882ac",
       "employer_id": "verifo-lithuania",
       "title": "Senior AML Specialist",
@@ -3053,7 +3069,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-21T05:56:46.388451+00:00",
+    "created_at": "2026-12-21T07:38:10.801432+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3184,31 +3200,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-21T05:56:46.464104+00:00",
-      "checked_at_utc": "2026-12-21T05:57:33.553219+00:00"
+      "plan_created_at": "2026-12-21T07:38:10.873957+00:00",
+      "checked_at_utc": "2026-12-21T07:38:53.947635+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-21T05:56:46.464104+00:00",
-      "checked_at_utc": "2026-12-21T05:58:25.923000+00:00"
+      "plan_created_at": "2026-12-21T07:38:10.873957+00:00",
+      "checked_at_utc": "2026-12-21T07:39:27.008119+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-21T05:56:46.464104+00:00",
-      "checked_at_utc": "2026-12-21T05:58:08.700889+00:00"
+      "plan_created_at": "2026-12-21T07:38:10.873957+00:00",
+      "checked_at_utc": "2026-12-21T07:39:33.522274+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "luno"
+      "lynxtech"
     ],
-    "created_at": "2026-12-21T05:56:46.464104+00:00",
+    "created_at": "2026-12-21T07:38:10.873957+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3246,7 +3262,7 @@
       "justmarkets": "greenhouse_scheduled_deferred",
       "lhv-ee": "greenhouse_scheduled_deferred",
       "lhv-uk": "greenhouse_scheduled_deferred",
-      "lynxtech": "greenhouse_scheduled_deferred",
+      "luno": "greenhouse_scheduled_deferred",
       "modulr": "greenhouse_scheduled_deferred",
       "moniepoint": "greenhouse_scheduled_deferred",
       "monzo": "greenhouse_scheduled_deferred",
@@ -3364,7 +3380,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-21T05:56:46.317792+00:00",
+    "created_at": "2026-12-21T07:38:10.732844+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3380,20 +3396,20 @@
       "external-vcfc": "2026-12-20T14:41:30.879385+00:00",
       "external50b-es-uinku": "2026-12-20T14:41:30.879385+00:00"
     },
-    "run_id": "50739013989",
+    "run_id": "50752863618",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-21T05:56:40.313321+00:00",
-    "event": "schedule",
+    "admitted_at": "2026-12-21T07:38:03.813759+00:00",
+    "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-15T03:51:47.099449+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-21T05:38:36.323265+00:00",
-    "payabl_reason": "outside_daily_window",
+    "next_allowed_at_before_admission": "2026-12-21T06:56:46.464104+00:00",
+    "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "50739013989",
-    "schedule": "23 0-6,8-23 * * *",
+    "run_id": "50752863618",
+    "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
   "source_access_review": {
