@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-22T10:46:21+00:00",
+  "checked_at_utc": "2026-12-22T11:59:35+00:00",
   "sources_expected": 362,
-  "sources_complete": 227,
-  "roles_evaluated": 763,
+  "sources_complete": 228,
+  "roles_evaluated": 761,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -15,7 +15,7 @@
       "name": "vinted",
       "status": "verified",
       "reason": null,
-      "listed": 116,
+      "listed": 120,
       "relevant": 7
     },
     {
@@ -71,8 +71,8 @@
       "name": "wise",
       "status": "verified",
       "reason": null,
-      "listed": 304,
-      "relevant": 88
+      "listed": 296,
+      "relevant": 85
     },
     {
       "id": "corpay",
@@ -87,7 +87,7 @@
       "name": "openpayd",
       "status": "verified",
       "reason": null,
-      "listed": 12,
+      "listed": 10,
       "relevant": 4
     },
     {
@@ -232,7 +232,7 @@
       "status": "verified",
       "reason": null,
       "listed": 18,
-      "relevant": 2
+      "relevant": 0
     },
     {
       "id": "clearbank",
@@ -431,7 +431,7 @@
       "name": "mypos",
       "status": "verified",
       "reason": null,
-      "listed": 37,
+      "listed": 36,
       "relevant": 0
     },
     {
@@ -541,10 +541,10 @@
     {
       "id": "thunes",
       "name": "thunes",
-      "status": "verified",
-      "reason": null,
-      "listed": 39,
-      "relevant": 5
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "trustly",
@@ -871,8 +871,8 @@
       "name": "trading212",
       "status": "verified",
       "reason": null,
-      "listed": 42,
-      "relevant": 6
+      "listed": 41,
+      "relevant": 5
     },
     {
       "id": "seb",
@@ -968,14 +968,14 @@
       "status": "verified",
       "reason": null,
       "listed": 142,
-      "relevant": 12
+      "relevant": 11
     },
     {
       "id": "ocorian",
       "name": "ocorian",
       "status": "verified",
       "reason": null,
-      "listed": 70,
+      "listed": 71,
       "relevant": 9
     },
     {
@@ -1045,10 +1045,10 @@
     {
       "id": "tide",
       "name": "tide",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 89,
+      "relevant": 9
     },
     {
       "id": "finoa",
@@ -1447,7 +1447,7 @@
       "name": "external-bet365",
       "status": "verified",
       "reason": null,
-      "listed": 58,
+      "listed": 59,
       "relevant": 2
     },
     {
@@ -1455,7 +1455,7 @@
       "name": "external-playtech",
       "status": "verified",
       "reason": null,
-      "listed": 94,
+      "listed": 93,
       "relevant": 2
     },
     {
@@ -1487,16 +1487,16 @@
       "name": "external-lcky",
       "status": "verified",
       "reason": null,
-      "listed": 4,
+      "listed": 5,
       "relevant": 2
     },
     {
       "id": "external-amusnet",
       "name": "external-amusnet",
-      "status": "failed",
-      "reason": "no_live_source_evidence",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 2,
+      "relevant": 1
     },
     {
       "id": "external-bearingpoint-lu",
@@ -1511,8 +1511,8 @@
       "name": "external-danske-bank",
       "status": "verified",
       "reason": null,
-      "listed": 131,
-      "relevant": 23
+      "listed": 130,
+      "relevant": 22
     },
     {
       "id": "external-ssctech",
@@ -1535,7 +1535,7 @@
       "name": "external-entain",
       "status": "verified",
       "reason": null,
-      "listed": 252,
+      "listed": 254,
       "relevant": 8
     },
     {
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1026,
+      "listed": 1027,
       "relevant": 35
     },
     {
@@ -1631,7 +1631,7 @@
       "name": "external-inetum",
       "status": "verified",
       "reason": null,
-      "listed": 1696,
+      "listed": 1701,
       "relevant": 15
     },
     {
@@ -1983,8 +1983,8 @@
       "name": "mergemoney",
       "status": "verified",
       "reason": null,
-      "listed": 9,
-      "relevant": 1
+      "listed": 10,
+      "relevant": 2
     },
     {
       "id": "merklescience",
@@ -2503,7 +2503,7 @@
       "name": "kraken",
       "status": "verified",
       "reason": null,
-      "listed": 44,
+      "listed": 43,
       "relevant": 4
     },
     {
@@ -3085,7 +3085,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-22T10:38:05.787703+00:00",
+    "created_at": "2026-12-22T11:51:32.713383+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3216,31 +3216,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-22T10:38:05.858458+00:00",
-      "checked_at_utc": "2026-12-22T10:38:54.904168+00:00"
+      "plan_created_at": "2026-12-22T11:51:32.780148+00:00",
+      "checked_at_utc": "2026-12-22T11:52:30.720035+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-22T10:38:05.858458+00:00",
-      "checked_at_utc": "2026-12-22T10:39:28.108227+00:00"
+      "plan_created_at": "2026-12-22T11:51:32.780148+00:00",
+      "checked_at_utc": "2026-12-22T11:53:03.101821+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-22T10:38:05.858458+00:00",
-      "checked_at_utc": "2026-12-22T10:39:46.157566+00:00"
+      "plan_created_at": "2026-12-22T11:51:32.780148+00:00",
+      "checked_at_utc": "2026-12-22T11:53:17.587122+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "thunes"
+      "tide"
     ],
-    "created_at": "2026-12-22T10:38:05.858458+00:00",
+    "created_at": "2026-12-22T11:51:32.780148+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3304,7 +3304,7 @@
       "sumup": "greenhouse_scheduled_deferred",
       "taxbit": "greenhouse_scheduled_deferred",
       "telcoin": "greenhouse_scheduled_deferred",
-      "tide": "greenhouse_scheduled_deferred",
+      "thunes": "greenhouse_scheduled_deferred",
       "transfergo": "greenhouse_scheduled_deferred",
       "verifone": "greenhouse_scheduled_deferred",
       "whitetech": "greenhouse_scheduled_deferred",
@@ -3396,7 +3396,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-22T10:38:05.721446+00:00",
+    "created_at": "2026-12-22T11:51:32.652304+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3412,20 +3412,20 @@
       "external-vcfc": "2026-12-21T15:51:40.892093+00:00",
       "external50b-es-uinku": "2026-12-21T15:51:40.892093+00:00"
     },
-    "run_id": "51036056229",
+    "run_id": "51050256589",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-22T10:38:00.597471+00:00",
-    "event": "workflow_dispatch",
+    "admitted_at": "2026-12-22T11:51:26.003234+00:00",
+    "event": "schedule",
     "last_payabl_reserved_before": "2026-12-21T16:58:26.993375+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-22T10:09:45.675507+00:00",
-    "payabl_reason": "manual_dispatch",
+    "next_allowed_at_before_admission": "2026-12-22T11:38:05.858458+00:00",
+    "payabl_reason": "minimum_24h_interval",
     "payabl_reserved": false,
-    "run_id": "51036056229",
-    "schedule": "",
+    "run_id": "51050256589",
+    "schedule": "23 0-6,8-23 * * *",
     "schema": "aml339_scan_admission_v1"
   },
   "source_access_review": {
