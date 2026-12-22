@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-22T00:35:26+00:00",
+  "checked_at_utc": "2026-12-22T01:45:44+00:00",
   "sources_expected": 362,
-  "sources_complete": 227,
-  "roles_evaluated": 759,
+  "sources_complete": 229,
+  "roles_evaluated": 764,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -551,7 +551,7 @@
       "name": "trustly",
       "status": "verified",
       "reason": null,
-      "listed": 43,
+      "listed": 42,
       "relevant": 2
     },
     {
@@ -717,10 +717,10 @@
     {
       "id": "lt-b4b-employmenthero",
       "name": "lt-b4b-employmenthero",
-      "status": "failed",
-      "reason": "partial_or_failed_listing",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 5,
+      "relevant": 0
     },
     {
       "id": "citadele-banka-lt",
@@ -1037,10 +1037,10 @@
     {
       "id": "solarisbank",
       "name": "solarisbank",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 15,
+      "relevant": 5
     },
     {
       "id": "tide",
@@ -1797,10 +1797,10 @@
     {
       "id": "external-eeze",
       "name": "external-eeze",
-      "status": "failed",
-      "reason": "promoted_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 7,
+      "relevant": 0
     },
     {
       "id": "external50b-es-uinku",
@@ -2661,10 +2661,10 @@
     {
       "id": "shifttechnology",
       "name": "shifttechnology",
-      "status": "verified",
-      "reason": null,
-      "listed": 16,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "sift",
@@ -3085,7 +3085,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-22T00:26:54.720297+00:00",
+    "created_at": "2026-12-22T01:38:02.937032+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3216,31 +3216,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-22T00:26:54.790538+00:00",
-      "checked_at_utc": "2026-12-22T00:27:41.184140+00:00"
+      "plan_created_at": "2026-12-22T01:38:03.016775+00:00",
+      "checked_at_utc": "2026-12-22T01:38:47.905312+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-22T00:26:54.790538+00:00",
-      "checked_at_utc": "2026-12-22T00:28:39.188534+00:00"
+      "plan_created_at": "2026-12-22T01:38:03.016775+00:00",
+      "checked_at_utc": "2026-12-22T01:39:24.177995+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-22T00:26:54.790538+00:00",
-      "checked_at_utc": "2026-12-22T00:28:20.513225+00:00"
+      "plan_created_at": "2026-12-22T01:38:03.016775+00:00",
+      "checked_at_utc": "2026-12-22T01:39:21.850955+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "shifttechnology"
+      "solarisbank"
     ],
-    "created_at": "2026-12-22T00:26:54.790538+00:00",
+    "created_at": "2026-12-22T01:38:03.016775+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3296,7 +3296,7 @@
       "rushstreetinteractive": "greenhouse_scheduled_deferred",
       "scalapay": "greenhouse_scheduled_deferred",
       "securitize": "greenhouse_scheduled_deferred",
-      "solarisbank": "greenhouse_scheduled_deferred",
+      "shifttechnology": "greenhouse_scheduled_deferred",
       "sonata-one": "greenhouse_scheduled_deferred",
       "strike": "greenhouse_scheduled_deferred",
       "stripe": "greenhouse_scheduled_deferred",
@@ -3395,10 +3395,11 @@
     "window_minutes": 60
   },
   "promoted_schedule": {
-    "allowed_sources": [],
-    "created_at": "2026-12-22T00:26:54.649966+00:00",
+    "allowed_sources": [
+      "external-eeze"
+    ],
+    "created_at": "2026-12-22T01:38:02.858872+00:00",
     "deferred_sources": {
-      "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
       "external-nordplay": "promoted_scheduled_deferred",
       "external-vcfc": "promoted_scheduled_deferred",
@@ -3412,19 +3413,19 @@
       "external-vcfc": "2026-12-21T15:51:40.892093+00:00",
       "external50b-es-uinku": "2026-12-21T15:51:40.892093+00:00"
     },
-    "run_id": "50934995842",
+    "run_id": "50946368062",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-22T00:26:49.112140+00:00",
+    "admitted_at": "2026-12-22T01:37:56.909197+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-21T16:58:26.993375+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-22T00:08:27.334887+00:00",
+    "next_allowed_at_before_admission": "2026-12-22T01:26:54.790538+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "50934995842",
+    "run_id": "50946368062",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
