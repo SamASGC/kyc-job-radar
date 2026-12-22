@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-22T03:15:42+00:00",
+  "checked_at_utc": "2026-12-22T05:15:47+00:00",
   "sources_complete": 228,
   "source_count": 228,
   "sources_expected": 362,
   "catalog_live_expected": 137,
-  "catalog_live_verified": 66,
+  "catalog_live_verified": 67,
   "external50_research_leads": 50,
   "external50_live_expected": 78,
   "external50_live_verified": 49,
@@ -27,13 +27,14 @@
     "emi-paydo-mt"
   ],
   "external_regulated_sources_verified": 4,
-  "core_sources_complete": 14,
+  "core_sources_complete": 13,
   "core_sources_expected": 18,
-  "strict_core_sources_complete": 14,
+  "strict_core_sources_complete": 13,
   "strict_core_sources_expected": 16,
   "missing_or_failed_core": {
     "n26": "greenhouse_scheduled_deferred",
     "corpay": "workday_scheduled_deferred",
+    "transfergo": "greenhouse_scheduled_deferred",
     "bvnk": "greenhouse_scheduled_deferred",
     "payabl": "payabl_scheduled_deferred"
   },
@@ -43,23 +44,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-22T03:08:20.514157+00:00",
-      "checked_at_utc": "2026-12-22T03:09:19.730571+00:00"
+      "plan_created_at": "2026-12-22T05:08:06.918751+00:00",
+      "checked_at_utc": "2026-12-22T05:08:54.043101+00:00"
+    },
+    "transfergo": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-22T05:08:06.918751+00:00",
+      "checked_at_utc": "2026-12-22T05:09:29.267450+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-22T03:08:20.514157+00:00",
-      "checked_at_utc": "2026-12-22T03:09:44.691079+00:00"
+      "plan_created_at": "2026-12-22T05:08:06.918751+00:00",
+      "checked_at_utc": "2026-12-22T05:09:43.785335+00:00"
     }
   },
   "workday_schedule": {
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-22T03:08:20.459951+00:00",
+    "created_at": "2026-12-22T05:08:06.841019+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -186,9 +195,9 @@
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "transfergo"
+      "sonata-one"
     ],
-    "created_at": "2026-12-22T03:08:20.514157+00:00",
+    "created_at": "2026-12-22T05:08:06.918751+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -246,7 +255,6 @@
       "securitize": "greenhouse_scheduled_deferred",
       "shifttechnology": "greenhouse_scheduled_deferred",
       "solarisbank": "greenhouse_scheduled_deferred",
-      "sonata-one": "greenhouse_scheduled_deferred",
       "strike": "greenhouse_scheduled_deferred",
       "stripe": "greenhouse_scheduled_deferred",
       "sumup": "greenhouse_scheduled_deferred",
@@ -254,6 +262,7 @@
       "telcoin": "greenhouse_scheduled_deferred",
       "thunes": "greenhouse_scheduled_deferred",
       "tide": "greenhouse_scheduled_deferred",
+      "transfergo": "greenhouse_scheduled_deferred",
       "verifone": "greenhouse_scheduled_deferred",
       "whitetech": "greenhouse_scheduled_deferred",
       "wolt": "greenhouse_scheduled_deferred",
@@ -344,7 +353,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-22T03:08:20.407841+00:00",
+    "created_at": "2026-12-22T05:08:06.765608+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -360,19 +369,19 @@
       "external-vcfc": "2026-12-21T15:51:40.892093+00:00",
       "external50b-es-uinku": "2026-12-21T15:51:40.892093+00:00"
     },
-    "run_id": "50960252906",
+    "run_id": "50978091350",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-22T03:08:14.649033+00:00",
+    "admitted_at": "2026-12-22T05:08:00.231842+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-21T16:58:26.993375+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-22T02:38:03.016775+00:00",
+    "next_allowed_at_before_admission": "2026-12-22T04:08:20.514157+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "50960252906",
+    "run_id": "50978091350",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
@@ -406,7 +415,7 @@
       "counts_as_additional_source": false
     }
   ],
-  "expanded_sources_complete": 214,
+  "expanded_sources_complete": 215,
   "missing_or_failed_expansion": {
     "aztec-group": "workday_scheduled_deferred",
     "ebury": "greenhouse_scheduled_deferred",
@@ -520,7 +529,6 @@
     "nasdaq": "workday_scheduled_deferred",
     "okx": "greenhouse_scheduled_deferred",
     "western-union": "workday_scheduled_deferred",
-    "sonata-one": "greenhouse_scheduled_deferred",
     "santander": "workday_scheduled_deferred",
     "stripe": "greenhouse_scheduled_deferred",
     "wolt": "greenhouse_scheduled_deferred",
@@ -539,11 +547,11 @@
     "rushstreetinteractive": "greenhouse_scheduled_deferred",
     "primexbt": "greenhouse_scheduled_deferred"
   },
-  "roles_evaluated": 759,
+  "roles_evaluated": 760,
   "current_qualifying": 10,
   "quality_diagnostics": {
     "schema": "aml339_quality_diagnostics_v1",
-    "evaluated_rows": 759,
+    "evaluated_rows": 760,
     "qualified_rows_by_lane": {
       "promising_date_unconfirmed": 9,
       "confirmed_recent": 1
@@ -553,7 +561,7 @@
       "explicit_barrier": 606,
       "no_incremental_aml_content": 45,
       "not_eligible_for_either_lane": 13,
-      "unconfirmed_or_outside_geography": 55
+      "unconfirmed_or_outside_geography": 56
     },
     "fresh_untrusted_date_review_rows": 1,
     "fresh_known_date_uncertain_rejected_rows": 0
