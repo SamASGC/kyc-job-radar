@@ -1,11 +1,11 @@
 {
   "schema": "aml339_last_verified_v1",
-  "generated_at": "2026-12-24T19:15:30+00:00",
+  "generated_at": "2026-12-24T21:16:12+00:00",
   "retention_days": 7,
-  "historical_only_count": 1,
+  "historical_only_count": 2,
   "snapshots": {
     "alter-domus": {
-      "observed_at": "2026-12-24T19:15:30+00:00",
+      "observed_at": "2026-12-24T21:16:12+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -25,7 +25,7 @@
       ]
     },
     "aps-bank": {
-      "observed_at": "2026-12-24T19:15:30+00:00",
+      "observed_at": "2026-12-24T21:16:12+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -70,7 +70,7 @@
       ]
     },
     "demivolt-lithuania": {
-      "observed_at": "2026-12-24T19:15:30+00:00",
+      "observed_at": "2026-12-24T21:16:12+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -114,7 +114,7 @@
       ]
     },
     "external-ganado": {
-      "observed_at": "2026-12-24T19:15:30+00:00",
+      "observed_at": "2026-12-24T21:16:12+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -137,7 +137,7 @@
       ]
     },
     "external-novicap": {
-      "observed_at": "2026-12-24T19:15:30+00:00",
+      "observed_at": "2026-12-24T21:16:12+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -157,7 +157,7 @@
       ]
     },
     "verifo-lithuania": {
-      "observed_at": "2026-12-24T19:15:30+00:00",
+      "observed_at": "2026-12-24T21:16:12+00:00",
       "basis": "complete_source_audit",
       "jobs": [
         {
@@ -225,6 +225,26 @@
       "observation_basis": "complete_source_audit",
       "source_status": "failed",
       "source_reason": "greenhouse_scheduled_deferred",
+      "status": "historical_not_reverified",
+      "new_in_scan": false
+    },
+    {
+      "role_key": "98ac9d517fd206acb8c1297c",
+      "employer_id": "external-danske-bank",
+      "title": "AML Officer",
+      "url": "https://ejqi.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1001/job/25149",
+      "location": "Vilnius, Lithuania (Hybrid)",
+      "lane": "promising_date_unconfirmed",
+      "original_date": null,
+      "confirmed_job_duties": [
+        "Sanctions screening"
+      ],
+      "geography": "target",
+      "first_seen": "2026-12-12T02:24:49+00:00",
+      "last_verified_at": "2026-12-24T19:15:30+00:00",
+      "observation_basis": "complete_source_audit",
+      "source_status": "failed",
+      "source_reason": "no_live_source_evidence",
       "status": "historical_not_reverified",
       "new_in_scan": false
     }
