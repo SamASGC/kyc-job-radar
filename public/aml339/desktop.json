@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-23T23:15:47+00:00",
+  "checked_at_utc": "2026-12-24T00:24:09+00:00",
   "sources_expected": 362,
-  "sources_complete": 226,
-  "roles_evaluated": 739,
+  "sources_complete": 227,
+  "roles_evaluated": 740,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -71,8 +71,8 @@
       "name": "wise",
       "status": "verified",
       "reason": null,
-      "listed": 273,
-      "relevant": 73
+      "listed": 270,
+      "relevant": 70
     },
     {
       "id": "corpay",
@@ -879,7 +879,7 @@
       "name": "seb",
       "status": "verified",
       "reason": null,
-      "listed": 112,
+      "listed": 103,
       "relevant": 8
     },
     {
@@ -1109,10 +1109,10 @@
     {
       "id": "xapo-bank",
       "name": "xapo-bank",
-      "status": "verified",
-      "reason": null,
-      "listed": 2,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "emi-trumia-mt",
@@ -1447,7 +1447,7 @@
       "name": "external-bet365",
       "status": "verified",
       "reason": null,
-      "listed": 59,
+      "listed": 58,
       "relevant": 2
     },
     {
@@ -1631,7 +1631,7 @@
       "name": "external-inetum",
       "status": "verified",
       "reason": null,
-      "listed": 1706,
+      "listed": 1705,
       "relevant": 15
     },
     {
@@ -1701,10 +1701,10 @@
     {
       "id": "external-source-ai",
       "name": "external-source-ai",
-      "status": "failed",
-      "reason": "no_live_source_evidence",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 58,
+      "relevant": 0
     },
     {
       "id": "external-rizzo-farrugia",
@@ -2039,7 +2039,7 @@
       "name": "primer",
       "status": "verified",
       "reason": null,
-      "listed": 12,
+      "listed": 13,
       "relevant": 0
     },
     {
@@ -2341,10 +2341,10 @@
     {
       "id": "alpaca",
       "name": "alpaca",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 73,
+      "relevant": 4
     },
     {
       "id": "amadeus-fincrime",
@@ -3085,7 +3085,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-23T23:08:02.205053+00:00",
+    "created_at": "2026-12-24T00:16:44.493911+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3216,34 +3216,33 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-23T23:08:02.274141+00:00",
-      "checked_at_utc": "2026-12-23T23:08:55.456811+00:00"
+      "plan_created_at": "2026-12-24T00:16:44.557199+00:00",
+      "checked_at_utc": "2026-12-24T00:17:29.968458+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-23T23:08:02.274141+00:00",
-      "checked_at_utc": "2026-12-23T23:09:32.674602+00:00"
+      "plan_created_at": "2026-12-24T00:16:44.557199+00:00",
+      "checked_at_utc": "2026-12-24T00:18:01.494378+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-23T23:08:02.274141+00:00",
-      "checked_at_utc": "2026-12-23T23:09:34.600798+00:00"
+      "plan_created_at": "2026-12-24T00:16:44.557199+00:00",
+      "checked_at_utc": "2026-12-24T00:17:59.518138+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "xapo-bank"
+      "alpaca"
     ],
-    "created_at": "2026-12-23T23:08:02.274141+00:00",
+    "created_at": "2026-12-24T00:16:44.557199+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
-      "alpaca": "greenhouse_scheduled_deferred",
       "b2c2": "greenhouse_scheduled_deferred",
       "betsson": "greenhouse_scheduled_deferred",
       "bitgo": "greenhouse_scheduled_deferred",
@@ -3310,6 +3309,7 @@
       "verifone": "greenhouse_scheduled_deferred",
       "whitetech": "greenhouse_scheduled_deferred",
       "wolt": "greenhouse_scheduled_deferred",
+      "xapo-bank": "greenhouse_scheduled_deferred",
       "xendit": "greenhouse_scheduled_deferred"
     },
     "max_employers_per_window": 1,
@@ -3396,7 +3396,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-23T23:08:02.141368+00:00",
+    "created_at": "2026-12-24T00:16:44.432639+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3412,19 +3412,19 @@
       "external-vcfc": "2026-12-23T17:38:12.810495+00:00",
       "external50b-es-uinku": "2026-12-23T17:38:12.810495+00:00"
     },
-    "run_id": "51460185278",
+    "run_id": "51471378679",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-23T23:07:56.105058+00:00",
+    "admitted_at": "2026-12-24T00:16:34.953366+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-21T16:58:26.993375+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-23T22:08:17.587933+00:00",
+    "next_allowed_at_before_admission": "2026-12-24T00:08:02.274141+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "51460185278",
+    "run_id": "51471378679",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
