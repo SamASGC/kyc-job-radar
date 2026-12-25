@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-25T21:45:30+00:00",
+  "checked_at_utc": "2026-12-25T22:46:34+00:00",
   "sources_expected": 362,
-  "sources_complete": 225,
-  "roles_evaluated": 705,
+  "sources_complete": 226,
+  "roles_evaluated": 773,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -93,10 +93,10 @@
     {
       "id": "transfergo",
       "name": "transfergo",
-      "status": "verified",
-      "reason": null,
-      "listed": 12,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bvnk",
@@ -839,7 +839,7 @@
       "name": "alter-domus",
       "status": "verified",
       "reason": null,
-      "listed": 204,
+      "listed": 203,
       "relevant": 24
     },
     {
@@ -1509,10 +1509,10 @@
     {
       "id": "external-danske-bank",
       "name": "external-danske-bank",
-      "status": "failed",
-      "reason": "no_live_source_evidence",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 135,
+      "relevant": 22
     },
     {
       "id": "external-ssctech",
@@ -2557,10 +2557,10 @@
     {
       "id": "okx",
       "name": "okx",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 422,
+      "relevant": 46
     },
     {
       "id": "paddle",
@@ -2968,6 +2968,22 @@
       "new_in_scan": false
     },
     {
+      "role_key": "98ac9d517fd206acb8c1297c",
+      "employer_id": "external-danske-bank",
+      "title": "AML Officer",
+      "url": "https://ejqi.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1001/job/25149",
+      "location": "Vilnius, Lithuania (Hybrid)",
+      "lane": "promising_date_unconfirmed",
+      "original_date": null,
+      "confirmed_job_duties": [
+        "Sanctions screening"
+      ],
+      "career_priority": "A",
+      "geography": "target",
+      "first_seen": "2026-12-12T02:24:49+00:00",
+      "new_in_scan": false
+    },
+    {
       "role_key": "3a433c6d6868e3fbf106f4a9",
       "employer_id": "verifo-lithuania",
       "title": "AML Specialist",
@@ -3037,7 +3053,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-25T21:38:20.424387+00:00",
+    "created_at": "2026-12-25T22:38:38.000260+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3168,23 +3184,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-25T21:38:20.500492+00:00",
-      "checked_at_utc": "2026-12-25T21:39:08.666297+00:00"
+      "plan_created_at": "2026-12-25T22:38:38.046441+00:00",
+      "checked_at_utc": "2026-12-25T22:39:50.361757+00:00"
+    },
+    "transfergo": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-25T22:38:38.046441+00:00",
+      "checked_at_utc": "2026-12-25T22:39:55.943314+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-25T21:38:20.500492+00:00",
-      "checked_at_utc": "2026-12-25T21:39:43.835205+00:00"
+      "plan_created_at": "2026-12-25T22:38:38.046441+00:00",
+      "checked_at_utc": "2026-12-25T22:40:06.074395+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "transfergo"
+      "okx"
     ],
-    "created_at": "2026-12-25T21:38:20.500492+00:00",
+    "created_at": "2026-12-25T22:38:38.046441+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3230,7 +3254,6 @@
       "n26": "greenhouse_scheduled_deferred",
       "nasdaq": "greenhouse_scheduled_deferred",
       "noah-greenhouse-qualification": "greenhouse_scheduled_deferred",
-      "okx": "greenhouse_scheduled_deferred",
       "payhawk": "greenhouse_scheduled_deferred",
       "payoneer": "greenhouse_scheduled_deferred",
       "primexbt": "greenhouse_scheduled_deferred",
@@ -3250,6 +3273,7 @@
       "telcoin": "greenhouse_scheduled_deferred",
       "thunes": "greenhouse_scheduled_deferred",
       "tide": "greenhouse_scheduled_deferred",
+      "transfergo": "greenhouse_scheduled_deferred",
       "verifone": "greenhouse_scheduled_deferred",
       "whitetech": "greenhouse_scheduled_deferred",
       "wolt": "greenhouse_scheduled_deferred",
@@ -3340,7 +3364,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-25T21:38:20.351579+00:00",
+    "created_at": "2026-12-25T22:38:37.956606+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3356,19 +3380,19 @@
       "external-vcfc": "2026-12-25T19:08:03.391879+00:00",
       "external50b-es-uinku": "2026-12-25T19:08:03.391879+00:00"
     },
-    "run_id": "51851723641",
+    "run_id": "51858648548",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-25T21:38:13.710956+00:00",
+    "admitted_at": "2026-12-25T22:38:33.653313+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-21T16:58:26.993375+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-25T21:37:57.934795+00:00",
+    "next_allowed_at_before_admission": "2026-12-25T22:38:20.500492+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "51851723641",
+    "run_id": "51858648548",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
