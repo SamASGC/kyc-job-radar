@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-26T02:15:31+00:00",
+  "checked_at_utc": "2026-12-26T03:16:15+00:00",
   "sources_expected": 362,
-  "sources_complete": 226,
-  "roles_evaluated": 733,
+  "sources_complete": 225,
+  "roles_evaluated": 719,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -61,10 +61,10 @@
     {
       "id": "n26",
       "name": "n26",
-      "status": "verified",
-      "reason": null,
-      "listed": 17,
-      "relevant": 6
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "wise",
@@ -957,10 +957,10 @@
     {
       "id": "raisin",
       "name": "raisin",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 25,
+      "relevant": 0
     },
     {
       "id": "checkout-com",
@@ -1717,10 +1717,10 @@
     {
       "id": "external-sms-group",
       "name": "external-sms-group",
-      "status": "verified",
-      "reason": null,
-      "listed": 6,
-      "relevant": 6
+      "status": "failed",
+      "reason": "no_live_source_evidence",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-bitstack",
@@ -1765,10 +1765,10 @@
     {
       "id": "external-onelife",
       "name": "external-onelife",
-      "status": "verified",
-      "reason": null,
-      "listed": 2,
-      "relevant": 2
+      "status": "failed",
+      "reason": "no_live_source_evidence",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-vcfc",
@@ -1797,10 +1797,10 @@
     {
       "id": "external-eeze",
       "name": "external-eeze",
-      "status": "failed",
-      "reason": "promoted_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 7,
+      "relevant": 0
     },
     {
       "id": "external50b-es-uinku",
@@ -3053,7 +3053,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-26T02:08:23.138679+00:00",
+    "created_at": "2026-12-26T03:08:46.024095+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3179,28 +3179,36 @@
     }
   },
   "provider_deferred_core": {
+    "n26": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-26T03:08:46.087849+00:00",
+      "checked_at_utc": "2026-12-26T03:09:38.103306+00:00"
+    },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-26T02:08:23.213838+00:00",
-      "checked_at_utc": "2026-12-26T02:09:50.309039+00:00"
+      "plan_created_at": "2026-12-26T03:08:46.087849+00:00",
+      "checked_at_utc": "2026-12-26T03:10:01.411799+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-26T02:08:23.213838+00:00",
-      "checked_at_utc": "2026-12-26T02:09:50.036097+00:00"
+      "plan_created_at": "2026-12-26T03:08:46.087849+00:00",
+      "checked_at_utc": "2026-12-26T03:10:13.930972+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "n26"
+      "raisin"
     ],
-    "created_at": "2026-12-26T02:08:23.213838+00:00",
+    "created_at": "2026-12-26T03:08:46.087849+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3243,13 +3251,13 @@
       "modulr": "greenhouse_scheduled_deferred",
       "moniepoint": "greenhouse_scheduled_deferred",
       "monzo": "greenhouse_scheduled_deferred",
+      "n26": "greenhouse_scheduled_deferred",
       "nasdaq": "greenhouse_scheduled_deferred",
       "noah-greenhouse-qualification": "greenhouse_scheduled_deferred",
       "okx": "greenhouse_scheduled_deferred",
       "payhawk": "greenhouse_scheduled_deferred",
       "payoneer": "greenhouse_scheduled_deferred",
       "primexbt": "greenhouse_scheduled_deferred",
-      "raisin": "greenhouse_scheduled_deferred",
       "riskified": "greenhouse_scheduled_deferred",
       "robinhood": "greenhouse_scheduled_deferred",
       "rushstreetinteractive": "greenhouse_scheduled_deferred",
@@ -3355,10 +3363,11 @@
     "window_minutes": 60
   },
   "promoted_schedule": {
-    "allowed_sources": [],
-    "created_at": "2026-12-26T02:08:23.066601+00:00",
+    "allowed_sources": [
+      "external-eeze"
+    ],
+    "created_at": "2026-12-26T03:08:45.964300+00:00",
     "deferred_sources": {
-      "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
       "external-nordplay": "promoted_scheduled_deferred",
       "external-vcfc": "promoted_scheduled_deferred",
@@ -3372,19 +3381,19 @@
       "external-vcfc": "2026-12-25T19:08:03.391879+00:00",
       "external50b-es-uinku": "2026-12-25T19:08:03.391879+00:00"
     },
-    "run_id": "51881816221",
+    "run_id": "51888296485",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-26T02:08:16.587797+00:00",
+    "admitted_at": "2026-12-26T03:08:40.655471+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-21T16:58:26.993375+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-26T02:08:00.113376+00:00",
+    "next_allowed_at_before_admission": "2026-12-26T03:08:23.213838+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "51881816221",
+    "run_id": "51888296485",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
