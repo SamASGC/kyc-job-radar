@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-28T15:47:01+00:00",
+  "checked_at_utc": "2026-12-28T16:47:25+00:00",
   "sources_expected": 362,
-  "sources_complete": 225,
-  "roles_evaluated": 725,
+  "sources_complete": 224,
+  "roles_evaluated": 713,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -71,8 +71,8 @@
       "name": "wise",
       "status": "verified",
       "reason": null,
-      "listed": 264,
-      "relevant": 70
+      "listed": 263,
+      "relevant": 69
     },
     {
       "id": "corpay",
@@ -101,10 +101,10 @@
     {
       "id": "bvnk",
       "name": "bvnk",
-      "status": "verified",
-      "reason": null,
-      "listed": 39,
-      "relevant": 4
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bnf-bank-malta",
@@ -317,10 +317,10 @@
     {
       "id": "bondora",
       "name": "bondora",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 0,
+      "relevant": 0
     },
     {
       "id": "brite",
@@ -495,8 +495,8 @@
       "name": "satispay",
       "status": "verified",
       "reason": null,
-      "listed": 67,
-      "relevant": 12
+      "listed": 68,
+      "relevant": 13
     },
     {
       "id": "scalapay",
@@ -967,7 +967,7 @@
       "name": "checkout-com",
       "status": "verified",
       "reason": null,
-      "listed": 137,
+      "listed": 138,
       "relevant": 10
     },
     {
@@ -1591,7 +1591,7 @@
       "name": "external-bertelsmann-riverty",
       "status": "verified",
       "reason": null,
-      "listed": 1008,
+      "listed": 1012,
       "relevant": 22
     },
     {
@@ -1733,10 +1733,10 @@
     {
       "id": "external-izola-bank",
       "name": "external-izola-bank",
-      "status": "verified",
-      "reason": null,
-      "listed": 8,
-      "relevant": 8
+      "status": "failed",
+      "reason": "no_live_source_evidence",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "external-finco-trust",
@@ -2703,7 +2703,7 @@
       "name": "trulioo",
       "status": "verified",
       "reason": null,
-      "listed": 21,
+      "listed": 22,
       "relevant": 1
     },
     {
@@ -3053,7 +3053,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-28T15:39:03.097867+00:00",
+    "created_at": "2026-12-28T16:39:22.082379+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3184,23 +3184,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-28T15:39:03.149715+00:00",
-      "checked_at_utc": "2026-12-28T15:39:42.881478+00:00"
+      "plan_created_at": "2026-12-28T16:39:22.138258+00:00",
+      "checked_at_utc": "2026-12-28T16:40:20.352143+00:00"
     },
     "transfergo": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-28T15:39:03.149715+00:00",
-      "checked_at_utc": "2026-12-28T15:40:28.657776+00:00"
+      "plan_created_at": "2026-12-28T16:39:22.138258+00:00",
+      "checked_at_utc": "2026-12-28T16:41:18.611576+00:00"
+    },
+    "bvnk": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-28T16:39:22.138258+00:00",
+      "checked_at_utc": "2026-12-28T16:41:02.359824+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "bvnk"
+      "bondora"
     ],
-    "created_at": "2026-12-28T15:39:03.149715+00:00",
+    "created_at": "2026-12-28T16:39:22.138258+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3210,7 +3218,7 @@
       "bitpanda": "greenhouse_scheduled_deferred",
       "blockchain-com": "greenhouse_scheduled_deferred",
       "boku": "greenhouse_scheduled_deferred",
-      "bondora": "greenhouse_scheduled_deferred",
+      "bvnk": "greenhouse_scheduled_deferred",
       "bybit": "greenhouse_scheduled_deferred",
       "capco": "greenhouse_scheduled_deferred",
       "capitalontap": "greenhouse_scheduled_deferred",
@@ -3356,7 +3364,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-28T15:39:03.048167+00:00",
+    "created_at": "2026-12-28T16:39:22.031458+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3372,19 +3380,19 @@
       "external-vcfc": "2026-12-27T19:08:50.102635+00:00",
       "external50b-es-uinku": "2026-12-27T19:08:50.102635+00:00"
     },
-    "run_id": "52327957950",
+    "run_id": "52338890657",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-28T15:38:57.745685+00:00",
+    "admitted_at": "2026-12-28T16:39:17.796438+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-27T14:41:59.751117+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-28T15:38:27.957575+00:00",
+    "next_allowed_at_before_admission": "2026-12-28T16:39:03.149715+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "52327957950",
+    "run_id": "52338890657",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
