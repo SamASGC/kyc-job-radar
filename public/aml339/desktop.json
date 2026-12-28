@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2026-12-28T06:17:16+00:00",
+  "checked_at_utc": "2026-12-28T07:17:40+00:00",
   "sources_expected": 362,
-  "sources_complete": 224,
-  "roles_evaluated": 722,
+  "sources_complete": 225,
+  "roles_evaluated": 728,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -93,10 +93,10 @@
     {
       "id": "transfergo",
       "name": "transfergo",
-      "status": "verified",
-      "reason": null,
-      "listed": 12,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bvnk",
@@ -135,7 +135,7 @@
       "name": "airwallex",
       "status": "verified",
       "reason": null,
-      "listed": 525,
+      "listed": 524,
       "relevant": 55
     },
     {
@@ -287,8 +287,8 @@
       "name": "genome",
       "status": "verified",
       "reason": null,
-      "listed": 7,
-      "relevant": 1
+      "listed": 6,
+      "relevant": 0
     },
     {
       "id": "wallester",
@@ -1463,7 +1463,7 @@
       "name": "external-everymatrix",
       "status": "verified",
       "reason": null,
-      "listed": 26,
+      "listed": 25,
       "relevant": 0
     },
     {
@@ -1543,7 +1543,7 @@
       "name": "external-evolution",
       "status": "verified",
       "reason": null,
-      "listed": 274,
+      "listed": 271,
       "relevant": 4
     },
     {
@@ -1631,7 +1631,7 @@
       "name": "external-inetum",
       "status": "verified",
       "reason": null,
-      "listed": 1705,
+      "listed": 1706,
       "relevant": 15
     },
     {
@@ -1703,7 +1703,7 @@
       "name": "external-source-ai",
       "status": "verified",
       "reason": null,
-      "listed": 58,
+      "listed": 59,
       "relevant": 0
     },
     {
@@ -1765,10 +1765,10 @@
     {
       "id": "external-onelife",
       "name": "external-onelife",
-      "status": "failed",
-      "reason": "no_live_source_evidence",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 2,
+      "relevant": 2
     },
     {
       "id": "external-vcfc",
@@ -2191,8 +2191,8 @@
       "name": "crypto-com",
       "status": "verified",
       "reason": null,
-      "listed": 111,
-      "relevant": 14
+      "listed": 112,
+      "relevant": 15
     },
     {
       "id": "deutsche-bank",
@@ -2341,10 +2341,10 @@
     {
       "id": "alpaca",
       "name": "alpaca",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 72,
+      "relevant": 4
     },
     {
       "id": "amadeus-fincrime",
@@ -2399,7 +2399,7 @@
       "name": "experian",
       "status": "verified",
       "reason": null,
-      "listed": 365,
+      "listed": 366,
       "relevant": 7
     },
     {
@@ -3053,7 +3053,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2026-12-28T06:09:11.136560+00:00",
+    "created_at": "2026-12-28T07:09:40.310867+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3184,26 +3184,33 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-28T06:09:11.202252+00:00",
-      "checked_at_utc": "2026-12-28T06:10:02.564221+00:00"
+      "plan_created_at": "2026-12-28T07:09:40.380027+00:00",
+      "checked_at_utc": "2026-12-28T07:10:31.970559+00:00"
+    },
+    "transfergo": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2026-12-28T07:09:40.380027+00:00",
+      "checked_at_utc": "2026-12-28T07:11:01.617274+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2026-12-28T06:09:11.202252+00:00",
-      "checked_at_utc": "2026-12-28T06:10:30.727043+00:00"
+      "plan_created_at": "2026-12-28T07:09:40.380027+00:00",
+      "checked_at_utc": "2026-12-28T07:11:21.669872+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "transfergo"
+      "alpaca"
     ],
-    "created_at": "2026-12-28T06:09:11.202252+00:00",
+    "created_at": "2026-12-28T07:09:40.380027+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
-      "alpaca": "greenhouse_scheduled_deferred",
       "b2c2": "greenhouse_scheduled_deferred",
       "betsson": "greenhouse_scheduled_deferred",
       "bitgo": "greenhouse_scheduled_deferred",
@@ -3266,6 +3273,7 @@
       "telcoin": "greenhouse_scheduled_deferred",
       "thunes": "greenhouse_scheduled_deferred",
       "tide": "greenhouse_scheduled_deferred",
+      "transfergo": "greenhouse_scheduled_deferred",
       "verifone": "greenhouse_scheduled_deferred",
       "whitetech": "greenhouse_scheduled_deferred",
       "wolt": "greenhouse_scheduled_deferred",
@@ -3356,7 +3364,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2026-12-28T06:09:11.075732+00:00",
+    "created_at": "2026-12-28T07:09:40.244049+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3372,19 +3380,19 @@
       "external-vcfc": "2026-12-27T19:08:50.102635+00:00",
       "external50b-es-uinku": "2026-12-27T19:08:50.102635+00:00"
     },
-    "run_id": "52237027835",
+    "run_id": "52245336723",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2026-12-28T06:09:06.144922+00:00",
+    "admitted_at": "2026-12-28T07:09:35.169403+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-27T14:41:59.751117+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2026-12-28T06:08:50.383999+00:00",
+    "next_allowed_at_before_admission": "2026-12-28T07:09:11.202252+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "52237027835",
+    "run_id": "52245336723",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
