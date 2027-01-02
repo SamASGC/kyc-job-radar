@@ -1,9 +1,9 @@
 {
   "schema": "aml339_desktop_v1",
-  "checked_at_utc": "2027-01-02T15:46:53+00:00",
+  "checked_at_utc": "2027-01-02T16:47:30+00:00",
   "sources_expected": 362,
   "sources_complete": 224,
-  "roles_evaluated": 712,
+  "roles_evaluated": 715,
   "novelty_guard_enabled": true,
   "new_counts": {
     "confirmed_recent": 0,
@@ -93,10 +93,10 @@
     {
       "id": "transfergo",
       "name": "transfergo",
-      "status": "verified",
-      "reason": null,
-      "listed": 12,
-      "relevant": 0
+      "status": "failed",
+      "reason": "greenhouse_scheduled_deferred",
+      "listed": null,
+      "relevant": null
     },
     {
       "id": "bvnk",
@@ -1405,10 +1405,10 @@
     {
       "id": "external-exante",
       "name": "external-exante",
-      "status": "failed",
-      "reason": "greenhouse_scheduled_deferred",
-      "listed": null,
-      "relevant": null
+      "status": "verified",
+      "reason": null,
+      "listed": 14,
+      "relevant": 3
     },
     {
       "id": "external-light-wonder",
@@ -3029,22 +3029,6 @@
       "new_in_scan": false
     },
     {
-      "role_key": "018b73c277bba5032a635d1f",
-      "employer_id": "riverbank",
-      "title": "Junior Compliance Officer",
-      "url": "https://jobs.smartrecruiters.com/RIVERBANK/744000169414889-junior-compliance-officer",
-      "location": "Luxembourg, Luxembourg, Luxembourg",
-      "lane": "promising_date_unconfirmed",
-      "original_date": "2026-12-30T16:01:34.729Z",
-      "confirmed_job_duties": [
-        "CDD/EDD/KYB"
-      ],
-      "career_priority": "C",
-      "geography": "target",
-      "first_seen": "2026-12-30T17:15:58+00:00",
-      "new_in_scan": false
-    },
-    {
       "role_key": "810dba6b38b82420497882ac",
       "employer_id": "verifo-lithuania",
       "title": "Senior AML Specialist",
@@ -3065,7 +3049,7 @@
     "access_review_required": true,
     "allowed_hosts": [],
     "allowed_sources": {},
-    "created_at": "2027-01-02T15:40:56.363251+00:00",
+    "created_at": "2027-01-02T16:41:26.814008+00:00",
     "deferred_sources": {
       "alantra": "workday_scheduled_deferred",
       "amadeus-fincrime": "workday_scheduled_deferred",
@@ -3196,23 +3180,31 @@
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2027-01-02T15:40:56.439282+00:00",
-      "checked_at_utc": "2027-01-02T15:41:45.037468+00:00"
+      "plan_created_at": "2027-01-02T16:41:26.867589+00:00",
+      "checked_at_utc": "2027-01-02T16:42:14.857903+00:00"
+    },
+    "transfergo": {
+      "kind": "reservation",
+      "host": "boards-api.greenhouse.io",
+      "reason": "greenhouse_scheduled_deferred",
+      "until": null,
+      "plan_created_at": "2027-01-02T16:41:26.867589+00:00",
+      "checked_at_utc": "2027-01-02T16:42:38.728101+00:00"
     },
     "bvnk": {
       "kind": "reservation",
       "host": "boards-api.greenhouse.io",
       "reason": "greenhouse_scheduled_deferred",
       "until": null,
-      "plan_created_at": "2027-01-02T15:40:56.439282+00:00",
-      "checked_at_utc": "2027-01-02T15:42:09.147868+00:00"
+      "plan_created_at": "2027-01-02T16:41:26.867589+00:00",
+      "checked_at_utc": "2027-01-02T16:42:51.758113+00:00"
     }
   },
   "greenhouse_schedule": {
     "allowed_sources": [
-      "transfergo"
+      "external-exante"
     ],
-    "created_at": "2027-01-02T15:40:56.439282+00:00",
+    "created_at": "2027-01-02T16:41:26.867589+00:00",
     "deferred_sources": {
       "adyen": "greenhouse_scheduled_deferred",
       "alpaca": "greenhouse_scheduled_deferred",
@@ -3236,7 +3228,6 @@
       "ebury": "greenhouse_scheduled_deferred",
       "emi-trumia-mt": "greenhouse_scheduled_deferred",
       "etoroltd": "greenhouse_scheduled_deferred",
-      "external-exante": "greenhouse_scheduled_deferred",
       "falconx": "greenhouse_scheduled_deferred",
       "fireblocks": "greenhouse_scheduled_deferred",
       "flowtraders": "greenhouse_scheduled_deferred",
@@ -3278,6 +3269,7 @@
       "telcoin": "greenhouse_scheduled_deferred",
       "thunes": "greenhouse_scheduled_deferred",
       "tide": "greenhouse_scheduled_deferred",
+      "transfergo": "greenhouse_scheduled_deferred",
       "verifone": "greenhouse_scheduled_deferred",
       "whitetech": "greenhouse_scheduled_deferred",
       "wolt": "greenhouse_scheduled_deferred",
@@ -3368,7 +3360,7 @@
   },
   "promoted_schedule": {
     "allowed_sources": [],
-    "created_at": "2027-01-02T15:40:56.291321+00:00",
+    "created_at": "2027-01-02T16:41:26.765023+00:00",
     "deferred_sources": {
       "external-eeze": "promoted_scheduled_deferred",
       "external-iute-group": "promoted_scheduled_deferred",
@@ -3384,19 +3376,19 @@
       "external-vcfc": "2027-01-01T22:39:14.631741+00:00",
       "external50b-es-uinku": "2027-01-01T22:39:14.631741+00:00"
     },
-    "run_id": "53319030296",
+    "run_id": "53326301297",
     "schema": "aml339_promoted_plan_v1"
   },
   "scan_admission": {
-    "admitted_at": "2027-01-02T15:40:50.258736+00:00",
+    "admitted_at": "2027-01-02T16:41:21.441271+00:00",
     "event": "workflow_dispatch",
     "last_payabl_reserved_before": "2026-12-27T14:41:59.751117+00:00",
     "minimum_full_scan_minutes": 60,
     "minimum_payabl_hours": 24,
-    "next_allowed_at_before_admission": "2027-01-02T15:38:54.466721+00:00",
+    "next_allowed_at_before_admission": "2027-01-02T16:40:56.439282+00:00",
     "payabl_reason": "manual_dispatch",
     "payabl_reserved": false,
-    "run_id": "53319030296",
+    "run_id": "53326301297",
     "schedule": "",
     "schema": "aml339_scan_admission_v1"
   },
